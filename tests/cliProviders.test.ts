@@ -414,8 +414,9 @@ console.log('gemini-3.8-flash-low\tGemini 3.8 Flash (Low)');
     await expect(request("fixture:invalid-schema")).rejects.toThrow("does not match");
   });
   it("fails closed for unsupported Antigravity runtime profiles", async () => {
-    for (const version of ["1.4.4", "1.4.5", "1.4.6", "1.4.7\n", "1.5.9\n", "1.5.13\n"]) expect(agyVersionSupported(version)).toBe(true);
-    for (const version of ["1.4.11", "1.4.70", "1.4.7-beta", "1.5.8", "1.5.12", "1.5.90", "1.5.9-beta", "1.5.130", "1.6.0", "unknown"])
+    for (const version of ["1.4.4", "1.4.5", "1.4.6", "1.4.7\n", "1.5.9\n", "1.5.13\n", "1.5.20\n"])
+      expect(agyVersionSupported(version)).toBe(true);
+    for (const version of ["1.4.11", "1.4.70", "1.4.7-beta", "1.5.8", "1.5.12", "1.5.90", "1.5.9-beta", "1.5.130", "1.5.21", "1.6.0", "unknown"])
       expect(agyVersionSupported(version)).toBe(false);
     if (process.platform === "darwin") {
       const invalid = join(root, "invalid-agy");
