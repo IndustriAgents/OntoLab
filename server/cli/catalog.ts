@@ -155,9 +155,10 @@ export function cliModels(id: CliProviderId): string[] {
   );
 }
 const agyVersions = new Map<string, { at: number; reason?: string }>();
-export const AGY_SUPPORTED_VERSIONS = "1.4.4–1.4.7 and 1.5.9";
+export const AGY_SUPPORTED_VERSIONS = "1.4.4–1.4.7, 1.5.9 and 1.5.20";
 // Exact versions only: each addition requires checking the isolated runtime profile.
-export const agyVersionSupported = (version: string): boolean => ["1.4.4", "1.4.5", "1.4.6", "1.4.7", "1.5.9"].includes(version.trim());
+export const agyVersionSupported = (version: string): boolean =>
+  ["1.4.4", "1.4.5", "1.4.6", "1.4.7", "1.5.9", "1.5.20"].includes(version.trim());
 function agyCompatibility(binary: string): string | undefined {
   const cached = agyVersions.get(binary);
   if (cached && Date.now() - cached.at < 60_000) return cached.reason;

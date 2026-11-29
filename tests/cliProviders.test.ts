@@ -44,11 +44,11 @@ beforeAll(async () => {
     `#!${process.execPath}
 const fs = require('node:fs');
 const args = process.argv.slice(2);
-if (args.includes('--version')) { console.log('1.5.9'); process.exit(0); }
+if (args.includes('--version')) { console.log('1.5.20'); process.exit(0); }
 if (args[0] === 'models') {
  fs.appendFileSync(${JSON.stringify(join(root, "catalog-calls.txt"))}, 'models\\n');
  console.error('Fetching available models...');
- console.log('gemini-3.8-flash-medium\\tGemini 3.8 Flash (Medium)\\nclaude-sonnet-4-6\\tClaude Sonnet 4.6 (Thinking)\\ngemini-3.8-flash-medium\\tDuplicate\\nFetching available models...\\n--invalid\\tInvalid ID\\nbad model\\tInvalid ID');
+ console.log('gemini-4-hydrogen-medium\\tGemini 4 Hydrogen (Medium)\\nclaude-sonnet-4-6\\tClaude Sonnet 4.6 (Thinking)\\ngemini-4-hydrogen-medium\\tDuplicate\\nFetching available models...\\n--invalid\\tInvalid ID\\nbad model\\tInvalid ID');
  process.exit(0);
 }
 if (args.includes('--help')) { console.error('--json-schema --restricted --tools --strict-mcp-config --setting-sources --output-schema --ignore-user-config --ephemeral --settings --agent --disable-slash-commands'); process.exit(0); }
@@ -339,8 +339,8 @@ describe("local CLI provider contract", () => {
     enable();
     vi.stubEnv("ONTOLAB_AGY_BIN", binary);
     vi.stubEnv("ONTOLAB_AGY_MODELS", undefined);
-    expect(agyModelCatalog()).toEqual(["gemini-3.8-flash-medium", "claude-sonnet-4-6"]);
-    expect(cliModels("agy-cli")).toEqual(["default", "gemini-3.8-flash-medium", "claude-sonnet-4-6"]);
+    expect(agyModelCatalog()).toEqual(["gemini-4-hydrogen-medium", "claude-sonnet-4-6"]);
+    expect(cliModels("agy-cli")).toEqual(["default", "gemini-4-hydrogen-medium", "claude-sonnet-4-6"]);
     expect(cliProviders().find((p) => p.id === "agy-cli")?.models).toEqual(cliModels("agy-cli"));
     expect(await readFile(join(root, "catalog-calls.txt"), "utf8")).toBe("models\n");
     vi.stubEnv("ONTOLAB_AGY_MODELS", "claude-sonnet-4-6,custom-model");
@@ -360,10 +360,10 @@ describe("local CLI provider contract", () => {
     expect(cliModels("agy-cli")).toEqual(["default"]);
     expect(cliProviders().find((p) => p.id === "agy-cli")).toMatchObject({ enabled: true, models: ["default"] });
   });
-  it("accepts Antigravity 1.5.9 structured results and rejects partial or denied results", async () => {
+  it("accepts Antigravity structured results and rejects partial or denied results", async () => {
     enable();
     vi.stubEnv("ONTOLAB_AGY_BIN", binary);
-    vi.stubEnv("ONTOLAB_AGY_MODELS", "default,gemini-3.8-flash-medium");
+    vi.stubEnv("ONTOLAB_AGY_MODELS", "default,gemini-4-hydrogen-medium");
     // Exercise production transport/parsing without a model account or a macOS sandbox.
     vi.spyOn(agy, "prepareAgy").mockResolvedValue({ binary, args: ["--agy-fixture"], env: cliEnvironment() });
     if (process.platform === "darwin")
@@ -376,7 +376,7 @@ describe("local CLI provider contract", () => {
     });
     await callCli({
       provider: "agy-cli",
-      model: "gemini-3.8-flash-medium",
+      model: "gemini-4-hydrogen-medium",
       system: "Return data",
       prompt: "fixture:valid",
       schema,
@@ -386,15 +386,15 @@ describe("local CLI provider contract", () => {
       expect.any(String),
       await realpath(binary),
       expect.any(String),
-      "gemini-3.8-flash-medium",
+      "gemini-4-hydrogen-medium",
     );
     await expect(request("fixture:partial")).rejects.toMatchObject({ status: 502 });
     await expect(request("fixture:denied")).rejects.toMatchObject({ status: 502 });
     await expect(request("fixture:invalid-schema")).rejects.toThrow("does not match");
   });
   it("fails closed for unsupported Antigravity runtime profiles", async () => {
-    for (const version of ["1.4.4", "1.4.5", "1.4.6", "1.4.7\n", "1.5.9\n"]) expect(agyVersionSupported(version)).toBe(true);
-    for (const version of ["1.4.11", "1.4.70", "1.4.7-beta", "1.5.8", "1.5.90", "1.5.9-beta", "1.6.0", "unknown"])
+    for (const version of ["1.4.4", "1.4.5", "1.4.6", "1.4.7\n", "1.5.9\n", "1.5.20\n"]) expect(agyVersionSupported(version)).toBe(true);
+    for (const version of ["1.4.11", "1.4.70", "1.4.7-beta", "1.5.8", "1.5.21", "1.5.200", "1.5.90", "1.5.9-beta", "1.6.0", "unknown"])
       expect(agyVersionSupported(version)).toBe(false);
     if (process.platform === "darwin") {
       const invalid = join(root, "invalid-agy");
