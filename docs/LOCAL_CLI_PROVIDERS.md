@@ -41,7 +41,7 @@ Executable/model variables are server configuration, never accepted from a brows
 - One CLI request runs at a time, with a bounded queue, the existing provider timeout, cancellation of the process group, and an output-size limit. Authentication/quota failures are not automatically retried as fresh inference requests.
 - Database credentials, API keys and the application's API token are not forwarded to CLI children. Login remains owned by the official CLI.
 - Claude Code requires its restricted/tool-control flags. Codex requires its ephemeral, ignore-user-config and structured-output controls. Unsupported installations fail closed rather than dropping controls.
-- Antigravity currently requires macOS and the Code Flow isolation profile verified for versions **1.4.4–1.4.7, 1.5.9 and 1.5.13**. It uses a fresh protected home, a finish-only agent with default components and inherited customizations disabled, and an OS sandbox, with native Keychain authentication. Other versions/platforms require a reviewed profile update. There is no permissive fallback.
+- Antigravity currently requires macOS and the Code Flow isolation profile verified for versions **1.4.4–1.4.7, 1.5.9, 1.5.13 and 1.5.20**. It uses a fresh protected home, a finish-only agent with default components and inherited customizations disabled, and an OS sandbox, with native Keychain authentication. Other versions/platforms require a reviewed profile update. There is no permissive fallback.
 - CLI providers currently consume parsed document text. PDF image/vision inputs require a vision-capable API provider.
 
 ## Tokens and costs
@@ -60,7 +60,7 @@ To test the real Antigravity login, isolated structured output and refusal of na
 
 ```bash
 LOCAL_CLI_ENABLED=1 node --import tsx scripts/agy-cli-smoke.ts --live
-# Add --model gemini-3.8-flash-medium to verify a named model.
+# Add --model gemini-4-hydrogen-medium to verify Gemini 4 Hydrogen.
 ```
 
 This opt-in check uses the installed Antigravity CLI and account quota for two small requests. It verifies the production provider with a temporary canary file outside the request workspace and removes its temporary data afterward. Interrupted or partial results (`finished_reason`) are rejected even if the CLI reports `SUCCESS`.
