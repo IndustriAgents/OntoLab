@@ -1,3 +1,16 @@
+import { DecisionInputCoverageError } from "../decisions/client.ts";
+import { defaultGenerationBudget } from "../ml/tokenization.ts";
+import { loadBank } from "../decisions/bank.ts";
+import {
+  DECISION_FALLBACK_BATCH_SIZE,
+  DECISION_POLICY,
+  decisionPassages,
+  decisionPassageStart,
+  extractDecisionPassage,
+  usesBatchedDecisionFallback,
+  type DecisionGap,
+} from "../decisions/extraction.ts";
+import { extractDecisionFallback, extractDecisionFallbackBatch } from "../decisions/fallback.ts";
 import { executionSettings, withExecutionSettings } from "../executionSettings.ts";
 import { isCliProvider } from "../cli/catalog.ts";
 import { projectForBuild, requirementsHistory, projectRequirements } from "../../src/lib/requirementsVersions.ts";
@@ -117,6 +130,8 @@ const STAGE: Record<RunStepKind, number> = {
   alignment_verify: 1,
   summary: 0,
   chunk: 1,
+  decision: 1,
+  decision_fallback: 2,
   vision: 1,
   terms: 1,
   qa: 2,
@@ -131,7 +146,7 @@ const STAGE: Record<RunStepKind, number> = {
   finalize: 9,
 };
 const PARALLEL = new Set<RunStepKind>(["summary", "chunk", "vision", "terms", "relations"]);
-const EXTRACTION_KINDS = new Set<RunStepKind>(["chunk", "vision"]);
+const EXTRACTION_KINDS = new Set<RunStepKind>(["chunk", "vision", "decision", "decision_fallback"]);
 const QA_STAGE = 2;
 
 /* ───────────────────────── deployment-wide step limiter ───────────────────────── */
@@ -295,7 +310,8 @@ export function runConfigFor(project: Project, options: RunOptions, embedder: Em
     relevanceThreshold: RELEVANCE_THRESHOLD,
     nliReviewThreshold: nliReviewThreshold(project.settings.models?.nli ?? NLI_BACKEND),
     embedder: embedder?.id ?? null,
-    nli: project.settings.models?.nli ?? NLI_BACKEND,
+    nli: options.decision ? "off" : (project.settings.models?.nli ?? NLI_BACKEND),
+    ...(options.decision ? { decision: options.decision } : {}),
     evidenceGate: options.evidenceGate ?? "auto-accept",
     acceptAt: FACT_ACCEPT_THRESHOLD,
   };
@@ -339,6 +355,36 @@ function planExtractionSteps(docs: ProjectDocument[], allChunks: DocumentChunk[]
   // a re-extraction covers only the chunks it was asked for
   const only = opts.onlyChunks?.length ? new Set(opts.onlyChunks) : null;
   const chunks = only ? allChunks.filter((c) => only.has(c.id)) : allChunks;
+  if (opts.decision) {
+    const batched = usesBatchedDecisionFallback(opts.decision.policy);
+    for (const doc of docs) {
+      const decisions: RunStep[] = [];
+      let previous: DocumentChunk | undefined;
+      for (const chunk of chunks.filter((item) => item.documentId === doc.id).sort((a, b) => a.ordinal - b.ordinal)) {
+        const start = opts.decision.policy === DECISION_POLICY ? decisionPassageStart(previous, chunk) : 0;
+        if (!previous || chunk.start + chunk.text.length >= previous.start + previous.text.length) previous = chunk;
+        for (const [index, passage] of decisionPassages(chunk.text, start).entries()) {
+          const key = `decision:${doc.id}:${chunk.ordinal}:${index}`;
+          const label = `${doc.name} · part ${chunk.ordinal + 1}.${index + 1}`;
+          const step: RunStep = { key, kind: "decision", documentId: doc.id, chunkId: chunk.id, passage, label };
+          decisions.push(step);
+          steps.push(step);
+          if (!batched) steps.push({ ...step, key: key.replace(/^decision:/, "decision_fallback:"), kind: "decision_fallback" });
+        }
+      }
+      if (batched)
+        for (let i = 0; i < decisions.length; i += DECISION_FALLBACK_BATCH_SIZE) {
+          steps.push({
+            key: `decision_fallback:${doc.id}:batch:${i / DECISION_FALLBACK_BATCH_SIZE}`,
+            kind: "decision_fallback",
+            documentId: doc.id,
+            decisionKeys: decisions.slice(i, i + DECISION_FALLBACK_BATCH_SIZE).map(({ key }) => key),
+            label: `${doc.name} · unresolved facts (batch ${i / DECISION_FALLBACK_BATCH_SIZE + 1})`,
+          });
+        }
+    }
+    return [...steps, { key: "finalize", kind: "finalize", label: "Merge into the graph and create a draft" }];
+  }
   for (const d of docs) {
     const own = chunks.filter((c) => c.documentId === d.id);
     if (!vision.has(d.id) && own.length > 1)
@@ -426,9 +472,24 @@ export async function createRun(ctx: ServiceCtx, projectId: string, input: Creat
   const { provider, model, info } = resolveModel(input.provider, input.model, { structured: true });
   validateCliReasoning(provider, model, input.options?.reasoningEffort);
   const { docs, chunks } = await loadInputs(ctx, projectId, input.documentIds);
-  const tokenization = selectedTokenSettings(docs, provider, model);
-  const embedder = configuredEmbedder(project, tokenization);
-  const options = { ...defaultOptions(project, input.options, embedder), ...(tokenization ? { tokenization } : {}) };
+  const decision = input.corpus?.decision;
+  const tokenization = decision
+    ? {
+        generation: {
+          ...defaultGenerationBudget(provider, model),
+          outputTokens: usesBatchedDecisionFallback(decision.policy) ? 8192 : 2048,
+        },
+        embedding: { profile: "hash", maxTokens: 256 },
+      }
+    : selectedTokenSettings(docs, provider, model);
+  const embedder = decision ? null : configuredEmbedder(project, tokenization);
+  const options = {
+    ...defaultOptions(project, input.options, embedder),
+    ...(tokenization ? { tokenization } : {}),
+    ...(decision
+      ? { decision, relevanceScreen: false, resolveEntities: false, verifyEvidence: false, grounding: [], evidenceGate: "flag" as const }
+      : {}),
+  };
 
   let steps: RunStep[];
   const vision = new Set((input.vision ?? []).filter((id) => docs.some((d) => d.id === id && d.kind === "pdf")));
@@ -439,7 +500,7 @@ export async function createRun(ctx: ServiceCtx, projectId: string, input: Creat
       throw new HttpError(400, `${info.label} cannot read PDFs as images; turn vision off or pick a vision-capable provider.`);
     steps = planExtractionSteps(docs, chunks, vision, options);
   }
-  if (!steps.some((s) => s.kind === "chunk" || s.kind === "vision" || s.kind === "terms"))
+  if (!steps.some((s) => EXTRACTION_KINDS.has(s.kind) || s.kind === "terms"))
     throw new HttpError(409, "The selected documents contain no text to work from.");
 
   // Budget: refuse up front rather than stop half-way.
@@ -480,7 +541,7 @@ export async function createRun(ctx: ServiceCtx, projectId: string, input: Creat
     ownerId: ctx.user.id,
     status: "queued",
     kind,
-    mode: kind === "extraction" && input.mode === "interactive" ? "interactive" : "automatic",
+    mode: kind === "extraction" && !decision && input.mode === "interactive" ? "interactive" : "automatic",
     options,
     config: runConfigFor(project, options, embedder),
     cost: { estimatedUsd: estimate.usd, actualUsd: estimate.priced ? 0 : null, priced: estimate.priced },
@@ -562,7 +623,14 @@ async function estimateFor(
   let calls = 0;
   let screened = 0;
   let cached = 0;
-  if (kind === "induction") {
+  if (options.decision) {
+    const fallbackCalls = Math.min(steps.filter((step) => step.kind === "decision_fallback").length, options.decision.fallbackLimit);
+    const windows = usesBatchedDecisionFallback(options.decision.policy) ? DECISION_FALLBACK_BATCH_SIZE : 1;
+    const promptTokens = tokensOf(renderTBox(tboxOf(base!.content)).length) + 1450 * windows;
+    calls = fallbackCalls;
+    input = calls * promptTokens;
+    output = calls * 850 * windows;
+  } else if (kind === "induction") {
     const e = induction.estimateTokens(steps, chunks);
     input = e.input;
     output = e.output;
@@ -646,9 +714,24 @@ export async function estimateRun(ctx: ServiceCtx, projectId: string, input: Cre
   const { provider, model } = resolveModel(input.provider, input.model, { structured: true });
   validateCliReasoning(provider, model, input.options?.reasoningEffort);
   const { docs, chunks } = await loadInputs(ctx, projectId, input.documentIds);
-  const tokenization = selectedTokenSettings(docs, provider, model);
-  const embedder = configuredEmbedder(project, tokenization);
-  const options = { ...defaultOptions(project, input.options, embedder), ...(tokenization ? { tokenization } : {}) };
+  const decision = input.corpus?.decision;
+  const tokenization = decision
+    ? {
+        generation: {
+          ...defaultGenerationBudget(provider, model),
+          outputTokens: usesBatchedDecisionFallback(decision.policy) ? 8192 : 2048,
+        },
+        embedding: { profile: "hash", maxTokens: 256 },
+      }
+    : selectedTokenSettings(docs, provider, model);
+  const embedder = decision ? null : configuredEmbedder(project, tokenization);
+  const options = {
+    ...defaultOptions(project, input.options, embedder),
+    ...(tokenization ? { tokenization } : {}),
+    ...(decision
+      ? { decision, relevanceScreen: false, resolveEntities: false, verifyEvidence: false, grounding: [], evidenceGate: "flag" as const }
+      : {}),
+  };
   const vision = new Set((input.vision ?? []).filter((id) => docs.some((d) => d.id === id && d.kind === "pdf")));
   // Estimation must not generate embeddings or incur model spend before Build is pressed.
   const steps =
@@ -915,7 +998,81 @@ async function runExtractionStep(
     return summarise(ctx, run, doc, call);
   }
 
-  if (step.kind === "chunk") {
+  if (step.kind === "decision_fallback" && step.decisionKeys) {
+    const doc = await verifyPinnedDocument(ctx, run, step.documentId!);
+    const config = run.options?.decision;
+    if (!config || config.bank.ontologyHash !== base.content.corpus?.ontology.hash)
+      throw new HttpError(409, "Decision model run configuration no longer matches the pinned ontology.");
+    const byKey = new Map(cps.map((cp) => [cp.key, cp]));
+    const decisions = run.steps.filter((s) => s.kind === "decision" && s.documentId === doc.id);
+    const requested = new Set(step.decisionKeys);
+    const sourceChunks = new Map((await ctx.store.documents.chunks(run.projectId, [doc.id])).map((chunk) => [chunk.id, chunk]));
+    const scopes = decisions
+      .filter((s) => requested.has(s.key))
+      .flatMap((decision) => {
+        const saved = byKey.get(decision.key);
+        const chunk = sourceChunks.get(decision.chunkId!);
+        if (!saved || !chunk || !decision.passage) throw new HttpError(409, "A decision assessment or its source chunk is missing.");
+        const gaps = (saved.payload as { gaps?: DecisionGap[] } | undefined)?.gaps ?? [];
+        return gaps.length ? [{ id: decision.key, chunk, bounds: decision.passage, gaps }] : [];
+      });
+    const used = cps.filter(
+      (cp) => cp.key.startsWith("decision_fallback:") && (cp.payload as { attempted?: boolean } | undefined)?.attempted,
+    ).length;
+    const reasons = [...new Set(scopes.flatMap(({ gaps }) => gaps.map((gap) => gap.reason)))];
+    const trace: NonNullable<StepOutput["trace"]> = {
+      durationMs: 0,
+      input: { chunkIds: [...new Set(scopes.map(({ chunk }) => chunk.id))] },
+      diagnostics: { reasons, fallbackProvider: run.provider, fallbackModel: run.model, fallbackCallsUsed: used },
+    };
+    if (!scopes.length) return { abox: EMPTY, usage: toUsage({}), notes: [], trace };
+    if (used >= config.fallbackLimit) {
+      trace.diagnostics!.unresolvedScopes = scopes.map(({ id, gaps }) => ({ id, gaps }));
+      return {
+        abox: EMPTY,
+        usage: toUsage({}),
+        notes: [`${step.label}: ${scopes.length} unresolved scope(s). The CLI fallback limit was reached.`],
+        trace,
+      };
+    }
+    const prior = mergeAboxes(
+      run.steps.flatMap((source) => {
+        const saved = byKey.get(source.key);
+        return source.documentId === doc.id && saved && EXTRACTION_KINDS.has(source.kind) ? [saved.abox] : [];
+      }),
+    ).abox;
+    const known = knownFor(run, cps, base, tbox, scopes.map(({ chunk, bounds }) => chunk.text.slice(bounds.start, bounds.end)).join("\n"));
+    const result = await extractDecisionFallbackBatch(call, tbox, scopes, known, prior, config.policy === DECISION_POLICY);
+    const pages = (await ctx.store.documents.getText(run.projectId, doc.id))?.pages;
+    const notes: string[] = [];
+    const unmatched: UnmatchedTerm[] = [];
+    const parts = result.parts.map((part) => {
+      unmatched.push(...part.unmatched.map((term) => ({ ...term, documentId: doc.id, chunkId: part.chunk.id })));
+      const n = listFacts(part.abox).filter((fact) => fact.kind !== "type" || fact.evidence.length > 0).length;
+      notes.push(...part.notes);
+      if (!n && !part.unmatched.length) notes.push(`${part.id}: the CLI found no further source-supported facts.`);
+      const located = resolveEvidence(preserveCorpusDecisions(part.abox, run.corpus?.identityIndex ?? base.content.abox ?? EMPTY), {
+        documentId: doc.id,
+        chunk: part.chunk,
+        pages,
+      });
+      const stamped = documentOrigins(located, doc.id, part.chunk.id, run.id);
+      for (const ind of stamped.individuals) if (!ind.evidence?.length) delete ind.origins;
+      return respectCorpusEdits(stamped, base.content.abox ?? EMPTY, base.content.corpus?.suppressed ?? []);
+    });
+    trace.diagnostics!.scopes = config.policy === DECISION_POLICY ? result.scopes : result.windows;
+    if (config.policy === DECISION_POLICY) trace.diagnostics!.windows = result.windows;
+    return {
+      abox: mergeAboxes(parts).abox,
+      usage: toUsage(result.usage),
+      notes: [`${step.label}: sent ${scopes.length} unresolved scope(s) in one CLI call.`, ...notes],
+      unmatched,
+      trace,
+      payload: { attempted: true },
+    };
+  }
+
+  if (step.kind === "chunk" || step.kind === "decision" || step.kind === "decision_fallback") {
     const doc = await verifyPinnedDocument(ctx, run, step.documentId!);
     const [chunk] = (await ctx.store.documents.chunks(run.projectId, [doc.id])).filter((c) => c.id === step.chunkId);
     if (!chunk) throw new HttpError(409, `${doc.name} was re-parsed since this run started. Start a new run.`);
@@ -948,6 +1105,64 @@ async function runExtractionStep(
       via,
       trace,
     });
+
+    if (step.kind === "decision" || step.kind === "decision_fallback") {
+      const config = run.options?.decision;
+      if (!config || !step.passage || config.bank.ontologyHash !== base.content.corpus?.ontology.hash)
+        throw new HttpError(409, "Decision model run configuration no longer matches the pinned ontology.");
+      const known = knownFor(run, cps, base, tbox, chunk.text.slice(step.passage.start, step.passage.end));
+      if (step.kind === "decision") {
+        const bank = await loadBank(ctx, run.projectId, config.bank.id);
+        const result = await extractDecisionPassage({ config, bank, tbox, known, chunk, bounds: step.passage }).catch((error: unknown) => {
+          if (!(error instanceof DecisionInputCoverageError)) throw error;
+          const reason = "decision input exceeded model context";
+          return { abox: EMPTY, reasons: [reason], gaps: [{ kind: "coverage", reason }] satisfies DecisionGap[], trace: [] };
+        });
+        trace.diagnostics = {
+          decisionModel: config.model,
+          bank: bank.id,
+          reasons: result.reasons,
+          gaps: result.gaps,
+          batches: result.trace,
+        };
+        return {
+          ...located({ abox: result.abox, notes: [], unmatched: [] }, toUsage({})),
+          payload: { reasons: result.reasons, gaps: result.gaps },
+        };
+      }
+      const firstPass = cps.find((checkpoint) => checkpoint.key === step.key.replace(/^decision_fallback:/, "decision:"));
+      if (!firstPass) throw new HttpError(409, "The decision assessment is missing. Retry the run from its checkpoint.");
+      const reasons = (firstPass.payload as { reasons: string[] }).reasons;
+      const used = cps.filter(
+        (cp) => cp.key.startsWith("decision_fallback:") && (cp.payload as { attempted?: boolean } | undefined)?.attempted,
+      ).length;
+      trace.diagnostics = { reasons, fallbackProvider: run.provider, fallbackModel: run.model, fallbackCallsUsed: used };
+      if (!reasons.length) return { abox: EMPTY, usage: toUsage({}), notes: [], trace };
+      if (used >= config.fallbackLimit) {
+        return {
+          abox: EMPTY,
+          usage: toUsage({}),
+          notes: [`${step.label}: unresolved (${reasons.join(", ")}). The CLI fallback limit was reached.`],
+          trace,
+        };
+      }
+      const result = await extractDecisionFallback(call, tbox, chunk, step.passage, reasons, known, firstPass.abox);
+      const recovered = result.abox.individuals.length || result.unmatched.length;
+      return {
+        ...located(
+          {
+            abox: result.abox,
+            notes: [
+              `${step.label}: CLI fallback for ${reasons.join(", ")}.${recovered ? "" : " The passage remains unresolved."}`,
+              ...result.notes,
+            ],
+            unmatched: result.unmatched,
+          },
+          toUsage(result.usage),
+        ),
+        payload: { attempted: true },
+      };
+    }
 
     const key = extractionCacheKey(chunk, tboxKey, run.provider, run.model, embedder, extractionVariant(run.options));
     const hit = run.options?.reuseCache === false ? null : await cacheGet(ctx, run.projectId, key);
@@ -1391,7 +1606,7 @@ async function advanceRunWithSettings(ctx: ServiceCtx, projectId: string, id: st
       model: run.model,
       reasoningEffort: run.options?.reasoningEffort,
     };
-    const embedder = configuredEmbedder(project, run.options?.tokenization);
+    const embedder = run.options?.decision ? null : configuredEmbedder(project, run.options?.tokenization);
 
     // Controls can arrive while reading checkpoints, refining the plan or checking budgets.
     const controlled = await requireRun(ctx, projectId, id);

@@ -1,3 +1,7 @@
+import type { DecisionRunConfig } from "../../src/types/decision.ts";
+import { generateBank, loadBank } from "../decisions/bank.ts";
+import { decisionConnection } from "../decisions/client.ts";
+import { DECISION_FALLBACK_LIMIT, DECISION_POLICY } from "../decisions/extraction.ts";
 import { validateABox } from "../../src/lib/ontology/aboxValidator.ts";
 import { createHash } from "node:crypto";
 import type { Project, ProjectDocument, RevisionContent } from "../../src/types/project.ts";
@@ -300,10 +304,42 @@ export async function prepareSource(ctx: ServiceCtx, id: string, memberId: strin
   await setPreparation(ctx, id, memberId, doc.id);
   return doc;
 }
+export async function corpusDecisionSettings(ctx: ServiceCtx, id: string, local: boolean, refresh: boolean) {
+  const corpus = await requireCorpus(ctx, id);
+  const meta = corpus.settings.corpus!;
+  const { available, model, apiKeyConfigured, message } = local
+    ? await decisionConnection(refresh)
+    : { available: false, model: "", apiKeyConfigured: false, message: "Decision extraction requires local CLI access." };
+  const bank = meta.decisionBank ? await loadBank(ctx, id, meta.decisionBank.id).catch(() => undefined) : undefined;
+  return { connection: { available, model, apiKeyConfigured, message }, bank };
+}
+
+export async function generateCorpusDecisionBank(
+  ctx: ServiceCtx,
+  id: string,
+  revisionId: string,
+  provider: string,
+  model: string,
+  signal?: AbortSignal,
+) {
+  const corpus = await requireCorpus(ctx, id);
+  if (!(await decisionConnection()).available) throw new HttpError(409, "Connect a decision model before generating questions.");
+  const pin = await pinFor(ctx, corpus.settings.corpus!.parentProjectId, revisionId);
+  const revision = await requireRevision(ctx, pin.projectId, pin.revisionId);
+  return generateBank(ctx, id, pin.hash, tboxOf(revision.content), provider, model, signal);
+}
+
 export async function updateCorpusSettings(
   ctx: ServiceCtx,
   id: string,
-  input: { name?: string; ontologyRevisionId?: string; provider?: string; model?: string; chunking?: ChunkSettings },
+  input: {
+    name?: string;
+    ontologyRevisionId?: string;
+    provider?: string;
+    model?: string;
+    chunking?: ChunkSettings;
+    decisionBankId?: string | null;
+  },
 ) {
   const p = await requireCorpus(ctx, id);
   if (input.ontologyRevisionId) await pinFor(ctx, p.settings.corpus!.parentProjectId, input.ontologyRevisionId);
@@ -316,6 +352,13 @@ export async function updateCorpusSettings(
   for (let n = 0; n < 8; n++) {
     const current = await requireCorpus(ctx, id);
     const meta = current.settings.corpus!;
+    const bank = input.decisionBankId ? await loadBank(ctx, id, input.decisionBankId) : undefined;
+    if (bank) {
+      const pin = await pinFor(ctx, meta.parentProjectId, input.ontologyRevisionId ?? meta.requestedOntologyRevisionId);
+      if (bank.ontologyHash !== pin.hash)
+        throw new HttpError(409, "Generate questions for the selected ontology before enabling Decision model extraction.");
+    }
+    const ontologyChanged = !!input.ontologyRevisionId && input.ontologyRevisionId !== meta.requestedOntologyRevisionId;
     try {
       const next = await ctx.store.projects.compareAndSwapSettings(
         id,
@@ -329,6 +372,14 @@ export async function updateCorpusSettings(
             version: meta.version + 1,
             ...(input.ontologyRevisionId ? { requestedOntologyRevisionId: input.ontologyRevisionId } : {}),
             ...(input.chunking ? { chunking: input.chunking } : {}),
+            ...(bank
+              ? {
+                  decisionBank: { id: bank.id, ontologyHash: bank.ontologyHash, provider: bank.provider, model: bank.model },
+                  decisionEnabled: true,
+                }
+              : input.decisionBankId === null || ontologyChanged
+                ? { decisionEnabled: false }
+                : {}),
           },
         },
         iso(ctx.now()),
@@ -345,7 +396,7 @@ export async function updateCorpusSettings(
   }
   throw new HttpError(409, "Corpus settings changed. Refresh and try again.");
 }
-export function corpusSourceFingerprint(doc: ProjectDocument, p: Project, pin: OntologyPin) {
+export function corpusSourceFingerprint(doc: ProjectDocument, p: Project, pin: OntologyPin, decision?: DecisionRunConfig) {
   return hash([
     doc.checksum,
     doc.parsing?.textHash,
@@ -357,6 +408,7 @@ export function corpusSourceFingerprint(doc: ProjectDocument, p: Project, pin: O
     p.settings.models,
     p.settings.grounding,
     PROMPT_VERSION,
+    ...(decision ? [decision] : []),
   ]);
 }
 export async function planUpdate(
@@ -364,7 +416,7 @@ export async function planUpdate(
   id: string,
   mode: CorpusUpdateMode = "changes",
   selected: string[] = [],
-  options: { external?: boolean } = {},
+  options: { external?: boolean; localDecision?: boolean; recheckDecision?: boolean } = {},
 ): Promise<CorpusPlan> {
   const p = await requireCorpus(ctx, id),
     c = p.settings.corpus!,
@@ -375,10 +427,40 @@ export async function planUpdate(
     previous = base.content.corpus.sources,
     errors: string[] = [],
     warnings: string[] = [];
+  let decision: DecisionRunConfig | undefined;
+  let unavailableDecision: DecisionRunConfig | undefined;
+  if (c.decisionEnabled && c.decisionBank?.ontologyHash === ontology.hash) {
+    if (!options.localDecision) {
+      errors.push("Start this Decision model graph update from a local OntoLab browser or disable the pilot in Graph settings.");
+    } else {
+      const connection = await decisionConnection(options.recheckDecision);
+      const configured = connection.connectionId
+        ? {
+            bank: c.decisionBank,
+            model: connection.model,
+            connectionId: connection.connectionId,
+            policy: DECISION_POLICY,
+            fallbackLimit: DECISION_FALLBACK_LIMIT,
+          }
+        : undefined;
+      if (connection.available && configured) {
+        const bank = await loadBank(ctx, id, c.decisionBank.id).catch(() => null);
+        if (!bank) errors.push("The approved question bank is unavailable. Generate a new bank in Graph settings.");
+        else decision = configured;
+      } else {
+        unavailableDecision = configured;
+        warnings.push("Decision model is unavailable. This update uses the standard extractor for sources that need processing.");
+      }
+    }
+  }
   const sources: CorpusSourceView[] = c.members.map((member) => {
     const document = documents.find((d) => d.id === member.headDocumentId) ?? null,
       old = previous.find((s) => s.memberId === member.id),
-      key = document ? corpusSourceFingerprint(document, p, ontology) : "";
+      pendingDecisionKey =
+        document && unavailableDecision ? corpusSourceFingerprint(document, p, ontology, unavailableDecision) : undefined;
+    const configuredForSource =
+      mode === "changes" && old?.documentId === document?.id && pendingDecisionKey === old?.fingerprint ? unavailableDecision : decision;
+    const key = document ? corpusSourceFingerprint(document, p, ontology, configuredForSource) : "";
     let status: CorpusSourceView["status"], reason: string;
     if (member.removed) {
       status = old ? "removal-pending" : "removed";
@@ -427,14 +509,14 @@ export async function planUpdate(
     calls = 0,
     inputTokens = 0,
     outputTokens = 0;
-  if (!options.external && process.length && !errors.length && p.settings.provider && p.settings.model) {
+  if (!options.external && process.length && !errors.length && (decision || (p.settings.provider && p.settings.model))) {
     try {
       const estimate = await estimateRun(ctx, id, {
         kind: "extraction",
         documentIds: processDocumentIds,
         mode: "automatic",
-        provider: p.settings.provider,
-        model: p.settings.model,
+        provider: decision?.bank.provider ?? p.settings.provider!,
+        model: decision?.bank.model ?? p.settings.model!,
         options: { incremental: true },
         corpus: {
           corpusId: id,
@@ -443,6 +525,7 @@ export async function planUpdate(
           baseContent: { ...base.content, modules: (await requireRevision(ctx, c.parentProjectId, ontology.revisionId)).content.modules },
           nextSources: [],
           membersVersion: c.version,
+          decision,
         },
       });
       estimatedUsd = estimate.usd;
@@ -453,15 +536,17 @@ export async function planUpdate(
       errors.push(e instanceof Error ? e.message : "Cannot estimate extraction.");
     }
   }
-  if (!options.external && process.length && (!p.settings.provider || !p.settings.model))
+  if (!options.external && !decision && process.length && (!p.settings.provider || !p.settings.model))
     errors.push("Choose an extraction model in corpus settings.");
   const plan: CorpusPlan = {
+    ...(decision ? { decision } : {}),
     corpusId: id,
     hash: hash([
       base.id,
       mode,
       [...selected].sort(),
       ontology.revisionId,
+      ...(decision ? [decision] : []),
       sources.map((s) => [s.member.id, s.member.headDocumentId, s.member.removed, s.fingerprint]),
     ]),
     mode,
@@ -485,9 +570,12 @@ export async function planUpdate(
 export async function startUpdate(
   ctx: ServiceCtx,
   id: string,
-  input: { hash: string; mode?: CorpusUpdateMode; selected?: string[]; interactive?: boolean },
+  input: { hash: string; mode?: CorpusUpdateMode; selected?: string[]; interactive?: boolean; localDecision?: boolean },
 ) {
-  const plan = await planUpdate(ctx, id, input.mode ?? "changes", input.selected ?? []);
+  const plan = await planUpdate(ctx, id, input.mode ?? "changes", input.selected ?? [], {
+    localDecision: input.localDecision,
+    recheckDecision: true,
+  });
   if (plan.hash !== input.hash)
     throw new HttpError(409, "Sources, ontology or extraction settings changed. Review the refreshed extraction plan.");
   if (plan.errors.length) throw new HttpError(409, plan.errors.join("\n"));
@@ -555,6 +643,7 @@ export async function startUpdate(
   const corpus: CorpusRunContext = {
     identityIndex: corpusIdentityIndex(base.content.abox ?? { individuals: [] }),
     planHash: plan.hash,
+    ...(plan.decision ? { decision: plan.decision } : {}),
     corpusId: id,
     mode: plan.mode,
     baseGraphRevisionId: base.id,
@@ -568,8 +657,8 @@ export async function startUpdate(
     baseRevisionId: base.id,
     documentIds: plan.processDocumentIds,
     mode: input.interactive ? "interactive" : "automatic",
-    provider: p.settings.provider!,
-    model: p.settings.model!,
+    provider: plan.decision?.bank.provider ?? p.settings.provider!,
+    model: plan.decision?.bank.model ?? p.settings.model!,
     options: { incremental: true, resolveEntities: true, verifyEvidence: true, evidenceGate: "flag" },
     corpus,
   });

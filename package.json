@@ -114,23 +114,31 @@
     "@huggingface/transformers": "4.3.2"
   },
   "overrides": {
+    "cross-spawn@7": "7.1.2",
+    "tar@7": "8.1.7",
+    "@electron/asar": {
+      "glob@7": "file:../../../vendor/ontolab-glob-compat-1.0.0.tgz"
+    },
+    "rimraf@2": {
+      "glob@7": "file:../../vendor/ontolab-glob-compat-1.0.0.tgz"
+    },
     "@electron/universal": {
-      "minimatch@>=7.0.0 <11.0.1": "11.0.4"
+      "minimatch@>=7.0.0 <11.0.1": "11.0.12"
     },
     "app-builder-lib": {
-      "minimatch@>=7.0.0 <11.0.1": "11.0.4"
+      "minimatch@>=7.0.0 <11.0.1": "11.0.12"
     },
     "@typescript-eslint/typescript-estree": {
-      "minimatch@>=7.0.0 <11.0.1": "11.0.4"
+      "minimatch@>=7.0.0 <11.0.1": "11.0.12"
     },
     "eslint-plugin-jsx-a11y": {
       "eslint": "$eslint"
     },
     "eslint": {
-      "minimatch@>=7.0.0 <11.0.1": "11.0.4"
+      "minimatch@>=7.0.0 <11.0.1": "11.0.12"
     },
     "@eslint/config-array": {
-      "minimatch@>=7.0.0 <11.0.1": "11.0.4"
+      "minimatch@>=7.0.0 <11.0.1": "11.0.12"
     }
   }
 }

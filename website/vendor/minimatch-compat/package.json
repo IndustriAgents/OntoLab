@@ -1,12 +1,12 @@
 {
   "name": "@ontolab/minimatch-compat",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "main": "index.cjs",
   "files": [
     "index.cjs"
   ],
   "dependencies": {
-    "minimatch-modern": "npm:minimatch@11.0.3"
+    "minimatch-modern": "npm:minimatch@11.0.12"
   }
 }

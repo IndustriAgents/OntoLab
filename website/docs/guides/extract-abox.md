@@ -18,6 +18,30 @@ Click a document’s filename to inspect it. Each row shows its status, version 
 
 Identical file contents are deduplicated even when the filenames differ. Use **Replace document** in the source’s actions menu to upload its next version. Previous file versions, chunks and evidence remain available for history. The saved graph stays available until you review and save the update.
 
+## Use a decision model for extraction
+
+The pilot is available in **Graph settings → Extraction pipeline** when a System One decision model responds and a connected local CLI
+is available. A supported local Ollama installation can serve `nimble`. OntoLab defaults to `http://127.0.0.1:11434` and `nimble`.
+For a different server or model, set `DECISION_BASE_URL` and `DECISION_MODEL` on the OntoLab server. Set `DECISION_API_KEY` there
+if the server requires authentication.
+
+1. Choose **Decision model first (pilot)** and pick the CLI and model to draft the ontology questions and handle difficult passages.
+2. Select **Generate question bank**. Inspect the reusable Noul and Choice questions, then save the graph settings to approve the bank.
+3. Open **Extract & review** and start the graph update. The decision model assesses source candidates first. OntoLab groups up to four
+   unresolved passages from one document into a single CLI request. The request names the uncertain facts and supplies the source context
+   needed to find missing facts. OntoLab keeps the decision model’s supported facts and filters repeat assertions from the CLI result.
+   Review the draft before saving it.
+
+The decision model assigns repeated chunk text to the earlier passage and still examines statements that cross chunk boundaries.
+A named ontology match gets a short yes-or-no check. When a passage has no matching entity, value, or property cue, a vague
+coverage result stays in the decision trace. A strong coverage result can still send that passage to the CLI.
+An unresolved entity type also sends dependent property checks to the CLI when the passage contains plausible candidates.
+Adjacent passages that both need a coverage review go to the CLI as one continuous excerpt so it can resolve references across them.
+
+The pilot supports parsed text and ontologies with up to 40 classes and properties combined. Switching to another ontology requires
+a matching question bank. If the decision service is unavailable when planning a new update, the plan uses standard extraction for the
+sources that need processing. An in-progress decision run records its selected model and can be retried if the service goes down.
+
 ## Review an extraction plan
 
 After preparation, the Documents page summarizes new files, replacements, removals and unchanged documents to reuse, with the estimated cost when available. Choose **Create knowledge graph** for the first extraction, or **Update knowledge graph** for later changes. Normal updates process only new or changed sources and preserve existing entity identities and human decisions for identical facts. Explicit reprocessing and full rebuilds remain under **Advanced processing**.

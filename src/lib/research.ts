@@ -79,6 +79,20 @@ export const STAGE_METHODS: Record<RunStepKind, { title: string; method: string;
     tuning:
       "Chunk size determines whether a multi-chunk document needs this stage. Inspect whether the summary loses abbreviations or context.",
   },
+  decision: {
+    title: "Decision model extraction",
+    method: "Bind source candidates to the saved Noul and Choice question bank and assess them in batches.",
+    input: "Source passage, known individuals and question bank",
+    output: "Source-backed facts, model answers and fallback reasons",
+    tuning: "Change the approved question bank or decision model before starting a new run.",
+  },
+  decision_fallback: {
+    title: "Targeted CLI extraction",
+    method: "Group unresolved facts from the same document into bounded CLI requests.",
+    input: "Fact gaps, relevant source passages and facts already found",
+    output: "New source-backed assertions and unresolved coverage gaps",
+    tuning: "Inspect the saved reasons and evidence before accepting recovered facts.",
+  },
   chunk: {
     title: "Fact extraction",
     method:

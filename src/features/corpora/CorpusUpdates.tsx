@@ -92,8 +92,9 @@ export function CorpusUpdates({
   const graphDrafts = detail.revisions.filter((r) => r.status === "draft" && r.parentId === detail.graph.id);
   const r = run.data,
     done = new Set(r?.completedStepKeys ?? []),
-    passages = r?.steps.filter((s) => s.kind === "chunk" || s.kind === "vision") ?? [],
-    completed = passages.filter((s) => done.has(s.key)).length,
+    extractionSteps =
+      r?.steps.filter((s) => s.kind === "chunk" || s.kind === "vision" || s.kind === "decision" || s.kind === "decision_fallback") ?? [],
+    completed = extractionSteps.filter((s) => done.has(s.key)).length,
     currentStage = r?.steps.find((s) => s.kind !== "finalize" && !done.has(s.key));
   const upToDate =
     plan && !plan.processDocumentIds.length && !plan.removeDocumentIds.length && plan.ontology.hash === plan.currentOntology.hash;
@@ -145,7 +146,7 @@ export function CorpusUpdates({
               {r.status.replaceAll("_", " ")}
             </StatusBadge>
           </div>
-          <progress max={Math.max(1, passages.length)} value={completed} aria-label="Extraction passage progress" />
+          <progress max={Math.max(1, extractionSteps.length)} value={completed} aria-label="Extraction progress" />
           {currentStage && (
             <p>
               {r.status === "failed" ? "Stopped while" : "Current stage"}: <strong>{corpusRunStage(currentStage.kind)}</strong>
@@ -198,7 +199,8 @@ export function CorpusUpdates({
             <summary>Technical progress and saved stages</summary>
             <div className="method-details-body">
               <p>
-                {completed} / {passages.length} passages completed · {r.cached ?? 0} cached steps · {r.skipped ?? 0} screened passages
+                {completed} / {extractionSteps.length} extraction steps completed · {r.cached ?? 0} cached steps · {r.skipped ?? 0} screened
+                passages
               </p>
               <RunInspector key={r.id} pid={pid} runId={r.id} compact />
             </div>
@@ -216,6 +218,13 @@ export function CorpusUpdates({
         <section className="card corpus-update-plan">
           <h2>{upToDate ? "Knowledge graph is up to date" : "Update knowledge graph"}</h2>
           <p>{plan ? corpusPlanSummary(plan) : "Checking document changes…"}</p>
+          {plan && (
+            <p>
+              {plan.decision
+                ? `Decision model first · ${plan.decision.model} · CLI fallback ${plan.decision.bank.provider} / ${plan.decision.bank.model}`
+                : "Standard extraction"}
+            </p>
+          )}
           <p className="field-hint">Existing entities and review decisions are kept. Your saved graph changes after review and saving.</p>
           {!plan && <LoadingState label="Checking documents…" />}
           {plan?.estimatedUsd != null && <p>Estimated processing cost: ${plan.estimatedUsd.toFixed(2)}</p>}
@@ -270,8 +279,9 @@ export function CorpusUpdates({
               {plan && (
                 <>
                   <p>
-                    Model: {detail.corpus.settings.provider} / {detail.corpus.settings.model}. {plan.calls} estimated calls ·{" "}
-                    {plan.inputTokens.toLocaleString()} input / {plan.outputTokens.toLocaleString()} output tokens.
+                    {plan.decision
+                      ? `Up to ${plan.calls} CLI requests. Each request can cover multiple unresolved passages from one document.`
+                      : `Model: ${detail.corpus.settings.provider} / ${detail.corpus.settings.model}. ${plan.calls} estimated calls · ${plan.inputTokens.toLocaleString()} input / ${plan.outputTokens.toLocaleString()} output tokens.`}
                   </p>
                   <ul className="corpus-plan-sources">
                     {plan.sources

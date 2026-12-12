@@ -1,3 +1,6 @@
+import type { IncomingMessage } from "node:http";
+import { isLocalCliConnection } from "./cli/localAccess.ts";
+import { localCliEnabled } from "./cli/catalog.ts";
 import type { RouteCtx } from "./app.ts";
 import type { Router } from "./router.ts";
 import { StatusResponse, headerString } from "./router.ts";
@@ -18,6 +21,8 @@ const mode = (value: unknown): CorpusUpdateMode => {
   if (!["changes", "reprocess", "rebuild"].includes(String(value))) throw new HttpError(400, "Unknown corpus update mode.");
   return value as CorpusUpdateMode;
 };
+const localDecision = (req: IncomingMessage) => localCliEnabled() && isLocalCliConnection(req.headers.host, req.socket.remoteAddress);
+
 export function registerCorpusRoutes(r: Router<RouteCtx>) {
   r.get("/api/projects/:pid/corpora", async ({ svc, params }) => ({ corpora: await corpora.listCorpora(svc, params.pid) }));
   r.post("/api/projects/:pid/corpora", async ({ svc, params, json }) => {
@@ -61,8 +66,26 @@ export function registerCorpusRoutes(r: Router<RouteCtx>) {
     const result = await corpora.addCorpusDocument(svc, params.pid, name, await raw(MAX_UPLOAD_BYTES), query.get("member") ?? undefined);
     return new StatusResponse(result.duplicate ? 200 : 201, result);
   });
-  r.put("/api/projects/:pid/corpus/settings", async ({ svc, params, json }) => {
+  r.get("/api/projects/:pid/corpus/decision", async ({ svc, params, req, query }) =>
+    corpora.corpusDecisionSettings(svc, params.pid, localDecision(req), query.get("refresh") === "1"),
+  );
+  r.post("/api/projects/:pid/corpus/decision/questions", async ({ svc, params, req, json, signal }) => {
+    if (!localDecision(req)) throw new HttpError(403, "Decision extraction requires local CLI access.");
     const b = await json();
+    return {
+      bank: await corpora.generateCorpusDecisionBank(
+        svc,
+        params.pid,
+        requireString(b.ontologyRevisionId, "ontologyRevisionId", { max: 80 }),
+        requireString(b.provider, "provider", { max: 40 }),
+        requireString(b.model, "model", { max: 160 }),
+        signal,
+      ),
+    };
+  });
+  r.put("/api/projects/:pid/corpus/settings", async ({ svc, params, req, json }) => {
+    const b = await json();
+    if (b.decisionBankId !== undefined && !localDecision(req)) throw new HttpError(403, "Decision extraction requires local CLI access.");
     return {
       corpus: await corpora.updateCorpusSettings(svc, params.pid, {
         name: optionalString(b.name, "name", { max: 200 }),
@@ -70,20 +93,26 @@ export function registerCorpusRoutes(r: Router<RouteCtx>) {
         provider: optionalString(b.provider, "provider", { max: 40 }),
         model: optionalString(b.model, "model", { max: 160 }),
         ...(b.chunking ? { chunking: validateChunkSettings(b.chunking) } : {}),
+        ...(b.decisionBankId !== undefined
+          ? { decisionBankId: b.decisionBankId === null ? null : requireString(b.decisionBankId, "decisionBankId", { max: 64 }) }
+          : {}),
       }),
     };
   });
-  r.post("/api/projects/:pid/corpus/plan", async ({ svc, params, json }) => {
+  r.post("/api/projects/:pid/corpus/plan", async ({ svc, params, req, json }) => {
     const b = await json();
-    return corpora.planUpdate(svc, params.pid, mode(b.mode), b.selected === undefined ? [] : ids(b.selected));
+    return corpora.planUpdate(svc, params.pid, mode(b.mode), b.selected === undefined ? [] : ids(b.selected), {
+      localDecision: localDecision(req),
+    });
   });
   r.post(
     "/api/projects/:pid/corpus/updates",
-    async ({ svc, params, json }) => {
+    async ({ svc, params, req, json }) => {
       const b = await json();
       return corpora.startUpdate(svc, params.pid, {
         hash: requireString(b.hash, "hash", { max: 100 }),
         mode: mode(b.mode),
+        localDecision: localDecision(req),
         selected: b.selected === undefined ? [] : ids(b.selected),
       });
     },
