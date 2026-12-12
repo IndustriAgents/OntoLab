@@ -1,3 +1,4 @@
+import type { DecisionBank, DecisionConnection } from "../types/decision";
 import type { Project, ProjectDocument, OntologyRevision, RevisionWithContent, RunView, DocumentText } from "../types/project";
 import type { CorpusPlan, CorpusUpdateMode, CorpusMember, CorpusChangeSummary } from "../types/corpus";
 import type { ChunkSettings } from "../types/research";
@@ -43,8 +44,19 @@ export const corpusApi = {
     }),
   settings: (
     id: string,
-    body: { name?: string; ontologyRevisionId?: string; provider?: string; model?: string; chunking?: ChunkSettings },
+    body: {
+      name?: string;
+      ontologyRevisionId?: string;
+      provider?: string;
+      model?: string;
+      chunking?: ChunkSettings;
+      decisionBankId?: string | null;
+    },
   ) => request<{ corpus: Project }>("PUT", `${path(id)}/settings`, { body }).then((r) => r.corpus),
+  decision: (id: string, refresh = false) =>
+    request<{ connection: DecisionConnection; bank?: DecisionBank }>("GET", `${path(id)}/decision${refresh ? "?refresh=1" : ""}`),
+  generateDecisionBank: (id: string, body: { ontologyRevisionId: string; provider: string; model: string }) =>
+    request<{ bank: DecisionBank }>("POST", `${path(id)}/decision/questions`, { body }).then((result) => result.bank),
   plan: (id: string, mode: CorpusUpdateMode = "changes", selected: string[] = []) =>
     request<CorpusPlan>("POST", `${path(id)}/plan`, { body: { mode, selected } }),
   start: (id: string, body: { hash: string; mode: CorpusUpdateMode; selected: string[] }) =>

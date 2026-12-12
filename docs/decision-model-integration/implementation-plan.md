@@ -6,8 +6,8 @@ automatic acceptance. A future implementation task should select a bounded miles
 ## Delivery boundaries
 
 Keep the work in small reviewed changes. First capture the current behavior and introduce contracts/mock infrastructure; then add adapters,
-shadow assessment, fallback and evaluation. Implement candidate-first extraction only after the verifier/cascade comparison identifies a
-worthwhile use case.
+shadow assessment, fallback and evaluation. The [LAYA-first pilot](#milestone-5-laya-first-extraction) can develop against the shared
+contracts and baseline without waiting for the full JEV comparison. Its release depends on its own held-out evaluation.
 
 The implementation owner coordinates Node services, optional Python inference, UI and evaluation. Domain reviewers own reference labels and
 acceptance of ontology meanings. The deployment operator owns permitted endpoints, local CLI accounts, model artifacts and resource budgets.
@@ -216,29 +216,99 @@ Dependencies: T15.
 Acceptance: the release decision identifies supported ontology/task/language/deployment scope, actual benefits, failure modes, monitoring
 and rollback. A provider is not enabled globally based on a pooled average.
 
-## Milestone 5 Optional candidate-first extraction
+## Milestone 5 LAYA-first extraction
 
-### T17 Build candidate extraction and coverage diagnostics
+Implement this as an opt-in `candidate-cascade` profile for a pinned ontology and LAYA checkpoint. Start with one reviewed technical-manual
+ontology and parsed text. Support named individuals, explicit literal values and directed relationships within a source window. Use
+adjacent sentences and table headers when available. Scope the pilot to the connected CLI providers already enabled in that installation.
 
-Dependencies: T04, T15, T16.
+```mermaid
+flowchart TD
+    ontology["Saved ontology"] --> author["Connected CLI drafts question templates"]
+    author --> bank["OntoLab validates and saves the question bank"]
+    source["Parsed document with source offsets"] --> scan["Find entity, value and relationship candidates"]
+    bank --> ask["Bind candidates to Noul and Choice questions"]
+    scan --> ask
+    ask --> laya["LAYA answers by source window"]
+    laya --> route{"What does the source support?"}
+    route -->|Supported| check["Check source and ontology, then add to graph draft"]
+    route -->|Ambiguous or likely candidate gap| cli["Connected CLI extracts within that source scope"]
+    route -->|Clearly unsupported| skip["Skip candidate"]
+    cli -->|Candidate recovered| check
+    cli -->|Still unresolved| review["Keep unresolved case in review"]
+```
 
-- Add exact span/mention/literal generators and versioned pair shortlisting.
-- Add controlled hierarchy/multi-type decisions and event/table-aware attribution.
-- Measure candidate recall, including missing values, cross-sentence participants and overflow.
+### T17 Build the LAYA-first path
 
-Acceptance: the correct answer's absence is visible and can trigger fallback. A direct decision model cannot fabricate a free string or
-arbitrary numeric literal. UTF-16/code-point conversion and repeated source occurrences are verified.
+Reuse T03–T06 for contracts and checkpointing, T08 for the LAYA service, and the scoped dispatch and revalidation work from T11–T12.
+Those shared components can be tested with mock results and a fixture CLI as part of this pilot.
+
+1. **Generate and reuse the question bank.** On demand, send the saved T-Box's selected class and property definitions to a user-selected
+   connected CLI through [structured calls](../../server/structured.ts). Ask it to draft typed templates with stable IDs, question wording,
+   ontology URI references, subject/value/object placeholders, evidence requirements and abstention options for Choice. Use Noul for binary
+   presence or support questions, and Choice for types, exact value spans or verdicts that need an explicit `insufficient_evidence` option.
+   The [compiler](architecture-and-fallback.md#ontology-question-compiler) validates URI membership and placeholder bindings and retains
+   a report for ambiguous or unsupported terms. Preview and approve the bank for the pilot. Store it as a project-scoped artifact keyed by
+   the ontology hash, authoring CLI/model, prompt and compiler versions, and bank content hash. Pin the approved bank ID on each run. Reuse
+   it across documents, resume and corpus updates. A change to the ontology or bank creates a new revision that can be compared before use.
+
+2. **Build candidates with exact evidence.** Reuse prepared chunks, [schema retrieval](../../server/services/schemaRetrieval.ts) and existing
+   graph IDs. Start with patterns for identifiers, numbers and units, table cells with headers, ontology aliases and known labels. Keep
+   exact source spans as UTF-16 offsets into the immutable text snapshot. Form bounded directed pairs from nearby mentions and relevant
+   properties. Bind templates to candidate IDs at runtime and source Choice options from these IDs or allowed ontology terms. Run type
+   choices before relationship questions that depend on their answers. Record candidate and shortlist limits. Use cues such as a matching
+   table header with an unparsed cell to detect likely gaps even when there is no fact candidate.
+
+3. **Run LAYA first and route by evidence.** Use the pinned [LAYA profile](providers-and-calibration.md#upstream-laya-local-adapter) to batch
+   questions that share a bounded source window. Validate answer IDs, option IDs, effective checkpoint and input coverage. Record answer
+   distributions and apply a versioned policy calibrated by decision family. A supported answer with located evidence proceeds to
+   validation. A clearly unsupported candidate is skipped. Route uncertain answers, conflicting candidates, failed checks and plausible
+   coverage gaps to a bounded CLI extraction step. Try a wider source or ontology window when that supplies missing context within
+   budget. Split truncated requests or surface them as incomplete. Record provider outages separately from model answers.
+
+4. **Send unresolved scopes to a connected CLI.** Coalesce overlapping requests and send the relevant parsed passage, context such as
+   table headers, allowed ontology terms, existing IDs and the reason for escalation. Use [the existing CLI catalog](../../server/cli/catalog.ts)
+   and [structured execution](../../server/structured.ts) with a schema for scoped assertions and verbatim evidence. Validate the selected
+   CLI/model on the local request and recheck availability and the frozen authorization on dispatch. The authoring and fallback roles may
+   select the same CLI/model. Preserve its existing isolation, queueing, cancellation and token limits. Use one completed extraction round
+   per scope with run-level call/token limits, and apply existing handling for transient failures. An unavailable CLI, exhausted budget
+   or unresolved result remains visible in review. Skip generative summaries, assertion repair and review, provider NLI and model-based
+   identity resolution in this profile so ordinary supported passages generate zero document-processing CLI calls.
+
+5. **Assemble the draft through existing run stages.** Add candidate preparation, LAYA batches, routing, scoped fallback and assembly to
+   [run checkpoints](../../server/services/runs.ts). Apply the same ontology, datatype, relationship direction and source-span checks to both
+   paths before assembly. Reuse [evidence resolution](../../server/services/evidence.ts), graph identity handling and the existing review
+   and explicit save flow. Keep pilot facts reviewable and route new vocabulary to a coverage issue. Extend
+   [corpus fingerprints](../../server/services/corpora.ts) with the effective bank, candidate policy, LAYA profile, routing and fallback
+   identities so changed settings trigger reprocessing where required. Use existing graph settings for configuration and run diagnostics
+   for candidate coverage, route reasons, CLI usage and evidence. Completed model steps resume from saved checkpoints.
+
+**Acceptance for the first end-to-end implementation**
+
+- An approved bank is reused across two documents and after resume. Changing the ontology pin requires a matching bank. Invalid URIs
+  and unknown placeholders fail before extraction.
+- With the source “S1 was heated to 850 °C before quenching at 600 °C,” a fixture LAYA answer yields the directed quenching fact and
+  the exact `600 °C` value span, with zero document-processing CLI calls.
+- An ambiguous attribution and a missing candidate with a matching source cue both route to the selected fixture CLI. The same scope is
+  applied once across pause/resume. Clearly unsupported candidates take the skip route. A CLI outage or exhausted budget leaves a visible gap.
+- Fixtures cover negation, reversed relations, repeated numbers, cross-sentence references, missing table headers, shortlist overflow and
+  invalid or truncated answers. Previously reviewed facts and historical source evidence survive a corpus update.
 
 ### T18 Evaluate candidate-cascade mode
 
-Dependencies: T17.
+Dependencies: T17, independently reviewed labels and the applicable T14 evaluation instrumentation.
 
-- Execute C-J/C-L against the same registered controls using a fresh held-out extension where tuning has already exposed the old test set.
-- Include proposer/candidate-generation cost and the full missed-gold denominator.
-- Keep local LAYA specialization, provider-native window optimization and model-only comparisons separate.
+- Run the LAYA arm (C-L) against current OntoLab extraction (A0) with the same ontology, sources and graph inputs. Use the same CLI/model
+  for the A0 extraction and candidate-mode fallback where the comparison allows it. Include a diagnostic run with fallback disabled to
+  measure what it recovers. Use a fresh held-out extension if tuning has exposed the earlier test set.
+- Measure candidate recall before LAYA, final source-supported precision/recall/F1, fallback recovery and missed gaps. Report CLI calls and
+  tokens per document, end-to-end cold and warm latency, question-bank authoring cost, review effort and unknown usage. Report reuse
+  separately from cold authoring. Count all missed gold facts, including those absent from the candidate set.
+- Apply the [quality and rollout gates](evaluation.md#statistical-analysis-and-release-gates) for the pilot scope. Check that the reduction
+  in document-processing CLI work holds at comparable graph quality. Track the JEV arm as a separate comparison when available.
 
-Acceptance: enable the candidate-first mode only within the evaluated scope. Weak candidate recall or failed total-workflow gates retains
-verifier-only or current extraction.
+Acceptance for opt-in release requires demonstrated quality and reduced generative workload within the evaluated scope. The current
+extraction mode remains the default.
 
 ## Proposed source changes
 

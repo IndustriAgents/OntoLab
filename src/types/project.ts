@@ -1,3 +1,4 @@
+import type { DecisionRunConfig } from "./decision";
 import type { ExternalGraph, GraphPublication } from "./connections";
 // Persisted project model shared by the server (repositories, services, HTTP)
 // and the client (TanStack Query caches, pages). Everything here is plain JSON:
@@ -487,6 +488,8 @@ export type RunStepKind =
   | "alignment_verify"
   // extraction
   | "summary"
+  | "decision"
+  | "decision_fallback"
   | "chunk"
   | "vision"
   | "qa"
@@ -503,6 +506,10 @@ export type RunStepKind =
   | "finalize";
 
 export interface RunStep {
+  /** UTF-16 offsets relative to the selected source chunk. */
+  passage?: { start: number; end: number };
+  /** Assessment steps whose unresolved facts can share one fallback request. */
+  decisionKeys?: string[];
   /** Topic membership and request batching, recorded separately. Indices are zero-based. */
   topic?: { index: number; count: number; batch: number; batches: number };
   /** Numerical evidence captured during planning, never recomputed for display. */
@@ -566,6 +573,7 @@ export interface TermProposal {
 }
 
 export interface RunOptions {
+  decision?: DecisionRunConfig;
   /** Explicit Codex CLI reasoning setting; absent uses the model default. */
   reasoningEffort?: string;
   tokenization?: TokenChunkSettings;
@@ -607,6 +615,7 @@ export interface RunOptions {
  * result can be traced to its configuration and ablations compare like with like.
  */
 export interface RunConfig {
+  decision?: DecisionRunConfig;
   promptVersion: string;
   promptStyle: "code" | "tree";
   schemaRetrieval: "auto" | "off" | "force";

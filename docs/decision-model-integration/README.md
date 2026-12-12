@@ -10,8 +10,14 @@ The first implementation should add verification and selective fallback around t
 model perform class assignment, value selection and relation classification over source-backed candidates. Compare both approaches with the
 current pipeline before choosing a provider or changing defaults.
 
-This documentation change implements no adapters, runtime settings, UI, model downloads or inference. Names, interfaces, limits and release
-gates described as proposed are design decisions for future implementation. No accuracy, cost reduction or readiness result is claimed.
+The [LAYA-first pilot plan](implementation-plan.md#milestone-5-laya-first-extraction) specifies the candidate-first path. A connected CLI
+drafts reusable questions from the saved ontology. LAYA makes the first fact decisions, and a connected CLI extracts from passages that
+need more context or have gaps in candidate coverage.
+
+The implemented pilot is available in **Graph settings → Extraction pipeline**. It supports the System One decision API, including local
+Ollama decision models, and uses an explicitly selected connected CLI for question authoring and scoped fallback. See the
+[extraction guide](../../website/docs/guides/extract-abox.md#use-a-decision-model-for-extraction) for setup. The broader comparison and
+provider-specific calibration remain planned.
 
 ## Read the plan
 

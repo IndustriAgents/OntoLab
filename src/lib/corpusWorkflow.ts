@@ -20,4 +20,12 @@ export function corpusPlanSummary(plan: CorpusPlan): string {
 }
 
 export const corpusRunStage = (kind: string | undefined) =>
-  kind === "summary" ? "Reading documents" : kind === "chunk" || kind === "vision" ? "Finding facts" : "Checking graph changes";
+  kind === "decision"
+    ? "Finding facts with the decision model"
+    : kind === "decision_fallback"
+      ? "Reviewing difficult passages for CLI fallback"
+      : kind === "summary"
+        ? "Reading documents"
+        : kind === "chunk" || kind === "vision"
+          ? "Finding facts"
+          : "Checking graph changes";

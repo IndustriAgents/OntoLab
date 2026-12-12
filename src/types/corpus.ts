@@ -1,3 +1,4 @@
+import type { DecisionBankRef, DecisionRunConfig } from "./decision";
 import type { ChunkSettings } from "./research";
 import type { ProjectDocument, RevisionContent } from "./project";
 import type { ABoxDataProp, ABoxObjectProp, ABoxResult } from "./abox";
@@ -12,6 +13,8 @@ export interface CorpusMetadata {
   members: CorpusMember[];
   requestedOntologyRevisionId: string;
   chunking?: ChunkSettings;
+  decisionBank?: DecisionBankRef;
+  decisionEnabled?: boolean;
 }
 export interface CorpusMember {
   id: string;
@@ -60,6 +63,7 @@ export interface CorpusRunContext {
   /** Identity hints only; never reintroduces facts from superseded sources. */
   identityIndex?: ABoxResult;
   planHash?: string;
+  decision?: DecisionRunConfig;
   corpusId: string;
   mode: CorpusUpdateMode;
   baseGraphRevisionId: string;
@@ -77,6 +81,7 @@ export interface CorpusSourceView {
   previous?: CorpusSourceRecord;
 }
 export interface CorpusPlan {
+  decision?: DecisionRunConfig;
   corpusId: string;
   hash: string;
   mode: CorpusUpdateMode;

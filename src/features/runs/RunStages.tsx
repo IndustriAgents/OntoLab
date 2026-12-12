@@ -10,6 +10,8 @@ const LABELS: Record<RunStepKind, string> = {
   pitfalls: "Check ontology quality",
   summary: "Summarize documents",
   chunk: "Extract facts",
+  decision: "Extract facts with the decision model",
+  decision_fallback: "Resolve difficult passages through the CLI",
   vision: "Read document images",
   qa: "Clarify findings",
   resolve: "Resolve duplicate entities",
