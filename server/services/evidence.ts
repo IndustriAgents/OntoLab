@@ -54,7 +54,7 @@ function resolveOne(ref: EvidenceRef, src: EvidenceSource): EvidenceRef {
 }
 
 const resolveList = (list: EvidenceRef[] | undefined, src: EvidenceSource) =>
-  list?.map((r) => ({ ...resolveOne(r, src), ...(src.runId ? { runId: r.runId ?? src.runId } : {}) }));
+  list?.map((r) => ({ ...resolveOne(r, src), ...(r.mentions ? { mentions: r.mentions } : {}), ...(src.runId ? { runId: r.runId ?? src.runId } : {}) }));
 
 /** Resolve every quote in one step's output against the text that step read. */
 export function resolveEvidence(abox: ABoxResult, src: EvidenceSource): ABoxResult {

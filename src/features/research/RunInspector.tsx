@@ -287,6 +287,12 @@ function StageView({ report, step, cp, pid }: { report: RunResearch; step: RunSt
                 ? `${report.run.config.schemaRetrieval} · top-k ${report.run.config.schemaTopK} · threshold ${report.run.config.schemaMinTerms} terms`
                 : "Not recorded"}
             </dd>
+            {report.run.kind === "extraction" && report.run.config?.reviewRelationPairs !== undefined && (
+              <>
+                <dt>Check for missing relation pairs</dt>
+                <dd>{report.run.config.reviewRelationPairs && report.run.options?.verifyEvidence !== false ? "Enabled" : "Off"}</dd>
+              </>
+            )}
             <dt>Embedding model</dt>
             <dd>{report.run.config?.embedder ?? "Off / not recorded"}</dd>
             <dt>NLI backend</dt>

@@ -38,7 +38,7 @@ export interface EvidenceTable {
   truncated: boolean;
 }
 export interface EvidenceSource {
-  reference: Pick<EvidenceRef, "quote" | "status" | "claim" | "confidence" | "review" | "start" | "end" | "page">;
+  reference: Pick<EvidenceRef, "mentions" | "quote" | "status" | "claim" | "confidence" | "review" | "start" | "end" | "page">;
   match: QuoteMatch;
   support: "passed" | "review" | "score-only" | "unrecorded";
   integrity: "match" | "mismatch" | "not-recorded";

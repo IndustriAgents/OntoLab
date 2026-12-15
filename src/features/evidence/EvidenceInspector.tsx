@@ -422,6 +422,7 @@ export function EvidenceInspector({
                   : `Saved graph version ${data.revision.number ?? ""}`
                 : "Source inspection"}
             </p>
+            {ref?.mentions && <p className="ei-note">Source mentions: {ref.mentions.subject} → {ref.mentions.object}</p>}
             <ul className="ei-checks" aria-label="Independent evidence checks">
               {match && (ref?.quote || match === "vision") && (
                 <li>

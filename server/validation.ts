@@ -235,6 +235,8 @@ export function conformAbox(raw: unknown, tbox: TBoxModel, opts: { knownIds?: Se
         }
         if (!isStr(op.targetId) || !op.targetId.trim()) continue;
         const ev = rawEvidence(op.quote, op.moreQuotes);
+        if (ev?.length && isObj(op.mentions) && isStr(op.mentions.subject) && isStr(op.mentions.object))
+          ev[0].mentions = { subject: op.mentions.subject, object: op.mentions.object };
         out.push(ev ? { propUri: op.propUri, targetId: op.targetId.trim(), evidence: ev } : { propUri: op.propUri, targetId: op.targetId.trim() });
       }
       if (out.length) ind.objectProperties = out;

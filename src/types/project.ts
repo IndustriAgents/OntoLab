@@ -587,6 +587,8 @@ export interface RunOptions {
   resolveEntities: boolean;
   /** entailment-score every claim against its quote */
   verifyEvidence: boolean;
+  /** Additional source-grounded model pass for missing relation pairs (default true). */
+  reviewRelationPairs?: boolean;
   /** grounding sources consulted for this run */
   grounding: string[];
   /* ── ablation switches (research testbed); absent = the deployment default ── */
@@ -616,6 +618,7 @@ export interface RunOptions {
  */
 export interface RunConfig {
   decision?: DecisionRunConfig;
+  reviewRelationPairs?: boolean;
   promptVersion: string;
   promptStyle: "code" | "tree";
   schemaRetrieval: "auto" | "off" | "force";

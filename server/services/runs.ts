@@ -121,7 +121,7 @@ const TERMINAL = new Set(["ready_for_review", "failed", "cancelled"]);
 const QA_DOC_CHARS = Number(process.env.QA_DOC_CHARS) || 200_000;
 const MAX_QA_ROUNDS = 8;
 /** Bump when prompts or schemas change, so cached results from older prompts are not reused. */
-export const PROMPT_VERSION = "2026-11-nary-relations-v13";
+export const PROMPT_VERSION = "2026-12-relation-coverage-prompt-v19";
 
 /* ───────────────────────── stages ───────────────────────── */
 
@@ -279,6 +279,7 @@ function defaultOptions(project: Project, input: Partial<RunOptions> | undefined
     relevanceScreen: (input?.relevanceScreen ?? true) && !!embedder && RELEVANCE_THRESHOLD > 0,
     resolveEntities: input?.resolveEntities ?? true,
     verifyEvidence: (input?.verifyEvidence ?? true) && project.settings.models?.nli !== "off",
+    reviewRelationPairs: input?.reviewRelationPairs !== false,
     grounding,
     ...(input?.reasoningEffort ? { reasoningEffort: input.reasoningEffort } : {}),
     ...(input?.promptStyle === "code" || input?.promptStyle === "tree" ? { promptStyle: input.promptStyle } : {}),
@@ -306,6 +307,7 @@ export function runConfigFor(project: Project, options: RunOptions, embedder: Em
     promptStyle: options.promptStyle ?? PROMPT_STYLE,
     schemaRetrieval: options.schemaRetrieval ?? "auto",
     schemaTopK: options.schemaTopK ?? SCHEMA_TOP_K,
+    reviewRelationPairs: options.reviewRelationPairs !== false,
     schemaMinTerms: SCHEMA_RETRIEVAL_MIN_TERMS,
     relevanceThreshold: RELEVANCE_THRESHOLD,
     nliReviewThreshold: nliReviewThreshold(project.settings.models?.nli ?? NLI_BACKEND),
@@ -323,6 +325,7 @@ function extractionVariant(options: RunOptions | undefined): string {
   return [
     options?.promptStyle ?? PROMPT_STYLE,
     mode,
+    ...(options?.reviewRelationPairs === false ? ["single-pass-relations"] : []),
     mode === "off" ? 0 : (options?.schemaTopK ?? SCHEMA_TOP_K),
     ...(options?.reasoningEffort ? [`reasoning:${options.reasoningEffort}`] : []),
   ].join("/");
@@ -668,7 +671,12 @@ async function estimateFor(
         input += system + ct + knownTokens + 400;
         output += Math.min(16_000, Math.round(ct * 0.6) + 300);
         calls++;
-        if (options.verifyEvidence) {
+        if (options.verifyEvidence !== false && options.reviewRelationPairs !== false && tbox.classes.length && tbox.objectProps.length) {
+          input += system + ct + knownTokens + Math.min(16_000, Math.round(ct * 0.6) + 300);
+          output += Math.min(16_000, Math.round(ct * 0.6) + 300);
+          calls++;
+        }
+        if (options.verifyEvidence && tbox.dataProps.length) {
           // A bounded literal coverage/mapping review reads the source and draft.
           input += system + ct + Math.min(16_000, Math.round(ct * 0.6) + 300) + 600;
           output += Math.min(8000, Math.round(ct * 0.4) + 300);
@@ -1217,10 +1225,12 @@ async function runExtractionStep(
         proposeTerms: true,
         requireEvidence: run.options?.verifyEvidence !== false,
         reviewAssertions: true,
+        reviewRelationPairs: run.options?.reviewRelationPairs,
         assertionSubjects: { individuals: sameDocument },
       },
       call,
     );
+    if (res.relationTrace) trace.diagnostics.sourceRelations = res.relationTrace;
     const title = preserveDocumentTitle(res.abox, schema.tbox, chunk, documentText?.sections ?? []);
     res.abox = title.abox;
     res.notes.push(...title.notes);

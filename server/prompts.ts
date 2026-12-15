@@ -219,6 +219,8 @@ export function describeStandardsVocab(items: { name: string; turtle: string }[]
 }
 
 export interface SystemPromptOptions {
+  catalogue?: string;
+  relationRows?: boolean;
   style?: "code" | "tree";
   /** offer `proposedTerms` for facts the ontology has no place for (the improvement loop) */
   proposeTerms?: boolean;
@@ -239,12 +241,12 @@ export function systemPrompt(tbox: TBoxModel, mode: "extract" | "interactive" | 
     "1. Only assert what is supported (by the documents, or — in edit mode — by the current A-Box and the user's instruction). Do not invent unsupported facts.",
     "2. Every individual must be typed with one of the T-Box classes (classUri). Pick the MOST SPECIFIC class that fits — a subclass over its parent whenever the text supports it.",
     "3. Use only the T-Box properties, and RESPECT THEIR SUBJECT/OBJECT TYPES. A property declared on a class may be used on that class and its subclasses, never on unrelated classes. If a fact does not fit any property's declared types, leave it out rather than forcing it onto the wrong property.",
-    "4. Give each individual a short, stable, lowercase-kebab `id`, unique within the result. Reuse that exact id when another individual references it via an object property; never reference an id you did not emit.",
+    opts.relationRows ? "4. Assign a short stable ID to each entity. Relation rows declare both endpoints. Reuse an ID across mentions only when they identify the same entity." : "4. Give each individual a short, stable, lowercase-kebab `id`, unique within the result. Reuse that exact id when another individual references it via an object property; never reference an id you did not emit.",
     "5. Create exactly one individual per real-world entity. Reconcile near-duplicates (abbreviations, shortened or bilingual names of the same thing) into a single individual.",
     '6. For data values, put the magnitude in `value` and pick the datatype the property declares; include units in the value only when the datatype is a string. Use `lang` (e.g. "de") for text quoted in another language instead of inventing a datatype.',
     "7. Be thorough: extract EVERY individual AND every supported property assertion the documents justify. An entity list without its stated values is incomplete. Check each applicable property for explicit titles, versions, method descriptions, test inputs and expected outputs, observed results, limitations and future work. Read conclusions as carefully as methods. Emit empty property arrays only when the current text supports no applicable assertions; never invent a value to fill a property.",
     "8. Attach a short verbatim `sourceEvidence` quote from the document (not just a page number) for each individual where possible, and a short verbatim `quote` on individual data/object property assertions when one sentence states that value or relation. When several sentences state the same value or relation, put the first in `quote` and the others in `moreQuotes` (one sentence each) instead of repeating the assertion. Copy quotes exactly — they are checked against the source text.",
-    "9. Respond by calling the emit_abox function with the full list of individuals — do not write prose.",
+    opts.relationRows ? "9. Call emit_abox with relations and individuals." : "9. Respond by calling the emit_abox function with the full list of individuals — do not write prose.",
     "10. Preserve the scientific role and strength of a statement: a modeling choice belongs in a description, not a limitation unless the authors identify a shortcoming. A tool defect reported by a study is a finding about the tested tool/version, not automatically a limitation of the study. Keep recommendations, future work, expected test outputs and observed results distinct. Do not change a stated testing capability or supported function count into observed completed testing. Do not change 'recommended' into 'required', an expected result into a measured result, or a model property into a physical-system guarantee. Use existing description/result properties with explicit qualifiers when appropriate; if the ontology cannot express the distinction, propose a term rather than forcing a misleading mapping.",
   ];
   if (opts.requireEvidence && !editing) {
@@ -270,7 +272,7 @@ export function systemPrompt(tbox: TBoxModel, mode: "extract" | "interactive" | 
       "12. Always set `summary` to a short (1–2 sentence) user-facing reply describing what you changed, or answering the question. If nothing should change, return no operations and answer in `summary`.",
     );
   }
-  lines.push("", "=== T-BOX ===", renderTBox(tbox, opts.style), "=== END T-BOX ===");
+  lines.push("", "=== T-BOX ===", opts.catalogue ?? renderTBox(tbox, opts.style), "=== END T-BOX ===");
   return lines.join("\n");
 }
 

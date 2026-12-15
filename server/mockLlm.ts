@@ -93,6 +93,15 @@ export async function mockStructured(call: MockCall): Promise<{ data: Obj; usage
 
   if (call.toolName === "emit_abox") {
     const data: Obj = { individuals: mockIndividuals(call, get(props, "individuals", "items")) };
+    if (props?.relations) {
+      const [a, b] = data.individuals as Obj[];
+      const propsAllowed = enumOf(get(props.relations, "items", "properties", "propUri"));
+      data.relations = a && b && propsAllowed.length ? [{
+        subject: a.label, subjectId: a.id, subjectType: a.classUri,
+        object: b.label, objectId: b.id, objectType: b.classUri,
+        propUri: propsAllowed[0], quote: a.sourceEvidence,
+      }] : [];
+    }
     if (props?.proposedTerms) {
       // Propose the first capitalised word the ontology has no class for, so the improvement loop has work.
       const text = docsText(call);
@@ -233,6 +242,7 @@ export async function mockStructured(call: MockCall): Promise<{ data: Obj; usage
     };
   }
 
+  if (call.toolName === "review_source_relations") return { data: { relations: [] }, usage };
   if (call.toolName === "review_extracted_assertions") return { data: { changes: [] }, usage };
   if (call.toolName === "review_answer_semantics") return { data: { edits: [] }, usage };
   if (call.toolName === "emit_decisions") return { data: { decisions: [] }, usage };

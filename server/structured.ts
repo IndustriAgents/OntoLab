@@ -31,6 +31,7 @@ export interface Parsed {
 }
 
 export interface StructuredCall {
+  onUsage?: (call: StructuredCall, usage: Usage) => void;
   provider: ProviderId;
   model: string;
   reasoningEffort?: string;
@@ -105,13 +106,16 @@ async function dispatch(call: StructuredCall): Promise<Parsed> {
 }
 
 export async function callStructured(call: StructuredCall): Promise<Parsed> {
+  let parsed: Parsed;
   try {
-    return await dispatch(call);
+    parsed = await dispatch(call);
   } catch (e) {
     if (!(e instanceof NoStructuredResultError) || call.signal?.aborted) throw e;
     console.warn(`[${call.provider}] no structured result; retrying once`);
-    return dispatch(call);
+    parsed = await dispatch(call);
   }
+  call.onUsage?.(call, parsed.usage);
+  return parsed;
 }
 
 /** User text for the non-Claude providers. */
