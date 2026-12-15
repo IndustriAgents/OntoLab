@@ -93,6 +93,13 @@ export const STAGE_METHODS: Record<RunStepKind, { title: string; method: string;
     output: "New source-backed assertions and unresolved coverage gaps",
     tuning: "Inspect the saved reasons and evidence before accepting recovered facts.",
   },
+  decision_coverage: {
+    title: "Check for missing facts",
+    method: "Check source cues for missing ontology properties with the decision model and send the remaining fact requests to the CLI.",
+    input: "Source excerpts, ontology properties and facts already found",
+    output: "Coverage decisions, requested facts and supporting quotes",
+    tuning: "Inspect the saved candidates and check the evidence before accepting recovered facts.",
+  },
   chunk: {
     title: "Fact extraction",
     method:

@@ -24,8 +24,10 @@ export const corpusRunStage = (kind: string | undefined) =>
     ? "Finding facts with the decision model"
     : kind === "decision_fallback"
       ? "Reviewing difficult passages for CLI fallback"
-      : kind === "summary"
-        ? "Reading documents"
-        : kind === "chunk" || kind === "vision"
-          ? "Finding facts"
-          : "Checking graph changes";
+      : kind === "decision_coverage"
+        ? "Checking for missing facts"
+        : kind === "summary"
+          ? "Reading documents"
+          : kind === "chunk" || kind === "vision"
+            ? "Finding facts"
+            : "Checking graph changes";

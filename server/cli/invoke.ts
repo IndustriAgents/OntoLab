@@ -12,7 +12,7 @@ import { toStrictSchema, type JsonSchema } from "../schemas.ts";
 import { cliBinary, cliModels, CLI_DEFINITIONS, localCliEnabled, validateCliReasoning, type CliProviderId } from "./catalog.ts";
 import { cliEnvironment, runCliProcess } from "./process.ts";
 import { prepareAgy } from "./agy.ts";
-import type { Parsed } from "../structured.ts";
+import type { Parsed, Usage } from "../structured.ts";
 
 const exec = promisify(execFile);
 let occupied = 0;
@@ -184,7 +184,7 @@ export async function callCli(call: CliCall): Promise<Parsed> {
     let text = "";
     let completed = false;
     let error = "";
-    const usage = { input_tokens: 0, output_tokens: 0, cache_read_input_tokens: 0 };
+    const usage: Usage = { input_tokens: 0, output_tokens: 0 };
     const outcome = await runCliProcess({
       ...launch,
       cwd: root,
@@ -203,7 +203,7 @@ export async function callCli(call: CliCall): Promise<Parsed> {
             const u = event.usage as { input_tokens?: number; output_tokens?: number; cached_input_tokens?: number } | undefined;
             usage.input_tokens = u?.input_tokens ?? 0;
             usage.output_tokens = u?.output_tokens ?? 0;
-            usage.cache_read_input_tokens = u?.cached_input_tokens ?? 0;
+            usage.cache_read_input_tokens = u?.cached_input_tokens;
           }
           if (event.type === "turn.failed") error = JSON.stringify(event.error ?? {});
         } else if (call.provider === "claude-cli" && event.type === "result") {
@@ -214,7 +214,7 @@ export async function callCli(call: CliCall): Promise<Parsed> {
           const u = event.usage as typeof usage | undefined;
           usage.input_tokens = (u?.input_tokens ?? 0) + (u?.cache_read_input_tokens ?? 0);
           usage.output_tokens = u?.output_tokens ?? 0;
-          usage.cache_read_input_tokens = u?.cache_read_input_tokens ?? 0;
+          usage.cache_read_input_tokens = u?.cache_read_input_tokens;
         } else if (call.provider === "agy-cli" && event.event === "result") {
           completed = true;
           const r = event.result as {
@@ -241,7 +241,8 @@ export async function callCli(call: CliCall): Promise<Parsed> {
     });
     if (error || outcome.code !== 0 || !completed) {
       const detail = `${error}\n${outcome.stderr}`;
-      if (/max.?tokens|output.?limit|token.?limit|truncat/i.test(detail)) throw new TruncatedOutputError(label);
+      if (/max.?tokens|output.?limit|token.?limit|truncat/i.test(detail))
+        throw new TruncatedOutputError(label, completed ? usage : undefined);
       if (/rate.?limit|usage.?limit|quota|exhausted/i.test(detail))
         throw new ProviderError(
           `${label} reached an account quota or rate limit. Wait for it to reset or select another provider.`,
@@ -254,17 +255,23 @@ export async function callCli(call: CliCall): Promise<Parsed> {
         `${label} did not complete successfully. Check the CLI installation and login; no result was applied.`,
         502,
         false,
+        completed ? usage : undefined,
       );
     }
     if (data === undefined) {
       try {
         data = JSON.parse(text);
       } catch {
-        throw new ProviderError(`${label} returned incomplete or malformed JSON; no result was applied.`, 502, false);
+        throw new ProviderError(`${label} returned incomplete or malformed JSON; no result was applied.`, 502, false, usage);
       }
     }
     if (!validate(data))
-      throw new ProviderError(`${label} returned a result that does not match the requested schema; no result was applied.`, 502, false);
+      throw new ProviderError(
+        `${label} returned a result that does not match the requested schema; no result was applied.`,
+        502,
+        false,
+        usage,
+      );
     return { data: data as Record<string, unknown>, usage };
   } catch (error) {
     if (call.signal?.aborted) throw new HttpError(499, "Request cancelled.");

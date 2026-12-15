@@ -8,14 +8,18 @@ import {
   decisionPassageStart,
   extractDecisionPassage,
   usesBatchedDecisionFallback,
+  usesBoundedDecisions,
+  usesNovelDecisionPassages,
   type DecisionGap,
 } from "../decisions/extraction.ts";
 import { extractDecisionFallback, extractDecisionFallbackBatch } from "../decisions/fallback.ts";
+import { reviewDecisionCoverage } from "../decisions/coverage.ts";
 import { executionSettings, withExecutionSettings } from "../executionSettings.ts";
 import { isCliProvider } from "../cli/catalog.ts";
 import { projectForBuild, requirementsHistory, projectRequirements } from "../../src/lib/requirementsVersions.ts";
 import { saveRequirements } from "./requirements.ts";
 import { selectKnownEntities } from "../../src/lib/ontology/knownEntities.ts";
+import { ancestorsOf } from "../../src/lib/ontology/hierarchy.ts";
 import { ConflictError } from "../store/types.ts";
 import type { CorpusRunContext } from "../../src/types/corpus.ts";
 import {
@@ -132,6 +136,7 @@ const STAGE: Record<RunStepKind, number> = {
   chunk: 1,
   decision: 1,
   decision_fallback: 2,
+  decision_coverage: 2,
   vision: 1,
   terms: 1,
   qa: 2,
@@ -146,7 +151,7 @@ const STAGE: Record<RunStepKind, number> = {
   finalize: 9,
 };
 const PARALLEL = new Set<RunStepKind>(["summary", "chunk", "vision", "terms", "relations"]);
-const EXTRACTION_KINDS = new Set<RunStepKind>(["chunk", "vision", "decision", "decision_fallback"]);
+const EXTRACTION_KINDS = new Set<RunStepKind>(["chunk", "vision", "decision", "decision_fallback", "decision_coverage"]);
 const QA_STAGE = 2;
 
 /* ───────────────────────── deployment-wide step limiter ───────────────────────── */
@@ -361,7 +366,7 @@ function planExtractionSteps(docs: ProjectDocument[], allChunks: DocumentChunk[]
       const decisions: RunStep[] = [];
       let previous: DocumentChunk | undefined;
       for (const chunk of chunks.filter((item) => item.documentId === doc.id).sort((a, b) => a.ordinal - b.ordinal)) {
-        const start = opts.decision.policy === DECISION_POLICY ? decisionPassageStart(previous, chunk) : 0;
+        const start = usesNovelDecisionPassages(opts.decision.policy) ? decisionPassageStart(previous, chunk) : 0;
         if (!previous || chunk.start + chunk.text.length >= previous.start + previous.text.length) previous = chunk;
         for (const [index, passage] of decisionPassages(chunk.text, start).entries()) {
           const key = `decision:${doc.id}:${chunk.ordinal}:${index}`;
@@ -382,6 +387,14 @@ function planExtractionSteps(docs: ProjectDocument[], allChunks: DocumentChunk[]
             label: `${doc.name} · unresolved facts (batch ${i / DECISION_FALLBACK_BATCH_SIZE + 1})`,
           });
         }
+      if (opts.decision.policy === DECISION_POLICY && decisions.length)
+        steps.push({
+          key: `decision_coverage:${doc.id}`,
+          kind: "decision_coverage",
+          documentId: doc.id,
+          decisionKeys: decisions.map(({ key }) => key),
+          label: `${doc.name} · check missing facts`,
+        });
     }
     return [...steps, { key: "finalize", kind: "finalize", label: "Merge into the graph and create a draft" }];
   }
@@ -624,7 +637,10 @@ async function estimateFor(
   let screened = 0;
   let cached = 0;
   if (options.decision) {
-    const fallbackCalls = Math.min(steps.filter((step) => step.kind === "decision_fallback").length, options.decision.fallbackLimit);
+    const fallbackCalls = Math.min(
+      steps.filter((step) => step.kind === "decision_fallback" || step.kind === "decision_coverage").length,
+      options.decision.fallbackLimit,
+    );
     const windows = usesBatchedDecisionFallback(options.decision.policy) ? DECISION_FALLBACK_BATCH_SIZE : 1;
     const promptTokens = tokensOf(renderTBox(tboxOf(base!.content)).length) + 1450 * windows;
     calls = fallbackCalls;
@@ -848,7 +864,7 @@ export interface StepOutput {
   trace?: JobCheckpoint["trace"];
   abox: ABoxResult;
   notes: string[];
-  usage: { inputTokens: number; outputTokens: number };
+  usage: JobCheckpoint["usage"];
   questions?: ExtractionRun["questions"];
   unmatched?: UnmatchedTerm[];
   candidates?: MergeCandidate[];
@@ -858,10 +874,20 @@ export interface StepOutput {
 }
 
 const EMPTY: ABoxResult = { individuals: [] };
-const toUsage = (u: { input_tokens?: number; output_tokens?: number }) => ({
+const toUsage = (u: { input_tokens?: number; output_tokens?: number; cache_read_input_tokens?: number }): JobCheckpoint["usage"] => ({
   inputTokens: u.input_tokens ?? 0,
   outputTokens: u.output_tokens ?? 0,
+  ...(u.cache_read_input_tokens != null ? { cachedInputTokens: u.cache_read_input_tokens } : {}),
 });
+function addUsage(a: JobCheckpoint["usage"], b: JobCheckpoint["usage"]): JobCheckpoint["usage"] {
+  return {
+    inputTokens: a.inputTokens + b.inputTokens,
+    outputTokens: a.outputTokens + b.outputTokens,
+    ...(a.cachedInputTokens != null || b.cachedInputTokens != null
+      ? { cachedInputTokens: (a.cachedInputTokens ?? 0) + (b.cachedInputTokens ?? 0) }
+      : {}),
+  };
+}
 
 /** Merge all extraction checkpoints so far (in planned order). */
 function mergedSoFar(run: ExtractionRun, cps: JobCheckpoint[]): ABoxResult {
@@ -998,7 +1024,7 @@ async function runExtractionStep(
     return summarise(ctx, run, doc, call);
   }
 
-  if (step.kind === "decision_fallback" && step.decisionKeys) {
+  if ((step.kind === "decision_fallback" || step.kind === "decision_coverage") && step.decisionKeys) {
     const doc = await verifyPinnedDocument(ctx, run, step.documentId!);
     const config = run.options?.decision;
     if (!config || config.bank.ontologyHash !== base.content.corpus?.ontology.hash)
@@ -1007,23 +1033,50 @@ async function runExtractionStep(
     const decisions = run.steps.filter((s) => s.kind === "decision" && s.documentId === doc.id);
     const requested = new Set(step.decisionKeys);
     const sourceChunks = new Map((await ctx.store.documents.chunks(run.projectId, [doc.id])).map((chunk) => [chunk.id, chunk]));
-    const scopes = decisions
-      .filter((s) => requested.has(s.key))
-      .flatMap((decision) => {
-        const saved = byKey.get(decision.key);
-        const chunk = sourceChunks.get(decision.chunkId!);
-        if (!saved || !chunk || !decision.passage) throw new HttpError(409, "A decision assessment or its source chunk is missing.");
-        const gaps = (saved.payload as { gaps?: DecisionGap[] } | undefined)?.gaps ?? [];
-        return gaps.length ? [{ id: decision.key, chunk, bounds: decision.passage, gaps }] : [];
-      });
-    const used = cps.filter(
-      (cp) => cp.key.startsWith("decision_fallback:") && (cp.payload as { attempted?: boolean } | undefined)?.attempted,
-    ).length;
+    const coverageReview = step.kind === "decision_coverage";
+    const prior = mergeAboxes(
+      run.steps.flatMap((source) => {
+        const saved = byKey.get(source.key);
+        return source.documentId === doc.id && saved && EXTRACTION_KINDS.has(source.kind) ? [saved.abox] : [];
+      }),
+    ).abox;
+    const used = cps.reduce((sum, cp) => {
+      if (!cp.key.startsWith("decision_fallback:") && !cp.key.startsWith("decision_coverage:")) return sum;
+      const payload = cp.payload as { attempted?: boolean; calls?: number } | undefined;
+      return sum + (payload?.calls ?? (payload?.attempted ? 1 : 0));
+    }, 0);
+    const coverage = coverageReview
+      ? await reviewDecisionCoverage(
+          config,
+          tbox,
+          [...new Set(decisions.filter((decision) => requested.has(decision.key)).map((decision) => decision.chunkId!))].flatMap(
+            (chunkId) => sourceChunks.get(chunkId) ?? [],
+          ),
+          prior,
+        )
+      : undefined;
+    const scopes =
+      coverage?.scopes ??
+      decisions
+        .filter((s) => requested.has(s.key))
+        .flatMap((decision) => {
+          const saved = byKey.get(decision.key);
+          const chunk = sourceChunks.get(decision.chunkId!);
+          if (!saved || !chunk || !decision.passage) throw new HttpError(409, "A decision assessment or its source chunk is missing.");
+          const gaps = (saved.payload as { gaps?: DecisionGap[] } | undefined)?.gaps ?? [];
+          return gaps.length ? [{ id: decision.key, chunk, bounds: decision.passage, gaps }] : [];
+        });
     const reasons = [...new Set(scopes.flatMap(({ gaps }) => gaps.map((gap) => gap.reason)))];
     const trace: NonNullable<StepOutput["trace"]> = {
       durationMs: 0,
       input: { chunkIds: [...new Set(scopes.map(({ chunk }) => chunk.id))] },
-      diagnostics: { reasons, fallbackProvider: run.provider, fallbackModel: run.model, fallbackCallsUsed: used },
+      diagnostics: {
+        reasons,
+        fallbackProvider: run.provider,
+        fallbackModel: run.model,
+        fallbackCallsUsed: used,
+        ...(coverage ? { coverageCandidates: coverage.candidates, batches: coverage.trace } : {}),
+      },
     };
     if (!scopes.length) return { abox: EMPTY, usage: toUsage({}), notes: [], trace };
     if (used >= config.fallbackLimit) {
@@ -1035,14 +1088,18 @@ async function runExtractionStep(
         trace,
       };
     }
-    const prior = mergeAboxes(
-      run.steps.flatMap((source) => {
-        const saved = byKey.get(source.key);
-        return source.documentId === doc.id && saved && EXTRACTION_KINDS.has(source.kind) ? [saved.abox] : [];
-      }),
-    ).abox;
+    if (coverageReview && (await acquireAdvanceLease(ctx, run.projectId, run.id))?.status !== "running")
+      return { abox: EMPTY, usage: toUsage({}), notes: [], trace };
     const known = knownFor(run, cps, base, tbox, scopes.map(({ chunk, bounds }) => chunk.text.slice(bounds.start, bounds.end)).join("\n"));
-    const result = await extractDecisionFallbackBatch(call, tbox, scopes, known, prior, config.policy === DECISION_POLICY);
+    const joinCoverage = usesNovelDecisionPassages(config.policy);
+    const recoverMissing = usesBoundedDecisions(config.policy);
+    const result = await extractDecisionFallbackBatch(call, tbox, scopes, known, prior, {
+      joinCoverage,
+      recoverMissing,
+      callsRemaining: coverageReview ? 1 : config.fallbackLimit - used,
+      exactSource: config.policy === DECISION_POLICY,
+      beforeRetry: async () => (await acquireAdvanceLease(ctx, run.projectId, run.id))?.status === "running",
+    });
     const pages = (await ctx.store.documents.getText(run.projectId, doc.id))?.pages;
     const notes: string[] = [];
     const unmatched: UnmatchedTerm[] = [];
@@ -1060,15 +1117,20 @@ async function runExtractionStep(
       for (const ind of stamped.individuals) if (!ind.evidence?.length) delete ind.origins;
       return respectCorpusEdits(stamped, base.content.abox ?? EMPTY, base.content.corpus?.suppressed ?? []);
     });
-    trace.diagnostics!.scopes = config.policy === DECISION_POLICY ? result.scopes : result.windows;
-    if (config.policy === DECISION_POLICY) trace.diagnostics!.windows = result.windows;
+    trace.diagnostics!.scopes = joinCoverage ? result.scopes : result.windows;
+    if (joinCoverage) trace.diagnostics!.windows = result.windows;
+    if (recoverMissing) trace.diagnostics!.attempts = result.attempts;
+    if (result.unresolved.length) {
+      trace.diagnostics!.unresolvedScopes = result.unresolved;
+      notes.push(`${result.unresolved.length} scope(s) still need review because the CLI did not return a usable result.`);
+    }
     return {
       abox: mergeAboxes(parts).abox,
       usage: toUsage(result.usage),
-      notes: [`${step.label}: sent ${scopes.length} unresolved scope(s) in one CLI call.`, ...notes],
+      notes: [`${step.label}: sent ${scopes.length} unresolved scope(s) in ${result.attempts.length} CLI call(s).`, ...notes],
       unmatched,
       trace,
-      payload: { attempted: true },
+      payload: { attempted: true, calls: result.attempts.length },
     };
   }
 
@@ -1412,6 +1474,20 @@ async function finalizeExtraction(
   let abox = latestAbox(run, cps, base);
   if (run.corpus)
     abox = suppressFacts(preserveCorpusDecisions(abox, storedBase.content.abox ?? EMPTY), base.content.corpus?.suppressed ?? []);
+  if (run.options?.decision?.policy === DECISION_POLICY) {
+    const existing = new Set(base.content.abox?.individuals.map(({ id }) => id));
+    for (const individual of abox.individuals) {
+      if (existing.has(individual.id) || !individual.additionalTypes?.length) continue;
+      const currentType = individual.classUri;
+      const types = individual.additionalTypes.filter(
+        (type) => ancestorsOf(tbox, type).has(currentType) && individual.origins?.some((origin) => origin.types?.includes(type)),
+      );
+      const mostSpecific = types.filter((type) => !types.some((other) => other !== type && ancestorsOf(tbox, other).has(type)));
+      if (mostSpecific.length !== 1) continue;
+      individual.classUri = mostSpecific[0];
+      individual.additionalTypes = [currentType, ...individual.additionalTypes.filter((type) => type !== individual.classUri)];
+    }
+  }
   const candidates = cps.find((c) => c.key === "resolve")?.candidates ?? [];
   if (!run.options?.resolveEntities) {
     const dups = findPossibleDuplicates(abox);
@@ -1507,6 +1583,17 @@ function ordinalOf(run: ExtractionRun, step: RunStep): number {
   return step.kind === "qa" ? 100_000 + run.qaRound : run.steps.findIndex((s) => s.key === step.key);
 }
 
+function acquireAdvanceLease(ctx: ServiceCtx, projectId: string, id: string) {
+  // Give each model request, including an individual scope retry, time to finish.
+  return ctx.store.runs.acquireLease(
+    projectId,
+    id,
+    ctx.requestId,
+    Math.max(LEASE_TTL_MS, executionSettings().timeoutMs + 30_000),
+    ctx.now(),
+  );
+}
+
 export function advanceRun(ctx: ServiceCtx, projectId: string, id: string): Promise<AdvanceResult> {
   return withExecutionSettings(() => advanceRunWithSettings(ctx, projectId, id));
 }
@@ -1523,14 +1610,7 @@ async function advanceRunWithSettings(ctx: ServiceCtx, projectId: string, id: st
   const started = Date.now();
   let batch: RunStep[] = [];
   try {
-    // Keep the lease longer than the configured model request timeout.
-    const acquired = await ctx.store.runs.acquireLease(
-      projectId,
-      id,
-      holder,
-      Math.max(LEASE_TTL_MS, executionSettings().timeoutMs + 30_000),
-      ctx.now(),
-    );
+    const acquired = await acquireAdvanceLease(ctx, projectId, id);
     if (!acquired) return { run: await view(run), waitMs: 3000 };
     leased = true;
     run = acquired;
@@ -1752,10 +1832,7 @@ async function advanceRunWithSettings(ctx: ServiceCtx, projectId: string, id: st
         ctx.log.warn("run.checkpoint_duplicate", { requestId: ctx.requestId, projectId, runId: id, step: step.key });
         continue;
       }
-      usageAdd = {
-        inputTokens: usageAdd.inputTokens + out.usage.inputTokens,
-        outputTokens: usageAdd.outputTokens + out.usage.outputTokens,
-      };
+      usageAdd = addUsage(usageAdd, out.usage);
       if (out.via === "screen") skipped++;
       if (out.via === "cache") cached++;
       notes.push(...out.notes);
@@ -1773,26 +1850,27 @@ async function advanceRunWithSettings(ctx: ServiceCtx, projectId: string, id: st
     }
 
     // A truncated response still consumed provider tokens, even without a checkpoint.
-    const failedUsage = { inputTokens: 0, outputTokens: 0 };
+    let failedUsage = toUsage({});
     for (const result of results) {
       if (result.status !== "rejected") continue;
-      const failed = result.reason?.usage as { input_tokens?: number; output_tokens?: number } | undefined;
+      const failed = result.reason?.usage as
+        { input_tokens?: number; output_tokens?: number; cache_read_input_tokens?: number } | undefined;
       if (Number.isFinite(failed?.input_tokens) && Number.isFinite(failed?.output_tokens)) {
-        usageAdd.inputTokens += Math.max(0, failed!.input_tokens!);
-        usageAdd.outputTokens += Math.max(0, failed!.output_tokens!);
-        failedUsage.inputTokens += Math.max(0, failed!.input_tokens!);
-        failedUsage.outputTokens += Math.max(0, failed!.output_tokens!);
+        const accounted = toUsage({
+          input_tokens: Math.max(0, failed!.input_tokens!),
+          output_tokens: Math.max(0, failed!.output_tokens!),
+          cache_read_input_tokens: failed!.cache_read_input_tokens,
+        });
+        usageAdd = addUsage(usageAdd, accounted);
+        failedUsage = addUsage(failedUsage, accounted);
       }
     }
     const fresh = await requireRun(ctx, projectId, id);
-    const uncheckpointedUsage = {
-      inputTokens: (fresh.uncheckpointedUsage?.inputTokens ?? 0) + failedUsage.inputTokens,
-      outputTokens: (fresh.uncheckpointedUsage?.outputTokens ?? 0) + failedUsage.outputTokens,
-    };
+    const uncheckpointedUsage = addUsage(fresh.uncheckpointedUsage ?? toUsage({}), failedUsage);
     const usage =
       fresh.kind === "alignment"
         ? alignmentJobs.alignmentUsage(await ctx.store.runs.checkpoints(projectId, id), uncheckpointedUsage)
-        : { inputTokens: fresh.usage.inputTokens + usageAdd.inputTokens, outputTokens: fresh.usage.outputTokens + usageAdd.outputTokens };
+        : addUsage(fresh.usage, usageAdd);
     const actual = fresh.kind === "alignment" && !fresh.alignment?.setup.verify ? 0 : costUsd(fresh.provider, fresh.model, usage);
     const planned = new Set(run.steps.map((s) => s.key));
     const patch: Partial<ExtractionRun> = {

@@ -93,7 +93,14 @@ export function CorpusUpdates({
   const r = run.data,
     done = new Set(r?.completedStepKeys ?? []),
     extractionSteps =
-      r?.steps.filter((s) => s.kind === "chunk" || s.kind === "vision" || s.kind === "decision" || s.kind === "decision_fallback") ?? [],
+      r?.steps.filter(
+        (s) =>
+          s.kind === "chunk" ||
+          s.kind === "vision" ||
+          s.kind === "decision" ||
+          s.kind === "decision_fallback" ||
+          s.kind === "decision_coverage",
+      ) ?? [],
     completed = extractionSteps.filter((s) => done.has(s.key)).length,
     currentStage = r?.steps.find((s) => s.kind !== "finalize" && !done.has(s.key));
   const upToDate =
