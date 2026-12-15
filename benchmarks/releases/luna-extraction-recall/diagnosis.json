@@ -1,0 +1,47 @@
+{
+  "original_overlap": {
+    "shared": 43,
+    "direct_only": 18,
+    "ontolab_only": 13
+  },
+  "reference_matches_by_transition": {
+    "control": {
+      "raw_to_assembled_lost": 0,
+      "raw_to_assembled_gained": 0,
+      "assembled_to_conformed_lost": 0,
+      "assembled_to_conformed_gained": 0,
+      "conformed_to_repaired_lost": 0,
+      "conformed_to_repaired_gained": 0,
+      "repaired_to_final_lost": 0,
+      "repaired_to_final_gained": 6
+    },
+    "compact": {
+      "raw_to_assembled_lost": 0,
+      "raw_to_assembled_gained": 0,
+      "assembled_to_conformed_lost": 0,
+      "assembled_to_conformed_gained": 0,
+      "conformed_to_repaired_lost": 0,
+      "conformed_to_repaired_gained": 0,
+      "repaired_to_final_lost": 0,
+      "repaired_to_final_gained": 4
+    }
+  },
+  "documents_with_misses": 8,
+  "original_graph_signals": {
+    "named endpoints match": 1,
+    "missing directed pair": 11,
+    "same endpoints with different property": 6
+  },
+  "original_post_review_hits": 0,
+  "fresh_direct_repeats": 13,
+  "repeat_outcomes": {
+    "control": {
+      "recovered": 3,
+      "absent as scored in raw and downstream": 15
+    },
+    "compact": {
+      "recovered": 3,
+      "absent as scored in raw and downstream": 15
+    }
+  }
+}

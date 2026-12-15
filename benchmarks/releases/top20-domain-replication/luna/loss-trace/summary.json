@@ -1,0 +1,50 @@
+{
+  "documents_with_misses": 18,
+  "shared": 63,
+  "direct_only": 44,
+  "ontolab_only": 27,
+  "reference_edges_lost_at_ranking": 0,
+  "direct_only_by_domain": {
+    "geography": 8,
+    "music": 18,
+    "sport": 18
+  },
+  "repeat_outcomes": {
+    "absent_as_scored_in_raw": 32,
+    "recovered_on_repeat": 12
+  },
+  "repeat_matches_by_stage": {
+    "raw": 12,
+    "assembled": 12,
+    "conformed": 12,
+    "repaired": 12,
+    "final": 12
+  },
+  "biography_replay": {
+    "original": {
+      "tp": 90,
+      "predicted": 243,
+      "gold": 1008,
+      "precision": 0.37037037037037035,
+      "recall": 0.08928571428571429,
+      "f1": 0.14388489208633093
+    },
+    "biography_replay": {
+      "tp": 95,
+      "predicted": 250,
+      "gold": 1008,
+      "precision": 0.38,
+      "recall": 0.09424603174603174,
+      "f1": 0.151033386327504
+    }
+  },
+  "new_biography_claims": 7,
+  "recovered_direct_only_by_biography_rule": 5,
+  "requested_property_not_emitted_anywhere_in_repeat_document": 26,
+  "original_graph_signals": {
+    "canonical_labels_match": 1,
+    "reversed_same_property": 5,
+    "same_order_other_property": 8,
+    "reversed_other_property": 1
+  }
+}

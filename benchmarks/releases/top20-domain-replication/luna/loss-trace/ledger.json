@@ -1,0 +1,1193 @@
+[
+  {
+    "domain": "geography",
+    "doc": "292",
+    "title": "Reddevitz Höft",
+    "head_cluster": 0,
+    "tail_cluster": 1,
+    "property": "P17",
+    "label": "country",
+    "direct_claims": [
+      {
+        "confidence": 98,
+        "subject": "Reddevitzer Höft",
+        "property": "P17",
+        "object": "German",
+        "quote": "The Reddevitz Höft or Reddevitzer Höft is a peninsular forming part of the German Baltic Sea island of Rügen ."
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": false,
+    "repeat_stages_with_match": [],
+    "repeat_outcome": "absent_as_scored_in_raw"
+  },
+  {
+    "domain": "geography",
+    "doc": "292",
+    "title": "Reddevitz Höft",
+    "head_cluster": 0,
+    "tail_cluster": 3,
+    "property": "P706",
+    "label": "located on terrain feature",
+    "direct_claims": [
+      {
+        "confidence": 96,
+        "subject": "Reddevitzer Höft",
+        "property": "P706",
+        "object": "Rügen",
+        "quote": "The peninsula , which lies within the Southeast Rügen Biosphere Reserve , is the largest contiguous stretch of heathland on the island of Rügen and is classed as a natural monument ."
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [
+      "P361"
+    ],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": false,
+    "repeat_stages_with_match": [],
+    "repeat_outcome": "absent_as_scored_in_raw"
+  },
+  {
+    "domain": "geography",
+    "doc": "259",
+    "title": "Olesno County",
+    "head_cluster": 0,
+    "tail_cluster": 2,
+    "property": "P17",
+    "label": "country",
+    "direct_claims": [
+      {
+        "confidence": 99,
+        "subject": "Olesno County",
+        "property": "P17",
+        "object": "Poland",
+        "quote": "Olesno County ( ) is a unit of territorial administration and local government ( powiat ) in Opole Voivodeship , south - western Poland ."
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": true,
+    "repeat_stages_with_match": [
+      "raw",
+      "assembled",
+      "conformed",
+      "repaired",
+      "final"
+    ],
+    "repeat_outcome": "recovered_on_repeat"
+  },
+  {
+    "domain": "geography",
+    "doc": "421",
+    "title": "Vadasserikara",
+    "head_cluster": 0,
+    "tail_cluster": 5,
+    "property": "P131",
+    "label": "located in the administrative territorial entity",
+    "direct_claims": [
+      {
+        "confidence": 84,
+        "subject": "Vadaserikara",
+        "property": "P131",
+        "object": "Ranni",
+        "quote": "It is one of the 11 villages in Ranni and sits at the confluence of the Pamba and Kallar Rivers ."
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [
+      "P1376",
+      "P361"
+    ],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": true,
+    "repeat_stages_with_match": [],
+    "repeat_outcome": "absent_as_scored_in_raw"
+  },
+  {
+    "domain": "geography",
+    "doc": "421",
+    "title": "Vadasserikara",
+    "head_cluster": 1,
+    "tail_cluster": 2,
+    "property": "P131",
+    "label": "located in the administrative territorial entity",
+    "direct_claims": [
+      {
+        "confidence": 94,
+        "subject": "Pathanamthitta district",
+        "property": "P131",
+        "object": "Kerala",
+        "quote": "Vadaserikara is a village in Pathanamthitta district , in the state of Kerala , India ."
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": true,
+    "repeat_stages_with_match": [
+      "raw",
+      "assembled",
+      "conformed",
+      "repaired",
+      "final"
+    ],
+    "repeat_outcome": "recovered_on_repeat"
+  },
+  {
+    "domain": "geography",
+    "doc": "421",
+    "title": "Vadasserikara",
+    "head_cluster": 1,
+    "tail_cluster": 3,
+    "property": "P17",
+    "label": "country",
+    "direct_claims": [
+      {
+        "confidence": 94,
+        "subject": "Pathanamthitta district",
+        "property": "P17",
+        "object": "India",
+        "quote": "Vadaserikara is a village in Pathanamthitta district , in the state of Kerala , India ."
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": true,
+    "repeat_stages_with_match": [
+      "raw",
+      "assembled",
+      "conformed",
+      "repaired",
+      "final"
+    ],
+    "repeat_outcome": "recovered_on_repeat"
+  },
+  {
+    "domain": "geography",
+    "doc": "420",
+    "title": "Cassels Lake",
+    "head_cluster": 1,
+    "tail_cluster": 2,
+    "property": "P131",
+    "label": "located in the administrative territorial entity",
+    "direct_claims": [
+      {
+        "confidence": 99,
+        "subject": "Municipality of Temagami",
+        "property": "P131",
+        "object": "Nipissing District",
+        "quote": "Cassels Lake ( originally known as White Bear Lake ) is a lake located within the Municipality of Temagami , in the Nipissing District , Ontario , Canada ."
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": true,
+    "repeat_stages_with_match": [
+      "raw",
+      "assembled",
+      "conformed",
+      "repaired",
+      "final"
+    ],
+    "repeat_outcome": "recovered_on_repeat"
+  },
+  {
+    "domain": "geography",
+    "doc": "420",
+    "title": "Cassels Lake",
+    "head_cluster": 9,
+    "tail_cluster": 4,
+    "property": "P131",
+    "label": "located in the administrative territorial entity",
+    "direct_claims": [
+      {
+        "confidence": 94,
+        "subject": "Ottawa River",
+        "property": "P131",
+        "object": "Canada",
+        "quote": "In the 1920s a log dam was constructed at the narrows connecting Cassels Lake and Rabbit Lake to float logs from the surrounding area out to the Ottawa River ."
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": true,
+    "repeat_stages_with_match": [],
+    "repeat_outcome": "absent_as_scored_in_raw"
+  },
+  {
+    "domain": "music",
+    "doc": "91",
+    "title": "Drum Boogie",
+    "head_cluster": 16,
+    "tail_cluster": 17,
+    "property": "P131",
+    "label": "located in the administrative territorial entity",
+    "direct_claims": [
+      {
+        "confidence": 90,
+        "subject": "Ernie Pyle Theatre",
+        "property": "P131",
+        "object": "Tokyo",
+        "quote": "Gene Krupa played the song at the US - operated Ernie Pyle Theatre in Tokyo"
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": false,
+    "repeat_stages_with_match": [],
+    "repeat_outcome": "absent_as_scored_in_raw"
+  },
+  {
+    "domain": "music",
+    "doc": "359",
+    "title": "Wilhelm Lanzky-Otto",
+    "head_cluster": 0,
+    "tail_cluster": 18,
+    "property": "P40",
+    "label": "child",
+    "direct_claims": [
+      {
+        "confidence": 91,
+        "subject": "Wilhelm Lanzky - Otto",
+        "property": "P40",
+        "object": "Ib Lanzky - Otto",
+        "quote": "His son , Ib Lanzky - Otto , is also a horn player ."
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [
+      "P22"
+    ],
+    "repeat_property_in_raw": true,
+    "repeat_stages_with_match": [
+      "raw",
+      "assembled",
+      "conformed",
+      "repaired",
+      "final"
+    ],
+    "repeat_outcome": "recovered_on_repeat"
+  },
+  {
+    "domain": "music",
+    "doc": "359",
+    "title": "Wilhelm Lanzky-Otto",
+    "head_cluster": 0,
+    "tail_cluster": 1,
+    "property": "P569",
+    "label": "date of birth",
+    "direct_claims": [
+      {
+        "confidence": 99,
+        "subject": "Wilhelm Lanzky - Otto",
+        "property": "P569",
+        "object": "January 30 , 1909",
+        "quote": "Wilhelm Lanzky - Otto ( January 30 , 1909 – April 13 , 1991 ) was a Danish - born horn player ."
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": false,
+    "repeat_stages_with_match": [],
+    "repeat_outcome": "absent_as_scored_in_raw"
+  },
+  {
+    "domain": "music",
+    "doc": "359",
+    "title": "Wilhelm Lanzky-Otto",
+    "head_cluster": 0,
+    "tail_cluster": 2,
+    "property": "P570",
+    "label": "date of death",
+    "direct_claims": [
+      {
+        "confidence": 99,
+        "subject": "Wilhelm Lanzky - Otto",
+        "property": "P570",
+        "object": "April 13 , 1991",
+        "quote": "Wilhelm Lanzky - Otto ( January 30 , 1909 – April 13 , 1991 ) was a Danish - born horn player ."
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": false,
+    "repeat_stages_with_match": [],
+    "repeat_outcome": "absent_as_scored_in_raw"
+  },
+  {
+    "domain": "music",
+    "doc": "359",
+    "title": "Wilhelm Lanzky-Otto",
+    "head_cluster": 0,
+    "tail_cluster": 5,
+    "property": "P69",
+    "label": "educated at",
+    "direct_claims": [
+      {
+        "confidence": 82,
+        "subject": "Wilhelm Lanzky - Otto",
+        "property": "P69",
+        "object": "Copenhagen",
+        "quote": "He was educated in Copenhagen as a pianist , organist and horn player ."
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": true,
+    "repeat_stages_with_match": [
+      "raw",
+      "assembled",
+      "conformed",
+      "repaired",
+      "final"
+    ],
+    "repeat_outcome": "recovered_on_repeat"
+  },
+  {
+    "domain": "music",
+    "doc": "406",
+    "title": "Arcadia (band)",
+    "head_cluster": 3,
+    "tail_cluster": 6,
+    "property": "P463",
+    "label": "member of",
+    "direct_claims": [
+      {
+        "confidence": 94,
+        "subject": "Simon Le Bon",
+        "property": "P463",
+        "object": "Duran Duran",
+        "quote": "Simon Le Bon , Nick Rhodes , and Roger Taylor of Duran Duran"
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": false,
+    "repeat_stages_with_match": [],
+    "repeat_outcome": "absent_as_scored_in_raw"
+  },
+  {
+    "domain": "music",
+    "doc": "406",
+    "title": "Arcadia (band)",
+    "head_cluster": 4,
+    "tail_cluster": 6,
+    "property": "P463",
+    "label": "member of",
+    "direct_claims": [
+      {
+        "confidence": 94,
+        "subject": "Nick Rhodes",
+        "property": "P463",
+        "object": "Duran Duran",
+        "quote": "Simon Le Bon , Nick Rhodes , and Roger Taylor of Duran Duran"
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": false,
+    "repeat_stages_with_match": [],
+    "repeat_outcome": "absent_as_scored_in_raw"
+  },
+  {
+    "domain": "music",
+    "doc": "406",
+    "title": "Arcadia (band)",
+    "head_cluster": 5,
+    "tail_cluster": 6,
+    "property": "P463",
+    "label": "member of",
+    "direct_claims": [
+      {
+        "confidence": 94,
+        "subject": "Roger Taylor",
+        "property": "P463",
+        "object": "Duran Duran",
+        "quote": "Simon Le Bon , Nick Rhodes , and Roger Taylor of Duran Duran"
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": false,
+    "repeat_stages_with_match": [],
+    "repeat_outcome": "absent_as_scored_in_raw"
+  },
+  {
+    "domain": "music",
+    "doc": "97",
+    "title": "Teardrops (George Harrison song)",
+    "head_cluster": 0,
+    "tail_cluster": 4,
+    "property": "P361",
+    "label": "part of",
+    "direct_claims": [
+      {
+        "confidence": 98,
+        "subject": "Teardrops",
+        "property": "P361",
+        "object": "Somewhere in England",
+        "quote": "\" Teardrops \" is a song by English rock musician George Harrison from his 1981 album Somewhere in England ."
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [
+      "P179"
+    ],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": true,
+    "repeat_stages_with_match": [
+      "raw",
+      "assembled",
+      "conformed",
+      "repaired",
+      "final"
+    ],
+    "repeat_outcome": "recovered_on_repeat"
+  },
+  {
+    "domain": "music",
+    "doc": "69",
+    "title": "The Answer Is Never",
+    "head_cluster": 0,
+    "tail_cluster": 4,
+    "property": "P155",
+    "label": "follows",
+    "direct_claims": [
+      {
+        "confidence": 98,
+        "subject": "The Answer is Never",
+        "property": "P155",
+        "object": "The Chameleon Script",
+        "quote": "A huge leap in terms of quality of both songwriting and production in comparison to debut The Chameleon Script , this was the sound of a much more mature and less ska punk - influenced Howards Alias ."
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": false,
+    "repeat_stages_with_match": [],
+    "repeat_outcome": "absent_as_scored_in_raw"
+  },
+  {
+    "domain": "music",
+    "doc": "69",
+    "title": "The Answer Is Never",
+    "head_cluster": 0,
+    "tail_cluster": 2,
+    "property": "P264",
+    "label": "record label",
+    "direct_claims": [
+      {
+        "confidence": 99,
+        "subject": "The Answer is Never",
+        "property": "P264",
+        "object": "Household Name Records",
+        "quote": "The album was released by Household Name Records on June 7 , 2004 on compact disc ."
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [
+      "P123"
+    ],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": false,
+    "repeat_stages_with_match": [],
+    "repeat_outcome": "absent_as_scored_in_raw"
+  },
+  {
+    "domain": "music",
+    "doc": "30",
+    "title": "Amambanda",
+    "head_cluster": 16,
+    "tail_cluster": 2,
+    "property": "P1344",
+    "label": "participant of",
+    "direct_claims": [
+      {
+        "confidence": 92,
+        "subject": "the Netherlands",
+        "property": "P1344",
+        "object": "the Eurovision Song Contest 2006",
+        "quote": "\" Amambanda \" was the Dutch entry in the Eurovision Song Contest 2006 , performed predominantly in an imaginary language but with some words in English by Treble ."
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": false,
+    "repeat_stages_with_match": [],
+    "repeat_outcome": "absent_as_scored_in_raw"
+  },
+  {
+    "domain": "music",
+    "doc": "130",
+    "title": "Dustin's Bar Mitzvah",
+    "head_cluster": 0,
+    "tail_cluster": 6,
+    "property": "P17",
+    "label": "country",
+    "direct_claims": [
+      {
+        "confidence": 99,
+        "subject": "Dustin 's Bar Mitzvah",
+        "property": "P17",
+        "object": "United Kingdom",
+        "quote": "They are signed to Hungry Kid Records in the United Kingdom and Vinyl Junkie records in Japan ."
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": false,
+    "repeat_stages_with_match": [],
+    "repeat_outcome": "absent_as_scored_in_raw"
+  },
+  {
+    "domain": "music",
+    "doc": "130",
+    "title": "Dustin's Bar Mitzvah",
+    "head_cluster": 12,
+    "tail_cluster": 0,
+    "property": "P175",
+    "label": "performer",
+    "direct_claims": [
+      {
+        "confidence": 93,
+        "subject": "Jimmy White / Lucy",
+        "property": "P175",
+        "object": "Dustin 's Bar Mitzvah",
+        "quote": "They have released three singles in the UK : Jimmy White / Lucy , To The Ramones and Kick Him Out ."
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": true,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": false,
+    "repeat_stages_with_match": [],
+    "repeat_outcome": "absent_as_scored_in_raw"
+  },
+  {
+    "domain": "music",
+    "doc": "130",
+    "title": "Dustin's Bar Mitzvah",
+    "head_cluster": 13,
+    "tail_cluster": 0,
+    "property": "P175",
+    "label": "performer",
+    "direct_claims": [
+      {
+        "confidence": 93,
+        "subject": "To The Ramones",
+        "property": "P175",
+        "object": "Dustin 's Bar Mitzvah",
+        "quote": "They have released three singles in the UK : Jimmy White / Lucy , To The Ramones and Kick Him Out ."
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": true,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": false,
+    "repeat_stages_with_match": [],
+    "repeat_outcome": "absent_as_scored_in_raw"
+  },
+  {
+    "domain": "music",
+    "doc": "130",
+    "title": "Dustin's Bar Mitzvah",
+    "head_cluster": 14,
+    "tail_cluster": 0,
+    "property": "P175",
+    "label": "performer",
+    "direct_claims": [
+      {
+        "confidence": 93,
+        "subject": "Kick Him Out",
+        "property": "P175",
+        "object": "Dustin 's Bar Mitzvah",
+        "quote": "They have released three singles in the UK : Jimmy White / Lucy , To The Ramones and Kick Him Out ."
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": true,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": false,
+    "repeat_stages_with_match": [],
+    "repeat_outcome": "absent_as_scored_in_raw"
+  },
+  {
+    "domain": "music",
+    "doc": "130",
+    "title": "Dustin's Bar Mitzvah",
+    "head_cluster": 15,
+    "tail_cluster": 0,
+    "property": "P175",
+    "label": "performer",
+    "direct_claims": [
+      {
+        "confidence": 92,
+        "subject": "Get Your Mood On",
+        "property": "P175",
+        "object": "Dustin 's Bar Mitzvah",
+        "quote": "They released their debut album , Get Your Mood On , on 4 December 2006 ."
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": true,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": false,
+    "repeat_stages_with_match": [],
+    "repeat_outcome": "absent_as_scored_in_raw"
+  },
+  {
+    "domain": "music",
+    "doc": "130",
+    "title": "Dustin's Bar Mitzvah",
+    "head_cluster": 17,
+    "tail_cluster": 0,
+    "property": "P463",
+    "label": "member of",
+    "direct_claims": [
+      {
+        "confidence": 85,
+        "subject": "Desmond Wolfe",
+        "property": "P463",
+        "object": "Dustin 's Bar Mitzvah",
+        "quote": "However , the band announced their decision to split up in April 2007 after drummer Desmond Wolfe decided to quit ."
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": true,
+    "repeat_stages_with_match": [
+      "raw",
+      "assembled",
+      "conformed",
+      "repaired",
+      "final"
+    ],
+    "repeat_outcome": "recovered_on_repeat"
+  },
+  {
+    "domain": "sport",
+    "doc": "184",
+    "title": "Mykhaylo Fomenko",
+    "head_cluster": 0,
+    "tail_cluster": 8,
+    "property": "P1344",
+    "label": "participant of",
+    "direct_claims": [
+      {
+        "confidence": 94,
+        "subject": "Mykhaylo Fomenko",
+        "property": "P1344",
+        "object": "UEFA Euro 2016",
+        "quote": "as a head coach , became the second ever manager – after Oleh Blokhin – to take Ukraine to an international finals tournament , reaching UEFA Euro 2016 ."
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": false,
+    "repeat_stages_with_match": [],
+    "repeat_outcome": "absent_as_scored_in_raw"
+  },
+  {
+    "domain": "sport",
+    "doc": "184",
+    "title": "Mykhaylo Fomenko",
+    "head_cluster": 0,
+    "tail_cluster": 5,
+    "property": "P54",
+    "label": "member of sports team",
+    "direct_claims": [
+      {
+        "confidence": 97,
+        "subject": "Mykhaylo Fomenko",
+        "property": "P54",
+        "object": "the Soviet Union",
+        "quote": "As a player , he was capped 24 times for the Soviet Union"
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": false,
+    "repeat_stages_with_match": [],
+    "repeat_outcome": "absent_as_scored_in_raw"
+  },
+  {
+    "domain": "sport",
+    "doc": "184",
+    "title": "Mykhaylo Fomenko",
+    "head_cluster": 0,
+    "tail_cluster": 9,
+    "property": "P54",
+    "label": "member of sports team",
+    "direct_claims": [
+      {
+        "confidence": 94,
+        "subject": "Mykhaylo Fomenko",
+        "property": "P54",
+        "object": "Dynamo Kyiv",
+        "quote": "Fomenko was famous for his coaching in Dynamo Kyiv"
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": false,
+    "repeat_stages_with_match": [],
+    "repeat_outcome": "absent_as_scored_in_raw"
+  },
+  {
+    "domain": "sport",
+    "doc": "402",
+    "title": "Hidhir Hasbiallah",
+    "head_cluster": 2,
+    "tail_cluster": 5,
+    "property": "P118",
+    "label": "league",
+    "direct_claims": [
+      {
+        "confidence": 96,
+        "subject": "Woodlands Wellington FC",
+        "property": "P118",
+        "object": "S.League",
+        "quote": "The 2013 season will be his return to professional football in the S.League after a two - year absence due to his national service conscription ."
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": true,
+    "repeat_stages_with_match": [],
+    "repeat_outcome": "absent_as_scored_in_raw"
+  },
+  {
+    "domain": "sport",
+    "doc": "109",
+    "title": "Asian Men's Volleyball Championship",
+    "head_cluster": 20,
+    "tail_cluster": 8,
+    "property": "P585",
+    "label": "point in time",
+    "direct_claims": [
+      {
+        "confidence": 99,
+        "subject": "The 2017 Asian Championship",
+        "property": "P585",
+        "object": "2017",
+        "quote": "The 2017 Asian Championship took place in Gresik , Indonesia ."
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": false,
+    "repeat_stages_with_match": [],
+    "repeat_outcome": "absent_as_scored_in_raw"
+  },
+  {
+    "domain": "sport",
+    "doc": "425",
+    "title": "Coolidge Cricket Ground",
+    "head_cluster": 0,
+    "tail_cluster": 2,
+    "property": "P131",
+    "label": "located in the administrative territorial entity",
+    "direct_claims": [
+      {
+        "confidence": 99,
+        "subject": "Coolidge Cricket Ground",
+        "property": "P131",
+        "object": "Saint George Parish",
+        "quote": "The Coolidge Cricket Ground , colloquially known as \" Sticky Wicket Stadium \" , is a cricket ground in Osbourn , Saint George Parish , Antigua ."
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": true,
+    "repeat_stages_with_match": [
+      "raw",
+      "assembled",
+      "conformed",
+      "repaired",
+      "final"
+    ],
+    "repeat_outcome": "recovered_on_repeat"
+  },
+  {
+    "domain": "sport",
+    "doc": "479",
+    "title": "Hernán Caputto",
+    "head_cluster": 0,
+    "tail_cluster": 4,
+    "property": "P27",
+    "label": "country of citizenship",
+    "direct_claims": [
+      {
+        "confidence": 99,
+        "subject": "Héctor Hernán Caputto",
+        "property": "P27",
+        "object": "Chilean",
+        "quote": "He is now a Chilean citizen and has enjoyed a long football career there ."
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": true,
+    "repeat_stages_with_match": [],
+    "repeat_outcome": "absent_as_scored_in_raw"
+  },
+  {
+    "domain": "sport",
+    "doc": "479",
+    "title": "Hernán Caputto",
+    "head_cluster": 0,
+    "tail_cluster": 18,
+    "property": "P54",
+    "label": "member of sports team",
+    "direct_claims": [
+      {
+        "confidence": 96,
+        "subject": "Héctor Hernán Caputto",
+        "property": "P54",
+        "object": "Universidad de Chile",
+        "quote": "Before the 2006 Clausura tournament in Chile , Caputto was signed by Universidad de Chile to replace José Carlo Fernández ."
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [
+      "P108"
+    ],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": true,
+    "repeat_stages_with_match": [
+      "raw",
+      "assembled",
+      "conformed",
+      "repaired",
+      "final"
+    ],
+    "repeat_outcome": "recovered_on_repeat"
+  },
+  {
+    "domain": "sport",
+    "doc": "479",
+    "title": "Hernán Caputto",
+    "head_cluster": 0,
+    "tail_cluster": 1,
+    "property": "P569",
+    "label": "date of birth",
+    "direct_claims": [
+      {
+        "confidence": 99,
+        "subject": "Héctor Hernán Caputto",
+        "property": "P569",
+        "object": "6 October 1974",
+        "quote": "Héctor Hernán Caputto ( born 6 October 1974 in Buenos Aires ) is an Argentine born , Chilean naturalized footballer , who last played as goalkeeper for the club Huachipato ."
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": false,
+    "repeat_stages_with_match": [],
+    "repeat_outcome": "absent_as_scored_in_raw"
+  },
+  {
+    "domain": "sport",
+    "doc": "211",
+    "title": "Antony Noghès",
+    "head_cluster": 0,
+    "tail_cluster": 2,
+    "property": "P19",
+    "label": "place of birth",
+    "direct_claims": [
+      {
+        "confidence": 100,
+        "subject": "Antony Noghès",
+        "property": "P19",
+        "object": "Monaco",
+        "quote": "Antony Noghès ( 13 September 1890 in Monaco – 2 August 1978 in Monte Carlo , Monaco )"
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": false,
+    "repeat_stages_with_match": [],
+    "repeat_outcome": "absent_as_scored_in_raw"
+  },
+  {
+    "domain": "sport",
+    "doc": "211",
+    "title": "Antony Noghès",
+    "head_cluster": 0,
+    "tail_cluster": 10,
+    "property": "P40",
+    "label": "child",
+    "direct_claims": [
+      {
+        "confidence": 100,
+        "subject": "Antony Noghès",
+        "property": "P40",
+        "object": "Alexandre - Athenase Noghès",
+        "quote": "He was the father of Alexandre - Athenase Noghès , himself father of Lionel Noghès , Elisabeth - Anne , Christian Louis , and Christine Alix de Massy"
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [
+      "P22"
+    ],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": true,
+    "repeat_stages_with_match": [
+      "raw",
+      "assembled",
+      "conformed",
+      "repaired",
+      "final"
+    ],
+    "repeat_outcome": "recovered_on_repeat"
+  },
+  {
+    "domain": "sport",
+    "doc": "211",
+    "title": "Antony Noghès",
+    "head_cluster": 0,
+    "tail_cluster": 1,
+    "property": "P569",
+    "label": "date of birth",
+    "direct_claims": [
+      {
+        "confidence": 100,
+        "subject": "Antony Noghès",
+        "property": "P569",
+        "object": "13 September 1890",
+        "quote": "Antony Noghès ( 13 September 1890 in Monaco – 2 August 1978 in Monte Carlo , Monaco )"
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": false,
+    "repeat_stages_with_match": [],
+    "repeat_outcome": "absent_as_scored_in_raw"
+  },
+  {
+    "domain": "sport",
+    "doc": "211",
+    "title": "Antony Noghès",
+    "head_cluster": 0,
+    "tail_cluster": 3,
+    "property": "P570",
+    "label": "date of death",
+    "direct_claims": [
+      {
+        "confidence": 100,
+        "subject": "Antony Noghès",
+        "property": "P570",
+        "object": "2 August 1978",
+        "quote": "Antony Noghès ( 13 September 1890 in Monaco – 2 August 1978 in Monte Carlo , Monaco )"
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": false,
+    "repeat_stages_with_match": [],
+    "repeat_outcome": "absent_as_scored_in_raw"
+  },
+  {
+    "domain": "sport",
+    "doc": "211",
+    "title": "Antony Noghès",
+    "head_cluster": 5,
+    "tail_cluster": 0,
+    "property": "P112",
+    "label": "founded by",
+    "direct_claims": [
+      {
+        "confidence": 100,
+        "subject": "Monaco Grand Prix",
+        "property": "P112",
+        "object": "Antony Noghès",
+        "quote": "Antony Noghès ... was the founder of the Monaco Grand Prix ."
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": true,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": true,
+    "repeat_stages_with_match": [
+      "raw",
+      "assembled",
+      "conformed",
+      "repaired",
+      "final"
+    ],
+    "repeat_outcome": "recovered_on_repeat"
+  },
+  {
+    "domain": "sport",
+    "doc": "158",
+    "title": "List of Major League Baseball first-round draft picks",
+    "head_cluster": 0,
+    "tail_cluster": 2,
+    "property": "P527",
+    "label": "has part",
+    "direct_claims": [
+      {
+        "confidence": 99,
+        "subject": "MLB",
+        "property": "P527",
+        "object": "the National League",
+        "quote": "Major League Baseball ( MLB ) is the highest level of play in North American professional baseball , and is the organization that operates the National League and the American League ."
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [
+      "P137"
+    ],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": true,
+    "repeat_stages_with_match": [],
+    "repeat_outcome": "absent_as_scored_in_raw"
+  },
+  {
+    "domain": "sport",
+    "doc": "158",
+    "title": "List of Major League Baseball first-round draft picks",
+    "head_cluster": 0,
+    "tail_cluster": 3,
+    "property": "P527",
+    "label": "has part",
+    "direct_claims": [
+      {
+        "confidence": 99,
+        "subject": "MLB",
+        "property": "P527",
+        "object": "the American League",
+        "quote": "Major League Baseball ( MLB ) is the highest level of play in North American professional baseball , and is the organization that operates the National League and the American League ."
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [
+      "P137"
+    ],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": true,
+    "repeat_stages_with_match": [],
+    "repeat_outcome": "absent_as_scored_in_raw"
+  },
+  {
+    "domain": "sport",
+    "doc": "158",
+    "title": "List of Major League Baseball first-round draft picks",
+    "head_cluster": 8,
+    "tail_cluster": 9,
+    "property": "P571",
+    "label": "inception",
+    "direct_claims": [
+      {
+        "confidence": 99,
+        "subject": "The First - Year Player Draft",
+        "property": "P571",
+        "object": "1965",
+        "quote": "The first draft took place in 1965 ; it was introduced to prevent richer teams from negotiating wealthier contracts with top - level prospects and therefore , monopolizing the player market ."
+      }
+    ],
+    "original_canonical_labels_match": true,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": false,
+    "repeat_stages_with_match": [],
+    "repeat_outcome": "absent_as_scored_in_raw"
+  },
+  {
+    "domain": "sport",
+    "doc": "158",
+    "title": "List of Major League Baseball first-round draft picks",
+    "head_cluster": 8,
+    "tail_cluster": 9,
+    "property": "P580",
+    "label": "start time",
+    "direct_claims": [
+      {
+        "confidence": 99,
+        "subject": "The First - Year Player Draft",
+        "property": "P580",
+        "object": "1965",
+        "quote": "The first draft took place in 1965 ; it was introduced to prevent richer teams from negotiating wealthier contracts with top - level prospects and therefore , monopolizing the player market ."
+      }
+    ],
+    "original_canonical_labels_match": false,
+    "original_reverse_same_property": false,
+    "original_same_endpoints_other_properties": [],
+    "original_reverse_endpoints_other_properties": [],
+    "repeat_property_in_raw": false,
+    "repeat_stages_with_match": [],
+    "repeat_outcome": "absent_as_scored_in_raw"
+  }
+]

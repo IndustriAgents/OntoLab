@@ -1,0 +1,55 @@
+{
+  "sources": {
+    "test": "https://raw.githubusercontent.com/tonytan48/Re-DocRED/ccfb54f5ddf5836027c87badda10f6dfc56efaac/data/test_revised.json",
+    "properties": "https://raw.githubusercontent.com/LiUSemWeb/document-contextualization/170b27fc8b7500bb210a407fa8a667fa897da911/data/re-docred/rel_info_full.json"
+  },
+  "sha256": {
+    "test": "ea673b7ef91e16510d7eb88863d3903e47318dc5653ef361266f27ae3b84723c",
+    "properties": "b539d060cdb2fd00bb19180af0e09d879aafac7d70c7374c14d9de8f442dfd28"
+  },
+  "sample": [
+    "80",
+    "426",
+    "350",
+    "222",
+    "415",
+    "254",
+    "192",
+    "220",
+    "167",
+    "335",
+    "356",
+    "208"
+  ],
+  "k": 24,
+  "artifacts": {
+    "selection.json.gz": "d484ec7f8376002d7a0f924667726ca6b2255097fdf04ecf7215c1e375ad5b20",
+    "predictions.json.gz": "381a183019708bbb47abb3afdd6c26348a7e5473594af94915241462b6086f63"
+  },
+  "git_base": "cb4fdd8a8bea134d913881ae4b099cd9602fa255",
+  "version": "0.1.0-desktop.5",
+  "source_sha256": {
+    "eval/benchmarks/redocred.py": "bfc0722aede1da007f3f57b21a3142e3efbbfb4b9377d20117df89146e629175",
+    "eval/benchmarks/scier.py": "4d778dd3e1dab597e249ed00d6bf04643182c0a4b850ae075d176c22e8c24a3e",
+    "eval/benchmarks/redocred-run.ts": "e282a51a04cb90ebd76a215f0714363114e762985fb03d891517a7a9347c75e6",
+    "server/services/schemaRetrieval.ts": "5e22e352c0e258b2a4762a686598743567955f7672c9e5e0a7408892c5588544",
+    "server/ml/embeddings.ts": "7e538e46439331a1ebf6a63b5fa124c2917545717858b2fa8b0e01081a0e1b4e",
+    "server/extract.ts": "49afa878c77563d5afdae0a59eead178260317c9eb7666a7c656c0a2a0080869",
+    "server/prompts.ts": "7bfa8000740727f681e97117ed7228d24a2c5ac4cb71c9be8d165bf929e0a10a",
+    "server/schemas.ts": "48f3576c34768c224a3c7ba85d1e93c415ec77f1fb1c5c60f757f24250838010",
+    "server/sourceRelations.ts": "244c9343fd2f8812604ece4925383c4d558c6fb65698d216a302c260e7a7ecf1",
+    "server/services/quoteRepair.ts": "ec947c51145fed5728270f4d94ff16822a6a199d1f65e7a5b33c1a1707601533",
+    "server/cli/invoke.ts": "8f90c40643541486f437e0eeb8a19a4b483206a99d3586b0edb335249117a352"
+  },
+  "models": {
+    "haiku": "claude-cli/haiku",
+    "luna": "codex-cli/gpt-6-luna"
+  },
+  "embedder": "local-Xenova/all-MiniLM-L6-v2:full-coverage-v2:256",
+  "extractor": {
+    "style": "tree",
+    "proposeTerms": false,
+    "requireEvidence": true,
+    "reviewAssertions": true
+  }
+}

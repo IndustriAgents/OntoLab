@@ -1,0 +1,8094 @@
+{
+  "test": {
+    "arms": {
+      "source-relations-v14-haiku/ontolab": {
+        "completed": 10,
+        "failed": [],
+        "median_seconds_per_doc": 100.606,
+        "reported_input_plus_output_tokens": 589389,
+        "typed": {
+          "tp": 28,
+          "predicted": 307,
+          "gold": 1355,
+          "precision": 0.09120521172638436,
+          "recall": 0.020664206642066422,
+          "f1": 0.03369434416365824
+        },
+        "source_sentence": {
+          "tp": 19,
+          "predicted": 307,
+          "gold": 1355,
+          "precision": 0.06188925081433225,
+          "recall": 0.014022140221402213,
+          "f1": 0.02286401925391095
+        },
+        "by_relation": {
+          "Benchmark-For": {
+            "tp": 1,
+            "predicted": 14,
+            "gold": 70,
+            "precision": 0.07142857142857142,
+            "recall": 0.014285714285714285,
+            "f1": 0.023809523809523808
+          },
+          "Compare-With": {
+            "tp": 6,
+            "predicted": 42,
+            "gold": 98,
+            "precision": 0.14285714285714285,
+            "recall": 0.061224489795918366,
+            "f1": 0.08571428571428572
+          },
+          "Evaluated-With": {
+            "tp": 4,
+            "predicted": 47,
+            "gold": 101,
+            "precision": 0.0851063829787234,
+            "recall": 0.039603960396039604,
+            "f1": 0.05405405405405406
+          },
+          "Part-Of": {
+            "tp": 1,
+            "predicted": 20,
+            "gold": 220,
+            "precision": 0.05,
+            "recall": 0.004545454545454545,
+            "f1": 0.008333333333333333
+          },
+          "SubClass-Of": {
+            "tp": 1,
+            "predicted": 18,
+            "gold": 171,
+            "precision": 0.05555555555555555,
+            "recall": 0.005847953216374269,
+            "f1": 0.010582010582010581
+          },
+          "SubTask-Of": {
+            "tp": 2,
+            "predicted": 5,
+            "gold": 64,
+            "precision": 0.4,
+            "recall": 0.03125,
+            "f1": 0.057971014492753624
+          },
+          "Synonym-Of": {
+            "tp": 0,
+            "predicted": 4,
+            "gold": 142,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "Trained-With": {
+            "tp": 1,
+            "predicted": 20,
+            "gold": 30,
+            "precision": 0.05,
+            "recall": 0.03333333333333333,
+            "f1": 0.04
+          },
+          "Used-For": {
+            "tp": 12,
+            "predicted": 137,
+            "gold": 459,
+            "precision": 0.08759124087591241,
+            "recall": 0.026143790849673203,
+            "f1": 0.040268456375838924
+          }
+        },
+        "cases": {
+          "160009536": {
+            "typed": [
+              1,
+              34,
+              112
+            ],
+            "source_sentence": [
+              0,
+              34,
+              112
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                1,
+                4,
+                6
+              ],
+              "Compare-With": [
+                0,
+                7,
+                6
+              ],
+              "Evaluated-With": [
+                0,
+                10,
+                15
+              ],
+              "Part-Of": [
+                0,
+                3,
+                21
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                23
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                1
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                7
+              ],
+              "Trained-With": [
+                0,
+                4,
+                2
+              ],
+              "Used-For": [
+                0,
+                6,
+                31
+              ]
+            }
+          },
+          "192546007": {
+            "typed": [
+              3,
+              9,
+              128
+            ],
+            "source_sentence": [
+              1,
+              9,
+              128
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                2
+              ],
+              "Compare-With": [
+                1,
+                3,
+                19
+              ],
+              "Evaluated-With": [
+                1,
+                1,
+                4
+              ],
+              "Part-Of": [
+                0,
+                0,
+                17
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                13
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                10
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                6
+              ],
+              "Trained-With": [
+                0,
+                0,
+                3
+              ],
+              "Used-For": [
+                1,
+                5,
+                54
+              ]
+            }
+          },
+          "202719492": {
+            "typed": [
+              2,
+              21,
+              87
+            ],
+            "source_sentence": [
+              1,
+              21,
+              87
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                0
+              ],
+              "Compare-With": [
+                1,
+                5,
+                7
+              ],
+              "Evaluated-With": [
+                0,
+                8,
+                8
+              ],
+              "Part-Of": [
+                1,
+                3,
+                20
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                6
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                4
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                4
+              ],
+              "Trained-With": [
+                0,
+                0,
+                10
+              ],
+              "Used-For": [
+                0,
+                5,
+                28
+              ]
+            }
+          },
+          "202888938": {
+            "typed": [
+              0,
+              21,
+              104
+            ],
+            "source_sentence": [
+              0,
+              21,
+              104
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                3,
+                3
+              ],
+              "Compare-With": [
+                0,
+                6,
+                16
+              ],
+              "Evaluated-With": [
+                0,
+                3,
+                17
+              ],
+              "Part-Of": [
+                0,
+                1,
+                13
+              ],
+              "SubClass-Of": [
+                0,
+                1,
+                14
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                13
+              ],
+              "Trained-With": [
+                0,
+                1,
+                0
+              ],
+              "Used-For": [
+                0,
+                6,
+                28
+              ]
+            }
+          },
+          "210157153": {
+            "typed": [
+              1,
+              14,
+              62
+            ],
+            "source_sentence": [
+              1,
+              14,
+              62
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                5
+              ],
+              "Compare-With": [
+                0,
+                4,
+                4
+              ],
+              "Evaluated-With": [
+                0,
+                3,
+                17
+              ],
+              "Part-Of": [
+                0,
+                0,
+                13
+              ],
+              "SubClass-Of": [
+                0,
+                1,
+                4
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                4
+              ],
+              "Trained-With": [
+                1,
+                1,
+                1
+              ],
+              "Used-For": [
+                0,
+                5,
+                14
+              ]
+            }
+          },
+          "210702798": {
+            "typed": [
+              12,
+              99,
+              388
+            ],
+            "source_sentence": [
+              11,
+              99,
+              388
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                3,
+                27
+              ],
+              "Compare-With": [
+                1,
+                2,
+                5
+              ],
+              "Evaluated-With": [
+                0,
+                7,
+                11
+              ],
+              "Part-Of": [
+                0,
+                6,
+                51
+              ],
+              "SubClass-Of": [
+                0,
+                7,
+                49
+              ],
+              "SubTask-Of": [
+                2,
+                2,
+                29
+              ],
+              "Synonym-Of": [
+                0,
+                2,
+                55
+              ],
+              "Trained-With": [
+                0,
+                2,
+                3
+              ],
+              "Used-For": [
+                9,
+                68,
+                158
+              ]
+            }
+          },
+          "244256": {
+            "typed": [
+              2,
+              17,
+              76
+            ],
+            "source_sentence": [
+              1,
+              17,
+              76
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                3
+              ],
+              "Compare-With": [
+                0,
+                4,
+                5
+              ],
+              "Evaluated-With": [
+                2,
+                4,
+                7
+              ],
+              "Part-Of": [
+                0,
+                1,
+                33
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                3
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                8
+              ],
+              "Trained-With": [
+                0,
+                2,
+                3
+              ],
+              "Used-For": [
+                0,
+                6,
+                14
+              ]
+            }
+          },
+          "3627225": {
+            "typed": [
+              3,
+              16,
+              103
+            ],
+            "source_sentence": [
+              0,
+              16,
+              103
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                8
+              ],
+              "Compare-With": [
+                2,
+                3,
+                13
+              ],
+              "Evaluated-With": [
+                1,
+                4,
+                12
+              ],
+              "Part-Of": [
+                0,
+                1,
+                12
+              ],
+              "SubClass-Of": [
+                0,
+                2,
+                20
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                5
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                2
+              ],
+              "Trained-With": [
+                0,
+                2,
+                1
+              ],
+              "Used-For": [
+                0,
+                4,
+                30
+              ]
+            }
+          },
+          "52169846": {
+            "typed": [
+              3,
+              46,
+              234
+            ],
+            "source_sentence": [
+              3,
+              46,
+              234
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                2,
+                13
+              ],
+              "Compare-With": [
+                1,
+                7,
+                20
+              ],
+              "Evaluated-With": [
+                0,
+                4,
+                6
+              ],
+              "Part-Of": [
+                0,
+                2,
+                26
+              ],
+              "SubClass-Of": [
+                1,
+                7,
+                39
+              ],
+              "SubTask-Of": [
+                0,
+                1,
+                11
+              ],
+              "Synonym-Of": [
+                0,
+                2,
+                31
+              ],
+              "Trained-With": [
+                0,
+                5,
+                4
+              ],
+              "Used-For": [
+                1,
+                16,
+                84
+              ]
+            }
+          },
+          "53109398": {
+            "typed": [
+              1,
+              30,
+              61
+            ],
+            "source_sentence": [
+              1,
+              30,
+              61
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                2,
+                3
+              ],
+              "Compare-With": [
+                0,
+                1,
+                3
+              ],
+              "Evaluated-With": [
+                0,
+                3,
+                4
+              ],
+              "Part-Of": [
+                0,
+                3,
+                14
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                0
+              ],
+              "SubTask-Of": [
+                0,
+                2,
+                4
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                12
+              ],
+              "Trained-With": [
+                0,
+                3,
+                3
+              ],
+              "Used-For": [
+                1,
+                16,
+                18
+              ]
+            }
+          }
+        }
+      },
+      "source-relations-v14-haiku/direct": {
+        "completed": 9,
+        "failed": [
+          "192546007"
+        ],
+        "median_seconds_per_doc": 57.14149999999999,
+        "reported_input_plus_output_tokens": 315847,
+        "typed": {
+          "tp": 120,
+          "predicted": 418,
+          "gold": 1355,
+          "precision": 0.28708133971291866,
+          "recall": 0.08856088560885608,
+          "f1": 0.1353637901861252
+        },
+        "source_sentence": {
+          "tp": 107,
+          "predicted": 418,
+          "gold": 1355,
+          "precision": 0.25598086124401914,
+          "recall": 0.07896678966789668,
+          "f1": 0.12069937958262832
+        },
+        "by_relation": {
+          "Benchmark-For": {
+            "tp": 6,
+            "predicted": 23,
+            "gold": 70,
+            "precision": 0.2608695652173913,
+            "recall": 0.08571428571428572,
+            "f1": 0.12903225806451613
+          },
+          "Compare-With": {
+            "tp": 18,
+            "predicted": 58,
+            "gold": 98,
+            "precision": 0.3103448275862069,
+            "recall": 0.1836734693877551,
+            "f1": 0.23076923076923078
+          },
+          "Evaluated-With": {
+            "tp": 15,
+            "predicted": 56,
+            "gold": 101,
+            "precision": 0.26785714285714285,
+            "recall": 0.1485148514851485,
+            "f1": 0.1910828025477707
+          },
+          "Part-Of": {
+            "tp": 4,
+            "predicted": 24,
+            "gold": 220,
+            "precision": 0.16666666666666666,
+            "recall": 0.01818181818181818,
+            "f1": 0.03278688524590164
+          },
+          "SubClass-Of": {
+            "tp": 19,
+            "predicted": 39,
+            "gold": 171,
+            "precision": 0.48717948717948717,
+            "recall": 0.1111111111111111,
+            "f1": 0.18095238095238095
+          },
+          "SubTask-Of": {
+            "tp": 2,
+            "predicted": 7,
+            "gold": 64,
+            "precision": 0.2857142857142857,
+            "recall": 0.03125,
+            "f1": 0.056338028169014086
+          },
+          "Synonym-Of": {
+            "tp": 9,
+            "predicted": 18,
+            "gold": 142,
+            "precision": 0.5,
+            "recall": 0.06338028169014084,
+            "f1": 0.1125
+          },
+          "Trained-With": {
+            "tp": 5,
+            "predicted": 24,
+            "gold": 30,
+            "precision": 0.20833333333333334,
+            "recall": 0.16666666666666666,
+            "f1": 0.18518518518518517
+          },
+          "Used-For": {
+            "tp": 42,
+            "predicted": 169,
+            "gold": 459,
+            "precision": 0.2485207100591716,
+            "recall": 0.0915032679738562,
+            "f1": 0.1337579617834395
+          }
+        },
+        "cases": {
+          "160009536": {
+            "typed": [
+              0,
+              29,
+              112
+            ],
+            "source_sentence": [
+              0,
+              29,
+              112
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                6
+              ],
+              "Compare-With": [
+                0,
+                4,
+                6
+              ],
+              "Evaluated-With": [
+                0,
+                0,
+                15
+              ],
+              "Part-Of": [
+                0,
+                4,
+                21
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                23
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                1
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                7
+              ],
+              "Trained-With": [
+                0,
+                0,
+                2
+              ],
+              "Used-For": [
+                0,
+                21,
+                31
+              ]
+            }
+          },
+          "192546007": {
+            "typed": [
+              0,
+              0,
+              128
+            ],
+            "source_sentence": [
+              0,
+              0,
+              128
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                2
+              ],
+              "Compare-With": [
+                0,
+                0,
+                19
+              ],
+              "Evaluated-With": [
+                0,
+                0,
+                4
+              ],
+              "Part-Of": [
+                0,
+                0,
+                17
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                13
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                10
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                6
+              ],
+              "Trained-With": [
+                0,
+                0,
+                3
+              ],
+              "Used-For": [
+                0,
+                0,
+                54
+              ]
+            }
+          },
+          "202719492": {
+            "typed": [
+              12,
+              26,
+              87
+            ],
+            "source_sentence": [
+              12,
+              26,
+              87
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                0
+              ],
+              "Compare-With": [
+                2,
+                4,
+                7
+              ],
+              "Evaluated-With": [
+                2,
+                8,
+                8
+              ],
+              "Part-Of": [
+                2,
+                2,
+                20
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                6
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                4
+              ],
+              "Synonym-Of": [
+                0,
+                1,
+                4
+              ],
+              "Trained-With": [
+                2,
+                5,
+                10
+              ],
+              "Used-For": [
+                4,
+                6,
+                28
+              ]
+            }
+          },
+          "202888938": {
+            "typed": [
+              18,
+              38,
+              104
+            ],
+            "source_sentence": [
+              15,
+              38,
+              104
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                3
+              ],
+              "Compare-With": [
+                5,
+                11,
+                16
+              ],
+              "Evaluated-With": [
+                3,
+                6,
+                17
+              ],
+              "Part-Of": [
+                0,
+                1,
+                13
+              ],
+              "SubClass-Of": [
+                3,
+                5,
+                14
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                13
+              ],
+              "Trained-With": [
+                0,
+                0,
+                0
+              ],
+              "Used-For": [
+                7,
+                15,
+                28
+              ]
+            }
+          },
+          "210157153": {
+            "typed": [
+              8,
+              28,
+              62
+            ],
+            "source_sentence": [
+              4,
+              28,
+              62
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                1,
+                2,
+                5
+              ],
+              "Compare-With": [
+                0,
+                6,
+                4
+              ],
+              "Evaluated-With": [
+                2,
+                6,
+                17
+              ],
+              "Part-Of": [
+                0,
+                1,
+                13
+              ],
+              "SubClass-Of": [
+                1,
+                1,
+                4
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                4
+              ],
+              "Trained-With": [
+                1,
+                1,
+                1
+              ],
+              "Used-For": [
+                3,
+                11,
+                14
+              ]
+            }
+          },
+          "210702798": {
+            "typed": [
+              41,
+              141,
+              388
+            ],
+            "source_sentence": [
+              41,
+              141,
+              388
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                1,
+                2,
+                27
+              ],
+              "Compare-With": [
+                1,
+                5,
+                5
+              ],
+              "Evaluated-With": [
+                3,
+                15,
+                11
+              ],
+              "Part-Of": [
+                2,
+                12,
+                51
+              ],
+              "SubClass-Of": [
+                4,
+                18,
+                49
+              ],
+              "SubTask-Of": [
+                2,
+                2,
+                29
+              ],
+              "Synonym-Of": [
+                9,
+                13,
+                55
+              ],
+              "Trained-With": [
+                0,
+                4,
+                3
+              ],
+              "Used-For": [
+                19,
+                70,
+                158
+              ]
+            }
+          },
+          "244256": {
+            "typed": [
+              5,
+              16,
+              76
+            ],
+            "source_sentence": [
+              5,
+              16,
+              76
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                3
+              ],
+              "Compare-With": [
+                2,
+                5,
+                5
+              ],
+              "Evaluated-With": [
+                1,
+                2,
+                7
+              ],
+              "Part-Of": [
+                0,
+                1,
+                33
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                3
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                8
+              ],
+              "Trained-With": [
+                1,
+                2,
+                3
+              ],
+              "Used-For": [
+                1,
+                6,
+                14
+              ]
+            }
+          },
+          "3627225": {
+            "typed": [
+              11,
+              30,
+              103
+            ],
+            "source_sentence": [
+              9,
+              30,
+              103
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                1,
+                5,
+                8
+              ],
+              "Compare-With": [
+                3,
+                9,
+                13
+              ],
+              "Evaluated-With": [
+                1,
+                7,
+                12
+              ],
+              "Part-Of": [
+                0,
+                1,
+                12
+              ],
+              "SubClass-Of": [
+                5,
+                5,
+                20
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                5
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                2
+              ],
+              "Trained-With": [
+                0,
+                0,
+                1
+              ],
+              "Used-For": [
+                1,
+                3,
+                30
+              ]
+            }
+          },
+          "52169846": {
+            "typed": [
+              17,
+              70,
+              234
+            ],
+            "source_sentence": [
+              17,
+              70,
+              234
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                9,
+                13
+              ],
+              "Compare-With": [
+                5,
+                14,
+                20
+              ],
+              "Evaluated-With": [
+                1,
+                6,
+                6
+              ],
+              "Part-Of": [
+                0,
+                0,
+                26
+              ],
+              "SubClass-Of": [
+                6,
+                10,
+                39
+              ],
+              "SubTask-Of": [
+                0,
+                1,
+                11
+              ],
+              "Synonym-Of": [
+                0,
+                4,
+                31
+              ],
+              "Trained-With": [
+                0,
+                8,
+                4
+              ],
+              "Used-For": [
+                5,
+                18,
+                84
+              ]
+            }
+          },
+          "53109398": {
+            "typed": [
+              8,
+              40,
+              61
+            ],
+            "source_sentence": [
+              4,
+              40,
+              61
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                3,
+                5,
+                3
+              ],
+              "Compare-With": [
+                0,
+                0,
+                3
+              ],
+              "Evaluated-With": [
+                2,
+                6,
+                4
+              ],
+              "Part-Of": [
+                0,
+                2,
+                14
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                0
+              ],
+              "SubTask-Of": [
+                0,
+                4,
+                4
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                12
+              ],
+              "Trained-With": [
+                1,
+                4,
+                3
+              ],
+              "Used-For": [
+                2,
+                19,
+                18
+              ]
+            }
+          }
+        }
+      },
+      "source-relations-v14-luna/ontolab": {
+        "completed": 10,
+        "failed": [],
+        "median_seconds_per_doc": 208.743,
+        "reported_input_plus_output_tokens": 1106619,
+        "typed": {
+          "tp": 74,
+          "predicted": 537,
+          "gold": 1355,
+          "precision": 0.1378026070763501,
+          "recall": 0.05461254612546126,
+          "f1": 0.07822410147991543
+        },
+        "source_sentence": {
+          "tp": 65,
+          "predicted": 537,
+          "gold": 1355,
+          "precision": 0.12104283054003724,
+          "recall": 0.04797047970479705,
+          "f1": 0.06871035940803383
+        },
+        "by_relation": {
+          "Benchmark-For": {
+            "tp": 6,
+            "predicted": 25,
+            "gold": 70,
+            "precision": 0.24,
+            "recall": 0.08571428571428572,
+            "f1": 0.12631578947368421
+          },
+          "Compare-With": {
+            "tp": 8,
+            "predicted": 57,
+            "gold": 98,
+            "precision": 0.14035087719298245,
+            "recall": 0.08163265306122448,
+            "f1": 0.1032258064516129
+          },
+          "Evaluated-With": {
+            "tp": 9,
+            "predicted": 68,
+            "gold": 101,
+            "precision": 0.1323529411764706,
+            "recall": 0.0891089108910891,
+            "f1": 0.10650887573964497
+          },
+          "Part-Of": {
+            "tp": 0,
+            "predicted": 34,
+            "gold": 220,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "SubClass-Of": {
+            "tp": 1,
+            "predicted": 11,
+            "gold": 171,
+            "precision": 0.09090909090909091,
+            "recall": 0.005847953216374269,
+            "f1": 0.01098901098901099
+          },
+          "SubTask-Of": {
+            "tp": 2,
+            "predicted": 4,
+            "gold": 64,
+            "precision": 0.5,
+            "recall": 0.03125,
+            "f1": 0.058823529411764705
+          },
+          "Synonym-Of": {
+            "tp": 0,
+            "predicted": 4,
+            "gold": 142,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "Trained-With": {
+            "tp": 10,
+            "predicted": 50,
+            "gold": 30,
+            "precision": 0.2,
+            "recall": 0.3333333333333333,
+            "f1": 0.25
+          },
+          "Used-For": {
+            "tp": 38,
+            "predicted": 284,
+            "gold": 459,
+            "precision": 0.13380281690140844,
+            "recall": 0.08278867102396514,
+            "f1": 0.10228802153432032
+          }
+        },
+        "cases": {
+          "160009536": {
+            "typed": [
+              0,
+              45,
+              112
+            ],
+            "source_sentence": [
+              0,
+              45,
+              112
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                1,
+                6
+              ],
+              "Compare-With": [
+                0,
+                5,
+                6
+              ],
+              "Evaluated-With": [
+                0,
+                4,
+                15
+              ],
+              "Part-Of": [
+                0,
+                4,
+                21
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                23
+              ],
+              "SubTask-Of": [
+                0,
+                1,
+                1
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                7
+              ],
+              "Trained-With": [
+                0,
+                1,
+                2
+              ],
+              "Used-For": [
+                0,
+                29,
+                31
+              ]
+            }
+          },
+          "192546007": {
+            "typed": [
+              12,
+              22,
+              128
+            ],
+            "source_sentence": [
+              10,
+              22,
+              128
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                2,
+                2
+              ],
+              "Compare-With": [
+                4,
+                7,
+                19
+              ],
+              "Evaluated-With": [
+                0,
+                0,
+                4
+              ],
+              "Part-Of": [
+                0,
+                0,
+                17
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                13
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                10
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                6
+              ],
+              "Trained-With": [
+                2,
+                3,
+                3
+              ],
+              "Used-For": [
+                6,
+                10,
+                54
+              ]
+            }
+          },
+          "202719492": {
+            "typed": [
+              7,
+              41,
+              87
+            ],
+            "source_sentence": [
+              7,
+              41,
+              87
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                0
+              ],
+              "Compare-With": [
+                1,
+                5,
+                7
+              ],
+              "Evaluated-With": [
+                1,
+                15,
+                8
+              ],
+              "Part-Of": [
+                0,
+                5,
+                20
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                6
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                4
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                4
+              ],
+              "Trained-With": [
+                2,
+                5,
+                10
+              ],
+              "Used-For": [
+                3,
+                11,
+                28
+              ]
+            }
+          },
+          "202888938": {
+            "typed": [
+              0,
+              20,
+              104
+            ],
+            "source_sentence": [
+              0,
+              20,
+              104
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                3
+              ],
+              "Compare-With": [
+                0,
+                6,
+                16
+              ],
+              "Evaluated-With": [
+                0,
+                3,
+                17
+              ],
+              "Part-Of": [
+                0,
+                3,
+                13
+              ],
+              "SubClass-Of": [
+                0,
+                1,
+                14
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                1,
+                13
+              ],
+              "Trained-With": [
+                0,
+                0,
+                0
+              ],
+              "Used-For": [
+                0,
+                6,
+                28
+              ]
+            }
+          },
+          "210157153": {
+            "typed": [
+              6,
+              34,
+              62
+            ],
+            "source_sentence": [
+              3,
+              34,
+              62
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                1,
+                5
+              ],
+              "Compare-With": [
+                0,
+                4,
+                4
+              ],
+              "Evaluated-With": [
+                2,
+                3,
+                17
+              ],
+              "Part-Of": [
+                0,
+                4,
+                13
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                4
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                4
+              ],
+              "Trained-With": [
+                0,
+                6,
+                1
+              ],
+              "Used-For": [
+                4,
+                16,
+                14
+              ]
+            }
+          },
+          "210702798": {
+            "typed": [
+              25,
+              183,
+              388
+            ],
+            "source_sentence": [
+              22,
+              183,
+              388
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                2,
+                10,
+                27
+              ],
+              "Compare-With": [
+                0,
+                1,
+                5
+              ],
+              "Evaluated-With": [
+                0,
+                11,
+                11
+              ],
+              "Part-Of": [
+                0,
+                9,
+                51
+              ],
+              "SubClass-Of": [
+                0,
+                1,
+                49
+              ],
+              "SubTask-Of": [
+                2,
+                2,
+                29
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                55
+              ],
+              "Trained-With": [
+                1,
+                6,
+                3
+              ],
+              "Used-For": [
+                20,
+                143,
+                158
+              ]
+            }
+          },
+          "244256": {
+            "typed": [
+              6,
+              26,
+              76
+            ],
+            "source_sentence": [
+              5,
+              26,
+              76
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                2,
+                3
+              ],
+              "Compare-With": [
+                1,
+                3,
+                5
+              ],
+              "Evaluated-With": [
+                1,
+                4,
+                7
+              ],
+              "Part-Of": [
+                0,
+                0,
+                33
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                3
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                8
+              ],
+              "Trained-With": [
+                3,
+                4,
+                3
+              ],
+              "Used-For": [
+                1,
+                13,
+                14
+              ]
+            }
+          },
+          "3627225": {
+            "typed": [
+              14,
+              35,
+              103
+            ],
+            "source_sentence": [
+              14,
+              35,
+              103
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                4,
+                5,
+                8
+              ],
+              "Compare-With": [
+                2,
+                5,
+                13
+              ],
+              "Evaluated-With": [
+                5,
+                14,
+                12
+              ],
+              "Part-Of": [
+                0,
+                2,
+                12
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                20
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                5
+              ],
+              "Synonym-Of": [
+                0,
+                1,
+                2
+              ],
+              "Trained-With": [
+                1,
+                3,
+                1
+              ],
+              "Used-For": [
+                2,
+                5,
+                30
+              ]
+            }
+          },
+          "52169846": {
+            "typed": [
+              4,
+              99,
+              234
+            ],
+            "source_sentence": [
+              4,
+              99,
+              234
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                4,
+                13
+              ],
+              "Compare-With": [
+                0,
+                21,
+                20
+              ],
+              "Evaluated-With": [
+                0,
+                8,
+                6
+              ],
+              "Part-Of": [
+                0,
+                6,
+                26
+              ],
+              "SubClass-Of": [
+                1,
+                9,
+                39
+              ],
+              "SubTask-Of": [
+                0,
+                1,
+                11
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                31
+              ],
+              "Trained-With": [
+                1,
+                18,
+                4
+              ],
+              "Used-For": [
+                2,
+                32,
+                84
+              ]
+            }
+          },
+          "53109398": {
+            "typed": [
+              0,
+              32,
+              61
+            ],
+            "source_sentence": [
+              0,
+              32,
+              61
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                3
+              ],
+              "Compare-With": [
+                0,
+                0,
+                3
+              ],
+              "Evaluated-With": [
+                0,
+                6,
+                4
+              ],
+              "Part-Of": [
+                0,
+                1,
+                14
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                0
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                4
+              ],
+              "Synonym-Of": [
+                0,
+                2,
+                12
+              ],
+              "Trained-With": [
+                0,
+                4,
+                3
+              ],
+              "Used-For": [
+                0,
+                19,
+                18
+              ]
+            }
+          }
+        }
+      },
+      "source-relations-v14-luna/direct": {
+        "completed": 10,
+        "failed": [],
+        "median_seconds_per_doc": 100.072,
+        "reported_input_plus_output_tokens": 449445,
+        "typed": {
+          "tp": 101,
+          "predicted": 574,
+          "gold": 1355,
+          "precision": 0.1759581881533101,
+          "recall": 0.07453874538745388,
+          "f1": 0.10471747019180923
+        },
+        "source_sentence": {
+          "tp": 77,
+          "predicted": 574,
+          "gold": 1355,
+          "precision": 0.13414634146341464,
+          "recall": 0.05682656826568266,
+          "f1": 0.07983411093831
+        },
+        "by_relation": {
+          "Benchmark-For": {
+            "tp": 3,
+            "predicted": 23,
+            "gold": 70,
+            "precision": 0.13043478260869565,
+            "recall": 0.04285714285714286,
+            "f1": 0.06451612903225806
+          },
+          "Compare-With": {
+            "tp": 18,
+            "predicted": 69,
+            "gold": 98,
+            "precision": 0.2608695652173913,
+            "recall": 0.1836734693877551,
+            "f1": 0.2155688622754491
+          },
+          "Evaluated-With": {
+            "tp": 10,
+            "predicted": 108,
+            "gold": 101,
+            "precision": 0.09259259259259259,
+            "recall": 0.09900990099009901,
+            "f1": 0.09569377990430622
+          },
+          "Part-Of": {
+            "tp": 3,
+            "predicted": 43,
+            "gold": 220,
+            "precision": 0.06976744186046512,
+            "recall": 0.013636363636363636,
+            "f1": 0.022813688212927757
+          },
+          "SubClass-Of": {
+            "tp": 3,
+            "predicted": 12,
+            "gold": 171,
+            "precision": 0.25,
+            "recall": 0.017543859649122806,
+            "f1": 0.03278688524590164
+          },
+          "SubTask-Of": {
+            "tp": 3,
+            "predicted": 7,
+            "gold": 64,
+            "precision": 0.42857142857142855,
+            "recall": 0.046875,
+            "f1": 0.08450704225352113
+          },
+          "Synonym-Of": {
+            "tp": 0,
+            "predicted": 5,
+            "gold": 142,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "Trained-With": {
+            "tp": 7,
+            "predicted": 38,
+            "gold": 30,
+            "precision": 0.18421052631578946,
+            "recall": 0.23333333333333334,
+            "f1": 0.20588235294117646
+          },
+          "Used-For": {
+            "tp": 54,
+            "predicted": 269,
+            "gold": 459,
+            "precision": 0.20074349442379183,
+            "recall": 0.11764705882352941,
+            "f1": 0.14835164835164835
+          }
+        },
+        "cases": {
+          "160009536": {
+            "typed": [
+              2,
+              61,
+              112
+            ],
+            "source_sentence": [
+              2,
+              61,
+              112
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                1,
+                6
+              ],
+              "Compare-With": [
+                0,
+                4,
+                6
+              ],
+              "Evaluated-With": [
+                0,
+                13,
+                15
+              ],
+              "Part-Of": [
+                0,
+                4,
+                21
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                23
+              ],
+              "SubTask-Of": [
+                0,
+                1,
+                1
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                7
+              ],
+              "Trained-With": [
+                0,
+                4,
+                2
+              ],
+              "Used-For": [
+                2,
+                34,
+                31
+              ]
+            }
+          },
+          "192546007": {
+            "typed": [
+              13,
+              39,
+              128
+            ],
+            "source_sentence": [
+              9,
+              39,
+              128
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                1,
+                2
+              ],
+              "Compare-With": [
+                4,
+                7,
+                19
+              ],
+              "Evaluated-With": [
+                0,
+                4,
+                4
+              ],
+              "Part-Of": [
+                0,
+                7,
+                17
+              ],
+              "SubClass-Of": [
+                0,
+                1,
+                13
+              ],
+              "SubTask-Of": [
+                0,
+                2,
+                10
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                6
+              ],
+              "Trained-With": [
+                2,
+                3,
+                3
+              ],
+              "Used-For": [
+                7,
+                14,
+                54
+              ]
+            }
+          },
+          "202719492": {
+            "typed": [
+              12,
+              61,
+              87
+            ],
+            "source_sentence": [
+              11,
+              61,
+              87
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                1,
+                0
+              ],
+              "Compare-With": [
+                2,
+                10,
+                7
+              ],
+              "Evaluated-With": [
+                2,
+                15,
+                8
+              ],
+              "Part-Of": [
+                1,
+                7,
+                20
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                6
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                4
+              ],
+              "Synonym-Of": [
+                0,
+                1,
+                4
+              ],
+              "Trained-With": [
+                1,
+                6,
+                10
+              ],
+              "Used-For": [
+                6,
+                21,
+                28
+              ]
+            }
+          },
+          "202888938": {
+            "typed": [
+              12,
+              37,
+              104
+            ],
+            "source_sentence": [
+              8,
+              37,
+              104
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                3
+              ],
+              "Compare-With": [
+                6,
+                13,
+                16
+              ],
+              "Evaluated-With": [
+                3,
+                8,
+                17
+              ],
+              "Part-Of": [
+                0,
+                1,
+                13
+              ],
+              "SubClass-Of": [
+                0,
+                4,
+                14
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                13
+              ],
+              "Trained-With": [
+                0,
+                0,
+                0
+              ],
+              "Used-For": [
+                3,
+                11,
+                28
+              ]
+            }
+          },
+          "210157153": {
+            "typed": [
+              7,
+              38,
+              62
+            ],
+            "source_sentence": [
+              5,
+              38,
+              62
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                2,
+                4,
+                5
+              ],
+              "Compare-With": [
+                1,
+                7,
+                4
+              ],
+              "Evaluated-With": [
+                2,
+                14,
+                17
+              ],
+              "Part-Of": [
+                0,
+                0,
+                13
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                4
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                4
+              ],
+              "Trained-With": [
+                1,
+                1,
+                1
+              ],
+              "Used-For": [
+                1,
+                12,
+                14
+              ]
+            }
+          },
+          "210702798": {
+            "typed": [
+              36,
+              168,
+              388
+            ],
+            "source_sentence": [
+              35,
+              168,
+              388
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                1,
+                13,
+                27
+              ],
+              "Compare-With": [
+                0,
+                2,
+                5
+              ],
+              "Evaluated-With": [
+                0,
+                10,
+                11
+              ],
+              "Part-Of": [
+                2,
+                19,
+                51
+              ],
+              "SubClass-Of": [
+                2,
+                4,
+                49
+              ],
+              "SubTask-Of": [
+                2,
+                2,
+                29
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                55
+              ],
+              "Trained-With": [
+                1,
+                8,
+                3
+              ],
+              "Used-For": [
+                28,
+                110,
+                158
+              ]
+            }
+          },
+          "244256": {
+            "typed": [
+              2,
+              13,
+              76
+            ],
+            "source_sentence": [
+              2,
+              13,
+              76
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                3
+              ],
+              "Compare-With": [
+                0,
+                1,
+                5
+              ],
+              "Evaluated-With": [
+                1,
+                6,
+                7
+              ],
+              "Part-Of": [
+                0,
+                1,
+                33
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                3
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                8
+              ],
+              "Trained-With": [
+                1,
+                2,
+                3
+              ],
+              "Used-For": [
+                0,
+                3,
+                14
+              ]
+            }
+          },
+          "3627225": {
+            "typed": [
+              6,
+              38,
+              103
+            ],
+            "source_sentence": [
+              0,
+              38,
+              103
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                8
+              ],
+              "Compare-With": [
+                5,
+                8,
+                13
+              ],
+              "Evaluated-With": [
+                1,
+                14,
+                12
+              ],
+              "Part-Of": [
+                0,
+                4,
+                12
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                20
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                5
+              ],
+              "Synonym-Of": [
+                0,
+                1,
+                2
+              ],
+              "Trained-With": [
+                0,
+                0,
+                1
+              ],
+              "Used-For": [
+                0,
+                11,
+                30
+              ]
+            }
+          },
+          "52169846": {
+            "typed": [
+              9,
+              82,
+              234
+            ],
+            "source_sentence": [
+              4,
+              82,
+              234
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                3,
+                13
+              ],
+              "Compare-With": [
+                0,
+                15,
+                20
+              ],
+              "Evaluated-With": [
+                1,
+                18,
+                6
+              ],
+              "Part-Of": [
+                0,
+                0,
+                26
+              ],
+              "SubClass-Of": [
+                1,
+                3,
+                39
+              ],
+              "SubTask-Of": [
+                1,
+                2,
+                11
+              ],
+              "Synonym-Of": [
+                0,
+                3,
+                31
+              ],
+              "Trained-With": [
+                1,
+                10,
+                4
+              ],
+              "Used-For": [
+                5,
+                28,
+                84
+              ]
+            }
+          },
+          "53109398": {
+            "typed": [
+              2,
+              37,
+              61
+            ],
+            "source_sentence": [
+              1,
+              37,
+              61
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                3
+              ],
+              "Compare-With": [
+                0,
+                2,
+                3
+              ],
+              "Evaluated-With": [
+                0,
+                6,
+                4
+              ],
+              "Part-Of": [
+                0,
+                0,
+                14
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                0
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                4
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                12
+              ],
+              "Trained-With": [
+                0,
+                4,
+                3
+              ],
+              "Used-For": [
+                2,
+                25,
+                18
+              ]
+            }
+          }
+        }
+      },
+      "dictionary": {
+        "completed": 10,
+        "failed": [],
+        "median_seconds_per_doc": null,
+        "reported_input_plus_output_tokens": null,
+        "typed": {
+          "tp": 128,
+          "predicted": 343,
+          "gold": 1355,
+          "precision": 0.37317784256559766,
+          "recall": 0.09446494464944649,
+          "f1": 0.15076560659599528
+        },
+        "source_sentence": {
+          "tp": 123,
+          "predicted": 343,
+          "gold": 1355,
+          "precision": 0.358600583090379,
+          "recall": 0.0907749077490775,
+          "f1": 0.14487632508833923
+        },
+        "by_relation": {
+          "Benchmark-For": {
+            "tp": 0,
+            "predicted": 8,
+            "gold": 70,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "Compare-With": {
+            "tp": 0,
+            "predicted": 24,
+            "gold": 98,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "Evaluated-With": {
+            "tp": 1,
+            "predicted": 8,
+            "gold": 101,
+            "precision": 0.125,
+            "recall": 0.009900990099009901,
+            "f1": 0.01834862385321101
+          },
+          "Part-Of": {
+            "tp": 16,
+            "predicted": 74,
+            "gold": 220,
+            "precision": 0.21621621621621623,
+            "recall": 0.07272727272727272,
+            "f1": 0.10884353741496598
+          },
+          "SubClass-Of": {
+            "tp": 14,
+            "predicted": 34,
+            "gold": 171,
+            "precision": 0.4117647058823529,
+            "recall": 0.08187134502923976,
+            "f1": 0.13658536585365855
+          },
+          "SubTask-Of": {
+            "tp": 11,
+            "predicted": 26,
+            "gold": 64,
+            "precision": 0.4230769230769231,
+            "recall": 0.171875,
+            "f1": 0.24444444444444444
+          },
+          "Synonym-Of": {
+            "tp": 40,
+            "predicted": 46,
+            "gold": 142,
+            "precision": 0.8695652173913043,
+            "recall": 0.28169014084507044,
+            "f1": 0.425531914893617
+          },
+          "Trained-With": {
+            "tp": 4,
+            "predicted": 11,
+            "gold": 30,
+            "precision": 0.36363636363636365,
+            "recall": 0.13333333333333333,
+            "f1": 0.1951219512195122
+          },
+          "Used-For": {
+            "tp": 42,
+            "predicted": 112,
+            "gold": 459,
+            "precision": 0.375,
+            "recall": 0.0915032679738562,
+            "f1": 0.14711033274956217
+          }
+        },
+        "cases": {
+          "160009536": {
+            "typed": [
+              3,
+              4,
+              112
+            ],
+            "source_sentence": [
+              3,
+              4,
+              112
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                6
+              ],
+              "Compare-With": [
+                0,
+                0,
+                6
+              ],
+              "Evaluated-With": [
+                0,
+                0,
+                15
+              ],
+              "Part-Of": [
+                0,
+                0,
+                21
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                23
+              ],
+              "SubTask-Of": [
+                1,
+                1,
+                1
+              ],
+              "Synonym-Of": [
+                2,
+                2,
+                7
+              ],
+              "Trained-With": [
+                0,
+                0,
+                2
+              ],
+              "Used-For": [
+                0,
+                1,
+                31
+              ]
+            }
+          },
+          "192546007": {
+            "typed": [
+              14,
+              25,
+              128
+            ],
+            "source_sentence": [
+              14,
+              25,
+              128
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                1,
+                2
+              ],
+              "Compare-With": [
+                0,
+                1,
+                19
+              ],
+              "Evaluated-With": [
+                0,
+                0,
+                4
+              ],
+              "Part-Of": [
+                1,
+                3,
+                17
+              ],
+              "SubClass-Of": [
+                1,
+                2,
+                13
+              ],
+              "SubTask-Of": [
+                2,
+                4,
+                10
+              ],
+              "Synonym-Of": [
+                4,
+                4,
+                6
+              ],
+              "Trained-With": [
+                0,
+                0,
+                3
+              ],
+              "Used-For": [
+                6,
+                10,
+                54
+              ]
+            }
+          },
+          "202719492": {
+            "typed": [
+              13,
+              34,
+              87
+            ],
+            "source_sentence": [
+              13,
+              34,
+              87
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                0
+              ],
+              "Compare-With": [
+                0,
+                3,
+                7
+              ],
+              "Evaluated-With": [
+                0,
+                1,
+                8
+              ],
+              "Part-Of": [
+                2,
+                11,
+                20
+              ],
+              "SubClass-Of": [
+                0,
+                1,
+                6
+              ],
+              "SubTask-Of": [
+                2,
+                5,
+                4
+              ],
+              "Synonym-Of": [
+                3,
+                3,
+                4
+              ],
+              "Trained-With": [
+                3,
+                3,
+                10
+              ],
+              "Used-For": [
+                3,
+                7,
+                28
+              ]
+            }
+          },
+          "202888938": {
+            "typed": [
+              6,
+              14,
+              104
+            ],
+            "source_sentence": [
+              6,
+              14,
+              104
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                3
+              ],
+              "Compare-With": [
+                0,
+                1,
+                16
+              ],
+              "Evaluated-With": [
+                0,
+                0,
+                17
+              ],
+              "Part-Of": [
+                0,
+                4,
+                13
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                14
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                4,
+                4,
+                13
+              ],
+              "Trained-With": [
+                0,
+                0,
+                0
+              ],
+              "Used-For": [
+                2,
+                5,
+                28
+              ]
+            }
+          },
+          "210157153": {
+            "typed": [
+              7,
+              18,
+              62
+            ],
+            "source_sentence": [
+              7,
+              18,
+              62
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                5
+              ],
+              "Compare-With": [
+                0,
+                1,
+                4
+              ],
+              "Evaluated-With": [
+                0,
+                1,
+                17
+              ],
+              "Part-Of": [
+                0,
+                1,
+                13
+              ],
+              "SubClass-Of": [
+                0,
+                1,
+                4
+              ],
+              "SubTask-Of": [
+                0,
+                2,
+                0
+              ],
+              "Synonym-Of": [
+                3,
+                4,
+                4
+              ],
+              "Trained-With": [
+                1,
+                1,
+                1
+              ],
+              "Used-For": [
+                3,
+                7,
+                14
+              ]
+            }
+          },
+          "210702798": {
+            "typed": [
+              47,
+              126,
+              388
+            ],
+            "source_sentence": [
+              47,
+              126,
+              388
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                5,
+                27
+              ],
+              "Compare-With": [
+                0,
+                12,
+                5
+              ],
+              "Evaluated-With": [
+                1,
+                1,
+                11
+              ],
+              "Part-Of": [
+                6,
+                19,
+                51
+              ],
+              "SubClass-Of": [
+                7,
+                17,
+                49
+              ],
+              "SubTask-Of": [
+                5,
+                9,
+                29
+              ],
+              "Synonym-Of": [
+                11,
+                12,
+                55
+              ],
+              "Trained-With": [
+                0,
+                1,
+                3
+              ],
+              "Used-For": [
+                17,
+                50,
+                158
+              ]
+            }
+          },
+          "244256": {
+            "typed": [
+              11,
+              52,
+              76
+            ],
+            "source_sentence": [
+              11,
+              52,
+              76
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                1,
+                3
+              ],
+              "Compare-With": [
+                0,
+                1,
+                5
+              ],
+              "Evaluated-With": [
+                0,
+                5,
+                7
+              ],
+              "Part-Of": [
+                4,
+                20,
+                33
+              ],
+              "SubClass-Of": [
+                2,
+                4,
+                3
+              ],
+              "SubTask-Of": [
+                0,
+                1,
+                0
+              ],
+              "Synonym-Of": [
+                1,
+                1,
+                8
+              ],
+              "Trained-With": [
+                0,
+                5,
+                3
+              ],
+              "Used-For": [
+                4,
+                14,
+                14
+              ]
+            }
+          },
+          "3627225": {
+            "typed": [
+              3,
+              14,
+              103
+            ],
+            "source_sentence": [
+              3,
+              14,
+              103
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                1,
+                8
+              ],
+              "Compare-With": [
+                0,
+                3,
+                13
+              ],
+              "Evaluated-With": [
+                0,
+                0,
+                12
+              ],
+              "Part-Of": [
+                0,
+                1,
+                12
+              ],
+              "SubClass-Of": [
+                1,
+                1,
+                20
+              ],
+              "SubTask-Of": [
+                0,
+                1,
+                5
+              ],
+              "Synonym-Of": [
+                1,
+                1,
+                2
+              ],
+              "Trained-With": [
+                0,
+                0,
+                1
+              ],
+              "Used-For": [
+                1,
+                6,
+                30
+              ]
+            }
+          },
+          "52169846": {
+            "typed": [
+              16,
+              42,
+              234
+            ],
+            "source_sentence": [
+              16,
+              42,
+              234
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                13
+              ],
+              "Compare-With": [
+                0,
+                1,
+                20
+              ],
+              "Evaluated-With": [
+                0,
+                0,
+                6
+              ],
+              "Part-Of": [
+                1,
+                9,
+                26
+              ],
+              "SubClass-Of": [
+                3,
+                8,
+                39
+              ],
+              "SubTask-Of": [
+                1,
+                3,
+                11
+              ],
+              "Synonym-Of": [
+                6,
+                9,
+                31
+              ],
+              "Trained-With": [
+                0,
+                1,
+                4
+              ],
+              "Used-For": [
+                5,
+                11,
+                84
+              ]
+            }
+          },
+          "53109398": {
+            "typed": [
+              8,
+              14,
+              61
+            ],
+            "source_sentence": [
+              3,
+              14,
+              61
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                3
+              ],
+              "Compare-With": [
+                0,
+                1,
+                3
+              ],
+              "Evaluated-With": [
+                0,
+                0,
+                4
+              ],
+              "Part-Of": [
+                2,
+                6,
+                14
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                0
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                4
+              ],
+              "Synonym-Of": [
+                5,
+                6,
+                12
+              ],
+              "Trained-With": [
+                0,
+                0,
+                3
+              ],
+              "Used-For": [
+                1,
+                1,
+                18
+              ]
+            }
+          }
+        }
+      },
+      "source-relations-v14-haiku/mentions": {
+        "completed": 10,
+        "failed": [],
+        "median_seconds_per_doc": null,
+        "reported_input_plus_output_tokens": null,
+        "typed": {
+          "tp": 83,
+          "predicted": 348,
+          "gold": 1355,
+          "precision": 0.23850574712643677,
+          "recall": 0.061254612546125464,
+          "f1": 0.09747504403992954
+        },
+        "source_sentence": {
+          "tp": 63,
+          "predicted": 348,
+          "gold": 1355,
+          "precision": 0.1810344827586207,
+          "recall": 0.04649446494464945,
+          "f1": 0.0739870816206694
+        },
+        "by_relation": {
+          "Benchmark-For": {
+            "tp": 3,
+            "predicted": 14,
+            "gold": 70,
+            "precision": 0.21428571428571427,
+            "recall": 0.04285714285714286,
+            "f1": 0.07142857142857142
+          },
+          "Compare-With": {
+            "tp": 17,
+            "predicted": 51,
+            "gold": 98,
+            "precision": 0.3333333333333333,
+            "recall": 0.17346938775510204,
+            "f1": 0.22818791946308725
+          },
+          "Evaluated-With": {
+            "tp": 13,
+            "predicted": 63,
+            "gold": 101,
+            "precision": 0.20634920634920634,
+            "recall": 0.12871287128712872,
+            "f1": 0.15853658536585366
+          },
+          "Part-Of": {
+            "tp": 1,
+            "predicted": 20,
+            "gold": 220,
+            "precision": 0.05,
+            "recall": 0.004545454545454545,
+            "f1": 0.008333333333333333
+          },
+          "SubClass-Of": {
+            "tp": 4,
+            "predicted": 18,
+            "gold": 171,
+            "precision": 0.2222222222222222,
+            "recall": 0.023391812865497075,
+            "f1": 0.042328042328042326
+          },
+          "SubTask-Of": {
+            "tp": 2,
+            "predicted": 7,
+            "gold": 64,
+            "precision": 0.2857142857142857,
+            "recall": 0.03125,
+            "f1": 0.056338028169014086
+          },
+          "Synonym-Of": {
+            "tp": 0,
+            "predicted": 4,
+            "gold": 142,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "Trained-With": {
+            "tp": 4,
+            "predicted": 23,
+            "gold": 30,
+            "precision": 0.17391304347826086,
+            "recall": 0.13333333333333333,
+            "f1": 0.1509433962264151
+          },
+          "Used-For": {
+            "tp": 39,
+            "predicted": 148,
+            "gold": 459,
+            "precision": 0.2635135135135135,
+            "recall": 0.08496732026143791,
+            "f1": 0.128500823723229
+          }
+        },
+        "cases": {
+          "160009536": {
+            "typed": [
+              1,
+              32,
+              112
+            ],
+            "source_sentence": [
+              0,
+              32,
+              112
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                1,
+                4,
+                6
+              ],
+              "Compare-With": [
+                0,
+                5,
+                6
+              ],
+              "Evaluated-With": [
+                0,
+                10,
+                15
+              ],
+              "Part-Of": [
+                0,
+                3,
+                21
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                23
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                1
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                7
+              ],
+              "Trained-With": [
+                0,
+                4,
+                2
+              ],
+              "Used-For": [
+                0,
+                6,
+                31
+              ]
+            }
+          },
+          "192546007": {
+            "typed": [
+              6,
+              11,
+              128
+            ],
+            "source_sentence": [
+              4,
+              11,
+              128
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                2
+              ],
+              "Compare-With": [
+                2,
+                4,
+                19
+              ],
+              "Evaluated-With": [
+                1,
+                1,
+                4
+              ],
+              "Part-Of": [
+                0,
+                0,
+                17
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                13
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                10
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                6
+              ],
+              "Trained-With": [
+                0,
+                0,
+                3
+              ],
+              "Used-For": [
+                3,
+                6,
+                54
+              ]
+            }
+          },
+          "202719492": {
+            "typed": [
+              7,
+              23,
+              87
+            ],
+            "source_sentence": [
+              7,
+              23,
+              87
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                0
+              ],
+              "Compare-With": [
+                2,
+                5,
+                7
+              ],
+              "Evaluated-With": [
+                0,
+                8,
+                8
+              ],
+              "Part-Of": [
+                1,
+                3,
+                20
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                6
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                4
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                4
+              ],
+              "Trained-With": [
+                0,
+                0,
+                10
+              ],
+              "Used-For": [
+                4,
+                7,
+                28
+              ]
+            }
+          },
+          "202888938": {
+            "typed": [
+              9,
+              30,
+              104
+            ],
+            "source_sentence": [
+              3,
+              30,
+              104
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                3,
+                3
+              ],
+              "Compare-With": [
+                5,
+                13,
+                16
+              ],
+              "Evaluated-With": [
+                3,
+                5,
+                17
+              ],
+              "Part-Of": [
+                0,
+                1,
+                13
+              ],
+              "SubClass-Of": [
+                0,
+                1,
+                14
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                13
+              ],
+              "Trained-With": [
+                0,
+                1,
+                0
+              ],
+              "Used-For": [
+                1,
+                6,
+                28
+              ]
+            }
+          },
+          "210157153": {
+            "typed": [
+              6,
+              19,
+              62
+            ],
+            "source_sentence": [
+              3,
+              19,
+              62
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                5
+              ],
+              "Compare-With": [
+                1,
+                5,
+                4
+              ],
+              "Evaluated-With": [
+                2,
+                5,
+                17
+              ],
+              "Part-Of": [
+                0,
+                0,
+                13
+              ],
+              "SubClass-Of": [
+                0,
+                1,
+                4
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                4
+              ],
+              "Trained-With": [
+                1,
+                2,
+                1
+              ],
+              "Used-For": [
+                2,
+                6,
+                14
+              ]
+            }
+          },
+          "210702798": {
+            "typed": [
+              27,
+              101,
+              388
+            ],
+            "source_sentence": [
+              26,
+              101,
+              388
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                3,
+                27
+              ],
+              "Compare-With": [
+                1,
+                2,
+                5
+              ],
+              "Evaluated-With": [
+                1,
+                9,
+                11
+              ],
+              "Part-Of": [
+                0,
+                6,
+                51
+              ],
+              "SubClass-Of": [
+                0,
+                7,
+                49
+              ],
+              "SubTask-Of": [
+                2,
+                2,
+                29
+              ],
+              "Synonym-Of": [
+                0,
+                2,
+                55
+              ],
+              "Trained-With": [
+                1,
+                2,
+                3
+              ],
+              "Used-For": [
+                22,
+                68,
+                158
+              ]
+            }
+          },
+          "244256": {
+            "typed": [
+              5,
+              19,
+              76
+            ],
+            "source_sentence": [
+              5,
+              19,
+              76
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                3
+              ],
+              "Compare-With": [
+                0,
+                4,
+                5
+              ],
+              "Evaluated-With": [
+                3,
+                6,
+                7
+              ],
+              "Part-Of": [
+                0,
+                1,
+                33
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                3
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                8
+              ],
+              "Trained-With": [
+                1,
+                2,
+                3
+              ],
+              "Used-For": [
+                1,
+                6,
+                14
+              ]
+            }
+          },
+          "3627225": {
+            "typed": [
+              4,
+              20,
+              103
+            ],
+            "source_sentence": [
+              1,
+              20,
+              103
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                8
+              ],
+              "Compare-With": [
+                2,
+                5,
+                13
+              ],
+              "Evaluated-With": [
+                1,
+                6,
+                12
+              ],
+              "Part-Of": [
+                0,
+                1,
+                12
+              ],
+              "SubClass-Of": [
+                0,
+                2,
+                20
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                5
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                2
+              ],
+              "Trained-With": [
+                0,
+                2,
+                1
+              ],
+              "Used-For": [
+                1,
+                4,
+                30
+              ]
+            }
+          },
+          "52169846": {
+            "typed": [
+              13,
+              49,
+              234
+            ],
+            "source_sentence": [
+              13,
+              49,
+              234
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                2,
+                13
+              ],
+              "Compare-With": [
+                4,
+                7,
+                20
+              ],
+              "Evaluated-With": [
+                0,
+                4,
+                6
+              ],
+              "Part-Of": [
+                0,
+                2,
+                26
+              ],
+              "SubClass-Of": [
+                4,
+                7,
+                39
+              ],
+              "SubTask-Of": [
+                0,
+                1,
+                11
+              ],
+              "Synonym-Of": [
+                0,
+                2,
+                31
+              ],
+              "Trained-With": [
+                1,
+                5,
+                4
+              ],
+              "Used-For": [
+                4,
+                19,
+                84
+              ]
+            }
+          },
+          "53109398": {
+            "typed": [
+              5,
+              44,
+              61
+            ],
+            "source_sentence": [
+              1,
+              44,
+              61
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                2,
+                2,
+                3
+              ],
+              "Compare-With": [
+                0,
+                1,
+                3
+              ],
+              "Evaluated-With": [
+                2,
+                9,
+                4
+              ],
+              "Part-Of": [
+                0,
+                3,
+                14
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                0
+              ],
+              "SubTask-Of": [
+                0,
+                4,
+                4
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                12
+              ],
+              "Trained-With": [
+                0,
+                5,
+                3
+              ],
+              "Used-For": [
+                1,
+                20,
+                18
+              ]
+            }
+          }
+        }
+      },
+      "source-relations-v14-luna/mentions": {
+        "completed": 10,
+        "failed": [],
+        "median_seconds_per_doc": null,
+        "reported_input_plus_output_tokens": null,
+        "typed": {
+          "tp": 101,
+          "predicted": 541,
+          "gold": 1355,
+          "precision": 0.1866913123844732,
+          "recall": 0.07453874538745388,
+          "f1": 0.10654008438818566
+        },
+        "source_sentence": {
+          "tp": 85,
+          "predicted": 541,
+          "gold": 1355,
+          "precision": 0.15711645101663585,
+          "recall": 0.06273062730627306,
+          "f1": 0.08966244725738397
+        },
+        "by_relation": {
+          "Benchmark-For": {
+            "tp": 7,
+            "predicted": 25,
+            "gold": 70,
+            "precision": 0.28,
+            "recall": 0.1,
+            "f1": 0.14736842105263157
+          },
+          "Compare-With": {
+            "tp": 13,
+            "predicted": 59,
+            "gold": 98,
+            "precision": 0.22033898305084745,
+            "recall": 0.1326530612244898,
+            "f1": 0.16560509554140126
+          },
+          "Evaluated-With": {
+            "tp": 13,
+            "predicted": 69,
+            "gold": 101,
+            "precision": 0.18840579710144928,
+            "recall": 0.12871287128712872,
+            "f1": 0.15294117647058825
+          },
+          "Part-Of": {
+            "tp": 1,
+            "predicted": 34,
+            "gold": 220,
+            "precision": 0.029411764705882353,
+            "recall": 0.004545454545454545,
+            "f1": 0.007874015748031496
+          },
+          "SubClass-Of": {
+            "tp": 1,
+            "predicted": 11,
+            "gold": 171,
+            "precision": 0.09090909090909091,
+            "recall": 0.005847953216374269,
+            "f1": 0.01098901098901099
+          },
+          "SubTask-Of": {
+            "tp": 2,
+            "predicted": 4,
+            "gold": 64,
+            "precision": 0.5,
+            "recall": 0.03125,
+            "f1": 0.058823529411764705
+          },
+          "Synonym-Of": {
+            "tp": 0,
+            "predicted": 4,
+            "gold": 142,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "Trained-With": {
+            "tp": 9,
+            "predicted": 50,
+            "gold": 30,
+            "precision": 0.18,
+            "recall": 0.3,
+            "f1": 0.225
+          },
+          "Used-For": {
+            "tp": 55,
+            "predicted": 285,
+            "gold": 459,
+            "precision": 0.19298245614035087,
+            "recall": 0.11982570806100218,
+            "f1": 0.1478494623655914
+          }
+        },
+        "cases": {
+          "160009536": {
+            "typed": [
+              1,
+              46,
+              112
+            ],
+            "source_sentence": [
+              1,
+              46,
+              112
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                1,
+                6
+              ],
+              "Compare-With": [
+                0,
+                5,
+                6
+              ],
+              "Evaluated-With": [
+                0,
+                4,
+                15
+              ],
+              "Part-Of": [
+                0,
+                4,
+                21
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                23
+              ],
+              "SubTask-Of": [
+                0,
+                1,
+                1
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                7
+              ],
+              "Trained-With": [
+                0,
+                1,
+                2
+              ],
+              "Used-For": [
+                1,
+                30,
+                31
+              ]
+            }
+          },
+          "192546007": {
+            "typed": [
+              12,
+              22,
+              128
+            ],
+            "source_sentence": [
+              10,
+              22,
+              128
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                2,
+                2
+              ],
+              "Compare-With": [
+                4,
+                7,
+                19
+              ],
+              "Evaluated-With": [
+                0,
+                0,
+                4
+              ],
+              "Part-Of": [
+                0,
+                0,
+                17
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                13
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                10
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                6
+              ],
+              "Trained-With": [
+                2,
+                3,
+                3
+              ],
+              "Used-For": [
+                6,
+                10,
+                54
+              ]
+            }
+          },
+          "202719492": {
+            "typed": [
+              10,
+              43,
+              87
+            ],
+            "source_sentence": [
+              9,
+              43,
+              87
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                0
+              ],
+              "Compare-With": [
+                2,
+                5,
+                7
+              ],
+              "Evaluated-With": [
+                1,
+                16,
+                8
+              ],
+              "Part-Of": [
+                1,
+                5,
+                20
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                6
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                4
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                4
+              ],
+              "Trained-With": [
+                2,
+                5,
+                10
+              ],
+              "Used-For": [
+                4,
+                12,
+                28
+              ]
+            }
+          },
+          "202888938": {
+            "typed": [
+              8,
+              22,
+              104
+            ],
+            "source_sentence": [
+              3,
+              22,
+              104
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                3
+              ],
+              "Compare-With": [
+                3,
+                8,
+                16
+              ],
+              "Evaluated-With": [
+                3,
+                3,
+                17
+              ],
+              "Part-Of": [
+                0,
+                3,
+                13
+              ],
+              "SubClass-Of": [
+                0,
+                1,
+                14
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                1,
+                13
+              ],
+              "Trained-With": [
+                0,
+                0,
+                0
+              ],
+              "Used-For": [
+                2,
+                6,
+                28
+              ]
+            }
+          },
+          "210157153": {
+            "typed": [
+              9,
+              35,
+              62
+            ],
+            "source_sentence": [
+              5,
+              35,
+              62
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                1,
+                1,
+                5
+              ],
+              "Compare-With": [
+                1,
+                4,
+                4
+              ],
+              "Evaluated-With": [
+                2,
+                3,
+                17
+              ],
+              "Part-Of": [
+                0,
+                4,
+                13
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                4
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                4
+              ],
+              "Trained-With": [
+                0,
+                6,
+                1
+              ],
+              "Used-For": [
+                5,
+                17,
+                14
+              ]
+            }
+          },
+          "210702798": {
+            "typed": [
+              30,
+              184,
+              388
+            ],
+            "source_sentence": [
+              27,
+              184,
+              388
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                2,
+                10,
+                27
+              ],
+              "Compare-With": [
+                0,
+                1,
+                5
+              ],
+              "Evaluated-With": [
+                0,
+                11,
+                11
+              ],
+              "Part-Of": [
+                0,
+                9,
+                51
+              ],
+              "SubClass-Of": [
+                0,
+                1,
+                49
+              ],
+              "SubTask-Of": [
+                2,
+                2,
+                29
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                55
+              ],
+              "Trained-With": [
+                1,
+                6,
+                3
+              ],
+              "Used-For": [
+                25,
+                144,
+                158
+              ]
+            }
+          },
+          "244256": {
+            "typed": [
+              6,
+              26,
+              76
+            ],
+            "source_sentence": [
+              5,
+              26,
+              76
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                2,
+                3
+              ],
+              "Compare-With": [
+                1,
+                3,
+                5
+              ],
+              "Evaluated-With": [
+                1,
+                4,
+                7
+              ],
+              "Part-Of": [
+                0,
+                0,
+                33
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                3
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                8
+              ],
+              "Trained-With": [
+                3,
+                4,
+                3
+              ],
+              "Used-For": [
+                1,
+                13,
+                14
+              ]
+            }
+          },
+          "3627225": {
+            "typed": [
+              15,
+              35,
+              103
+            ],
+            "source_sentence": [
+              15,
+              35,
+              103
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                4,
+                5,
+                8
+              ],
+              "Compare-With": [
+                2,
+                5,
+                13
+              ],
+              "Evaluated-With": [
+                6,
+                14,
+                12
+              ],
+              "Part-Of": [
+                0,
+                2,
+                12
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                20
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                5
+              ],
+              "Synonym-Of": [
+                0,
+                1,
+                2
+              ],
+              "Trained-With": [
+                0,
+                3,
+                1
+              ],
+              "Used-For": [
+                3,
+                5,
+                30
+              ]
+            }
+          },
+          "52169846": {
+            "typed": [
+              10,
+              98,
+              234
+            ],
+            "source_sentence": [
+              10,
+              98,
+              234
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                4,
+                13
+              ],
+              "Compare-With": [
+                0,
+                21,
+                20
+              ],
+              "Evaluated-With": [
+                0,
+                8,
+                6
+              ],
+              "Part-Of": [
+                0,
+                6,
+                26
+              ],
+              "SubClass-Of": [
+                1,
+                9,
+                39
+              ],
+              "SubTask-Of": [
+                0,
+                1,
+                11
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                31
+              ],
+              "Trained-With": [
+                1,
+                18,
+                4
+              ],
+              "Used-For": [
+                8,
+                31,
+                84
+              ]
+            }
+          },
+          "53109398": {
+            "typed": [
+              0,
+              30,
+              61
+            ],
+            "source_sentence": [
+              0,
+              30,
+              61
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                3
+              ],
+              "Compare-With": [
+                0,
+                0,
+                3
+              ],
+              "Evaluated-With": [
+                0,
+                6,
+                4
+              ],
+              "Part-Of": [
+                0,
+                1,
+                14
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                0
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                4
+              ],
+              "Synonym-Of": [
+                0,
+                2,
+                12
+              ],
+              "Trained-With": [
+                0,
+                4,
+                3
+              ],
+              "Used-For": [
+                0,
+                17,
+                18
+              ]
+            }
+          }
+        }
+      }
+    },
+    "differences": {
+      "source-relations-v14-haiku/ontolab minus source-relations-v14-haiku/direct": {
+        "f1_delta": -0.10166944602246697,
+        "paired_document_bootstrap_95": [
+          -0.14583202264863165,
+          -0.05897863962708401
+        ]
+      },
+      "source-relations-v14-haiku/ontolab minus source-relations-v14-luna/ontolab": {
+        "f1_delta": -0.04452975731625719,
+        "paired_document_bootstrap_95": [
+          -0.08008601068270979,
+          -0.01770079567499259
+        ]
+      },
+      "source-relations-v14-haiku/ontolab minus source-relations-v14-luna/direct": {
+        "f1_delta": -0.07102312602815099,
+        "paired_document_bootstrap_95": [
+          -0.09974818878807062,
+          -0.041183292960434555
+        ]
+      },
+      "source-relations-v14-haiku/ontolab minus dictionary": {
+        "f1_delta": -0.11707126243233704,
+        "paired_document_bootstrap_95": [
+          -0.14053390004882074,
+          -0.08445548021519754
+        ]
+      },
+      "source-relations-v14-haiku/ontolab minus source-relations-v14-haiku/mentions": {
+        "f1_delta": -0.0637806998762713,
+        "paired_document_bootstrap_95": [
+          -0.08517750618361705,
+          -0.04386399000076525
+        ]
+      },
+      "source-relations-v14-haiku/ontolab minus source-relations-v14-luna/mentions": {
+        "f1_delta": -0.07284574022452742,
+        "paired_document_bootstrap_95": [
+          -0.11093144009195693,
+          -0.04704549509967309
+        ]
+      },
+      "source-relations-v14-luna/ontolab minus source-relations-v14-luna/direct": {
+        "f1_delta": -0.026493368711893797,
+        "paired_document_bootstrap_95": [
+          -0.058148009518766704,
+          0.01429653103003449
+        ]
+      }
+    }
+  },
+  "test_ood": {
+    "arms": {
+      "source-relations-v14-haiku/ontolab": {
+        "completed": 6,
+        "failed": [],
+        "median_seconds_per_doc": 91.00450000000001,
+        "reported_input_plus_output_tokens": 248713,
+        "typed": {
+          "tp": 16,
+          "predicted": 119,
+          "gold": 464,
+          "precision": 0.13445378151260504,
+          "recall": 0.034482758620689655,
+          "f1": 0.0548885077186964
+        },
+        "source_sentence": {
+          "tp": 14,
+          "predicted": 119,
+          "gold": 464,
+          "precision": 0.11764705882352941,
+          "recall": 0.03017241379310345,
+          "f1": 0.048027444253859346
+        },
+        "by_relation": {
+          "Benchmark-For": {
+            "tp": 0,
+            "predicted": 5,
+            "gold": 12,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "Compare-With": {
+            "tp": 7,
+            "predicted": 28,
+            "gold": 38,
+            "precision": 0.25,
+            "recall": 0.18421052631578946,
+            "f1": 0.21212121212121213
+          },
+          "Evaluated-With": {
+            "tp": 3,
+            "predicted": 19,
+            "gold": 33,
+            "precision": 0.15789473684210525,
+            "recall": 0.09090909090909091,
+            "f1": 0.11538461538461539
+          },
+          "Part-Of": {
+            "tp": 3,
+            "predicted": 18,
+            "gold": 90,
+            "precision": 0.16666666666666666,
+            "recall": 0.03333333333333333,
+            "f1": 0.05555555555555555
+          },
+          "SubClass-Of": {
+            "tp": 0,
+            "predicted": 12,
+            "gold": 65,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "SubTask-Of": {
+            "tp": 1,
+            "predicted": 1,
+            "gold": 9,
+            "precision": 1.0,
+            "recall": 0.1111111111111111,
+            "f1": 0.2
+          },
+          "Synonym-Of": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 74,
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "Trained-With": {
+            "tp": 1,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "Used-For": {
+            "tp": 1,
+            "predicted": 35,
+            "gold": 142,
+            "precision": 0.02857142857142857,
+            "recall": 0.007042253521126761,
+            "f1": 0.011299435028248588
+          }
+        },
+        "cases": {
+          "AAAI2024": {
+            "typed": [
+              6,
+              18,
+              53
+            ],
+            "source_sentence": [
+              6,
+              18,
+              53
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                0
+              ],
+              "Compare-With": [
+                2,
+                2,
+                3
+              ],
+              "Evaluated-With": [
+                0,
+                0,
+                1
+              ],
+              "Part-Of": [
+                3,
+                3,
+                11
+              ],
+              "SubClass-Of": [
+                0,
+                7,
+                15
+              ],
+              "SubTask-Of": [
+                1,
+                1,
+                3
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                6
+              ],
+              "Trained-With": [
+                0,
+                0,
+                0
+              ],
+              "Used-For": [
+                0,
+                5,
+                14
+              ]
+            }
+          },
+          "CVPR2023": {
+            "typed": [
+              6,
+              40,
+              151
+            ],
+            "source_sentence": [
+              6,
+              40,
+              151
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                4
+              ],
+              "Compare-With": [
+                3,
+                16,
+                17
+              ],
+              "Evaluated-With": [
+                3,
+                9,
+                26
+              ],
+              "Part-Of": [
+                0,
+                3,
+                38
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                12
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                2
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                26
+              ],
+              "Trained-With": [
+                0,
+                0,
+                0
+              ],
+              "Used-For": [
+                0,
+                12,
+                26
+              ]
+            }
+          },
+          "EMNLP2023": {
+            "typed": [
+              1,
+              25,
+              50
+            ],
+            "source_sentence": [
+              0,
+              25,
+              50
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                4,
+                4
+              ],
+              "Compare-With": [
+                1,
+                7,
+                9
+              ],
+              "Evaluated-With": [
+                0,
+                5,
+                3
+              ],
+              "Part-Of": [
+                0,
+                0,
+                7
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                4
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                8
+              ],
+              "Trained-With": [
+                0,
+                0,
+                0
+              ],
+              "Used-For": [
+                0,
+                9,
+                15
+              ]
+            }
+          },
+          "ICLR2024-AI4Material": {
+            "typed": [
+              1,
+              7,
+              31
+            ],
+            "source_sentence": [
+              1,
+              7,
+              31
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                1,
+                1
+              ],
+              "Compare-With": [
+                0,
+                0,
+                1
+              ],
+              "Evaluated-With": [
+                0,
+                2,
+                1
+              ],
+              "Part-Of": [
+                0,
+                2,
+                3
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                3
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                4
+              ],
+              "Trained-With": [
+                1,
+                1,
+                1
+              ],
+              "Used-For": [
+                0,
+                1,
+                17
+              ]
+            }
+          },
+          "ICLR2024-AI4Science-Protein": {
+            "typed": [
+              1,
+              16,
+              115
+            ],
+            "source_sentence": [
+              1,
+              16,
+              115
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                3
+              ],
+              "Compare-With": [
+                0,
+                1,
+                7
+              ],
+              "Evaluated-With": [
+                0,
+                2,
+                2
+              ],
+              "Part-Of": [
+                0,
+                7,
+                15
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                10
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                4
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                17
+              ],
+              "Trained-With": [
+                0,
+                0,
+                0
+              ],
+              "Used-For": [
+                1,
+                6,
+                57
+              ]
+            }
+          },
+          "NeurIPS2023-AI4Science": {
+            "typed": [
+              1,
+              13,
+              64
+            ],
+            "source_sentence": [
+              0,
+              13,
+              64
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                0
+              ],
+              "Compare-With": [
+                1,
+                2,
+                1
+              ],
+              "Evaluated-With": [
+                0,
+                1,
+                0
+              ],
+              "Part-Of": [
+                0,
+                3,
+                16
+              ],
+              "SubClass-Of": [
+                0,
+                5,
+                21
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                13
+              ],
+              "Trained-With": [
+                0,
+                0,
+                0
+              ],
+              "Used-For": [
+                0,
+                2,
+                13
+              ]
+            }
+          }
+        }
+      },
+      "source-relations-v14-haiku/direct": {
+        "completed": 6,
+        "failed": [],
+        "median_seconds_per_doc": 49.552499999999995,
+        "reported_input_plus_output_tokens": 150864,
+        "typed": {
+          "tp": 42,
+          "predicted": 134,
+          "gold": 464,
+          "precision": 0.31343283582089554,
+          "recall": 0.09051724137931035,
+          "f1": 0.14046822742474915
+        },
+        "source_sentence": {
+          "tp": 36,
+          "predicted": 134,
+          "gold": 464,
+          "precision": 0.26865671641791045,
+          "recall": 0.07758620689655173,
+          "f1": 0.12040133779264214
+        },
+        "by_relation": {
+          "Benchmark-For": {
+            "tp": 0,
+            "predicted": 4,
+            "gold": 12,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "Compare-With": {
+            "tp": 16,
+            "predicted": 34,
+            "gold": 38,
+            "precision": 0.47058823529411764,
+            "recall": 0.42105263157894735,
+            "f1": 0.4444444444444444
+          },
+          "Evaluated-With": {
+            "tp": 5,
+            "predicted": 15,
+            "gold": 33,
+            "precision": 0.3333333333333333,
+            "recall": 0.15151515151515152,
+            "f1": 0.20833333333333334
+          },
+          "Part-Of": {
+            "tp": 3,
+            "predicted": 12,
+            "gold": 90,
+            "precision": 0.25,
+            "recall": 0.03333333333333333,
+            "f1": 0.058823529411764705
+          },
+          "SubClass-Of": {
+            "tp": 0,
+            "predicted": 17,
+            "gold": 65,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "SubTask-Of": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 9,
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "Synonym-Of": {
+            "tp": 8,
+            "predicted": 11,
+            "gold": 74,
+            "precision": 0.7272727272727273,
+            "recall": 0.10810810810810811,
+            "f1": 0.18823529411764706
+          },
+          "Trained-With": {
+            "tp": 1,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "Used-For": {
+            "tp": 9,
+            "predicted": 40,
+            "gold": 142,
+            "precision": 0.225,
+            "recall": 0.06338028169014084,
+            "f1": 0.0989010989010989
+          }
+        },
+        "cases": {
+          "AAAI2024": {
+            "typed": [
+              6,
+              15,
+              53
+            ],
+            "source_sentence": [
+              6,
+              15,
+              53
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                0
+              ],
+              "Compare-With": [
+                2,
+                2,
+                3
+              ],
+              "Evaluated-With": [
+                0,
+                1,
+                1
+              ],
+              "Part-Of": [
+                3,
+                3,
+                11
+              ],
+              "SubClass-Of": [
+                0,
+                5,
+                15
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                3
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                6
+              ],
+              "Trained-With": [
+                0,
+                0,
+                0
+              ],
+              "Used-For": [
+                1,
+                4,
+                14
+              ]
+            }
+          },
+          "CVPR2023": {
+            "typed": [
+              20,
+              53,
+              151
+            ],
+            "source_sentence": [
+              17,
+              53,
+              151
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                4
+              ],
+              "Compare-With": [
+                9,
+                20,
+                17
+              ],
+              "Evaluated-With": [
+                4,
+                7,
+                26
+              ],
+              "Part-Of": [
+                0,
+                2,
+                38
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                12
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                2
+              ],
+              "Synonym-Of": [
+                5,
+                7,
+                26
+              ],
+              "Trained-With": [
+                0,
+                0,
+                0
+              ],
+              "Used-For": [
+                2,
+                17,
+                26
+              ]
+            }
+          },
+          "EMNLP2023": {
+            "typed": [
+              5,
+              22,
+              50
+            ],
+            "source_sentence": [
+              3,
+              22,
+              50
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                4,
+                4
+              ],
+              "Compare-With": [
+                2,
+                6,
+                9
+              ],
+              "Evaluated-With": [
+                1,
+                4,
+                3
+              ],
+              "Part-Of": [
+                0,
+                1,
+                7
+              ],
+              "SubClass-Of": [
+                0,
+                1,
+                4
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                2,
+                2,
+                8
+              ],
+              "Trained-With": [
+                0,
+                0,
+                0
+              ],
+              "Used-For": [
+                0,
+                4,
+                15
+              ]
+            }
+          },
+          "ICLR2024-AI4Material": {
+            "typed": [
+              3,
+              9,
+              31
+            ],
+            "source_sentence": [
+              3,
+              9,
+              31
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                1
+              ],
+              "Compare-With": [
+                0,
+                0,
+                1
+              ],
+              "Evaluated-With": [
+                0,
+                3,
+                1
+              ],
+              "Part-Of": [
+                0,
+                2,
+                3
+              ],
+              "SubClass-Of": [
+                0,
+                1,
+                3
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                4
+              ],
+              "Trained-With": [
+                1,
+                1,
+                1
+              ],
+              "Used-For": [
+                2,
+                2,
+                17
+              ]
+            }
+          },
+          "ICLR2024-AI4Science-Protein": {
+            "typed": [
+              7,
+              19,
+              115
+            ],
+            "source_sentence": [
+              6,
+              19,
+              115
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                3
+              ],
+              "Compare-With": [
+                3,
+                4,
+                7
+              ],
+              "Evaluated-With": [
+                0,
+                0,
+                2
+              ],
+              "Part-Of": [
+                0,
+                1,
+                15
+              ],
+              "SubClass-Of": [
+                0,
+                3,
+                10
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                4
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                17
+              ],
+              "Trained-With": [
+                0,
+                0,
+                0
+              ],
+              "Used-For": [
+                4,
+                11,
+                57
+              ]
+            }
+          },
+          "NeurIPS2023-AI4Science": {
+            "typed": [
+              1,
+              16,
+              64
+            ],
+            "source_sentence": [
+              1,
+              16,
+              64
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                0
+              ],
+              "Compare-With": [
+                0,
+                2,
+                1
+              ],
+              "Evaluated-With": [
+                0,
+                0,
+                0
+              ],
+              "Part-Of": [
+                0,
+                3,
+                16
+              ],
+              "SubClass-Of": [
+                0,
+                7,
+                21
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                1,
+                2,
+                13
+              ],
+              "Trained-With": [
+                0,
+                0,
+                0
+              ],
+              "Used-For": [
+                0,
+                2,
+                13
+              ]
+            }
+          }
+        }
+      },
+      "source-relations-v14-luna/ontolab": {
+        "completed": 6,
+        "failed": [],
+        "median_seconds_per_doc": 147.8675,
+        "reported_input_plus_output_tokens": 465489,
+        "typed": {
+          "tp": 24,
+          "predicted": 141,
+          "gold": 464,
+          "precision": 0.1702127659574468,
+          "recall": 0.05172413793103448,
+          "f1": 0.07933884297520662
+        },
+        "source_sentence": {
+          "tp": 17,
+          "predicted": 141,
+          "gold": 464,
+          "precision": 0.12056737588652482,
+          "recall": 0.036637931034482756,
+          "f1": 0.05619834710743802
+        },
+        "by_relation": {
+          "Benchmark-For": {
+            "tp": 0,
+            "predicted": 8,
+            "gold": 12,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "Compare-With": {
+            "tp": 11,
+            "predicted": 38,
+            "gold": 38,
+            "precision": 0.2894736842105263,
+            "recall": 0.2894736842105263,
+            "f1": 0.2894736842105263
+          },
+          "Evaluated-With": {
+            "tp": 3,
+            "predicted": 21,
+            "gold": 33,
+            "precision": 0.14285714285714285,
+            "recall": 0.09090909090909091,
+            "f1": 0.1111111111111111
+          },
+          "Part-Of": {
+            "tp": 3,
+            "predicted": 9,
+            "gold": 90,
+            "precision": 0.3333333333333333,
+            "recall": 0.03333333333333333,
+            "f1": 0.06060606060606061
+          },
+          "SubClass-Of": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 65,
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "SubTask-Of": {
+            "tp": 0,
+            "predicted": 5,
+            "gold": 9,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "Synonym-Of": {
+            "tp": 0,
+            "predicted": 1,
+            "gold": 74,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "Trained-With": {
+            "tp": 1,
+            "predicted": 7,
+            "gold": 1,
+            "precision": 0.14285714285714285,
+            "recall": 1.0,
+            "f1": 0.25
+          },
+          "Used-For": {
+            "tp": 6,
+            "predicted": 52,
+            "gold": 142,
+            "precision": 0.11538461538461539,
+            "recall": 0.04225352112676056,
+            "f1": 0.061855670103092786
+          }
+        },
+        "cases": {
+          "AAAI2024": {
+            "typed": [
+              3,
+              23,
+              53
+            ],
+            "source_sentence": [
+              3,
+              23,
+              53
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                0
+              ],
+              "Compare-With": [
+                1,
+                3,
+                3
+              ],
+              "Evaluated-With": [
+                0,
+                0,
+                1
+              ],
+              "Part-Of": [
+                2,
+                4,
+                11
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                15
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                3
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                6
+              ],
+              "Trained-With": [
+                0,
+                3,
+                0
+              ],
+              "Used-For": [
+                0,
+                13,
+                14
+              ]
+            }
+          },
+          "CVPR2023": {
+            "typed": [
+              11,
+              41,
+              151
+            ],
+            "source_sentence": [
+              10,
+              41,
+              151
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                4
+              ],
+              "Compare-With": [
+                6,
+                27,
+                17
+              ],
+              "Evaluated-With": [
+                3,
+                4,
+                26
+              ],
+              "Part-Of": [
+                1,
+                2,
+                38
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                12
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                2
+              ],
+              "Synonym-Of": [
+                0,
+                1,
+                26
+              ],
+              "Trained-With": [
+                0,
+                1,
+                0
+              ],
+              "Used-For": [
+                1,
+                6,
+                26
+              ]
+            }
+          },
+          "EMNLP2023": {
+            "typed": [
+              1,
+              30,
+              50
+            ],
+            "source_sentence": [
+              0,
+              30,
+              50
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                5,
+                4
+              ],
+              "Compare-With": [
+                1,
+                3,
+                9
+              ],
+              "Evaluated-With": [
+                0,
+                8,
+                3
+              ],
+              "Part-Of": [
+                0,
+                0,
+                7
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                4
+              ],
+              "SubTask-Of": [
+                0,
+                5,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                8
+              ],
+              "Trained-With": [
+                0,
+                0,
+                0
+              ],
+              "Used-For": [
+                0,
+                9,
+                15
+              ]
+            }
+          },
+          "ICLR2024-AI4Material": {
+            "typed": [
+              1,
+              11,
+              31
+            ],
+            "source_sentence": [
+              1,
+              11,
+              31
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                1
+              ],
+              "Compare-With": [
+                0,
+                0,
+                1
+              ],
+              "Evaluated-With": [
+                0,
+                5,
+                1
+              ],
+              "Part-Of": [
+                0,
+                0,
+                3
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                3
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                4
+              ],
+              "Trained-With": [
+                1,
+                1,
+                1
+              ],
+              "Used-For": [
+                0,
+                5,
+                17
+              ]
+            }
+          },
+          "ICLR2024-AI4Science-Protein": {
+            "typed": [
+              7,
+              20,
+              115
+            ],
+            "source_sentence": [
+              3,
+              20,
+              115
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                3
+              ],
+              "Compare-With": [
+                2,
+                2,
+                7
+              ],
+              "Evaluated-With": [
+                0,
+                4,
+                2
+              ],
+              "Part-Of": [
+                0,
+                1,
+                15
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                10
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                4
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                17
+              ],
+              "Trained-With": [
+                0,
+                1,
+                0
+              ],
+              "Used-For": [
+                5,
+                12,
+                57
+              ]
+            }
+          },
+          "NeurIPS2023-AI4Science": {
+            "typed": [
+              1,
+              16,
+              64
+            ],
+            "source_sentence": [
+              0,
+              16,
+              64
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                3,
+                0
+              ],
+              "Compare-With": [
+                1,
+                3,
+                1
+              ],
+              "Evaluated-With": [
+                0,
+                0,
+                0
+              ],
+              "Part-Of": [
+                0,
+                2,
+                16
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                21
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                13
+              ],
+              "Trained-With": [
+                0,
+                1,
+                0
+              ],
+              "Used-For": [
+                0,
+                7,
+                13
+              ]
+            }
+          }
+        }
+      },
+      "source-relations-v14-luna/direct": {
+        "completed": 6,
+        "failed": [],
+        "median_seconds_per_doc": 71.333,
+        "reported_input_plus_output_tokens": 217654,
+        "typed": {
+          "tp": 33,
+          "predicted": 187,
+          "gold": 464,
+          "precision": 0.17647058823529413,
+          "recall": 0.07112068965517242,
+          "f1": 0.10138248847926268
+        },
+        "source_sentence": {
+          "tp": 25,
+          "predicted": 187,
+          "gold": 464,
+          "precision": 0.13368983957219252,
+          "recall": 0.05387931034482758,
+          "f1": 0.07680491551459294
+        },
+        "by_relation": {
+          "Benchmark-For": {
+            "tp": 0,
+            "predicted": 10,
+            "gold": 12,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "Compare-With": {
+            "tp": 11,
+            "predicted": 33,
+            "gold": 38,
+            "precision": 0.3333333333333333,
+            "recall": 0.2894736842105263,
+            "f1": 0.30985915492957744
+          },
+          "Evaluated-With": {
+            "tp": 3,
+            "predicted": 16,
+            "gold": 33,
+            "precision": 0.1875,
+            "recall": 0.09090909090909091,
+            "f1": 0.12244897959183673
+          },
+          "Part-Of": {
+            "tp": 2,
+            "predicted": 13,
+            "gold": 90,
+            "precision": 0.15384615384615385,
+            "recall": 0.022222222222222223,
+            "f1": 0.038834951456310676
+          },
+          "SubClass-Of": {
+            "tp": 3,
+            "predicted": 14,
+            "gold": 65,
+            "precision": 0.21428571428571427,
+            "recall": 0.046153846153846156,
+            "f1": 0.0759493670886076
+          },
+          "SubTask-Of": {
+            "tp": 1,
+            "predicted": 1,
+            "gold": 9,
+            "precision": 1.0,
+            "recall": 0.1111111111111111,
+            "f1": 0.2
+          },
+          "Synonym-Of": {
+            "tp": 1,
+            "predicted": 7,
+            "gold": 74,
+            "precision": 0.14285714285714285,
+            "recall": 0.013513513513513514,
+            "f1": 0.024691358024691357
+          },
+          "Trained-With": {
+            "tp": 1,
+            "predicted": 2,
+            "gold": 1,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "Used-For": {
+            "tp": 11,
+            "predicted": 91,
+            "gold": 142,
+            "precision": 0.12087912087912088,
+            "recall": 0.07746478873239436,
+            "f1": 0.0944206008583691
+          }
+        },
+        "cases": {
+          "AAAI2024": {
+            "typed": [
+              6,
+              36,
+              53
+            ],
+            "source_sentence": [
+              6,
+              36,
+              53
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                0
+              ],
+              "Compare-With": [
+                1,
+                4,
+                3
+              ],
+              "Evaluated-With": [
+                0,
+                3,
+                1
+              ],
+              "Part-Of": [
+                2,
+                4,
+                11
+              ],
+              "SubClass-Of": [
+                2,
+                2,
+                15
+              ],
+              "SubTask-Of": [
+                1,
+                1,
+                3
+              ],
+              "Synonym-Of": [
+                0,
+                1,
+                6
+              ],
+              "Trained-With": [
+                0,
+                1,
+                0
+              ],
+              "Used-For": [
+                0,
+                20,
+                14
+              ]
+            }
+          },
+          "CVPR2023": {
+            "typed": [
+              14,
+              63,
+              151
+            ],
+            "source_sentence": [
+              10,
+              63,
+              151
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                4,
+                4
+              ],
+              "Compare-With": [
+                6,
+                19,
+                17
+              ],
+              "Evaluated-With": [
+                3,
+                4,
+                26
+              ],
+              "Part-Of": [
+                0,
+                3,
+                38
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                12
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                2
+              ],
+              "Synonym-Of": [
+                1,
+                4,
+                26
+              ],
+              "Trained-With": [
+                0,
+                0,
+                0
+              ],
+              "Used-For": [
+                4,
+                29,
+                26
+              ]
+            }
+          },
+          "EMNLP2023": {
+            "typed": [
+              1,
+              17,
+              50
+            ],
+            "source_sentence": [
+              0,
+              17,
+              50
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                4,
+                4
+              ],
+              "Compare-With": [
+                1,
+                3,
+                9
+              ],
+              "Evaluated-With": [
+                0,
+                6,
+                3
+              ],
+              "Part-Of": [
+                0,
+                0,
+                7
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                4
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                1,
+                8
+              ],
+              "Trained-With": [
+                0,
+                0,
+                0
+              ],
+              "Used-For": [
+                0,
+                3,
+                15
+              ]
+            }
+          },
+          "ICLR2024-AI4Material": {
+            "typed": [
+              3,
+              13,
+              31
+            ],
+            "source_sentence": [
+              2,
+              13,
+              31
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                1
+              ],
+              "Compare-With": [
+                0,
+                1,
+                1
+              ],
+              "Evaluated-With": [
+                0,
+                2,
+                1
+              ],
+              "Part-Of": [
+                0,
+                0,
+                3
+              ],
+              "SubClass-Of": [
+                1,
+                1,
+                3
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                4
+              ],
+              "Trained-With": [
+                1,
+                1,
+                1
+              ],
+              "Used-For": [
+                1,
+                8,
+                17
+              ]
+            }
+          },
+          "ICLR2024-AI4Science-Protein": {
+            "typed": [
+              8,
+              24,
+              115
+            ],
+            "source_sentence": [
+              6,
+              24,
+              115
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                3
+              ],
+              "Compare-With": [
+                3,
+                4,
+                7
+              ],
+              "Evaluated-With": [
+                0,
+                1,
+                2
+              ],
+              "Part-Of": [
+                0,
+                3,
+                15
+              ],
+              "SubClass-Of": [
+                0,
+                2,
+                10
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                4
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                17
+              ],
+              "Trained-With": [
+                0,
+                0,
+                0
+              ],
+              "Used-For": [
+                5,
+                14,
+                57
+              ]
+            }
+          },
+          "NeurIPS2023-AI4Science": {
+            "typed": [
+              1,
+              34,
+              64
+            ],
+            "source_sentence": [
+              1,
+              34,
+              64
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                2,
+                0
+              ],
+              "Compare-With": [
+                0,
+                2,
+                1
+              ],
+              "Evaluated-With": [
+                0,
+                0,
+                0
+              ],
+              "Part-Of": [
+                0,
+                3,
+                16
+              ],
+              "SubClass-Of": [
+                0,
+                9,
+                21
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                1,
+                13
+              ],
+              "Trained-With": [
+                0,
+                0,
+                0
+              ],
+              "Used-For": [
+                1,
+                17,
+                13
+              ]
+            }
+          }
+        }
+      },
+      "dictionary": {
+        "completed": 6,
+        "failed": [],
+        "median_seconds_per_doc": null,
+        "reported_input_plus_output_tokens": null,
+        "typed": {
+          "tp": 1,
+          "predicted": 7,
+          "gold": 464,
+          "precision": 0.14285714285714285,
+          "recall": 0.0021551724137931034,
+          "f1": 0.004246284501061571
+        },
+        "source_sentence": {
+          "tp": 1,
+          "predicted": 7,
+          "gold": 464,
+          "precision": 0.14285714285714285,
+          "recall": 0.0021551724137931034,
+          "f1": 0.004246284501061571
+        },
+        "by_relation": {
+          "Benchmark-For": {
+            "tp": 0,
+            "predicted": 1,
+            "gold": 12,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "Compare-With": {
+            "tp": 0,
+            "predicted": 1,
+            "gold": 38,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "Evaluated-With": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 33,
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "Part-Of": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 90,
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "SubClass-Of": {
+            "tp": 0,
+            "predicted": 1,
+            "gold": 65,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "SubTask-Of": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 9,
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "Synonym-Of": {
+            "tp": 1,
+            "predicted": 3,
+            "gold": 74,
+            "precision": 0.3333333333333333,
+            "recall": 0.013513513513513514,
+            "f1": 0.025974025974025976
+          },
+          "Trained-With": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 1,
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "Used-For": {
+            "tp": 0,
+            "predicted": 1,
+            "gold": 142,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "cases": {
+          "AAAI2024": {
+            "typed": [
+              1,
+              2,
+              53
+            ],
+            "source_sentence": [
+              1,
+              2,
+              53
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                0
+              ],
+              "Compare-With": [
+                0,
+                0,
+                3
+              ],
+              "Evaluated-With": [
+                0,
+                0,
+                1
+              ],
+              "Part-Of": [
+                0,
+                0,
+                11
+              ],
+              "SubClass-Of": [
+                0,
+                1,
+                15
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                3
+              ],
+              "Synonym-Of": [
+                1,
+                1,
+                6
+              ],
+              "Trained-With": [
+                0,
+                0,
+                0
+              ],
+              "Used-For": [
+                0,
+                0,
+                14
+              ]
+            }
+          },
+          "CVPR2023": {
+            "typed": [
+              0,
+              1,
+              151
+            ],
+            "source_sentence": [
+              0,
+              1,
+              151
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                4
+              ],
+              "Compare-With": [
+                0,
+                0,
+                17
+              ],
+              "Evaluated-With": [
+                0,
+                0,
+                26
+              ],
+              "Part-Of": [
+                0,
+                0,
+                38
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                12
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                2
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                26
+              ],
+              "Trained-With": [
+                0,
+                0,
+                0
+              ],
+              "Used-For": [
+                0,
+                1,
+                26
+              ]
+            }
+          },
+          "EMNLP2023": {
+            "typed": [
+              0,
+              2,
+              50
+            ],
+            "source_sentence": [
+              0,
+              2,
+              50
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                1,
+                4
+              ],
+              "Compare-With": [
+                0,
+                0,
+                9
+              ],
+              "Evaluated-With": [
+                0,
+                0,
+                3
+              ],
+              "Part-Of": [
+                0,
+                0,
+                7
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                4
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                1,
+                8
+              ],
+              "Trained-With": [
+                0,
+                0,
+                0
+              ],
+              "Used-For": [
+                0,
+                0,
+                15
+              ]
+            }
+          },
+          "ICLR2024-AI4Material": {
+            "typed": [
+              0,
+              0,
+              31
+            ],
+            "source_sentence": [
+              0,
+              0,
+              31
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                1
+              ],
+              "Compare-With": [
+                0,
+                0,
+                1
+              ],
+              "Evaluated-With": [
+                0,
+                0,
+                1
+              ],
+              "Part-Of": [
+                0,
+                0,
+                3
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                3
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                4
+              ],
+              "Trained-With": [
+                0,
+                0,
+                1
+              ],
+              "Used-For": [
+                0,
+                0,
+                17
+              ]
+            }
+          },
+          "ICLR2024-AI4Science-Protein": {
+            "typed": [
+              0,
+              1,
+              115
+            ],
+            "source_sentence": [
+              0,
+              1,
+              115
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                3
+              ],
+              "Compare-With": [
+                0,
+                0,
+                7
+              ],
+              "Evaluated-With": [
+                0,
+                0,
+                2
+              ],
+              "Part-Of": [
+                0,
+                0,
+                15
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                10
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                4
+              ],
+              "Synonym-Of": [
+                0,
+                1,
+                17
+              ],
+              "Trained-With": [
+                0,
+                0,
+                0
+              ],
+              "Used-For": [
+                0,
+                0,
+                57
+              ]
+            }
+          },
+          "NeurIPS2023-AI4Science": {
+            "typed": [
+              0,
+              1,
+              64
+            ],
+            "source_sentence": [
+              0,
+              1,
+              64
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                0
+              ],
+              "Compare-With": [
+                0,
+                1,
+                1
+              ],
+              "Evaluated-With": [
+                0,
+                0,
+                0
+              ],
+              "Part-Of": [
+                0,
+                0,
+                16
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                21
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                13
+              ],
+              "Trained-With": [
+                0,
+                0,
+                0
+              ],
+              "Used-For": [
+                0,
+                0,
+                13
+              ]
+            }
+          }
+        }
+      },
+      "source-relations-v14-haiku/mentions": {
+        "completed": 6,
+        "failed": [],
+        "median_seconds_per_doc": null,
+        "reported_input_plus_output_tokens": null,
+        "typed": {
+          "tp": 29,
+          "predicted": 126,
+          "gold": 464,
+          "precision": 0.23015873015873015,
+          "recall": 0.0625,
+          "f1": 0.09830508474576272
+        },
+        "source_sentence": {
+          "tp": 24,
+          "predicted": 126,
+          "gold": 464,
+          "precision": 0.19047619047619047,
+          "recall": 0.05172413793103448,
+          "f1": 0.08135593220338982
+        },
+        "by_relation": {
+          "Benchmark-For": {
+            "tp": 0,
+            "predicted": 5,
+            "gold": 12,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "Compare-With": {
+            "tp": 11,
+            "predicted": 26,
+            "gold": 38,
+            "precision": 0.4230769230769231,
+            "recall": 0.2894736842105263,
+            "f1": 0.34375
+          },
+          "Evaluated-With": {
+            "tp": 3,
+            "predicted": 23,
+            "gold": 33,
+            "precision": 0.13043478260869565,
+            "recall": 0.09090909090909091,
+            "f1": 0.10714285714285714
+          },
+          "Part-Of": {
+            "tp": 3,
+            "predicted": 19,
+            "gold": 90,
+            "precision": 0.15789473684210525,
+            "recall": 0.03333333333333333,
+            "f1": 0.05504587155963303
+          },
+          "SubClass-Of": {
+            "tp": 4,
+            "predicted": 14,
+            "gold": 65,
+            "precision": 0.2857142857142857,
+            "recall": 0.06153846153846154,
+            "f1": 0.10126582278481013
+          },
+          "SubTask-Of": {
+            "tp": 1,
+            "predicted": 1,
+            "gold": 9,
+            "precision": 1.0,
+            "recall": 0.1111111111111111,
+            "f1": 0.2
+          },
+          "Synonym-Of": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 74,
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "Trained-With": {
+            "tp": 1,
+            "predicted": 1,
+            "gold": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "Used-For": {
+            "tp": 6,
+            "predicted": 37,
+            "gold": 142,
+            "precision": 0.16216216216216217,
+            "recall": 0.04225352112676056,
+            "f1": 0.0670391061452514
+          }
+        },
+        "cases": {
+          "AAAI2024": {
+            "typed": [
+              10,
+              20,
+              53
+            ],
+            "source_sentence": [
+              10,
+              20,
+              53
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                0
+              ],
+              "Compare-With": [
+                2,
+                2,
+                3
+              ],
+              "Evaluated-With": [
+                0,
+                0,
+                1
+              ],
+              "Part-Of": [
+                3,
+                3,
+                11
+              ],
+              "SubClass-Of": [
+                4,
+                9,
+                15
+              ],
+              "SubTask-Of": [
+                1,
+                1,
+                3
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                6
+              ],
+              "Trained-With": [
+                0,
+                0,
+                0
+              ],
+              "Used-For": [
+                0,
+                5,
+                14
+              ]
+            }
+          },
+          "CVPR2023": {
+            "typed": [
+              12,
+              42,
+              151
+            ],
+            "source_sentence": [
+              10,
+              42,
+              151
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                4
+              ],
+              "Compare-With": [
+                7,
+                16,
+                17
+              ],
+              "Evaluated-With": [
+                3,
+                11,
+                26
+              ],
+              "Part-Of": [
+                0,
+                3,
+                38
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                12
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                2
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                26
+              ],
+              "Trained-With": [
+                0,
+                0,
+                0
+              ],
+              "Used-For": [
+                2,
+                12,
+                26
+              ]
+            }
+          },
+          "EMNLP2023": {
+            "typed": [
+              3,
+              25,
+              50
+            ],
+            "source_sentence": [
+              2,
+              25,
+              50
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                4,
+                4
+              ],
+              "Compare-With": [
+                1,
+                5,
+                9
+              ],
+              "Evaluated-With": [
+                0,
+                5,
+                3
+              ],
+              "Part-Of": [
+                0,
+                0,
+                7
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                4
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                8
+              ],
+              "Trained-With": [
+                0,
+                0,
+                0
+              ],
+              "Used-For": [
+                2,
+                11,
+                15
+              ]
+            }
+          },
+          "ICLR2024-AI4Material": {
+            "typed": [
+              2,
+              8,
+              31
+            ],
+            "source_sentence": [
+              1,
+              8,
+              31
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                1,
+                1
+              ],
+              "Compare-With": [
+                0,
+                0,
+                1
+              ],
+              "Evaluated-With": [
+                0,
+                3,
+                1
+              ],
+              "Part-Of": [
+                0,
+                2,
+                3
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                3
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                4
+              ],
+              "Trained-With": [
+                1,
+                1,
+                1
+              ],
+              "Used-For": [
+                1,
+                1,
+                17
+              ]
+            }
+          },
+          "ICLR2024-AI4Science-Protein": {
+            "typed": [
+              1,
+              17,
+              115
+            ],
+            "source_sentence": [
+              1,
+              17,
+              115
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                3
+              ],
+              "Compare-With": [
+                0,
+                1,
+                7
+              ],
+              "Evaluated-With": [
+                0,
+                3,
+                2
+              ],
+              "Part-Of": [
+                0,
+                7,
+                15
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                10
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                4
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                17
+              ],
+              "Trained-With": [
+                0,
+                0,
+                0
+              ],
+              "Used-For": [
+                1,
+                6,
+                57
+              ]
+            }
+          },
+          "NeurIPS2023-AI4Science": {
+            "typed": [
+              1,
+              14,
+              64
+            ],
+            "source_sentence": [
+              0,
+              14,
+              64
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                0
+              ],
+              "Compare-With": [
+                1,
+                2,
+                1
+              ],
+              "Evaluated-With": [
+                0,
+                1,
+                0
+              ],
+              "Part-Of": [
+                0,
+                4,
+                16
+              ],
+              "SubClass-Of": [
+                0,
+                5,
+                21
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                13
+              ],
+              "Trained-With": [
+                0,
+                0,
+                0
+              ],
+              "Used-For": [
+                0,
+                2,
+                13
+              ]
+            }
+          }
+        }
+      },
+      "source-relations-v14-luna/mentions": {
+        "completed": 6,
+        "failed": [],
+        "median_seconds_per_doc": null,
+        "reported_input_plus_output_tokens": null,
+        "typed": {
+          "tp": 26,
+          "predicted": 151,
+          "gold": 464,
+          "precision": 0.17218543046357615,
+          "recall": 0.05603448275862069,
+          "f1": 0.08455284552845528
+        },
+        "source_sentence": {
+          "tp": 19,
+          "predicted": 151,
+          "gold": 464,
+          "precision": 0.12582781456953643,
+          "recall": 0.040948275862068964,
+          "f1": 0.061788617886178863
+        },
+        "by_relation": {
+          "Benchmark-For": {
+            "tp": 0,
+            "predicted": 11,
+            "gold": 12,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "Compare-With": {
+            "tp": 12,
+            "predicted": 38,
+            "gold": 38,
+            "precision": 0.3157894736842105,
+            "recall": 0.3157894736842105,
+            "f1": 0.3157894736842105
+          },
+          "Evaluated-With": {
+            "tp": 4,
+            "predicted": 24,
+            "gold": 33,
+            "precision": 0.16666666666666666,
+            "recall": 0.12121212121212122,
+            "f1": 0.14035087719298245
+          },
+          "Part-Of": {
+            "tp": 3,
+            "predicted": 9,
+            "gold": 90,
+            "precision": 0.3333333333333333,
+            "recall": 0.03333333333333333,
+            "f1": 0.06060606060606061
+          },
+          "SubClass-Of": {
+            "tp": 0,
+            "predicted": 0,
+            "gold": 65,
+            "precision": 0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "SubTask-Of": {
+            "tp": 0,
+            "predicted": 5,
+            "gold": 9,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "Synonym-Of": {
+            "tp": 0,
+            "predicted": 1,
+            "gold": 74,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "Trained-With": {
+            "tp": 1,
+            "predicted": 7,
+            "gold": 1,
+            "precision": 0.14285714285714285,
+            "recall": 1.0,
+            "f1": 0.25
+          },
+          "Used-For": {
+            "tp": 6,
+            "predicted": 56,
+            "gold": 142,
+            "precision": 0.10714285714285714,
+            "recall": 0.04225352112676056,
+            "f1": 0.06060606060606061
+          }
+        },
+        "cases": {
+          "AAAI2024": {
+            "typed": [
+              4,
+              24,
+              53
+            ],
+            "source_sentence": [
+              4,
+              24,
+              53
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                0
+              ],
+              "Compare-With": [
+                2,
+                3,
+                3
+              ],
+              "Evaluated-With": [
+                0,
+                0,
+                1
+              ],
+              "Part-Of": [
+                2,
+                4,
+                11
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                15
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                3
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                6
+              ],
+              "Trained-With": [
+                0,
+                3,
+                0
+              ],
+              "Used-For": [
+                0,
+                14,
+                14
+              ]
+            }
+          },
+          "CVPR2023": {
+            "typed": [
+              11,
+              41,
+              151
+            ],
+            "source_sentence": [
+              10,
+              41,
+              151
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                4
+              ],
+              "Compare-With": [
+                6,
+                27,
+                17
+              ],
+              "Evaluated-With": [
+                3,
+                4,
+                26
+              ],
+              "Part-Of": [
+                1,
+                2,
+                38
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                12
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                2
+              ],
+              "Synonym-Of": [
+                0,
+                1,
+                26
+              ],
+              "Trained-With": [
+                0,
+                1,
+                0
+              ],
+              "Used-For": [
+                1,
+                6,
+                26
+              ]
+            }
+          },
+          "EMNLP2023": {
+            "typed": [
+              2,
+              36,
+              50
+            ],
+            "source_sentence": [
+              1,
+              36,
+              50
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                8,
+                4
+              ],
+              "Compare-With": [
+                1,
+                3,
+                9
+              ],
+              "Evaluated-With": [
+                1,
+                10,
+                3
+              ],
+              "Part-Of": [
+                0,
+                0,
+                7
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                4
+              ],
+              "SubTask-Of": [
+                0,
+                5,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                8
+              ],
+              "Trained-With": [
+                0,
+                0,
+                0
+              ],
+              "Used-For": [
+                0,
+                10,
+                15
+              ]
+            }
+          },
+          "ICLR2024-AI4Material": {
+            "typed": [
+              1,
+              13,
+              31
+            ],
+            "source_sentence": [
+              1,
+              13,
+              31
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                1
+              ],
+              "Compare-With": [
+                0,
+                0,
+                1
+              ],
+              "Evaluated-With": [
+                0,
+                6,
+                1
+              ],
+              "Part-Of": [
+                0,
+                0,
+                3
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                3
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                4
+              ],
+              "Trained-With": [
+                1,
+                1,
+                1
+              ],
+              "Used-For": [
+                0,
+                6,
+                17
+              ]
+            }
+          },
+          "ICLR2024-AI4Science-Protein": {
+            "typed": [
+              7,
+              20,
+              115
+            ],
+            "source_sentence": [
+              3,
+              20,
+              115
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                0,
+                3
+              ],
+              "Compare-With": [
+                2,
+                2,
+                7
+              ],
+              "Evaluated-With": [
+                0,
+                4,
+                2
+              ],
+              "Part-Of": [
+                0,
+                1,
+                15
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                10
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                4
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                17
+              ],
+              "Trained-With": [
+                0,
+                1,
+                0
+              ],
+              "Used-For": [
+                5,
+                12,
+                57
+              ]
+            }
+          },
+          "NeurIPS2023-AI4Science": {
+            "typed": [
+              1,
+              17,
+              64
+            ],
+            "source_sentence": [
+              0,
+              17,
+              64
+            ],
+            "by_relation": {
+              "Benchmark-For": [
+                0,
+                3,
+                0
+              ],
+              "Compare-With": [
+                1,
+                3,
+                1
+              ],
+              "Evaluated-With": [
+                0,
+                0,
+                0
+              ],
+              "Part-Of": [
+                0,
+                2,
+                16
+              ],
+              "SubClass-Of": [
+                0,
+                0,
+                21
+              ],
+              "SubTask-Of": [
+                0,
+                0,
+                0
+              ],
+              "Synonym-Of": [
+                0,
+                0,
+                13
+              ],
+              "Trained-With": [
+                0,
+                1,
+                0
+              ],
+              "Used-For": [
+                0,
+                8,
+                13
+              ]
+            }
+          }
+        }
+      }
+    },
+    "differences": {
+      "source-relations-v14-haiku/ontolab minus source-relations-v14-haiku/direct": {
+        "f1_delta": -0.08557971970605276,
+        "paired_document_bootstrap_95": [
+          -0.11964018344513741,
+          -0.02705199261018738
+        ]
+      },
+      "source-relations-v14-haiku/ontolab minus source-relations-v14-luna/ontolab": {
+        "f1_delta": -0.02445033525651022,
+        "paired_document_bootstrap_95": [
+          -0.05993696513698237,
+          0.03254112931532286
+        ]
+      },
+      "source-relations-v14-haiku/ontolab minus source-relations-v14-luna/direct": {
+        "f1_delta": -0.04649398076056628,
+        "paired_document_bootstrap_95": [
+          -0.07795019294348854,
+          0.00401280467824465
+        ]
+      },
+      "source-relations-v14-haiku/ontolab minus dictionary": {
+        "f1_delta": 0.05064222321763483,
+        "paired_document_bootstrap_95": [
+          0.022684310018903593,
+          0.08250728862973761
+        ]
+      },
+      "source-relations-v14-haiku/ontolab minus source-relations-v14-haiku/mentions": {
+        "f1_delta": -0.04341657702706632,
+        "paired_document_bootstrap_95": [
+          -0.07175972586172143,
+          -0.011023555149635732
+        ]
+      },
+      "source-relations-v14-haiku/ontolab minus source-relations-v14-luna/mentions": {
+        "f1_delta": -0.029664337809758884,
+        "paired_document_bootstrap_95": [
+          -0.0618177786874062,
+          0.01994364467639545
+        ]
+      },
+      "source-relations-v14-luna/ontolab minus source-relations-v14-luna/direct": {
+        "f1_delta": -0.02204364550405606,
+        "paired_document_bootstrap_95": [
+          -0.04388400652677983,
+          -0.006625335430739336
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "sources": {
+    "test": "https://raw.githubusercontent.com/tonytan48/Re-DocRED/ccfb54f5ddf5836027c87badda10f6dfc56efaac/data/test_revised.json",
+    "properties": "https://raw.githubusercontent.com/LiUSemWeb/document-contextualization/170b27fc8b7500bb210a407fa8a667fa897da911/data/re-docred/rel_info_full.json"
+  },
+  "sha256": {
+    "test": "ea673b7ef91e16510d7eb88863d3903e47318dc5653ef361266f27ae3b84723c",
+    "properties": "b539d060cdb2fd00bb19180af0e09d879aafac7d70c7374c14d9de8f442dfd28"
+  },
+  "sample": [
+    "369",
+    "53",
+    "427",
+    "379",
+    "409",
+    "461",
+    "483",
+    "28",
+    "341",
+    "447"
+  ],
+  "k": 24,
+  "extraction_model": "codex-cli/gpt-6-luna",
+  "judge": "codex-cli/gpt-6.1-sol",
+  "judge_effort": "low",
+  "nli": "local-Xenova/nli-deberta-v3-xsmall",
+  "schema_mode": "full",
+  "property_count": 96,
+  "reviewRelationPairs": false,
+  "verifyEvidence": true,
+  "promptStyle": "tree",
+  "primary_budget_seconds": 180,
+  "top_k_claims": 20,
+  "protocol_sha256": "39f73ac894e4c290487a049d1f851ac3857b82c435fd31da17df61856f3f1d27",
+  "implementation_sha256": {
+    "eval/benchmarks/redocred-run.ts": "bdb4b84e1655c634913423c70bfbccd2aa2171dba71594cc99138c85a3004bec",
+    "eval/benchmarks/redocred-direct.ts": "90b6ac48285d5612100d666bfece5668bb165177c3134e7e7cc77ee5ab9b6848",
+    "eval/benchmarks/redocred-top20.ts": "570e4ad98a362abe0981e032d5c5fe3c66343958b9847d2d39d1dfaf215b6882",
+    "server/extract.ts": "1531c7bc1effbea40a6de33665d33c24f331f9c78964aa279fef43eab34a4733",
+    "server/sourceRelations.ts": "2b5a717ea2d8be7e732fa2ae78ba4102353d5f96fd2b527234eef4b3be66194d",
+    "server/prompts.ts": "7bfa8000740727f681e97117ed7228d24a2c5ac4cb71c9be8d165bf929e0a10a",
+    "server/schemas.ts": "bd80877581fc9a64e536ea1d6649a4d6da0948e65633c795cc0523fecea6114c",
+    "server/services/evidence.ts": "362dc8be133acc0f847098e1b03467157ae95892df36648f09dde20faf6e13c2",
+    "server/services/verification.ts": "413d0365c565fa459b426515c7f68c2d45ee1ae6cb9a9b4191d3b65eb042f052",
+    "server/ml/nli.ts": "39f3951a9928300bb510adceb585c49d215e9678e0c14bcc7ea8837712142ff7"
+  },
+  "artifact_sha256": {
+    "candidates.json.gz": "856d1902e5ce17e7ea8da0110600b2fb41a50cb8ee208e7f6ac3427624dcec3c",
+    "review.json.gz": "252ef5e9181cb621b5accb071da0518c57afbbdaf8ab378128defa466fe28fb8",
+    "reviewer-amendment.md": "b43150ec686a4ded8394ebf59ffe1450ddcf6ce405071812b4eb202da33cb503",
+    "ranking-details.json.gz": "3998ee445e912d6d6d62ea75f1e25c073614c8adb89cd3714ef29b1e63842833",
+    "interrupted-review.json.gz": "eb3a46dc178f9314eb0ccf4e3bb686aa26e8fcb6fa6868e753a80b50a9aedd0c"
+  }
+}

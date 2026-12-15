@@ -1,0 +1,54 @@
+{
+  "sources": {
+    "test": "https://raw.githubusercontent.com/tonytan48/Re-DocRED/ccfb54f5ddf5836027c87badda10f6dfc56efaac/data/test_revised.json",
+    "properties": "https://raw.githubusercontent.com/LiUSemWeb/document-contextualization/170b27fc8b7500bb210a407fa8a667fa897da911/data/re-docred/rel_info_full.json"
+  },
+  "sha256": {
+    "test": "ea673b7ef91e16510d7eb88863d3903e47318dc5653ef361266f27ae3b84723c",
+    "properties": "b539d060cdb2fd00bb19180af0e09d879aafac7d70c7374c14d9de8f442dfd28"
+  },
+  "sample": [
+    "91",
+    "359",
+    "154",
+    "406",
+    "114",
+    "97",
+    "69",
+    "373",
+    "30",
+    "130"
+  ],
+  "k": 24,
+  "model": "luna",
+  "domain": "music",
+  "extraction_model": "codex-cli/gpt-6-luna",
+  "judge": "codex-cli/gpt-6.1-sol",
+  "judge_effort": "low",
+  "nli": "local-Xenova/nli-deberta-v3-xsmall",
+  "schema_mode": "full",
+  "property_count": 96,
+  "reviewRelationPairs": false,
+  "verifyEvidence": true,
+  "promptStyle": "tree",
+  "primary_budget_seconds": 180,
+  "top_k_claims": 20,
+  "protocol_sha256": "12e0fa280454b88fcbd16558949a93520c36a80a744fac6e41346078a45ab7db",
+  "implementation_sha256": {
+    "eval/benchmarks/redocred-run.ts": "bdb4b84e1655c634913423c70bfbccd2aa2171dba71594cc99138c85a3004bec",
+    "eval/benchmarks/redocred-direct.ts": "90b6ac48285d5612100d666bfece5668bb165177c3134e7e7cc77ee5ab9b6848",
+    "eval/benchmarks/redocred-top20.ts": "8184f31df48c4f4788d6bbfae65723d23f32e3663733f89ce3f0acbea10fcb9e",
+    "server/extract.ts": "1531c7bc1effbea40a6de33665d33c24f331f9c78964aa279fef43eab34a4733",
+    "server/sourceRelations.ts": "2b5a717ea2d8be7e732fa2ae78ba4102353d5f96fd2b527234eef4b3be66194d",
+    "server/prompts.ts": "7bfa8000740727f681e97117ed7228d24a2c5ac4cb71c9be8d165bf929e0a10a",
+    "server/schemas.ts": "bd80877581fc9a64e536ea1d6649a4d6da0948e65633c795cc0523fecea6114c",
+    "server/services/evidence.ts": "362dc8be133acc0f847098e1b03467157ae95892df36648f09dde20faf6e13c2",
+    "server/services/verification.ts": "413d0365c565fa459b426515c7f68c2d45ee1ae6cb9a9b4191d3b65eb042f052",
+    "server/ml/nli.ts": "39f3951a9928300bb510adceb585c49d215e9678e0c14bcc7ea8837712142ff7"
+  },
+  "artifact_sha256": {
+    "candidates.json.gz": "316234c105b564ba6fba807425b701841bf0fc712265ffa994d8f1773007bf71",
+    "review.json.gz": "ce03ac789dbaba9923231ce9f3b5cf1865e3d84322dd5050912bce41eeb3d39a",
+    "ranking-details.json.gz": "c81f1bd00c357cf8cf347428d730cbb69a285d50046f5f01cee745a3882da27c"
+  }
+}

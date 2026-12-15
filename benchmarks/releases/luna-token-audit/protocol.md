@@ -1,0 +1,5 @@
+# Token overhead ablation
+
+Repeat the 18 document Luna comparison from the source-fixes release. Give all workflows the same texts and all 96 properties. Use fresh direct, original OntoLab and compact OntoLab generations; score complete candidate graphs using the unchanged source-alias reference scorer. Keep evidence checks, date/direction fixes, tree-style extraction and the disabled extra relation-pair pass. Measure provider input (including cache reads), output and successful calls per tool. Estimate visible request components separately using o200k_base; native CLI overhead and tokenizer differences preclude exact component billing.
+
+The primary comparison is compact versus the concurrently measured original. For a successful candidate require lower total tokens, recall at least as high as original OntoLab, and precision above direct Luna. Report any precision change versus original and compare to the earlier 61 matches, 35.3% precision and 11.0% recall. One generation per arm per document; this previously inspected panel is a regression test. Avoid promoting a candidate on a failed quality check.

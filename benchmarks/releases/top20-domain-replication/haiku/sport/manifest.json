@@ -1,0 +1,54 @@
+{
+  "sources": {
+    "test": "https://raw.githubusercontent.com/tonytan48/Re-DocRED/ccfb54f5ddf5836027c87badda10f6dfc56efaac/data/test_revised.json",
+    "properties": "https://raw.githubusercontent.com/LiUSemWeb/document-contextualization/170b27fc8b7500bb210a407fa8a667fa897da911/data/re-docred/rel_info_full.json"
+  },
+  "sha256": {
+    "test": "ea673b7ef91e16510d7eb88863d3903e47318dc5653ef361266f27ae3b84723c",
+    "properties": "b539d060cdb2fd00bb19180af0e09d879aafac7d70c7374c14d9de8f442dfd28"
+  },
+  "sample": [
+    "184",
+    "402",
+    "109",
+    "10",
+    "189",
+    "425",
+    "479",
+    "211",
+    "158",
+    "272"
+  ],
+  "k": 24,
+  "model": "haiku",
+  "domain": "sport",
+  "extraction_model": "claude-cli/haiku",
+  "judge": "codex-cli/gpt-6.1-sol",
+  "judge_effort": "low",
+  "nli": "local-Xenova/nli-deberta-v3-xsmall",
+  "schema_mode": "full",
+  "property_count": 96,
+  "reviewRelationPairs": false,
+  "verifyEvidence": true,
+  "promptStyle": "tree",
+  "primary_budget_seconds": 180,
+  "top_k_claims": 20,
+  "protocol_sha256": "12e0fa280454b88fcbd16558949a93520c36a80a744fac6e41346078a45ab7db",
+  "implementation_sha256": {
+    "eval/benchmarks/redocred-run.ts": "563aad7e17ba7eecbcd8042d24631e732f472b48cf53d8b804cedcc1875dd94d",
+    "eval/benchmarks/redocred-direct.ts": "c7da508da38c727b74d052e793568c2d83cb75962456d5a2bc8ddb643d1d3290",
+    "eval/benchmarks/redocred-top20.ts": "8184f31df48c4f4788d6bbfae65723d23f32e3663733f89ce3f0acbea10fcb9e",
+    "server/extract.ts": "757a46d53cff136205aa87453deda13503dc8c95f61fff711ce2269b04c1105a",
+    "server/sourceRelations.ts": "351fca20ec0c08d9fa8b54b1e0342af601381817db97e6f77637a69da54bda96",
+    "server/prompts.ts": "242107b9882b7a0a7b88ad08cf698d0b71aaa193fca962b2285b31afa67fda50",
+    "server/schemas.ts": "bd80877581fc9a64e536ea1d6649a4d6da0948e65633c795cc0523fecea6114c",
+    "server/services/evidence.ts": "362dc8be133acc0f847098e1b03467157ae95892df36648f09dde20faf6e13c2",
+    "server/services/verification.ts": "413d0365c565fa459b426515c7f68c2d45ee1ae6cb9a9b4191d3b65eb042f052",
+    "server/ml/nli.ts": "39f3951a9928300bb510adceb585c49d215e9678e0c14bcc7ea8837712142ff7"
+  },
+  "artifact_sha256": {
+    "candidates.json.gz": "53be2b1d13af486d090e3c9cbbc4bbe19014671299c6fe63c6168cc93be2bc08",
+    "review.json.gz": "0b37c4323e03aaf91cac9efa8d5cfc10b5d5ed1155d13e68405685be74d9f4a2",
+    "ranking-details.json.gz": "f894b51e201ca513bd79048ce7071073420dd70c9579766e0f6eeff152fd9831"
+  }
+}

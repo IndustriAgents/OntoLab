@@ -1,0 +1,241 @@
+{
+  "candidates": {
+    "ontolab": 80,
+    "direct": 97,
+    "direct_nli": 97
+  },
+  "total_blind_reviews": 40,
+  "budgets": {
+    "60": {
+      "direct": {
+        "completed": 8,
+        "unique_supported": 7,
+        "duplicates": 0,
+        "unverified": 1,
+        "documents_reviewed": 6,
+        "documents_with_verified_facts": 5,
+        "elapsed_s": 49.954
+      },
+      "ontolab": {
+        "completed": 7,
+        "unique_supported": 7,
+        "duplicates": 0,
+        "unverified": 0,
+        "documents_reviewed": 3,
+        "documents_with_verified_facts": 3,
+        "elapsed_s": 55.68
+      },
+      "direct_nli": {
+        "completed": 8,
+        "unique_supported": 7,
+        "duplicates": 0,
+        "unverified": 1,
+        "documents_reviewed": 4,
+        "documents_with_verified_facts": 4,
+        "elapsed_s": 59.497
+      },
+      "compared_to_direct": {
+        "ontolab": {
+          "both": 1,
+          "direct_only": 6,
+          "other_only": 6
+        },
+        "direct_nli": {
+          "both": 1,
+          "direct_only": 6,
+          "other_only": 6
+        }
+      }
+    },
+    "120": {
+      "direct": {
+        "completed": 17,
+        "unique_supported": 16,
+        "duplicates": 0,
+        "unverified": 1,
+        "documents_reviewed": 10,
+        "documents_with_verified_facts": 9,
+        "elapsed_s": 115.238
+      },
+      "ontolab": {
+        "completed": 17,
+        "unique_supported": 17,
+        "duplicates": 0,
+        "unverified": 0,
+        "documents_reviewed": 7,
+        "documents_with_verified_facts": 7,
+        "elapsed_s": 117.488
+      },
+      "direct_nli": {
+        "completed": 17,
+        "unique_supported": 13,
+        "duplicates": 0,
+        "unverified": 4,
+        "documents_reviewed": 7,
+        "documents_with_verified_facts": 7,
+        "elapsed_s": 114.94
+      },
+      "compared_to_direct": {
+        "ontolab": {
+          "both": 6,
+          "direct_only": 10,
+          "other_only": 11
+        },
+        "direct_nli": {
+          "both": 6,
+          "direct_only": 10,
+          "other_only": 7
+        }
+      }
+    },
+    "180": {
+      "direct": {
+        "completed": 20,
+        "unique_supported": 18,
+        "duplicates": 0,
+        "unverified": 2,
+        "documents_reviewed": 10,
+        "documents_with_verified_facts": 9,
+        "elapsed_s": 132.569
+      },
+      "ontolab": {
+        "completed": 20,
+        "unique_supported": 20,
+        "duplicates": 0,
+        "unverified": 0,
+        "documents_reviewed": 8,
+        "documents_with_verified_facts": 8,
+        "elapsed_s": 136.497
+      },
+      "direct_nli": {
+        "completed": 20,
+        "unique_supported": 15,
+        "duplicates": 0,
+        "unverified": 5,
+        "documents_reviewed": 8,
+        "documents_with_verified_facts": 8,
+        "elapsed_s": 133.152
+      },
+      "compared_to_direct": {
+        "ontolab": {
+          "both": 9,
+          "direct_only": 9,
+          "other_only": 11
+        },
+        "direct_nli": {
+          "both": 9,
+          "direct_only": 9,
+          "other_only": 6
+        }
+      }
+    },
+    "300": {
+      "direct": {
+        "completed": 20,
+        "unique_supported": 18,
+        "duplicates": 0,
+        "unverified": 2,
+        "documents_reviewed": 10,
+        "documents_with_verified_facts": 9,
+        "elapsed_s": 132.569
+      },
+      "ontolab": {
+        "completed": 20,
+        "unique_supported": 20,
+        "duplicates": 0,
+        "unverified": 0,
+        "documents_reviewed": 8,
+        "documents_with_verified_facts": 8,
+        "elapsed_s": 136.497
+      },
+      "direct_nli": {
+        "completed": 20,
+        "unique_supported": 15,
+        "duplicates": 0,
+        "unverified": 5,
+        "documents_reviewed": 8,
+        "documents_with_verified_facts": 8,
+        "elapsed_s": 133.152
+      },
+      "compared_to_direct": {
+        "ontolab": {
+          "both": 9,
+          "direct_only": 9,
+          "other_only": 11
+        },
+        "direct_nli": {
+          "both": 9,
+          "direct_only": 9,
+          "other_only": 6
+        }
+      }
+    },
+    "all_20": {
+      "direct": {
+        "completed": 20,
+        "unique_supported": 18,
+        "duplicates": 0,
+        "unverified": 2,
+        "documents_reviewed": 10,
+        "documents_with_verified_facts": 9,
+        "elapsed_s": 132.569
+      },
+      "ontolab": {
+        "completed": 20,
+        "unique_supported": 20,
+        "duplicates": 0,
+        "unverified": 0,
+        "documents_reviewed": 8,
+        "documents_with_verified_facts": 8,
+        "elapsed_s": 136.497
+      },
+      "direct_nli": {
+        "completed": 20,
+        "unique_supported": 15,
+        "duplicates": 0,
+        "unverified": 5,
+        "documents_reviewed": 8,
+        "documents_with_verified_facts": 8,
+        "elapsed_s": 133.152
+      },
+      "compared_to_direct": {
+        "ontolab": {
+          "both": 9,
+          "direct_only": 9,
+          "other_only": 11
+        },
+        "direct_nli": {
+          "both": 9,
+          "direct_only": 9,
+          "other_only": 6
+        }
+      }
+    }
+  },
+  "extraction": {
+    "direct": {
+      "input_tokens": 141747,
+      "output_tokens": 7193,
+      "cache_read_input_tokens": 0,
+      "total_document_seconds": 163.036,
+      "median_document_seconds": 14.627,
+      "ranking_seconds": 0.019
+    },
+    "ontolab": {
+      "input_tokens": 230736,
+      "output_tokens": 15919,
+      "cache_read_input_tokens": 49664,
+      "total_document_seconds": 328.208,
+      "median_document_seconds": 34.552,
+      "ranking_seconds": 2.789
+    },
+    "direct_nli": {
+      "input_tokens": 141747,
+      "output_tokens": 7193,
+      "cache_read_input_tokens": 0,
+      "total_document_seconds": 163.036,
+      "median_document_seconds": 14.627,
+      "ranking_seconds": 0.94
+    }
+  }
+}

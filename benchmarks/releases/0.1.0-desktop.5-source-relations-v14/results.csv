@@ -1,0 +1,199 @@
+run_id,system,benchmark,split,metric,value,unit,case_count
+source-relations-v14-haiku/ontolab,OntoLab + haiku,scier-document-graph,test,typed.tp,28,count,10
+source-relations-v14-haiku/ontolab,OntoLab + haiku,scier-document-graph,test,typed.predicted,307,count,10
+source-relations-v14-haiku/ontolab,OntoLab + haiku,scier-document-graph,test,typed.gold,1355,count,10
+source-relations-v14-haiku/ontolab,OntoLab + haiku,scier-document-graph,test,typed.precision,0.09120521172638436,fraction,10
+source-relations-v14-haiku/ontolab,OntoLab + haiku,scier-document-graph,test,typed.recall,0.020664206642066422,fraction,10
+source-relations-v14-haiku/ontolab,OntoLab + haiku,scier-document-graph,test,typed.f1,0.03369434416365824,fraction,10
+source-relations-v14-haiku/ontolab,OntoLab + haiku,scier-document-graph,test,source_sentence.tp,19,count,10
+source-relations-v14-haiku/ontolab,OntoLab + haiku,scier-document-graph,test,source_sentence.predicted,307,count,10
+source-relations-v14-haiku/ontolab,OntoLab + haiku,scier-document-graph,test,source_sentence.gold,1355,count,10
+source-relations-v14-haiku/ontolab,OntoLab + haiku,scier-document-graph,test,source_sentence.precision,0.06188925081433225,fraction,10
+source-relations-v14-haiku/ontolab,OntoLab + haiku,scier-document-graph,test,source_sentence.recall,0.014022140221402213,fraction,10
+source-relations-v14-haiku/ontolab,OntoLab + haiku,scier-document-graph,test,source_sentence.f1,0.02286401925391095,fraction,10
+source-relations-v14-haiku/ontolab,OntoLab + haiku,scier-document-graph,test,completed,10,papers,10
+source-relations-v14-haiku/ontolab,OntoLab + haiku,scier-document-graph,test,median_seconds_per_doc,100.606,seconds,10
+source-relations-v14-haiku/ontolab,OntoLab + haiku,scier-document-graph,test,reported_input_plus_output_tokens,589389,tokens,10
+source-relations-v14-haiku/direct,Direct haiku,scier-document-graph,test,typed.tp,120,count,10
+source-relations-v14-haiku/direct,Direct haiku,scier-document-graph,test,typed.predicted,418,count,10
+source-relations-v14-haiku/direct,Direct haiku,scier-document-graph,test,typed.gold,1355,count,10
+source-relations-v14-haiku/direct,Direct haiku,scier-document-graph,test,typed.precision,0.28708133971291866,fraction,10
+source-relations-v14-haiku/direct,Direct haiku,scier-document-graph,test,typed.recall,0.08856088560885608,fraction,10
+source-relations-v14-haiku/direct,Direct haiku,scier-document-graph,test,typed.f1,0.1353637901861252,fraction,10
+source-relations-v14-haiku/direct,Direct haiku,scier-document-graph,test,source_sentence.tp,107,count,10
+source-relations-v14-haiku/direct,Direct haiku,scier-document-graph,test,source_sentence.predicted,418,count,10
+source-relations-v14-haiku/direct,Direct haiku,scier-document-graph,test,source_sentence.gold,1355,count,10
+source-relations-v14-haiku/direct,Direct haiku,scier-document-graph,test,source_sentence.precision,0.25598086124401914,fraction,10
+source-relations-v14-haiku/direct,Direct haiku,scier-document-graph,test,source_sentence.recall,0.07896678966789668,fraction,10
+source-relations-v14-haiku/direct,Direct haiku,scier-document-graph,test,source_sentence.f1,0.12069937958262832,fraction,10
+source-relations-v14-haiku/direct,Direct haiku,scier-document-graph,test,completed,9,papers,10
+source-relations-v14-haiku/direct,Direct haiku,scier-document-graph,test,median_seconds_per_doc,57.14149999999999,seconds,10
+source-relations-v14-haiku/direct,Direct haiku,scier-document-graph,test,reported_input_plus_output_tokens,315847,tokens,10
+source-relations-v14-luna/ontolab,OntoLab + gpt-6-luna,scier-document-graph,test,typed.tp,74,count,10
+source-relations-v14-luna/ontolab,OntoLab + gpt-6-luna,scier-document-graph,test,typed.predicted,537,count,10
+source-relations-v14-luna/ontolab,OntoLab + gpt-6-luna,scier-document-graph,test,typed.gold,1355,count,10
+source-relations-v14-luna/ontolab,OntoLab + gpt-6-luna,scier-document-graph,test,typed.precision,0.1378026070763501,fraction,10
+source-relations-v14-luna/ontolab,OntoLab + gpt-6-luna,scier-document-graph,test,typed.recall,0.05461254612546126,fraction,10
+source-relations-v14-luna/ontolab,OntoLab + gpt-6-luna,scier-document-graph,test,typed.f1,0.07822410147991543,fraction,10
+source-relations-v14-luna/ontolab,OntoLab + gpt-6-luna,scier-document-graph,test,source_sentence.tp,65,count,10
+source-relations-v14-luna/ontolab,OntoLab + gpt-6-luna,scier-document-graph,test,source_sentence.predicted,537,count,10
+source-relations-v14-luna/ontolab,OntoLab + gpt-6-luna,scier-document-graph,test,source_sentence.gold,1355,count,10
+source-relations-v14-luna/ontolab,OntoLab + gpt-6-luna,scier-document-graph,test,source_sentence.precision,0.12104283054003724,fraction,10
+source-relations-v14-luna/ontolab,OntoLab + gpt-6-luna,scier-document-graph,test,source_sentence.recall,0.04797047970479705,fraction,10
+source-relations-v14-luna/ontolab,OntoLab + gpt-6-luna,scier-document-graph,test,source_sentence.f1,0.06871035940803383,fraction,10
+source-relations-v14-luna/ontolab,OntoLab + gpt-6-luna,scier-document-graph,test,completed,10,papers,10
+source-relations-v14-luna/ontolab,OntoLab + gpt-6-luna,scier-document-graph,test,median_seconds_per_doc,208.743,seconds,10
+source-relations-v14-luna/ontolab,OntoLab + gpt-6-luna,scier-document-graph,test,reported_input_plus_output_tokens,1106619,tokens,10
+source-relations-v14-luna/direct,Direct gpt-6-luna,scier-document-graph,test,typed.tp,101,count,10
+source-relations-v14-luna/direct,Direct gpt-6-luna,scier-document-graph,test,typed.predicted,574,count,10
+source-relations-v14-luna/direct,Direct gpt-6-luna,scier-document-graph,test,typed.gold,1355,count,10
+source-relations-v14-luna/direct,Direct gpt-6-luna,scier-document-graph,test,typed.precision,0.1759581881533101,fraction,10
+source-relations-v14-luna/direct,Direct gpt-6-luna,scier-document-graph,test,typed.recall,0.07453874538745388,fraction,10
+source-relations-v14-luna/direct,Direct gpt-6-luna,scier-document-graph,test,typed.f1,0.10471747019180923,fraction,10
+source-relations-v14-luna/direct,Direct gpt-6-luna,scier-document-graph,test,source_sentence.tp,77,count,10
+source-relations-v14-luna/direct,Direct gpt-6-luna,scier-document-graph,test,source_sentence.predicted,574,count,10
+source-relations-v14-luna/direct,Direct gpt-6-luna,scier-document-graph,test,source_sentence.gold,1355,count,10
+source-relations-v14-luna/direct,Direct gpt-6-luna,scier-document-graph,test,source_sentence.precision,0.13414634146341464,fraction,10
+source-relations-v14-luna/direct,Direct gpt-6-luna,scier-document-graph,test,source_sentence.recall,0.05682656826568266,fraction,10
+source-relations-v14-luna/direct,Direct gpt-6-luna,scier-document-graph,test,source_sentence.f1,0.07983411093831,fraction,10
+source-relations-v14-luna/direct,Direct gpt-6-luna,scier-document-graph,test,completed,10,papers,10
+source-relations-v14-luna/direct,Direct gpt-6-luna,scier-document-graph,test,median_seconds_per_doc,100.072,seconds,10
+source-relations-v14-luna/direct,Direct gpt-6-luna,scier-document-graph,test,reported_input_plus_output_tokens,449445,tokens,10
+dictionary,Training dictionary,scier-document-graph,test,typed.tp,128,count,10
+dictionary,Training dictionary,scier-document-graph,test,typed.predicted,343,count,10
+dictionary,Training dictionary,scier-document-graph,test,typed.gold,1355,count,10
+dictionary,Training dictionary,scier-document-graph,test,typed.precision,0.37317784256559766,fraction,10
+dictionary,Training dictionary,scier-document-graph,test,typed.recall,0.09446494464944649,fraction,10
+dictionary,Training dictionary,scier-document-graph,test,typed.f1,0.15076560659599528,fraction,10
+dictionary,Training dictionary,scier-document-graph,test,source_sentence.tp,123,count,10
+dictionary,Training dictionary,scier-document-graph,test,source_sentence.predicted,343,count,10
+dictionary,Training dictionary,scier-document-graph,test,source_sentence.gold,1355,count,10
+dictionary,Training dictionary,scier-document-graph,test,source_sentence.precision,0.358600583090379,fraction,10
+dictionary,Training dictionary,scier-document-graph,test,source_sentence.recall,0.0907749077490775,fraction,10
+dictionary,Training dictionary,scier-document-graph,test,source_sentence.f1,0.14487632508833923,fraction,10
+dictionary,Training dictionary,scier-document-graph,test,completed,10,papers,10
+source-relations-v14-haiku/mentions,OntoLab + haiku (source mentions),scier-document-graph,test,typed.tp,83,count,10
+source-relations-v14-haiku/mentions,OntoLab + haiku (source mentions),scier-document-graph,test,typed.predicted,348,count,10
+source-relations-v14-haiku/mentions,OntoLab + haiku (source mentions),scier-document-graph,test,typed.gold,1355,count,10
+source-relations-v14-haiku/mentions,OntoLab + haiku (source mentions),scier-document-graph,test,typed.precision,0.23850574712643677,fraction,10
+source-relations-v14-haiku/mentions,OntoLab + haiku (source mentions),scier-document-graph,test,typed.recall,0.061254612546125464,fraction,10
+source-relations-v14-haiku/mentions,OntoLab + haiku (source mentions),scier-document-graph,test,typed.f1,0.09747504403992954,fraction,10
+source-relations-v14-haiku/mentions,OntoLab + haiku (source mentions),scier-document-graph,test,source_sentence.tp,63,count,10
+source-relations-v14-haiku/mentions,OntoLab + haiku (source mentions),scier-document-graph,test,source_sentence.predicted,348,count,10
+source-relations-v14-haiku/mentions,OntoLab + haiku (source mentions),scier-document-graph,test,source_sentence.gold,1355,count,10
+source-relations-v14-haiku/mentions,OntoLab + haiku (source mentions),scier-document-graph,test,source_sentence.precision,0.1810344827586207,fraction,10
+source-relations-v14-haiku/mentions,OntoLab + haiku (source mentions),scier-document-graph,test,source_sentence.recall,0.04649446494464945,fraction,10
+source-relations-v14-haiku/mentions,OntoLab + haiku (source mentions),scier-document-graph,test,source_sentence.f1,0.0739870816206694,fraction,10
+source-relations-v14-haiku/mentions,OntoLab + haiku (source mentions),scier-document-graph,test,completed,10,papers,10
+source-relations-v14-luna/mentions,OntoLab + gpt-6-luna (source mentions),scier-document-graph,test,typed.tp,101,count,10
+source-relations-v14-luna/mentions,OntoLab + gpt-6-luna (source mentions),scier-document-graph,test,typed.predicted,541,count,10
+source-relations-v14-luna/mentions,OntoLab + gpt-6-luna (source mentions),scier-document-graph,test,typed.gold,1355,count,10
+source-relations-v14-luna/mentions,OntoLab + gpt-6-luna (source mentions),scier-document-graph,test,typed.precision,0.1866913123844732,fraction,10
+source-relations-v14-luna/mentions,OntoLab + gpt-6-luna (source mentions),scier-document-graph,test,typed.recall,0.07453874538745388,fraction,10
+source-relations-v14-luna/mentions,OntoLab + gpt-6-luna (source mentions),scier-document-graph,test,typed.f1,0.10654008438818566,fraction,10
+source-relations-v14-luna/mentions,OntoLab + gpt-6-luna (source mentions),scier-document-graph,test,source_sentence.tp,85,count,10
+source-relations-v14-luna/mentions,OntoLab + gpt-6-luna (source mentions),scier-document-graph,test,source_sentence.predicted,541,count,10
+source-relations-v14-luna/mentions,OntoLab + gpt-6-luna (source mentions),scier-document-graph,test,source_sentence.gold,1355,count,10
+source-relations-v14-luna/mentions,OntoLab + gpt-6-luna (source mentions),scier-document-graph,test,source_sentence.precision,0.15711645101663585,fraction,10
+source-relations-v14-luna/mentions,OntoLab + gpt-6-luna (source mentions),scier-document-graph,test,source_sentence.recall,0.06273062730627306,fraction,10
+source-relations-v14-luna/mentions,OntoLab + gpt-6-luna (source mentions),scier-document-graph,test,source_sentence.f1,0.08966244725738397,fraction,10
+source-relations-v14-luna/mentions,OntoLab + gpt-6-luna (source mentions),scier-document-graph,test,completed,10,papers,10
+source-relations-v14-haiku/ontolab,OntoLab + haiku,scier-document-graph,test_ood,typed.tp,16,count,6
+source-relations-v14-haiku/ontolab,OntoLab + haiku,scier-document-graph,test_ood,typed.predicted,119,count,6
+source-relations-v14-haiku/ontolab,OntoLab + haiku,scier-document-graph,test_ood,typed.gold,464,count,6
+source-relations-v14-haiku/ontolab,OntoLab + haiku,scier-document-graph,test_ood,typed.precision,0.13445378151260504,fraction,6
+source-relations-v14-haiku/ontolab,OntoLab + haiku,scier-document-graph,test_ood,typed.recall,0.034482758620689655,fraction,6
+source-relations-v14-haiku/ontolab,OntoLab + haiku,scier-document-graph,test_ood,typed.f1,0.0548885077186964,fraction,6
+source-relations-v14-haiku/ontolab,OntoLab + haiku,scier-document-graph,test_ood,source_sentence.tp,14,count,6
+source-relations-v14-haiku/ontolab,OntoLab + haiku,scier-document-graph,test_ood,source_sentence.predicted,119,count,6
+source-relations-v14-haiku/ontolab,OntoLab + haiku,scier-document-graph,test_ood,source_sentence.gold,464,count,6
+source-relations-v14-haiku/ontolab,OntoLab + haiku,scier-document-graph,test_ood,source_sentence.precision,0.11764705882352941,fraction,6
+source-relations-v14-haiku/ontolab,OntoLab + haiku,scier-document-graph,test_ood,source_sentence.recall,0.03017241379310345,fraction,6
+source-relations-v14-haiku/ontolab,OntoLab + haiku,scier-document-graph,test_ood,source_sentence.f1,0.048027444253859346,fraction,6
+source-relations-v14-haiku/ontolab,OntoLab + haiku,scier-document-graph,test_ood,completed,6,papers,6
+source-relations-v14-haiku/ontolab,OntoLab + haiku,scier-document-graph,test_ood,median_seconds_per_doc,91.00450000000001,seconds,6
+source-relations-v14-haiku/ontolab,OntoLab + haiku,scier-document-graph,test_ood,reported_input_plus_output_tokens,248713,tokens,6
+source-relations-v14-haiku/direct,Direct haiku,scier-document-graph,test_ood,typed.tp,42,count,6
+source-relations-v14-haiku/direct,Direct haiku,scier-document-graph,test_ood,typed.predicted,134,count,6
+source-relations-v14-haiku/direct,Direct haiku,scier-document-graph,test_ood,typed.gold,464,count,6
+source-relations-v14-haiku/direct,Direct haiku,scier-document-graph,test_ood,typed.precision,0.31343283582089554,fraction,6
+source-relations-v14-haiku/direct,Direct haiku,scier-document-graph,test_ood,typed.recall,0.09051724137931035,fraction,6
+source-relations-v14-haiku/direct,Direct haiku,scier-document-graph,test_ood,typed.f1,0.14046822742474915,fraction,6
+source-relations-v14-haiku/direct,Direct haiku,scier-document-graph,test_ood,source_sentence.tp,36,count,6
+source-relations-v14-haiku/direct,Direct haiku,scier-document-graph,test_ood,source_sentence.predicted,134,count,6
+source-relations-v14-haiku/direct,Direct haiku,scier-document-graph,test_ood,source_sentence.gold,464,count,6
+source-relations-v14-haiku/direct,Direct haiku,scier-document-graph,test_ood,source_sentence.precision,0.26865671641791045,fraction,6
+source-relations-v14-haiku/direct,Direct haiku,scier-document-graph,test_ood,source_sentence.recall,0.07758620689655173,fraction,6
+source-relations-v14-haiku/direct,Direct haiku,scier-document-graph,test_ood,source_sentence.f1,0.12040133779264214,fraction,6
+source-relations-v14-haiku/direct,Direct haiku,scier-document-graph,test_ood,completed,6,papers,6
+source-relations-v14-haiku/direct,Direct haiku,scier-document-graph,test_ood,median_seconds_per_doc,49.552499999999995,seconds,6
+source-relations-v14-haiku/direct,Direct haiku,scier-document-graph,test_ood,reported_input_plus_output_tokens,150864,tokens,6
+source-relations-v14-luna/ontolab,OntoLab + gpt-6-luna,scier-document-graph,test_ood,typed.tp,24,count,6
+source-relations-v14-luna/ontolab,OntoLab + gpt-6-luna,scier-document-graph,test_ood,typed.predicted,141,count,6
+source-relations-v14-luna/ontolab,OntoLab + gpt-6-luna,scier-document-graph,test_ood,typed.gold,464,count,6
+source-relations-v14-luna/ontolab,OntoLab + gpt-6-luna,scier-document-graph,test_ood,typed.precision,0.1702127659574468,fraction,6
+source-relations-v14-luna/ontolab,OntoLab + gpt-6-luna,scier-document-graph,test_ood,typed.recall,0.05172413793103448,fraction,6
+source-relations-v14-luna/ontolab,OntoLab + gpt-6-luna,scier-document-graph,test_ood,typed.f1,0.07933884297520662,fraction,6
+source-relations-v14-luna/ontolab,OntoLab + gpt-6-luna,scier-document-graph,test_ood,source_sentence.tp,17,count,6
+source-relations-v14-luna/ontolab,OntoLab + gpt-6-luna,scier-document-graph,test_ood,source_sentence.predicted,141,count,6
+source-relations-v14-luna/ontolab,OntoLab + gpt-6-luna,scier-document-graph,test_ood,source_sentence.gold,464,count,6
+source-relations-v14-luna/ontolab,OntoLab + gpt-6-luna,scier-document-graph,test_ood,source_sentence.precision,0.12056737588652482,fraction,6
+source-relations-v14-luna/ontolab,OntoLab + gpt-6-luna,scier-document-graph,test_ood,source_sentence.recall,0.036637931034482756,fraction,6
+source-relations-v14-luna/ontolab,OntoLab + gpt-6-luna,scier-document-graph,test_ood,source_sentence.f1,0.05619834710743802,fraction,6
+source-relations-v14-luna/ontolab,OntoLab + gpt-6-luna,scier-document-graph,test_ood,completed,6,papers,6
+source-relations-v14-luna/ontolab,OntoLab + gpt-6-luna,scier-document-graph,test_ood,median_seconds_per_doc,147.8675,seconds,6
+source-relations-v14-luna/ontolab,OntoLab + gpt-6-luna,scier-document-graph,test_ood,reported_input_plus_output_tokens,465489,tokens,6
+source-relations-v14-luna/direct,Direct gpt-6-luna,scier-document-graph,test_ood,typed.tp,33,count,6
+source-relations-v14-luna/direct,Direct gpt-6-luna,scier-document-graph,test_ood,typed.predicted,187,count,6
+source-relations-v14-luna/direct,Direct gpt-6-luna,scier-document-graph,test_ood,typed.gold,464,count,6
+source-relations-v14-luna/direct,Direct gpt-6-luna,scier-document-graph,test_ood,typed.precision,0.17647058823529413,fraction,6
+source-relations-v14-luna/direct,Direct gpt-6-luna,scier-document-graph,test_ood,typed.recall,0.07112068965517242,fraction,6
+source-relations-v14-luna/direct,Direct gpt-6-luna,scier-document-graph,test_ood,typed.f1,0.10138248847926268,fraction,6
+source-relations-v14-luna/direct,Direct gpt-6-luna,scier-document-graph,test_ood,source_sentence.tp,25,count,6
+source-relations-v14-luna/direct,Direct gpt-6-luna,scier-document-graph,test_ood,source_sentence.predicted,187,count,6
+source-relations-v14-luna/direct,Direct gpt-6-luna,scier-document-graph,test_ood,source_sentence.gold,464,count,6
+source-relations-v14-luna/direct,Direct gpt-6-luna,scier-document-graph,test_ood,source_sentence.precision,0.13368983957219252,fraction,6
+source-relations-v14-luna/direct,Direct gpt-6-luna,scier-document-graph,test_ood,source_sentence.recall,0.05387931034482758,fraction,6
+source-relations-v14-luna/direct,Direct gpt-6-luna,scier-document-graph,test_ood,source_sentence.f1,0.07680491551459294,fraction,6
+source-relations-v14-luna/direct,Direct gpt-6-luna,scier-document-graph,test_ood,completed,6,papers,6
+source-relations-v14-luna/direct,Direct gpt-6-luna,scier-document-graph,test_ood,median_seconds_per_doc,71.333,seconds,6
+source-relations-v14-luna/direct,Direct gpt-6-luna,scier-document-graph,test_ood,reported_input_plus_output_tokens,217654,tokens,6
+dictionary,Training dictionary,scier-document-graph,test_ood,typed.tp,1,count,6
+dictionary,Training dictionary,scier-document-graph,test_ood,typed.predicted,7,count,6
+dictionary,Training dictionary,scier-document-graph,test_ood,typed.gold,464,count,6
+dictionary,Training dictionary,scier-document-graph,test_ood,typed.precision,0.14285714285714285,fraction,6
+dictionary,Training dictionary,scier-document-graph,test_ood,typed.recall,0.0021551724137931034,fraction,6
+dictionary,Training dictionary,scier-document-graph,test_ood,typed.f1,0.004246284501061571,fraction,6
+dictionary,Training dictionary,scier-document-graph,test_ood,source_sentence.tp,1,count,6
+dictionary,Training dictionary,scier-document-graph,test_ood,source_sentence.predicted,7,count,6
+dictionary,Training dictionary,scier-document-graph,test_ood,source_sentence.gold,464,count,6
+dictionary,Training dictionary,scier-document-graph,test_ood,source_sentence.precision,0.14285714285714285,fraction,6
+dictionary,Training dictionary,scier-document-graph,test_ood,source_sentence.recall,0.0021551724137931034,fraction,6
+dictionary,Training dictionary,scier-document-graph,test_ood,source_sentence.f1,0.004246284501061571,fraction,6
+dictionary,Training dictionary,scier-document-graph,test_ood,completed,6,papers,6
+source-relations-v14-haiku/mentions,OntoLab + haiku (source mentions),scier-document-graph,test_ood,typed.tp,29,count,6
+source-relations-v14-haiku/mentions,OntoLab + haiku (source mentions),scier-document-graph,test_ood,typed.predicted,126,count,6
+source-relations-v14-haiku/mentions,OntoLab + haiku (source mentions),scier-document-graph,test_ood,typed.gold,464,count,6
+source-relations-v14-haiku/mentions,OntoLab + haiku (source mentions),scier-document-graph,test_ood,typed.precision,0.23015873015873015,fraction,6
+source-relations-v14-haiku/mentions,OntoLab + haiku (source mentions),scier-document-graph,test_ood,typed.recall,0.0625,fraction,6
+source-relations-v14-haiku/mentions,OntoLab + haiku (source mentions),scier-document-graph,test_ood,typed.f1,0.09830508474576272,fraction,6
+source-relations-v14-haiku/mentions,OntoLab + haiku (source mentions),scier-document-graph,test_ood,source_sentence.tp,24,count,6
+source-relations-v14-haiku/mentions,OntoLab + haiku (source mentions),scier-document-graph,test_ood,source_sentence.predicted,126,count,6
+source-relations-v14-haiku/mentions,OntoLab + haiku (source mentions),scier-document-graph,test_ood,source_sentence.gold,464,count,6
+source-relations-v14-haiku/mentions,OntoLab + haiku (source mentions),scier-document-graph,test_ood,source_sentence.precision,0.19047619047619047,fraction,6
+source-relations-v14-haiku/mentions,OntoLab + haiku (source mentions),scier-document-graph,test_ood,source_sentence.recall,0.05172413793103448,fraction,6
+source-relations-v14-haiku/mentions,OntoLab + haiku (source mentions),scier-document-graph,test_ood,source_sentence.f1,0.08135593220338982,fraction,6
+source-relations-v14-haiku/mentions,OntoLab + haiku (source mentions),scier-document-graph,test_ood,completed,6,papers,6
+source-relations-v14-luna/mentions,OntoLab + gpt-6-luna (source mentions),scier-document-graph,test_ood,typed.tp,26,count,6
+source-relations-v14-luna/mentions,OntoLab + gpt-6-luna (source mentions),scier-document-graph,test_ood,typed.predicted,151,count,6
+source-relations-v14-luna/mentions,OntoLab + gpt-6-luna (source mentions),scier-document-graph,test_ood,typed.gold,464,count,6
+source-relations-v14-luna/mentions,OntoLab + gpt-6-luna (source mentions),scier-document-graph,test_ood,typed.precision,0.17218543046357615,fraction,6
+source-relations-v14-luna/mentions,OntoLab + gpt-6-luna (source mentions),scier-document-graph,test_ood,typed.recall,0.05603448275862069,fraction,6
+source-relations-v14-luna/mentions,OntoLab + gpt-6-luna (source mentions),scier-document-graph,test_ood,typed.f1,0.08455284552845528,fraction,6
+source-relations-v14-luna/mentions,OntoLab + gpt-6-luna (source mentions),scier-document-graph,test_ood,source_sentence.tp,19,count,6
+source-relations-v14-luna/mentions,OntoLab + gpt-6-luna (source mentions),scier-document-graph,test_ood,source_sentence.predicted,151,count,6
+source-relations-v14-luna/mentions,OntoLab + gpt-6-luna (source mentions),scier-document-graph,test_ood,source_sentence.gold,464,count,6
+source-relations-v14-luna/mentions,OntoLab + gpt-6-luna (source mentions),scier-document-graph,test_ood,source_sentence.precision,0.12582781456953643,fraction,6
+source-relations-v14-luna/mentions,OntoLab + gpt-6-luna (source mentions),scier-document-graph,test_ood,source_sentence.recall,0.040948275862068964,fraction,6
+source-relations-v14-luna/mentions,OntoLab + gpt-6-luna (source mentions),scier-document-graph,test_ood,source_sentence.f1,0.061788617886178863,fraction,6
+source-relations-v14-luna/mentions,OntoLab + gpt-6-luna (source mentions),scier-document-graph,test_ood,completed,6,papers,6

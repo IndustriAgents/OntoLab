@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OntoLab evidence review</title>
+<style>
+:root { font-family: Inter, system-ui, sans-serif; color: #172635; background: #eef2f5; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { background: #153247; color: white; padding: 14px max(20px, calc((100% - 1220px)/2)); display: flex; justify-content: space-between; gap: 20px; }
+main { max-width: 1260px; padding: 24px 20px; margin: auto; }
+#start { max-width: 640px; margin: 48px auto; }
+.panel { background: white; border: 1px solid #d5dee5; padding: 22px; border-radius: 12px; }
+.layout { display: grid; grid-template-columns: minmax(250px, 360px) 1fr; align-items: start; gap: 16px; }
+h1, h2, p { margin: 0 0 12px; }
+h1 { font-size: 1.32rem; } h2 { font-size: 1.1rem; }
+p, li { line-height: 1.5; }
+ul { padding-left: 20px; margin: 0 0 20px; }
+small, .muted { color: #475866; }
+.triple { margin: 16px 0; }
+dt { color: #475866; font-size: .82rem; } dd { margin: 0 0 8px; overflow-wrap: anywhere; font-weight: 650; }
+button { border: 1px solid #8da1af; border-radius: 8px; background: white; color: #153247; padding: 8px 11px; font: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid #14758a; outline-offset: 3px; }
+.primary { background: #153247; border-color: #153247; color: white; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+#source { max-height: 72vh; overflow-y: auto; scroll-padding: 7px; }
+.line { display: grid; grid-template-columns: 2rem 1fr; width: 100%; text-align: left; gap: 8px; padding: 8px; border-color: transparent; line-height: 1.45; }
+.line:hover { background: #f0f7f8; }
+.line[aria-pressed=true] { border-color: #14758a; background: #d3edf0; }
+#cue { background: #eef6f7; border-radius: 8px; padding: 12px; margin-bottom: 14px; }
+#alert { color: #a32135; margin: 5px 0; }
+#timer { font-variant-numeric: tabular-nums; }
+[hidden] { display: none !important; }
+@media (max-width: 780px) {
+  .layout { grid-template-columns: 1fr; } #source { max-height: 50vh; }
+}
+</style>
+</head>
+<body>
+<header><strong>OntoLab evidence review</strong><span id="timer" aria-label="Time remaining"></span></header>
+<main>
+<section id="start" class="panel">
+  <h1 id="page-title"></h1>
+  <p id="intro"></p>
+  <ul id="rules">
+    <li>Decide whether the document supports the directed claim as written.</li>
+    <li>For a supported claim, select the shortest supporting range in the numbered source. Click its first sentence, then its last sentence if the quote spans several sentences.</li>
+    <li>Use <strong>Unclear</strong> when the text is ambiguous. Review cards in order.</li>
+  </ul>
+  <button id="begin" class="primary"></button>
+</section>
+<div id="review" class="layout" hidden>
+<section class="panel" aria-labelledby="claim-title">
+  <p class="muted" id="progress"></p>
+  <h1 id="claim-title">Claim</h1>
+  <dl class="triple">
+    <dt>Subject</dt><dd id="subject"></dd>
+    <dt>Relation</dt><dd id="relation"></dd>
+    <dt>Object</dt><dd id="object"></dd>
+  </dl>
+  <p id="definition"></p>
+  <section id="cue" hidden>
+    <h2>Suggested passage</h2>
+    <p id="cue-text"></p>
+    <button id="jump" type="button">Find in document</button>
+  </section>
+  <p id="citation" aria-live="polite"></p>
+  <button id="clear" type="button">Clear selection</button>
+  <p id="alert" role="alert"></p>
+  <div class="actions">
+    <button class="primary" data-decision="supported">Supported</button>
+    <button data-decision="unsupported">Unsupported</button>
+    <button data-decision="unclear">Unclear</button>
+    <button data-decision="skip">Skip</button>
+  </div>
+</section>
+<section class="panel" aria-labelledby="doc-title">
+  <h2 id="doc-title"></h2>
+  <div id="source"></div>
+</section>
+</div>
+</main>
+<script type="application/json" id="packet">/* PACKET */</script>
+<script>
+const packet = JSON.parse(document.getElementById("packet").textContent);
+const get = id => document.getElementById(id);
+const storageKey = "ontolab-timed-review/" + packet.fingerprint + "/" + packet.slot;
+const state = JSON.parse(localStorage.getItem(storageKey) || '{"sessions":[]}');
+const persist = () => localStorage.setItem(storageKey, JSON.stringify(state));
+let index = state.sessions.findIndex(s => !s.finished);
+if (index < 0) index = state.sessions.length;
+let session = state.sessions[index];
+let citation = null;
+const cardList = docs => docs.flatMap(doc => doc.cards.map(card => ({doc, card})));
+const remaining = () => Math.max(0, packet.seconds * 1000 - (Date.now() - session.started));
+
+function renderStart() {
+  get("review").hidden = true;
+  get("timer").textContent = "";
+  get("start").hidden = false;
+  get("page-title").textContent = index === 3 ? "Review complete" : packet.assessment ? "Independent assessment" : "Timed evidence review";
+  get("intro").textContent = index === 3
+    ? "Download your decisions and send the JSON file back to the study coordinator."
+    : packet.assessment
+      ? "Assess each claim against the full source. There is no time limit."
+      : "You have 10 minutes per block. Open the next block when you are ready. You can skip a claim and move on.";
+  get("rules").hidden = index === 3;
+  get("begin").textContent = index === 3 ? "Download decisions" : "Start block " + (index + 1);
+}
+
+function tick() {
+  if (!session || packet.assessment) return;
+  const seconds = Math.ceil(remaining() / 1000);
+  get("timer").textContent = Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+  if (!seconds) finish();
+}
+
+function finish() {
+  const elapsed = Date.now() - session.started;
+  session.elapsedMs = packet.assessment ? elapsed : Math.min(elapsed, packet.seconds * 1000);
+  session.finished = true;
+  persist();
+  session = null;
+  index++;
+  renderStart();
+}
+
+function renderCitation() {
+  get("citation").textContent = citation ? "Citing sentences " + citation.join("–") : "Select evidence in the document.";
+  get("source").querySelectorAll(".line").forEach((line, i) => line.setAttribute("aria-pressed", Boolean(citation && i + 1 >= citation[0] && i + 1 <= citation[1])));
+}
+
+function renderCard() {
+  get("start").hidden = true;
+  get("review").hidden = false;
+  const cards = cardList(packet.sessions[index]);
+  if (Object.keys(session.decisions).length === cards.length) { finish(); return; }
+  const { doc, card } = cards[Object.keys(session.decisions).length];
+  get("progress").textContent = "Block " + (index + 1) + " · Claim " + (Object.keys(session.decisions).length + 1) + " of " + cards.length;
+  for (const field of ["subject", "relation", "object", "definition"]) get(field).textContent = card[field];
+  get("doc-title").textContent = doc.title;
+  get("cue").hidden = !card.cue;
+  get("cue-text").textContent = card.cue ? doc.sentences.slice(card.cue[0] - 1, card.cue[1]).join(" ") : "";
+  get("jump").onclick = () => get("source").children[card.cue[0] - 1].scrollIntoView({block: "nearest"});
+  get("source").replaceChildren(...doc.sentences.map((sentence, i) => {
+    const line = document.createElement("button");
+    const number = document.createElement("span");
+    const content = document.createElement("span");
+    line.type = "button";
+    line.className = "line";
+    number.textContent = i + 1;
+    content.textContent = sentence;
+    line.append(number, content);
+    line.onclick = () => {
+      const n = i + 1;
+      if (!citation || citation[0] !== citation[1]) citation = [n, n];
+      else if (Math.abs(n - citation[0]) < packet.maxCitation) citation = [Math.min(n, citation[0]), Math.max(n, citation[0])];
+      else { get("alert").textContent = "Select at most " + packet.maxCitation + " consecutive sentences."; return; }
+      get("alert").textContent = "";
+      renderCitation();
+    };
+    return line;
+  }));
+  get("source").scrollTop = 0;
+  citation = null;
+  get("alert").textContent = "";
+  get("clear").onclick = () => { citation = null; get("alert").textContent = ""; renderCitation(); };
+  renderCitation();
+  for (const button of document.querySelectorAll("[data-decision]")) {
+    const decision = button.dataset.decision;
+    button.hidden = packet.assessment && decision === "skip";
+    button.onclick = () => {
+      const ms = Date.now() - session.started;
+      if (!packet.assessment && ms >= packet.seconds * 1000) { finish(); return; }
+      if (decision === "supported" && !citation) { get("alert").textContent = "Select a supporting citation to approve."; return; }
+      session.decisions[card.id] = {decision, citation: decision === "supported" ? citation : null, ms};
+      persist();
+      renderCard();
+    };
+  }
+  tick();
+}
+
+get("begin").onclick = () => {
+  if (index === 3) {
+    const json = JSON.stringify({slot: packet.slot, fingerprint: packet.fingerprint, sessions: state.sessions}, null, 2);
+    const url = URL.createObjectURL(new Blob([json], {type: "application/json"}));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = packet.slot + ".json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    return;
+  }
+  session = {started: Date.now(), finished: false, decisions: {}};
+  state.sessions[index] = session;
+  persist();
+  renderCard();
+};
+
+if (session) renderCard();
+else renderStart();
+setInterval(tick, 250);
+</script>
+</body>
+</html>

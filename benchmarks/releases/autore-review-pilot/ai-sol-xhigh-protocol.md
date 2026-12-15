@@ -1,0 +1,5 @@
+# GPT-6.2 Sol extra-high review
+
+Repeat the AI pilot with GPT-6.2 Sol at extra-high reasoning effort in every review condition. Reuse all 59 claim cards across the same six documents, the same full numbered source, the same prompts and the same archived sentence-match and OntoLab suggestions. Run one fresh review session per document per condition. Include the archived 66,697-token quote preparation cost in the OntoLab total and report review-only usage too.
+
+Keep the original two blinded evidence assessors, GPT-6.1 Sol and GPT-6.2 Sol at low reasoning effort. Their fresh sessions see only the source, claim cards and the deduplicated union of cited sentence ranges from the three extra-high review conditions. Require both assessors to agree about support for the claim and the cited passage. Report incorrect and unresolved approvals separately. Assessors share one model family with the reviewer and have no access to the reviewer outputs beyond the pooled citation coordinates. Treat the original Luna results as historical context because they were graded in separate assessor sessions. [Base AI protocol](ai-protocol.md)

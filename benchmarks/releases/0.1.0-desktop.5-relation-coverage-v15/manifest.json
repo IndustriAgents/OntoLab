@@ -1,0 +1,46 @@
+{
+  "test_sha256": "ea673b7ef91e16510d7eb88863d3903e47318dc5653ef361266f27ae3b84723c",
+  "properties_sha256": "b539d060cdb2fd00bb19180af0e09d879aafac7d70c7374c14d9de8f442dfd28",
+  "frozen_sha256": "78e808c858cdf6c137b77cc1fccdc8c14eb27a00620daff24d24b74b27a4743e",
+  "pilot": [
+    "80",
+    "426",
+    "350",
+    "222",
+    "415",
+    "254",
+    "192",
+    "220",
+    "167",
+    "335",
+    "356",
+    "208"
+  ],
+  "fresh": [
+    "148",
+    "389",
+    "124",
+    "380",
+    "466",
+    "172"
+  ],
+  "model_ids": {
+    "haiku": "claude-cli/haiku",
+    "luna": "codex-cli/gpt-6-luna"
+  },
+  "predictions_sha256": "d6c223beaf1a48e9dfecb39fc0cde5f772541be3c83f95a0be2af2febdab16fa",
+  "source_sha256": {
+    "server/sourceRelations.ts": "2b5a717ea2d8be7e732fa2ae78ba4102353d5f96fd2b527234eef4b3be66194d",
+    "server/services/relationCoverage.ts": "b1805dcf4cc78e5aaf8433145753e830d89cd27bbd2baafcb3e7b80f24689d5c",
+    "server/extract.ts": "cda9c6ef752b525ee2e13f61917b216c81616cfc1b04fcac0c343095b1d0b905",
+    "server/prompts.ts": "7bfa8000740727f681e97117ed7228d24a2c5ac4cb71c9be8d165bf929e0a10a",
+    "server/schemas.ts": "bd80877581fc9a64e536ea1d6649a4d6da0948e65633c795cc0523fecea6114c",
+    "server/validation.ts": "c936df7cc471abc9c237bc546c3809881022e20b619a16120bec868c18ecbf46",
+    "server/services/quoteRepair.ts": "ec947c51145fed5728270f4d94ff16822a6a199d1f65e7a5b33c1a1707601533",
+    "eval/benchmarks/redocred-run.ts": "b4d146421a44f6dce079fb48cc90a9883a0b91e558546baed624d7c048601822",
+    "eval/benchmarks/redocred-reason.ts": "583207d193c5ad3967ce05dac1886d8166dd3c38474331d724349d8d6d3ea768",
+    "eval/benchmarks/redocred.py": "70c721d3eadfaca7aa012642852106e1ed4de55afd20a6ce761d0c49ececdc50",
+    "eval/benchmarks/redocred_coverage.py": "5e4bb5facb16797259841c7be4d879b9fb2d1420aad0b1ae144cd115222991b7",
+    "benchmarks/tracks/knowledge-graph-extraction/re-docred/family-rules.ttl": "3c8f7d60b6e00b6555e550047219f2aa7ce303c989bb9012221610b402d078da"
+  }
+}

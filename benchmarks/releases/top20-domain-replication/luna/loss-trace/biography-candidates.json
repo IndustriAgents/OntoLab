@@ -1,0 +1,123 @@
+[
+  {
+    "domain": "music",
+    "doc": "359",
+    "subject": "Wilhelm Lanzky - Otto",
+    "property": "P569",
+    "object": "January 30 , 1909",
+    "quote": "Wilhelm Lanzky - Otto ( January 30 , 1909 – April 13 , 1991 )",
+    "already_matched": false,
+    "reference_match": true,
+    "original_direct_only": true
+  },
+  {
+    "domain": "music",
+    "doc": "359",
+    "subject": "Wilhelm Lanzky - Otto",
+    "property": "P570",
+    "object": "April 13 , 1991",
+    "quote": "Wilhelm Lanzky - Otto ( January 30 , 1909 – April 13 , 1991 )",
+    "already_matched": false,
+    "reference_match": true,
+    "original_direct_only": true
+  },
+  {
+    "domain": "music",
+    "doc": "373",
+    "subject": "Charles Paul Florimond Quef",
+    "property": "P569",
+    "object": "1 November 1873",
+    "quote": "Charles Paul Florimond Quef ( 1 November 1873 , Lille – 2 July 1931 , Paris )",
+    "already_matched": true,
+    "reference_match": true,
+    "original_direct_only": false
+  },
+  {
+    "domain": "music",
+    "doc": "373",
+    "subject": "Charles Paul Florimond Quef",
+    "property": "P570",
+    "object": "2 July 1931",
+    "quote": "Charles Paul Florimond Quef ( 1 November 1873 , Lille – 2 July 1931 , Paris )",
+    "already_matched": true,
+    "reference_match": true,
+    "original_direct_only": false
+  },
+  {
+    "domain": "sport",
+    "doc": "184",
+    "subject": "Mykhaylo Fomenko",
+    "property": "P569",
+    "object": "19 September 1948",
+    "quote": "Mykhaylo Fomenko (; born 19 September 1948 )",
+    "already_matched": true,
+    "reference_match": true,
+    "original_direct_only": false
+  },
+  {
+    "domain": "sport",
+    "doc": "189",
+    "subject": "Nazar Mohammad",
+    "property": "P569",
+    "object": "March 5 , 1921",
+    "quote": "Nazar Mohammad ( Urdu : نذر محمد ) ( born March 5 , 1921 , Lahore , Punjab – died July 12 , 1996 , Lahore )",
+    "already_matched": false,
+    "reference_match": false,
+    "original_direct_only": false
+  },
+  {
+    "domain": "sport",
+    "doc": "189",
+    "subject": "Nazar Mohammad",
+    "property": "P570",
+    "object": "July 12 , 1996",
+    "quote": "Nazar Mohammad ( Urdu : نذر محمد ) ( born March 5 , 1921 , Lahore , Punjab – died July 12 , 1996 , Lahore )",
+    "already_matched": false,
+    "reference_match": false,
+    "original_direct_only": false
+  },
+  {
+    "domain": "sport",
+    "doc": "479",
+    "subject": "Héctor Hernán Caputto",
+    "property": "P569",
+    "object": "6 October 1974",
+    "quote": "Héctor Hernán Caputto ( born 6 October 1974 in Buenos Aires )",
+    "already_matched": false,
+    "reference_match": true,
+    "original_direct_only": true
+  },
+  {
+    "domain": "sport",
+    "doc": "211",
+    "subject": "Antony Noghès",
+    "property": "P569",
+    "object": "13 September 1890",
+    "quote": "Antony Noghès ( 13 September 1890 in Monaco – 2 August 1978 in Monte Carlo , Monaco )",
+    "already_matched": false,
+    "reference_match": true,
+    "original_direct_only": true
+  },
+  {
+    "domain": "sport",
+    "doc": "211",
+    "subject": "Antony Noghès",
+    "property": "P570",
+    "object": "2 August 1978",
+    "quote": "Antony Noghès ( 13 September 1890 in Monaco – 2 August 1978 in Monte Carlo , Monaco )",
+    "already_matched": false,
+    "reference_match": true,
+    "original_direct_only": true
+  },
+  {
+    "domain": "sport",
+    "doc": "272",
+    "subject": "Michael Claassens",
+    "property": "P569",
+    "object": "28 October 1982",
+    "quote": "Michael Claassens ( born 28 October 1982 in Kroonstad , Free State )",
+    "already_matched": true,
+    "reference_match": true,
+    "original_direct_only": false
+  }
+]
