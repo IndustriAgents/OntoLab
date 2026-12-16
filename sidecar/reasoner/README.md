@@ -29,10 +29,9 @@ docker run -p 127.0.0.1:8091:8091 ontolab-reasoner
 REASONER_URL=http://localhost:8091 npm run dev
 ```
 
-Status: written against OWL API 5.1.20, HermiT 1.4.5.519 and owlexplanation
-5.0.0. It has not been built yet: the development machine has no JDK. The
-first `docker build` is also the first compile. The Node side of the contract
-is tested in `tests/reasoner.test.ts` against a stand-in server.
+To build locally with JDK 17 and Maven, run `mvn package` in this directory,
+then start the service with `java -jar target/reasoner.jar`. The Node side
+of the contract is tested in `tests/reasoner.test.ts` against a stand-in server.
 
 ELK is not bundled. A request with `"reasoner": "elk"` runs HermiT and records
 that in `incomplete`.
