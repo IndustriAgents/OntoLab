@@ -121,6 +121,29 @@ export function readProposedTerms(raw: unknown): UnmatchedTerm[] {
   return out;
 }
 
+/** Shortest source text for which an empty extraction is retried (headings and captions can legitimately hold no facts). */
+export const EMPTY_RETRY_MIN_CHARS = 200;
+
+/** True when a structured extraction answer holds no individuals, relations or proposed terms. */
+export function isEmptyExtraction(data: unknown): boolean {
+  const o = data && typeof data === "object" ? (data as Record<string, unknown>) : {};
+  const n = (v: unknown) => (Array.isArray(v) ? v.length : 0);
+  return n(o.individuals) === 0 && n(o.relations) === 0 && n(o.proposedTerms) === 0;
+}
+
+/** Characters of text the model was given (page images do not count). */
+export function extractableChars(docs: ExtractDoc[]): number {
+  return docs.reduce((sum, d) => sum + (d.asVision ? 0 : (d.text ?? "").trim().length), 0);
+}
+
+function addUsage(a: Usage, b: Usage): Usage {
+  return {
+    input_tokens: a.input_tokens + b.input_tokens,
+    output_tokens: a.output_tokens + b.output_tokens,
+    cache_read_input_tokens: (a.cache_read_input_tokens ?? 0) + (b.cache_read_input_tokens ?? 0),
+  };
+}
+
 export async function extractABox(
   req: ExtractRequest,
   ctx: CallContext,
@@ -150,9 +173,21 @@ export async function extractABox(
     toolDesc: TOOL_DESC,
   };
   const { data: raw, usage: initialUsage } = await callStructured(request);
-  const data: Record<string, unknown> = compact ? compact.decode(raw) : raw;
-  observe?.("raw", data);
+  let data: Record<string, unknown> = compact ? compact.decode(raw) : raw;
   let usage = initialUsage;
+  const retryNotes: string[] = [];
+  if (isEmptyExtraction(data) && extractableChars(req.documents) >= EMPTY_RETRY_MIN_CHARS) {
+    const second = await callStructured(request);
+    usage = addUsage(usage, second.usage);
+    const decoded = compact ? compact.decode(second.data) : second.data;
+    if (isEmptyExtraction(decoded)) {
+      retryNotes.push("The model found no facts in this text, also when asked a second time. If the text does state facts, use a stronger model or a higher reasoning effort.");
+    } else {
+      data = decoded;
+      retryNotes.push("The model's first answer for this text was empty; a second request returned facts, which are used.");
+    }
+  }
+  observe?.("raw", data);
   const knownIds = new Set(req.knownIndividuals?.individuals.map((i) => i.id) ?? []);
   let assembled = relationRows
     ? assembleSourceRelations(data.individuals, data.relations, req.tbox, req.documents, req.knownIndividuals?.individuals)
@@ -179,7 +214,7 @@ export async function extractABox(
     : { individuals: assembled.individuals, proposedTerms: data.proposedTerms, notes: [] };
   const conformed = conformAbox(folded.individuals, req.tbox, { knownIds });
   observe?.("conformed", conformed.abox);
-  const groundingNotes: string[] = [...folded.notes];
+  const groundingNotes: string[] = [...retryNotes, ...folded.notes];
   if (assembled.dropped) groundingNotes.push(`Omitted ${assembled.dropped} source relation rows with missing source mentions or invalid schema/identity fields.`);
   if (req.requireEvidence && !req.documents.some((d) => d.asVision)) {
     const titles = omitUnlocatedTitleDuplicates(conformed.abox, req.assertionSubjects ?? { individuals: [] }, req.documents);
