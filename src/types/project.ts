@@ -490,6 +490,7 @@ export type RunStepKind =
   | "summary"
   | "decision"
   | "decision_fallback"
+  | "decision_coverage"
   | "chunk"
   | "vision"
   | "qa"
@@ -655,7 +656,7 @@ export interface ExtractionRun {
   };
   alignment?: AlignmentRunContext;
   /** Alignment tokens reported by failed calls without a successful checkpoint. */
-  uncheckpointedUsage?: { inputTokens: number; outputTokens: number };
+  uncheckpointedUsage?: { inputTokens: number; outputTokens: number; cachedInputTokens?: number };
   corpus?: CorpusRunContext;
   /** Prior build copied into preparation; its recorded inputs and result stay unchanged. */
   sourceRunId?: string;
@@ -691,7 +692,7 @@ export interface ExtractionRun {
   attempts: number;
   lease: RunLease | null;
   error?: string;
-  usage: { inputTokens: number; outputTokens: number };
+  usage: { inputTokens: number; outputTokens: number; cachedInputTokens?: number };
   questions: ClarifyQuestion[];
   clarifications: Clarification[];
   qaRound: number;
@@ -732,7 +733,7 @@ export interface JobCheckpoint {
   payload?: unknown;
   /** how the step was satisfied without a full model call */
   via?: "cache" | "screen";
-  usage: { inputTokens: number; outputTokens: number };
+  usage: { inputTokens: number; outputTokens: number; cachedInputTokens?: number };
   createdAt: ISODate;
 }
 

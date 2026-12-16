@@ -117,7 +117,15 @@ export async function generateBank(
   const id = createHash("sha256")
     .update(JSON.stringify([VERSION, fields]))
     .digest("hex");
-  const bank = { id, ...fields };
+  const bank: DecisionBank = {
+    id,
+    ...fields,
+    generationUsage: {
+      inputTokens: result.usage.input_tokens,
+      outputTokens: result.usage.output_tokens,
+      cachedInputTokens: result.usage.cache_read_input_tokens,
+    },
+  };
   await ctx.store.blobs.put(path(projectId, id), Buffer.from(JSON.stringify(bank)), "application/json");
   return bank;
 }
@@ -127,9 +135,10 @@ export async function loadBank(ctx: ServiceCtx, projectId: string, id: string): 
   const bytes = await ctx.store.blobs.get(path(projectId, id));
   if (!bytes) throw new HttpError(409, "Question bank is unavailable. Generate a bank in Graph settings.");
   const bank = JSON.parse(bytes.toString("utf8")) as DecisionBank;
-  const { id: storedId, ...fields } = bank;
+  const { ontologyHash, provider, model, templates } = bank;
+  const fields = { ontologyHash, provider, model, templates };
   if (
-    storedId !== id ||
+    bank.id !== id ||
     createHash("sha256")
       .update(JSON.stringify([VERSION, fields]))
       .digest("hex") !== id

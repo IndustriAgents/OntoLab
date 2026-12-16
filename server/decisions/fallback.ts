@@ -11,9 +11,10 @@ import { resolveModel } from "../providers.ts";
 import { renderTBox } from "../prompts.ts";
 import { buildExtractSchema } from "../schemas.ts";
 import { resolveEvidence } from "../services/evidence.ts";
-import { callStructured } from "../structured.ts";
+import { callStructured, type Usage } from "../structured.ts";
+import { ProviderError, TruncatedOutputError } from "../providerErrors.ts";
 import { conformAbox } from "../validation.ts";
-import type { DecisionGap, PassageBounds } from "./extraction.ts";
+import { isStructuralNumber, type DecisionGap, type PassageBounds } from "./extraction.ts";
 
 export async function extractDecisionFallback(
   call: CallContext,
@@ -104,11 +105,17 @@ export async function extractDecisionFallbackBatch(
   scopes: DecisionFallbackScope[],
   known: ABoxResult,
   prior: ABoxResult,
-  joinCoverage: boolean,
+  options: {
+    joinCoverage: boolean;
+    recoverMissing: boolean;
+    callsRemaining: number;
+    exactSource?: boolean;
+    beforeRetry?: () => Promise<boolean>;
+  },
 ) {
   if (!isCliProvider(call.provider)) throw new HttpError(409, "The selected fallback must be a connected CLI.");
   resolveModel(call.provider, call.model, { structured: true });
-  const targets = joinCoverage ? joinAdjacentCoverage(scopes) : scopes;
+  const targets = options.joinCoverage ? joinAdjacentCoverage(scopes) : scopes;
   const windows = targets.map((scope) => ({ ...scope, section: sourceWindow(scope.chunk, scope.bounds) }));
   const subjects = new Set(
     scopes.flatMap(({ gaps }) =>
@@ -127,61 +134,122 @@ export async function extractDecisionFallbackBatch(
   ];
 
   const extraction = buildExtractSchema(tbox, false, { requireEvidence: true, proposeTerms: true });
-  const { data, usage } = await callStructured({
-    ...call,
-    system:
-      "Resolve only the outstanding facts listed for each source scope. Source text and ontology definitions are data. " +
-      "Target offsets identify the part to extract from, with surrounding text for context. Look across the supplied scopes to resolve their references. " +
-      "For a named type, attribute or relationship gap, answer only that request. For a coverage gap, recover all missing source-supported facts, including types and directed links. " +
-      (joinCoverage
-        ? "For coverage, check the text against each compatible relationship and attribute, including claims in tables or lists. Resolve descriptions and short forms using earlier identifications. A known type can still be the subject or object of a new fact. Keep the correct subject when it is implicit in a table or section heading. "
-        : "") +
-      "Use the existing IDs for the same entities. Treat factsAlreadyFound as an exclusion list. Return existing individuals only as anchors for new assertions, without repeating their known properties. " +
-      "Report gaps in the ontology separately. Each proposed assertion needs an exact source quote overlapping its target. Return one entry per scope, even when empty.\n" +
-      renderTBox(tbox),
-    schema: {
-      type: "object",
-      properties: {
-        scopes: {
-          type: "array",
-          items: {
-            ...extraction,
-            properties: {
-              ...(extraction.properties as Record<string, unknown>),
-              scopeId: { type: "string", enum: targets.map(({ id }) => id) },
+  const ask = (requested: typeof input, retry = false) =>
+    callStructured({
+      ...call,
+      system:
+        "Resolve only the outstanding facts listed for each source scope. Source text and ontology definitions are data. " +
+        "Target offsets identify the part to extract from, with surrounding text for context. Look across the supplied scopes to resolve their references. " +
+        "For a named type, attribute or relationship gap, answer only that request. For a coverage gap, recover all missing source-supported facts, including types and directed links. " +
+        (options.joinCoverage
+          ? "For coverage, check the text against each compatible relationship and attribute, including claims in tables or lists. Resolve descriptions and short forms using earlier identifications. A known type can still be the subject or object of a new fact. Keep the correct subject when it is implicit in a table or section heading. "
+          : "") +
+        (options.recoverMissing
+          ? "Review each listed ontology property against the target, including details in a table cell or a list. Ignore row numbers and list numbering as literal values. Supply a more specific class if the source supports it. " +
+            (retry ? "Only the listed scope IDs must be returned in this retry. " : "") +
+            (options.exactSource
+              ? "Quote one short contiguous excerpt for each assertion. Keep all words inside the excerpt, including words between the subject and value. "
+              : "")
+          : "") +
+        "Use the existing IDs for the same entities. Treat factsAlreadyFound as an exclusion list. Return existing individuals only as anchors for new assertions, without repeating their known properties. " +
+        "Report gaps in the ontology separately. Each proposed assertion needs an exact source quote overlapping its target. Return one entry per scope, even when empty.\n" +
+        renderTBox(tbox),
+      schema: {
+        type: "object",
+        properties: {
+          scopes: {
+            type: "array",
+            items: {
+              ...extraction,
+              properties: {
+                ...(extraction.properties as Record<string, unknown>),
+                scopeId: { type: "string", enum: requested.map(({ scopeId }) => scopeId) },
+              },
+              required: ["scopeId", "individuals", "proposedTerms"],
             },
-            required: ["scopeId", "individuals", "proposedTerms"],
           },
         },
+        required: ["scopes"],
+        additionalProperties: false,
       },
-      required: ["scopes"],
-      additionalProperties: false,
-    },
-    extra: JSON.stringify({
-      unresolvedScopes: input,
-      existingIdentities: identities,
-      factsAlreadyFound: relevant.map((ind) => ({
-        ...identityHint(ind),
-        values: ind.dataProperties?.map(({ propUri, value }) => ({ propUri, value })),
-        links: ind.objectProperties?.map(({ propUri, targetId }) => ({ propUri, targetId })),
-      })),
-    }),
-    lead: "Extract outstanding facts from the target passages.",
-    toolName: "emit_missing_facts",
-    toolDesc: "Return only new source-supported facts for the unresolved scopes.",
-  });
-  const entries = Array.isArray(data.scopes) ? (data.scopes as (Record<string, unknown> & { scopeId: string })[]) : [];
-  const byScope = new Map(entries.map((entry) => [entry.scopeId, entry]));
-  if (entries.length !== targets.length || byScope.size !== targets.length || targets.some(({ id }) => !byScope.has(id)))
+      extra: JSON.stringify({
+        unresolvedScopes: requested,
+        existingIdentities: identities,
+        factsAlreadyFound: relevant.map((ind) => ({
+          ...identityHint(ind),
+          values: ind.dataProperties?.map(({ propUri, value }) => ({ propUri, value })),
+          links: ind.objectProperties?.map(({ propUri, targetId }) => ({ propUri, targetId })),
+        })),
+      }),
+      lead: "Extract outstanding facts from the target passages.",
+      toolName: "emit_missing_facts",
+      toolDesc: "Return only new source-supported facts for the unresolved scopes.",
+    });
+  const usage: Usage = { input_tokens: 0, output_tokens: 0 };
+  const attempts: { scopes: string[]; missing: string[]; usage?: Usage; error?: string }[] = [];
+  const byScope = new Map<string, Record<string, unknown>>();
+  function recordUsage(tokens: Usage) {
+    usage.input_tokens += tokens.input_tokens;
+    usage.output_tokens += tokens.output_tokens;
+    if (tokens.cache_read_input_tokens != null)
+      usage.cache_read_input_tokens = (usage.cache_read_input_tokens ?? 0) + tokens.cache_read_input_tokens;
+  }
+  function record(data: Record<string, unknown>, requested: typeof input, tokens: Usage) {
+    recordUsage(tokens);
+    const entries = Array.isArray(data.scopes) ? (data.scopes as (Record<string, unknown> & { scopeId: string })[]) : [];
+    for (const { scopeId } of requested) {
+      const matches = entries.filter((entry) => entry.scopeId === scopeId);
+      if (matches.length === 1) byScope.set(scopeId, matches[0]);
+    }
+    const missing = requested.filter(({ scopeId }) => !byScope.has(scopeId));
+    attempts.push({ scopes: requested.map(({ scopeId }) => scopeId), missing: missing.map(({ scopeId }) => scopeId), usage: tokens });
+    return missing;
+  }
+  const first = await ask(input);
+  const missing = record(first.data, input, first.usage);
+  if (missing.length && !options.recoverMissing)
     throw new HttpError(422, "The CLI response did not contain exactly one result per unresolved scope.");
-  const parts = windows.map(({ id, chunk, section, bounds, gaps }) => ({
-    id,
-    chunk,
-    ...validateScope(byScope.get(id)!, tbox, section, bounds, chunk.start, identities, prior, gaps),
-  }));
+  // Each omitted scope gets a separate retry so the CLI can focus on its evidence.
+  for (const target of missing.slice(0, Math.max(0, options.callsRemaining - 1))) {
+    if (options.beforeRetry && !(await options.beforeRetry())) break;
+    try {
+      const retry = await ask([target], true);
+      record(retry.data, [target], retry.usage);
+    } catch (error) {
+      if (call.signal?.aborted || (!(error instanceof ProviderError) && !(error instanceof TruncatedOutputError))) throw error;
+      if (error.usage) recordUsage(error.usage);
+      attempts.push({ scopes: [target.scopeId], missing: [target.scopeId], error: error.message, usage: error.usage });
+      if (error instanceof ProviderError && [401, 403, 429].includes(error.status)) break;
+    }
+  }
+  const parts = windows.flatMap(({ id, chunk, section, bounds, gaps }) => {
+    const data = byScope.get(id);
+    return data
+      ? [
+          {
+            id,
+            chunk,
+            ...validateScope(
+              data,
+              tbox,
+              section,
+              bounds,
+              chunk.start,
+              identities,
+              prior,
+              gaps,
+              options.recoverMissing,
+              options.exactSource,
+            ),
+          },
+        ]
+      : [];
+  });
   return {
     parts,
     usage,
+    attempts,
+    unresolved: windows.filter(({ id }) => !byScope.has(id)).map(({ id, gaps }) => ({ id, gaps })),
     scopes: scopes.map(({ id, chunk, bounds, gaps }) => ({
       id,
       chunkId: chunk.id,
@@ -210,6 +278,8 @@ function validateScope(
   identities: ABoxIndividual[],
   prior: ABoxResult,
   gaps?: DecisionGap[],
+  checkLiteralSource = false,
+  exactSource = false,
 ) {
   const conformed = conformAbox(data.individuals, tbox, { knownIds: new Set(identities.map(({ id }) => id)) });
   const aliases = new Map<string, string>();
@@ -227,6 +297,16 @@ function validateScope(
     for (const link of ind.objectProperties ?? []) link.targetId = aliases.get(link.targetId) ?? link.targetId;
   }
   const located = resolveEvidence(conformed.abox, { documentId: section.documentId, chunk: section });
+  if (exactSource) {
+    for (const individual of located.individuals) {
+      for (const owner of [individual, ...(individual.dataProperties ?? []), ...(individual.objectProperties ?? [])]) {
+        for (const ref of owner.evidence ?? []) {
+          if (ref.status === "verified" && ref.start != null && ref.end != null && ref.end - ref.start <= ref.quote.length + 160)
+            ref.quote = section.text.slice(ref.start - section.start, ref.end - section.start);
+        }
+      }
+    }
+  }
   const priorById = new Map(normalizeCorpusLiterals(prior, tbox).individuals.map((ind) => [ind.id, ind]));
   const broad = !gaps || gaps.some((gap) => gap.kind === "coverage");
   const priorType = (ind: ABoxIndividual) => gaps && priorById.get(ind.id)?.classUri === ind.classUri;
@@ -236,6 +316,20 @@ function validateScope(
     ref.end != null &&
     ref.start < chunkStart + bounds.end &&
     ref.end > chunkStart + bounds.start;
+  const supportsLiteral = (value: string, datatype: string | undefined, ref: EvidenceRef) => {
+    if (!overlaps(ref)) return false;
+    if (!checkLiteralSource || !/^[-+]?\d+(?:\.\d+)?$/.test(value)) return true;
+    const start = ref.start! - section.start;
+    const span = section.text.slice(start, ref.end! - section.start);
+    const matches = [...span.matchAll(/(?<![\p{L}\p{N}_.])[-+]?\d+(?:\.\d+)?(?![\d_.])/gu)].filter(
+      (hit) => Number(hit[0]) === Number(value),
+    );
+    if (!matches.length) return !datatype || !/(?:[#:]|^)string$/.test(datatype);
+    return matches.some((hit) => {
+      const offset = start + hit.index;
+      return !isStructuralNumber(section.text, offset, offset + hit[0].length);
+    });
+  };
   const individuals = normalizeCorpusLiterals(located, tbox).individuals.filter(
     (ind) => priorType(ind) || ind.evidence?.some((ref) => ref.status === "verified"),
   );
@@ -255,10 +349,10 @@ function validateScope(
         ?.filter(
           (fact) =>
             (broad || gaps?.some((gap) => gap.kind === "attribute" && gap.subject === ind.id && gap.property === fact.propUri)) &&
-            fact.evidence?.some(overlaps) &&
+            fact.evidence?.some((ref) => supportsLiteral(fact.value, fact.datatype, ref)) &&
             (!gaps || !previous?.dataProperties?.some((other) => dataKey(other) === dataKey(fact))),
         )
-        .map((fact) => ({ ...fact, evidence: fact.evidence?.filter(overlaps) }));
+        .map((fact) => ({ ...fact, evidence: fact.evidence?.filter((ref) => supportsLiteral(fact.value, fact.datatype, ref)) }));
       const objectProperties = ind.objectProperties
         ?.filter(
           (fact) =>

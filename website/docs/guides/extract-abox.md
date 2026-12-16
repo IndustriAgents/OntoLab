@@ -29,14 +29,21 @@ if the server requires authentication.
 2. Select **Generate question bank**. Inspect the reusable Noul and Choice questions, then save the graph settings to approve the bank.
 3. Open **Extract & review** and start the graph update. The decision model assesses source candidates first. OntoLab groups up to four
    unresolved passages from one document into a single CLI request. The request names the uncertain facts and supplies the source context
-   needed to find missing facts. OntoLab keeps the decision model’s supported facts and filters repeat assertions from the CLI result.
-   Review the draft before saving it.
+   needed to find missing facts. OntoLab keeps supported facts and retries omitted or ambiguous CLI scopes individually within the
+   run’s fallback limit. Scopes that remain unresolved appear in the run trace. Review the draft before saving it.
 
 The decision model assigns repeated chunk text to the earlier passage and still examines statements that cross chunk boundaries.
 A named ontology match gets a short yes-or-no check. When a passage has no matching entity, value, or property cue, a vague
 coverage result stays in the decision trace. A strong coverage result can still send that passage to the CLI.
 An unresolved entity type also sends dependent property checks to the CLI when the passage contains plausible candidates.
 Adjacent passages that both need a coverage review go to the CLI as one continuous excerpt so it can resolve references across them.
+OntoLab splits large decision batches and keeps completed answers when the endpoint reaches a context limit. Questions it cannot assess
+go to the CLI for review. Literal selection checks the source context for numbers and excludes numbered table rows and list markers.
+After the first CLI pass, OntoLab compares the draft with ontology cues in the source. It asks the decision model about missing
+attributes and relationships. A remaining gap is sent to the CLI as a specific fact request with its evidence excerpt. The coverage
+check uses at most one CLI call per document and skips that call when there are no qualifying gaps.
+Run traces record reported decision and CLI token usage, including CLI cache reads when available. The reusable bank records its
+generation usage separately.
 
 The pilot supports parsed text and ontologies with up to 40 classes and properties combined. Switching to another ontology requires
 a matching question bank. If the decision service is unavailable when planning a new update, the plan uses standard extraction for the

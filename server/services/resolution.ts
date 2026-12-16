@@ -50,7 +50,7 @@ export interface ResolveOptions {
 
 export interface ResolveResult {
   candidates: MergeCandidate[];
-  usage: { inputTokens: number; outputTokens: number };
+  usage: { inputTokens: number; outputTokens: number; cachedInputTokens?: number };
   llmCalls: number;
   technical: TechnicalResult[];
 }
@@ -199,12 +199,12 @@ async function confirm(
   call: CallContext,
 ): Promise<{
   same: Map<string, { ids: Set<string>; reason: string }>;
-  usage: { inputTokens: number; outputTokens: number };
+  usage: ResolveResult["usage"];
   calls: number;
 }> {
   const byId = new Map(inds.map((i) => [i.id, i]));
   const same = new Map<string, { ids: Set<string>; reason: string }>();
-  const usage = { inputTokens: 0, outputTokens: 0 };
+  const usage: ResolveResult["usage"] = { inputTokens: 0, outputTokens: 0 };
   let calls = 0;
   for (let g = 0; g < groups.length; g += 8) {
     const batch = groups.slice(g, g + 8);
@@ -236,6 +236,7 @@ async function confirm(
     calls++;
     usage.inputTokens += u.input_tokens;
     usage.outputTokens += u.output_tokens;
+    if (u.cache_read_input_tokens != null) usage.cachedInputTokens = (usage.cachedInputTokens ?? 0) + u.cache_read_input_tokens;
     for (const d of Array.isArray(data.decisions) ? (data.decisions as { anchor?: unknown; same?: unknown; reason?: unknown }[]) : []) {
       if (typeof d.anchor !== "string" || !byId.has(d.anchor)) continue;
       const ids = new Set(
@@ -249,7 +250,7 @@ async function confirm(
 
 export async function findMergeCandidates(abox: ABoxResult, tbox: TBoxModel, opts: ResolveOptions): Promise<ResolveResult> {
   const inds = abox.individuals;
-  const usage = { inputTokens: 0, outputTokens: 0 };
+  const usage: ResolveResult["usage"] = { inputTokens: 0, outputTokens: 0 };
   const trace: TechnicalResult = {
     title: "Entity comparison scores",
     method: "Token/shared-IRI and top-5 embedding blocking; score = max(lexical, 0.97 × cosine)",
@@ -296,6 +297,7 @@ export async function findMergeCandidates(abox: ABoxResult, tbox: TBoxModel, opt
     llmCalls = res.calls;
     usage.inputTokens += res.usage.inputTokens;
     usage.outputTokens += res.usage.outputTokens;
+    if (res.usage.cachedInputTokens != null) usage.cachedInputTokens = res.usage.cachedInputTokens;
     for (const p of ambiguous) {
       const d = res.same.get(inds[p.a].id);
       if (!d) continue;

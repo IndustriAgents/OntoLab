@@ -12,6 +12,7 @@ const LABELS: Record<RunStepKind, string> = {
   chunk: "Extract facts",
   decision: "Extract facts with the decision model",
   decision_fallback: "Resolve difficult passages through the CLI",
+  decision_coverage: "Check for missing facts",
   vision: "Read document images",
   qa: "Clarify findings",
   resolve: "Resolve duplicate entities",
