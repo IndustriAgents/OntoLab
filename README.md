@@ -7,7 +7,7 @@
 
 OntoLab is an open-source workspace for defining a domain’s vocabulary and turning documents into facts you can trace to their sources. Build and align ontologies on their own, or use a saved ontology to guide knowledge graph extraction.
 
-[How it works](#how-it-works) · [Two workflows](#two-workflows) · [Quick start](#quick-start) · [Architecture](#architecture) · [Documentation](#documentation) · [Contributing](#contributing)
+[Desktop preview](https://github.com/IndustriAgents/OntoLab-Desktop/releases) · [How it works](#how-it-works) · [Two workflows](#two-workflows) · [Quick start](#quick-start) · [Architecture](#architecture) · [Documentation](#documentation) · [Contributing](#contributing)
 
 <p align="center">
   <img alt="A 40-second tour of OntoLab: upload source documents, build an ontology from them, align it with an industry standard and accept, reject, or correct each mapping, extract a knowledge graph in which every fact links to its exact source passage, then ask questions and get answers with cited queries." src="media/ontolab-overview-preview.gif" width="100%">
@@ -167,3 +167,7 @@ See the [contributor guide](website/docs/developers/contributing.md) for project
 ## License
 
 OntoLab’s original code, including work adapted from IndustriAgents GraphMind and its knowledge-graph chatbot, is [MIT licensed](LICENSE). Modified Helix Foundry components retain their [Apache-2.0 license](LICENSES/Apache-2.0.txt) and [upstream notice](NOTICE). See [third-party notices](THIRD-PARTY-NOTICES.txt) for bundled dependencies.
+
+## Community resources
+
+[Project standards](https://github.com/IndustriAgents/.github/blob/main/PROJECT_STANDARDS.md) · [Get help](https://github.com/IndustriAgents/.github/blob/main/SUPPORT.md) · [Research and roadmap](https://github.com/IndustriAgents/.github/blob/main/ROADMAP.md)
