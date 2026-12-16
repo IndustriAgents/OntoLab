@@ -44,8 +44,9 @@ async function extractPdfText(bytes: Uint8Array): Promise<string> {
   pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl;
 
   // pdf.js takes ownership of the buffer it is given, so hand it a copy and keep ours.
-  const pdf = await pdfjsLib.getDocument({ data: bytes.slice() }).promise;
+  const loadingTask = pdfjsLib.getDocument({ data: bytes.slice() });
   try {
+    const pdf = await loadingTask.promise;
     const parts: string[] = [];
     for (let p = 1; p <= pdf.numPages; p++) {
       const page = await pdf.getPage(p);
@@ -61,7 +62,7 @@ async function extractPdfText(bytes: Uint8Array): Promise<string> {
     return parts.join("\n\n");
   } finally {
     // Without this the worker keeps the whole document alive per upload.
-    await pdf.destroy();
+    await loadingTask.destroy();
   }
 }
 

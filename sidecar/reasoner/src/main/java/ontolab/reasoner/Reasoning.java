@@ -5,6 +5,7 @@ import org.semanticweb.owl.explanation.api.Explanation;
 import org.semanticweb.owl.explanation.api.ExplanationGenerator;
 import org.semanticweb.owl.explanation.api.ExplanationGeneratorFactory;
 import org.semanticweb.owl.explanation.api.ExplanationManager;
+import org.semanticweb.owl.explanation.impl.blackbox.checker.InconsistentOntologyExplanationGeneratorFactory;
 import org.semanticweb.owlapi.apibinding.OWLManager;
 import org.semanticweb.owlapi.io.StringDocumentSource;
 import org.semanticweb.owlapi.manchestersyntax.renderer.ManchesterOWLSyntaxOWLObjectRendererImpl;
@@ -161,7 +162,10 @@ final class Reasoning {
     ExecutorService pool = Executors.newSingleThreadExecutor();
     try {
       Future<Set<Explanation<OWLAxiom>>> f = pool.submit(() -> {
-        ExplanationGeneratorFactory<OWLAxiom> gf = ExplanationManager.createExplanationGeneratorFactory(factory, OWLManager::createOWLOntologyManager);
+        // HermiT rejects ordinary entailment queries on inconsistent ontologies.
+        ExplanationGeneratorFactory<OWLAxiom> gf = entailment.equals(df.getOWLSubClassOfAxiom(df.getOWLThing(), df.getOWLNothing()))
+            ? new InconsistentOntologyExplanationGeneratorFactory(factory, df, OWLManager::createOWLOntologyManager, timeoutMs)
+            : ExplanationManager.createExplanationGeneratorFactory(factory, OWLManager::createOWLOntologyManager);
         ExplanationGenerator<OWLAxiom> gen = gf.createExplanationGenerator(ontology);
         return gen.getExplanations(entailment, 1);
       });

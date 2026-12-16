@@ -91,9 +91,9 @@ interface PdfLine {
 
 async function parsePdf(bytes: Buffer): Promise<{ text: string; pages: PageSpan[]; sections: SectionSpan[] }> {
   const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
-  const doc = await pdfjs.getDocument({ data: new Uint8Array(bytes), isEvalSupported: false, useSystemFonts: false, disableFontFace: true })
-    .promise;
+  const loadingTask = pdfjs.getDocument({ data: new Uint8Array(bytes), useSystemFonts: false, disableFontFace: true });
   try {
+    const doc = await loadingTask.promise;
     let text = "";
     const pages: PageSpan[] = [];
     // Heading candidates: short lines set noticeably larger than body text.
@@ -143,7 +143,7 @@ async function parsePdf(bytes: Buffer): Promise<{ text: string; pages: PageSpan[
     }
     return { text, pages, sections: pdfSections(text, lines) };
   } finally {
-    await doc.destroy();
+    await loadingTask.destroy();
   }
 }
 
