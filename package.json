@@ -126,8 +126,8 @@
       "minimatch@>=7.0.0 <11.0.1": "11.0.12"
     },
     "app-builder-lib": {
-      "minimatch@>=7.0.0 <11.0.1": "11.0.12",
-      "semver": "7.8.6"
+      "semver": "7.8.6",
+      "minimatch@>=7.0.0 <11.0.1": "11.0.12"
     },
     "@typescript-eslint/typescript-estree": {
       "minimatch@>=7.0.0 <11.0.1": "11.0.12"
@@ -140,7 +140,6 @@
     },
     "@eslint/config-array": {
       "minimatch@>=7.0.0 <11.0.1": "11.0.12"
-    },
-    "semver@6": "6.3.2"
+    }
   }
 }

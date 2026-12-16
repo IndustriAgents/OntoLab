@@ -1,6 +1,15 @@
-import { decisionPassageStart, decisionPassages } from "../server/decisions/extraction.ts";
+import {
+  DECISION_POLICY,
+  decisionPassageStart,
+  decisionPassages,
+  extractDecisionPassage,
+  isStructuralNumber,
+} from "../server/decisions/extraction.ts";
+import { decideInBatches, decisionConnection, type Question } from "../server/decisions/client.ts";
+import { coverageCandidates } from "../server/decisions/coverage.ts";
 import { joinAdjacentCoverage, type DecisionFallbackScope } from "../server/decisions/fallback.ts";
 import { listFacts } from "../src/lib/ontology/factReview.ts";
+import { parseTBox } from "../src/lib/ontology/tboxParser.ts";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import type { Browser } from "playwright";
@@ -26,8 +35,9 @@ ex:temperatureC a owl:DatatypeProperty; rdfs:domain ex:Quenching; rdfs:range xsd
 ex:identifier a owl:DatatypeProperty; rdfs:domain ex:Sample; rdfs:range xsd:string.
 `;
 const easy = "Sample S1 was heated to 850 °C before quenching at 600 °C.";
-const hard = "Sample S2 has identifier amber.";
+const hard = "No. | Part | Description\n6 | Sample S2 | has identifier amber.";
 const anotherGap = "Sample S3 has identifier violet.";
+const coverageGap = 'Sample S4 has identifier "jade".';
 const unrelated = "Keep labels visible and follow the instructions in the printed manual.";
 const hardDocument = hard + "\n\n" + "Background material. ".repeat(48) + "\n\n" + anotherGap;
 const templates: DecisionBank["templates"] = [
@@ -102,7 +112,142 @@ it("joins adjacent coverage gaps while retaining the limits of separate or targe
   expect(first.bounds.end).toBe(5);
 });
 
-afterEach(() => vi.unstubAllEnvs());
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
+});
+
+it("filters enumerators while preserving numeric data in a table", () => {
+  const table = "No. | Part | Description\n6 | Port | rated for 6 V\n7 | Bridge | rated for 3 Mbps";
+  expect(isStructuralNumber(table, table.indexOf("6 |"), table.indexOf("6 |") + 1)).toBe(true);
+  expect(isStructuralNumber(table, table.indexOf("6 V"), table.indexOf("6 V") + 1)).toBe(false);
+  expect(isStructuralNumber("Temperature | Part | Comment\n6 | Port | cooled\n7 | Bridge | warmed", 29, 30)).toBe(false);
+  expect(isStructuralNumber("2. Fit the connector", 0, 1)).toBe(true);
+  expect(isStructuralNumber("6.2 V at the outlet", 0, 3)).toBe(false);
+});
+
+it("does not ask for the reverse of a directed link already supported by the same excerpt", () => {
+  const source = "Sample S1 passes workpieces to Sample S2.";
+  const propUri = ns + "feedsInto";
+  const tbox = parseTBox(
+    ttl +
+      `
+    ex:feedsInto a owl:ObjectProperty; rdfs:label "feeds into"; rdfs:domain ex:Sample; rdfs:range ex:Sample;
+      rdfs:comment "The first sample passes workpieces to the second sample." .
+  `,
+  );
+  const chunk = { id: "c", documentId: "d", projectId: "p", ordinal: 0, start: 0, end: source.length, text: source };
+  const S1 = { id: "s1", label: "Sample S1", classUri: ns + "Sample" };
+  const S2 = { id: "s2", label: "Sample S2", classUri: ns + "Sample" };
+  expect(coverageCandidates(tbox, [chunk], { individuals: [S1, S2] }).some(({ gap }) => gap.property === propUri)).toBe(true);
+  const known = {
+    ...S1,
+    objectProperties: [
+      {
+        propUri,
+        targetId: S2.id,
+        evidence: [{ quote: source, status: "verified" as const, documentId: "d", start: 0, end: source.length }],
+      },
+    ],
+  };
+  expect(coverageCandidates(tbox, [chunk], { individuals: [known, S2] }).some(({ gap }) => gap.property === propUri)).toBe(false);
+});
+
+it("splits capacity-rejected decision requests and retains the answers that fit", async () => {
+  const calls: string[][] = [];
+  const server = createServer(async (req, res) => {
+    const data: Buffer[] = [];
+    for await (const chunk of req) data.push(chunk as Buffer);
+    const { questions } = JSON.parse(Buffer.concat(data).toString()) as { questions: Record<string, Question> };
+    const ids = Object.keys(questions);
+    calls.push(ids);
+    res.setHeader("content-type", "application/json");
+    if (ids.length > 1 || ids[0] === "blocked") {
+      res.writeHead(500).end(JSON.stringify({ error: "Context size has been exceeded." }));
+      return;
+    }
+    res.end(
+      JSON.stringify({
+        model: "test-nimble",
+        answers: Object.fromEntries(ids.map((id) => [id, { type: "noul", noul: 0.95 }])),
+        usage: { input_tokens: 21, output_tokens: 2 },
+      }),
+    );
+  });
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  vi.stubEnv("DECISION_BASE_URL", `http://127.0.0.1:${(server.address() as AddressInfo).port}`);
+  vi.stubEnv("DECISION_MODEL", "test-nimble");
+  try {
+    const connection = await decisionConnection(true);
+    expect(connection.available).toBe(true);
+    const q: Question = { type: "noul", instructions: "Is there a claim?", criteria: { false: "No", true: "Yes" } };
+    const result = await decideInBatches(
+      {
+        bank: { id: "", ontologyHash: "", provider: "codex-cli", model: "default" },
+        model: connection.model,
+        connectionId: connection.connectionId!,
+        policy: DECISION_POLICY,
+        fallbackLimit: 20,
+      },
+      "A sample is present.",
+      { retained: q, blocked: q },
+      AbortSignal.timeout(3000),
+    );
+    expect(calls.slice(1)).toEqual([["retained", "blocked"], ["retained"], ["blocked"]]);
+    expect(result.answers).toEqual({ retained: { type: "noul", noul: 0.95 } });
+    expect(result.trace[1]).toMatchObject({ inputTokens: 21, outputTokens: 2 });
+    expect(result.trace[2].error).toMatch(/input capacity/);
+  } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
+});
+
+it("keeps numbered descriptions open for review and assigns repeated labels to their own row", async () => {
+  const text = "No. | Part | Description\n6 | Sample S9 | A brass prototype.";
+  vi.stubEnv("DECISION_BASE_URL", "http://127.0.0.1:48909");
+  vi.stubEnv("DECISION_MODEL", "test-table");
+  const asked: string[] = [];
+  vi.stubGlobal("fetch", async (_url: string, init: RequestInit) => {
+    const request = JSON.parse(String(init.body)) as { questions: Record<string, Question> };
+    const ids = Object.keys(request.questions);
+    asked.push(...ids);
+    return Response.json({
+      model: "test-table",
+      answers: Object.fromEntries(ids.map((id) => [id, { type: "noul", noul: id === "coverage" ? 0.01 : 0.99 }])),
+    });
+  });
+  const connection = await decisionConnection(true);
+  const bank = { id: "", ontologyHash: "", provider: "codex-cli", model: "default", templates };
+  const input: Parameters<typeof extractDecisionPassage>[0] = {
+    config: { bank, model: connection.model, connectionId: connection.connectionId!, policy: DECISION_POLICY, fallbackLimit: 20 },
+    bank,
+    tbox: parseTBox(ttl),
+    chunk: { id: "c", documentId: "d", projectId: "p", start: 0, end: text.length, ordinal: 0, text },
+    bounds: { start: 0, end: text.length },
+    known: { individuals: [] },
+  };
+  const result = await extractDecisionPassage(input);
+  expect(result.abox.individuals).toEqual([expect.objectContaining({ label: "S9", classUri: ns + "Sample" })]);
+  expect(result.gaps).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({ kind: "attribute", property: ns + "identifier", reason: "unassessed literal in a table description" }),
+      { kind: "coverage", reason: "table description could contain other unassessed facts" },
+    ]),
+  );
+  expect(asked.some((id) => id.startsWith("fact_"))).toBe(false);
+
+  const repeated = "No. | Stage | Description\n1 | Quenching | First quenching.\n2 | Quenching | Second quenching.";
+  const rows = await extractDecisionPassage({
+    ...input,
+    chunk: { ...input.chunk, text: repeated, end: repeated.length },
+    bounds: { start: 0, end: repeated.length },
+  });
+  expect(rows.abox.individuals).toEqual([
+    expect.objectContaining({ label: "Quenching", classUri: ns + "Quenching" }),
+    expect.objectContaining({ label: "Quenching", classUri: ns + "Quenching" }),
+  ]);
+  expect(new Set(rows.abox.individuals.map(({ id }) => id)).size).toBe(2);
+});
 
 it("approves a generated bank, runs the decision model first, resumes a targeted CLI fallback, and uses the standard extractor when disconnected", async () => {
   const temp = await mkdtemp(join(tmpdir(), "ontolab-decision-test-"));
@@ -181,18 +326,25 @@ process.stdin.setEncoding("utf8");
 process.stdin.on("data", (part) => { prompt += part; });
 process.stdin.on("end", () => {
   fs.appendFileSync(${JSON.stringify(log)}, JSON.stringify({prompt, hasDecisionKey: !!process.env.DECISION_API_KEY}) + "\\n");
+  const retry = prompt.includes("Only the listed scope IDs must be returned in this retry");
   const output = prompt.includes("Draft the reusable")
     ? {templates: JSON.parse(fs.readFileSync(${JSON.stringify(join(temp, "templates.json"))}, "utf8"))}
-    : {scopes: [...prompt.matchAll(/"scopeId":"(decision:[^"]+)"/g)].map((hit,index) => {
-        const [label, value, quote] = index === 0
+    : {scopes: [...prompt.matchAll(/"scopeId":"((?:decision|coverage):[^"]+)"/g)].slice(0,1).map((hit) => {
+        const coverage = hit[1].startsWith("coverage:");
+        const [label, value, quote] = coverage
+          ? ["S4","jade",${JSON.stringify(coverageGap)}]
+          : !retry
           ? ["S2","amber",${JSON.stringify(hard)}]
           : ["S3","violet",${JSON.stringify(anotherGap)}];
         return {scopeId:hit[1], individuals:[
-          {id:"new-"+label, classUri:${JSON.stringify(ns + "Sample")}, label, sourceEvidence:quote, dataProperties:[{propUri:${JSON.stringify(ns + "identifier")}, value, datatype:"string", quote}], objectProperties:[]},
-          ...(index === 0 ? [] : [{id:"unrequested", classUri:${JSON.stringify(ns + "Sample")}, label:"Unrequested", sourceEvidence:quote, dataProperties:[], objectProperties:[]}]),
+          {id:"new-"+label, classUri:${JSON.stringify(ns + "Sample")}, label, sourceEvidence:quote, dataProperties:[
+            {propUri:${JSON.stringify(ns + "identifier")}, value, datatype:"string", quote},
+            ...(!retry && !coverage ? [{propUri:${JSON.stringify(ns + "identifier")}, value:"6", datatype:"string", quote}] : []),
+          ], objectProperties:[]},
+          ...(!retry && !coverage ? [] : [{id:"unrequested", classUri:${JSON.stringify(ns + "Sample")}, label:"Unrequested", sourceEvidence:quote, dataProperties:[{propUri:${JSON.stringify(ns + "identifier")}, value, datatype:"string", quote}], objectProperties:[]}]),
         ], proposedTerms:[]};
       })};
-  console.log(JSON.stringify({type:"result", subtype:"success", structured_output:output, usage:{input_tokens:100, output_tokens:10}}));
+  console.log(JSON.stringify({type:"result", subtype:"success", structured_output:output, usage:{input_tokens:100, output_tokens:10, cache_read_input_tokens:10}}));
 });
 `;
   await writeFile(binary, fixture);
@@ -284,6 +436,7 @@ process.stdin.on("end", () => {
     }
     const bank = (await c.json<{ bank: DecisionBank }>("GET", `${path}/decision`)).body.bank;
     expect(bank.templates).toHaveLength(6);
+    expect(bank.generationUsage).toEqual({ inputTokens: 110, outputTokens: 10, cachedInputTokens: 10 });
     expect(await logged()).toHaveLength(2);
     expect(
       (
@@ -298,6 +451,7 @@ process.stdin.on("end", () => {
     expect((await c.upload(`${path}/documents`, "easy.txt", easy, false)).status).toBe(201);
     expect((await c.upload(`${path}/documents`, "hard.txt", hardDocument, false)).status).toBe(201);
     expect((await c.upload(`${path}/documents`, "unrelated.txt", unrelated, false)).status).toBe(201);
+    expect((await c.upload(`${path}/documents`, "coverage.txt", coverageGap, false)).status).toBe(201);
     await app.processDocuments();
     const plan = (await c.json<CorpusPlan>("POST", `${path}/plan`, {})).body;
     expect(plan.errors).toEqual([]);
@@ -306,8 +460,9 @@ process.stdin.on("end", () => {
     expect(started.status, JSON.stringify(started.body)).toBe(200);
     const run = started.body.run;
     const batches = run.steps.filter((step) => step.kind === "decision_fallback");
-    expect(batches).toHaveLength(3);
-    expect(batches.map((step) => step.decisionKeys?.length)).toEqual([1, 2, 1]);
+    expect(batches).toHaveLength(4);
+    expect(batches.map((step) => step.decisionKeys?.length)).toEqual([1, 2, 1, 1]);
+    expect(run.steps.filter((step) => step.kind === "decision_coverage")).toHaveLength(4);
     const runPath = `${root}/runs/${run.id}`;
     await c.json("POST", `${runPath}/advance`);
     await c.json("POST", `${runPath}/advance`);
@@ -318,17 +473,25 @@ process.stdin.on("end", () => {
     const done = await driveRun(c, corpus.id, run.id);
     expect(done.status, JSON.stringify(done)).toBe("ready_for_review");
     const invocations = await logged();
-    expect(invocations).toHaveLength(3);
+    expect(invocations).toHaveLength(5);
     expect(invocations.every((entry) => !entry.hasDecisionKey)).toBe(true);
-    expect(invocations.at(-1)!.prompt).toContain(hard);
-    expect(invocations.at(-1)!.prompt).toContain(anotherGap);
-    expect(invocations.at(-1)!.prompt).toContain("unresolved type blocked property checks");
-    expect(invocations.at(-1)!.prompt).toContain('"kind":"attribute"');
-    expect(invocations.at(-1)!.prompt).not.toContain(easy);
+    const encodedHard = JSON.stringify(hard).slice(1, -1);
+    expect(invocations[2].prompt).toContain(encodedHard);
+    expect(invocations[2].prompt).toContain(anotherGap);
+    expect(invocations[2].prompt).toContain("unresolved type blocked property checks");
+    expect(invocations[3].prompt).toContain(anotherGap);
+    expect(invocations[3].prompt).not.toContain(encodedHard);
+    expect(invocations[3].prompt).toContain('"kind":"attribute"');
+    expect(invocations[3].prompt).not.toContain(easy);
+    expect(invocations[4].prompt).toContain(JSON.stringify(coverageGap).slice(1, -1));
+    expect(invocations[4].prompt).toContain('"kind":"attribute"');
+    expect(invocations[4].prompt).not.toContain('"kind":"coverage"');
+    expect(invocations[4].prompt).not.toContain(anotherGap);
     expect(calls.filter((state) => state === easy)).toHaveLength(2);
     expect(easyTypes).toEqual(["noul", "noul"]);
     expect(calls.filter((state) => state === unrelated)).toHaveLength(1);
     expect(invocations.at(-1)!.prompt).not.toContain(unrelated);
+    expect(done.usage).toEqual({ inputTokens: 330, outputTokens: 30, cachedInputTokens: 30 });
     const result = await c.json<{ revision: RevisionWithContent }>("GET", `${root}/revisions/${done.resultRevisionId}`);
     const facts = result.body.revision.content.abox!.individuals;
     expect(facts.find((ind) => ind.classUri === ns + "Quenching")?.dataProperties).toEqual([
@@ -342,8 +505,12 @@ process.stdin.on("end", () => {
     expect(sample?.objectProperties).toEqual([
       expect.objectContaining({ propUri: ns + "underwent", targetId: facts.find((ind) => ind.classUri === ns + "Quenching")!.id }),
     ]);
-    expect(facts.find((ind) => ind.label === "S2")?.dataProperties?.[0]).toMatchObject({ value: "amber" });
+    expect(facts.find((ind) => ind.label === "S2")?.dataProperties?.map((property) => property.value)).toEqual(["amber"]);
     expect(facts.find((ind) => ind.label === "S3")?.dataProperties?.[0]).toMatchObject({ value: "violet" });
+    expect(facts.find((ind) => ind.label === "S4")?.dataProperties?.[0]).toMatchObject({
+      value: "jade",
+      evidence: [expect.objectContaining({ quote: coverageGap, status: "verified" })],
+    });
     expect(facts.some((ind) => ind.label === "Unrequested")).toBe(false);
 
     const decisions = listFacts(result.body.revision.content.abox!).map(({ key }) => ({ key, status: "accepted" }));
@@ -360,14 +527,14 @@ process.stdin.on("end", () => {
     expect(standard.errors).toEqual([]);
     expect(standard.warnings.join(" ")).toContain("standard extractor");
     expect(standard.hash).not.toBe(plan.hash);
-    expect(standard.reused).toBe(3);
+    expect(standard.reused).toBe(4);
     expect(standard.processDocumentIds).toHaveLength(1);
     const standardRun = await c.json<{ run: RunView }>("POST", `${path}/updates`, { hash: standard.hash });
     expect(standardRun.status, JSON.stringify(standardRun.body)).toBe(200);
     expect(standardRun.body.run.steps.some((step) => step.kind === "chunk")).toBe(true);
     expect(standardRun.body.run.provider).toBe("mock");
     expect((await driveRun(c, corpus.id, standardRun.body.run.id)).status).toBe("ready_for_review");
-    expect(await logged()).toHaveLength(3);
+    expect(await logged()).toHaveLength(5);
   } finally {
     await browser?.close();
     await app.close();

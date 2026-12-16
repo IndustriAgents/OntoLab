@@ -16,6 +16,11 @@ export interface DecisionBankRef {
 
 export interface DecisionBank extends DecisionBankRef {
   templates: DecisionTemplate[];
+  generationUsage?: {
+    inputTokens: number;
+    outputTokens: number;
+    cachedInputTokens?: number;
+  };
 }
 
 export interface DecisionConnection {
