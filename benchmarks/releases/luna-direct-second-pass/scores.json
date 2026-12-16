@@ -1,0 +1,555 @@
+{
+  "arms": {
+    "direct_once": {
+      "tp": 70,
+      "predicted": 273,
+      "gold": 868,
+      "precision": 0.2564102564102564,
+      "recall": 0.08064516129032258,
+      "f1": 0.12269938650306748,
+      "tokens": {
+        "input_tokens": 340441,
+        "output_tokens": 19061,
+        "cache_read_input_tokens": 196608
+      },
+      "total_tokens": 359502,
+      "by_tool": {
+        "extract_facts": {
+          "input_tokens": 340441,
+          "output_tokens": 19061,
+          "cache_read_input_tokens": 196608,
+          "calls": 24
+        }
+      },
+      "estimated_visible_input_by_tool": {
+        "extract_facts": {
+          "instructions": 2256,
+          "catalogue": 96024,
+          "jsonSchema": 9432,
+          "docText": 6054,
+          "lead": 216
+        }
+      },
+      "cases": {
+        "56": [
+          0,
+          9,
+          17
+        ],
+        "49": [
+          0,
+          6,
+          26
+        ],
+        "128": [
+          4,
+          21,
+          63
+        ],
+        "234": [
+          4,
+          12,
+          20
+        ],
+        "242": [
+          0,
+          5,
+          66
+        ],
+        "201": [
+          0,
+          4,
+          9
+        ],
+        "299": [
+          3,
+          19,
+          63
+        ],
+        "236": [
+          2,
+          12,
+          16
+        ],
+        "345": [
+          4,
+          16,
+          44
+        ],
+        "470": [
+          1,
+          5,
+          53
+        ],
+        "485": [
+          0,
+          6,
+          17
+        ],
+        "399": [
+          0,
+          1,
+          28
+        ],
+        "136": [
+          1,
+          10,
+          55
+        ],
+        "255": [
+          6,
+          16,
+          38
+        ],
+        "312": [
+          2,
+          8,
+          8
+        ],
+        "232": [
+          9,
+          18,
+          25
+        ],
+        "293": [
+          4,
+          19,
+          46
+        ],
+        "497": [
+          4,
+          16,
+          45
+        ],
+        "131": [
+          0,
+          12,
+          38
+        ],
+        "9": [
+          5,
+          14,
+          56
+        ],
+        "453": [
+          2,
+          10,
+          28
+        ],
+        "129": [
+          10,
+          13,
+          44
+        ],
+        "117": [
+          7,
+          11,
+          39
+        ],
+        "311": [
+          2,
+          10,
+          24
+        ]
+      }
+    },
+    "direct_twice": {
+      "tp": 81,
+      "predicted": 270,
+      "gold": 868,
+      "precision": 0.3,
+      "recall": 0.09331797235023041,
+      "f1": 0.14235500878734622,
+      "tokens": {
+        "input_tokens": 677822,
+        "output_tokens": 33306,
+        "cache_read_input_tokens": 262912
+      },
+      "total_tokens": 711128,
+      "by_tool": {
+        "extract_facts": {
+          "input_tokens": 340441,
+          "output_tokens": 19061,
+          "cache_read_input_tokens": 196608,
+          "calls": 24
+        },
+        "review_direct_facts": {
+          "input_tokens": 337381,
+          "output_tokens": 14245,
+          "cache_read_input_tokens": 66304,
+          "calls": 24
+        }
+      },
+      "estimated_visible_input_by_tool": {
+        "extract_facts": {
+          "instructions": 2256,
+          "catalogue": 96024,
+          "jsonSchema": 9432,
+          "docText": 6054,
+          "lead": 216
+        },
+        "review_direct_facts": {
+          "instructions": 3048,
+          "catalogue": 92064,
+          "jsonSchema": 9504,
+          "docText": 6054,
+          "lead": 192
+        }
+      },
+      "cases": {
+        "56": [
+          0,
+          10,
+          17
+        ],
+        "49": [
+          3,
+          10,
+          26
+        ],
+        "128": [
+          5,
+          16,
+          63
+        ],
+        "234": [
+          5,
+          12,
+          20
+        ],
+        "242": [
+          1,
+          6,
+          66
+        ],
+        "201": [
+          0,
+          2,
+          9
+        ],
+        "299": [
+          4,
+          16,
+          63
+        ],
+        "236": [
+          1,
+          9,
+          16
+        ],
+        "345": [
+          4,
+          9,
+          44
+        ],
+        "470": [
+          1,
+          6,
+          53
+        ],
+        "485": [
+          0,
+          18,
+          17
+        ],
+        "399": [
+          0,
+          1,
+          28
+        ],
+        "136": [
+          1,
+          9,
+          55
+        ],
+        "255": [
+          6,
+          17,
+          38
+        ],
+        "312": [
+          2,
+          9,
+          8
+        ],
+        "232": [
+          9,
+          16,
+          25
+        ],
+        "293": [
+          6,
+          18,
+          46
+        ],
+        "497": [
+          4,
+          10,
+          45
+        ],
+        "131": [
+          1,
+          4,
+          38
+        ],
+        "9": [
+          5,
+          16,
+          56
+        ],
+        "453": [
+          3,
+          17,
+          28
+        ],
+        "129": [
+          11,
+          16,
+          44
+        ],
+        "117": [
+          7,
+          11,
+          39
+        ],
+        "311": [
+          2,
+          12,
+          24
+        ]
+      }
+    },
+    "ontolab_twice": {
+      "tp": 88,
+      "predicted": 225,
+      "gold": 868,
+      "precision": 0.39111111111111113,
+      "recall": 0.10138248847926268,
+      "f1": 0.16102470265324795,
+      "tokens": {
+        "input_tokens": 669566,
+        "output_tokens": 49783,
+        "cache_read_input_tokens": 240000
+      },
+      "total_tokens": 719349,
+      "by_tool": {
+        "emit_abox": {
+          "input_tokens": 355491,
+          "output_tokens": 39592,
+          "cache_read_input_tokens": 219136,
+          "calls": 24
+        },
+        "review_source_relations": {
+          "input_tokens": 303764,
+          "output_tokens": 10060,
+          "cache_read_input_tokens": 11648,
+          "calls": 24
+        },
+        "repair_source_quotes": {
+          "input_tokens": 10311,
+          "output_tokens": 131,
+          "cache_read_input_tokens": 9216,
+          "calls": 1
+        }
+      },
+      "estimated_visible_input_by_tool": {
+        "emit_abox": {
+          "instructions": 27672,
+          "catalogue": 79656,
+          "jsonSchema": 15984,
+          "docText": 6054,
+          "lead": 264
+        },
+        "review_source_relations": {
+          "instructions": 26720,
+          "catalogue": 0,
+          "jsonSchema": 11087,
+          "docText": 6054,
+          "lead": 11964
+        },
+        "repair_source_quotes": {
+          "instructions": 185,
+          "catalogue": 0,
+          "jsonSchema": 91,
+          "docText": 294,
+          "lead": 254
+        }
+      },
+      "cases": {
+        "56": [
+          0,
+          4,
+          17
+        ],
+        "49": [
+          3,
+          10,
+          26
+        ],
+        "128": [
+          3,
+          11,
+          63
+        ],
+        "234": [
+          6,
+          8,
+          20
+        ],
+        "242": [
+          0,
+          3,
+          66
+        ],
+        "201": [
+          0,
+          2,
+          9
+        ],
+        "299": [
+          5,
+          10,
+          63
+        ],
+        "236": [
+          6,
+          10,
+          16
+        ],
+        "345": [
+          4,
+          13,
+          44
+        ],
+        "470": [
+          1,
+          4,
+          53
+        ],
+        "485": [
+          0,
+          18,
+          17
+        ],
+        "399": [
+          1,
+          1,
+          28
+        ],
+        "136": [
+          4,
+          18,
+          55
+        ],
+        "255": [
+          6,
+          19,
+          38
+        ],
+        "312": [
+          2,
+          6,
+          8
+        ],
+        "232": [
+          8,
+          11,
+          25
+        ],
+        "293": [
+          4,
+          16,
+          46
+        ],
+        "497": [
+          8,
+          10,
+          45
+        ],
+        "131": [
+          0,
+          2,
+          38
+        ],
+        "9": [
+          2,
+          6,
+          56
+        ],
+        "453": [
+          4,
+          10,
+          28
+        ],
+        "129": [
+          11,
+          14,
+          44
+        ],
+        "117": [
+          7,
+          8,
+          39
+        ],
+        "311": [
+          3,
+          11,
+          24
+        ]
+      }
+    }
+  },
+  "reference_delta_points": {
+    "ontolab_twice_minus_direct_once": {
+      "precision": {
+        "delta": 13.470085470085474,
+        "document_bootstrap_95pct": [
+          5.500027458948869,
+          22.290767819143742
+        ]
+      },
+      "recall": {
+        "delta": 2.07373271889401,
+        "document_bootstrap_95pct": [
+          0.3121748178980227,
+          4.139433551198257
+        ]
+      }
+    },
+    "ontolab_twice_minus_direct_twice": {
+      "precision": {
+        "delta": 9.111111111111114,
+        "document_bootstrap_95pct": [
+          2.9936544759825323,
+          17.001455604075694
+        ]
+      },
+      "recall": {
+        "delta": 0.8064516129032264,
+        "document_bootstrap_95pct": [
+          -1.0262257696693269,
+          2.963917525773195
+        ]
+      }
+    }
+  },
+  "budget": {
+    "panel_ceiling": 719349,
+    "direct_remaining_after_first": 359847,
+    "direct_second_pass_tokens": 351626,
+    "direct_unused": 8221,
+    "direct_completed_within_ceiling": true
+  },
+  "fact_overlap_and_edits": {
+    "direct_new": 95,
+    "direct_new_matches": 14,
+    "direct_removed": 98,
+    "direct_removed_matches": 3,
+    "shared_matches": 61,
+    "only_ontolab": 27,
+    "only_direct": 20,
+    "documents_with_more_ontolab_matches": 8,
+    "documents_with_more_direct_matches": 6,
+    "documents_with_equal_match_counts": 10
+  }
+}

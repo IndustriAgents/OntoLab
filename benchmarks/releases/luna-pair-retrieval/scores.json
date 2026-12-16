@@ -1,0 +1,949 @@
+{
+  "arms": {
+    "direct_review": {
+      "tp": 64,
+      "predicted": 271,
+      "gold": 895,
+      "precision": 0.23616236162361623,
+      "recall": 0.07150837988826815,
+      "f1": 0.1097770154373928,
+      "tokens": {
+        "input_tokens": 658133,
+        "output_tokens": 33518,
+        "cache_read_input_tokens": 263936
+      },
+      "total_tokens": 691651,
+      "by_tool": {
+        "extract_facts": {
+          "input_tokens": 332738,
+          "output_tokens": 18006,
+          "cache_read_input_tokens": 128256,
+          "calls": 24
+        },
+        "review_direct_facts": {
+          "input_tokens": 325395,
+          "output_tokens": 15512,
+          "cache_read_input_tokens": 135680,
+          "calls": 24
+        }
+      },
+      "estimated_visible_input_by_tool": {
+        "extract_facts": {
+          "instructions": 2256,
+          "catalogue": 96024,
+          "jsonSchema": 9432,
+          "docText": 5858,
+          "lead": 216
+        },
+        "review_direct_facts": {
+          "instructions": 3048,
+          "catalogue": 92471,
+          "jsonSchema": 9504,
+          "docText": 5858,
+          "lead": 192
+        }
+      },
+      "cases": {
+        "163": [
+          2,
+          15,
+          64
+        ],
+        "246": [
+          0,
+          12,
+          20
+        ],
+        "493": [
+          4,
+          19,
+          35
+        ],
+        "108": [
+          3,
+          16,
+          34
+        ],
+        "334": [
+          8,
+          18,
+          62
+        ],
+        "318": [
+          0,
+          0,
+          4
+        ],
+        "60": [
+          2,
+          3,
+          52
+        ],
+        "76": [
+          6,
+          13,
+          50
+        ],
+        "25": [
+          17,
+          18,
+          34
+        ],
+        "15": [
+          1,
+          9,
+          26
+        ],
+        "176": [
+          0,
+          0,
+          61
+        ],
+        "113": [
+          5,
+          21,
+          59
+        ],
+        "214": [
+          0,
+          10,
+          74
+        ],
+        "161": [
+          0,
+          11,
+          43
+        ],
+        "72": [
+          4,
+          19,
+          51
+        ],
+        "207": [
+          3,
+          14,
+          32
+        ],
+        "407": [
+          1,
+          8,
+          25
+        ],
+        "282": [
+          2,
+          10,
+          46
+        ],
+        "243": [
+          1,
+          9,
+          33
+        ],
+        "11": [
+          2,
+          9,
+          16
+        ],
+        "29": [
+          0,
+          2,
+          3
+        ],
+        "55": [
+          2,
+          20,
+          18
+        ],
+        "149": [
+          0,
+          3,
+          9
+        ],
+        "278": [
+          1,
+          12,
+          44
+        ]
+      }
+    },
+    "first_pass": {
+      "tp": 63,
+      "predicted": 184,
+      "gold": 895,
+      "precision": 0.3423913043478261,
+      "recall": 0.07039106145251396,
+      "f1": 0.11677479147358666,
+      "tokens": {
+        "input_tokens": 395305,
+        "output_tokens": 36055,
+        "cache_read_input_tokens": 172800
+      },
+      "total_tokens": 431360,
+      "by_tool": {
+        "emit_abox": {
+          "input_tokens": 353412,
+          "output_tokens": 35303,
+          "cache_read_input_tokens": 172800,
+          "calls": 24
+        },
+        "repair_source_quotes": {
+          "input_tokens": 41893,
+          "output_tokens": 752,
+          "cache_read_input_tokens": 0,
+          "calls": 4
+        }
+      },
+      "estimated_visible_input_by_tool": {
+        "emit_abox": {
+          "instructions": 27672,
+          "catalogue": 79656,
+          "jsonSchema": 15984,
+          "docText": 5858,
+          "lead": 264
+        },
+        "repair_source_quotes": {
+          "instructions": 740,
+          "catalogue": 0,
+          "jsonSchema": 364,
+          "docText": 1874,
+          "lead": 987
+        }
+      },
+      "cases": {
+        "163": [
+          3,
+          8,
+          64
+        ],
+        "246": [
+          1,
+          5,
+          20
+        ],
+        "493": [
+          5,
+          10,
+          35
+        ],
+        "108": [
+          4,
+          14,
+          34
+        ],
+        "334": [
+          5,
+          11,
+          62
+        ],
+        "318": [
+          0,
+          0,
+          4
+        ],
+        "60": [
+          0,
+          5,
+          52
+        ],
+        "76": [
+          5,
+          10,
+          50
+        ],
+        "25": [
+          17,
+          18,
+          34
+        ],
+        "15": [
+          1,
+          3,
+          26
+        ],
+        "176": [
+          2,
+          3,
+          61
+        ],
+        "113": [
+          5,
+          13,
+          59
+        ],
+        "214": [
+          0,
+          7,
+          74
+        ],
+        "161": [
+          2,
+          7,
+          43
+        ],
+        "72": [
+          2,
+          6,
+          51
+        ],
+        "207": [
+          2,
+          13,
+          32
+        ],
+        "407": [
+          2,
+          6,
+          25
+        ],
+        "282": [
+          3,
+          10,
+          46
+        ],
+        "243": [
+          2,
+          17,
+          33
+        ],
+        "11": [
+          0,
+          9,
+          16
+        ],
+        "29": [
+          0,
+          2,
+          3
+        ],
+        "55": [
+          2,
+          3,
+          18
+        ],
+        "149": [
+          0,
+          1,
+          9
+        ],
+        "278": [
+          0,
+          3,
+          44
+        ]
+      }
+    },
+    "document_review": {
+      "tp": 69,
+      "predicted": 208,
+      "gold": 895,
+      "precision": 0.3317307692307692,
+      "recall": 0.07709497206703911,
+      "f1": 0.12511332728921123,
+      "tokens": {
+        "input_tokens": 671064,
+        "output_tokens": 47541,
+        "cache_read_input_tokens": 172800
+      },
+      "total_tokens": 718605,
+      "by_tool": {
+        "emit_abox": {
+          "input_tokens": 353412,
+          "output_tokens": 35303,
+          "cache_read_input_tokens": 172800,
+          "calls": 24
+        },
+        "review_source_relations": {
+          "input_tokens": 275759,
+          "output_tokens": 11486,
+          "cache_read_input_tokens": 0,
+          "calls": 24
+        },
+        "repair_source_quotes": {
+          "input_tokens": 41893,
+          "output_tokens": 752,
+          "cache_read_input_tokens": 0,
+          "calls": 4
+        }
+      },
+      "estimated_visible_input_by_tool": {
+        "emit_abox": {
+          "instructions": 27672,
+          "catalogue": 79656,
+          "jsonSchema": 15984,
+          "docText": 5858,
+          "lead": 264
+        },
+        "review_source_relations": {
+          "instructions": 26943,
+          "catalogue": 0,
+          "jsonSchema": 11094,
+          "docText": 5858,
+          "lead": 10165
+        },
+        "repair_source_quotes": {
+          "instructions": 740,
+          "catalogue": 0,
+          "jsonSchema": 364,
+          "docText": 1874,
+          "lead": 987
+        }
+      },
+      "cases": {
+        "163": [
+          3,
+          8,
+          64
+        ],
+        "246": [
+          1,
+          5,
+          20
+        ],
+        "493": [
+          5,
+          10,
+          35
+        ],
+        "108": [
+          4,
+          14,
+          34
+        ],
+        "334": [
+          5,
+          11,
+          62
+        ],
+        "318": [
+          0,
+          0,
+          4
+        ],
+        "60": [
+          0,
+          5,
+          52
+        ],
+        "76": [
+          5,
+          10,
+          50
+        ],
+        "25": [
+          17,
+          19,
+          34
+        ],
+        "15": [
+          1,
+          6,
+          26
+        ],
+        "176": [
+          2,
+          3,
+          61
+        ],
+        "113": [
+          9,
+          18,
+          59
+        ],
+        "214": [
+          0,
+          7,
+          74
+        ],
+        "161": [
+          2,
+          8,
+          43
+        ],
+        "72": [
+          2,
+          6,
+          51
+        ],
+        "207": [
+          3,
+          15,
+          32
+        ],
+        "407": [
+          3,
+          7,
+          25
+        ],
+        "282": [
+          3,
+          16,
+          46
+        ],
+        "243": [
+          2,
+          17,
+          33
+        ],
+        "11": [
+          0,
+          9,
+          16
+        ],
+        "29": [
+          0,
+          3,
+          3
+        ],
+        "55": [
+          2,
+          3,
+          18
+        ],
+        "149": [
+          0,
+          1,
+          9
+        ],
+        "278": [
+          0,
+          7,
+          44
+        ]
+      }
+    },
+    "pair_review": {
+      "tp": 65,
+      "predicted": 189,
+      "gold": 895,
+      "precision": 0.3439153439153439,
+      "recall": 0.07262569832402235,
+      "f1": 0.11992619926199262,
+      "tokens": {
+        "input_tokens": 690850,
+        "output_tokens": 45038,
+        "cache_read_input_tokens": 172800
+      },
+      "total_tokens": 735888,
+      "by_tool": {
+        "emit_abox": {
+          "input_tokens": 353412,
+          "output_tokens": 35303,
+          "cache_read_input_tokens": 172800,
+          "calls": 24
+        },
+        "review_source_relations": {
+          "input_tokens": 295545,
+          "output_tokens": 8983,
+          "cache_read_input_tokens": 0,
+          "calls": 24
+        },
+        "repair_source_quotes": {
+          "input_tokens": 41893,
+          "output_tokens": 752,
+          "cache_read_input_tokens": 0,
+          "calls": 4
+        }
+      },
+      "estimated_visible_input_by_tool": {
+        "emit_abox": {
+          "instructions": 27672,
+          "catalogue": 79656,
+          "jsonSchema": 15984,
+          "docText": 5858,
+          "lead": 264
+        },
+        "review_source_relations": {
+          "instructions": 28585,
+          "catalogue": 18772,
+          "jsonSchema": 11397,
+          "docText": 5858,
+          "lead": 10165
+        },
+        "repair_source_quotes": {
+          "instructions": 740,
+          "catalogue": 0,
+          "jsonSchema": 364,
+          "docText": 1874,
+          "lead": 987
+        }
+      },
+      "cases": {
+        "163": [
+          3,
+          9,
+          64
+        ],
+        "246": [
+          1,
+          5,
+          20
+        ],
+        "493": [
+          5,
+          10,
+          35
+        ],
+        "108": [
+          4,
+          14,
+          34
+        ],
+        "334": [
+          6,
+          12,
+          62
+        ],
+        "318": [
+          0,
+          0,
+          4
+        ],
+        "60": [
+          0,
+          5,
+          52
+        ],
+        "76": [
+          5,
+          10,
+          50
+        ],
+        "25": [
+          17,
+          18,
+          34
+        ],
+        "15": [
+          1,
+          3,
+          26
+        ],
+        "176": [
+          2,
+          3,
+          61
+        ],
+        "113": [
+          6,
+          15,
+          59
+        ],
+        "214": [
+          0,
+          7,
+          74
+        ],
+        "161": [
+          2,
+          7,
+          43
+        ],
+        "72": [
+          2,
+          6,
+          51
+        ],
+        "207": [
+          2,
+          13,
+          32
+        ],
+        "407": [
+          2,
+          7,
+          25
+        ],
+        "282": [
+          3,
+          10,
+          46
+        ],
+        "243": [
+          2,
+          17,
+          33
+        ],
+        "11": [
+          0,
+          9,
+          16
+        ],
+        "29": [
+          0,
+          2,
+          3
+        ],
+        "55": [
+          2,
+          3,
+          18
+        ],
+        "149": [
+          0,
+          1,
+          9
+        ],
+        "278": [
+          0,
+          3,
+          44
+        ]
+      }
+    },
+    "autore": {
+      "tp": 346,
+      "predicted": 578,
+      "gold": 895,
+      "precision": 0.5986159169550173,
+      "recall": 0.3865921787709497,
+      "f1": 0.4697895451459606,
+      "tokens": {
+        "input_tokens": 256636,
+        "output_tokens": 16263
+      },
+      "total_tokens": 272899,
+      "by_tool": {
+        "autore_relation": {
+          "input_tokens": 7115,
+          "output_tokens": 798,
+          "calls": 24
+        },
+        "autore_subject": {
+          "input_tokens": 68858,
+          "output_tokens": 3347,
+          "calls": 187
+        },
+        "autore_fact": {
+          "input_tokens": 180663,
+          "output_tokens": 12118,
+          "calls": 482
+        }
+      },
+      "estimated_visible_input_by_tool": {
+        "autore_relation": {},
+        "autore_subject": {},
+        "autore_fact": {}
+      },
+      "cases": {
+        "163": [
+          27,
+          31,
+          64
+        ],
+        "246": [
+          5,
+          18,
+          20
+        ],
+        "493": [
+          7,
+          10,
+          35
+        ],
+        "108": [
+          16,
+          17,
+          34
+        ],
+        "334": [
+          30,
+          35,
+          62
+        ],
+        "318": [
+          1,
+          3,
+          4
+        ],
+        "60": [
+          23,
+          31,
+          52
+        ],
+        "76": [
+          28,
+          66,
+          50
+        ],
+        "25": [
+          17,
+          19,
+          34
+        ],
+        "15": [
+          19,
+          29,
+          26
+        ],
+        "176": [
+          20,
+          24,
+          61
+        ],
+        "113": [
+          15,
+          46,
+          59
+        ],
+        "214": [
+          0,
+          10,
+          74
+        ],
+        "161": [
+          14,
+          37,
+          43
+        ],
+        "72": [
+          34,
+          46,
+          51
+        ],
+        "207": [
+          13,
+          16,
+          32
+        ],
+        "407": [
+          14,
+          15,
+          25
+        ],
+        "282": [
+          20,
+          23,
+          46
+        ],
+        "243": [
+          14,
+          21,
+          33
+        ],
+        "11": [
+          4,
+          20,
+          16
+        ],
+        "29": [
+          1,
+          21,
+          3
+        ],
+        "55": [
+          4,
+          17,
+          18
+        ],
+        "149": [
+          2,
+          4,
+          9
+        ],
+        "278": [
+          18,
+          19,
+          44
+        ]
+      }
+    }
+  },
+  "reference_delta_points": {
+    "pair_review_minus_direct_review": {
+      "precision": {
+        "delta": 10.775298229172767,
+        "document_bootstrap_95pct": [
+          2.8274569919945507,
+          18.48335134578766
+        ]
+      },
+      "recall": {
+        "delta": 0.11173184357542026,
+        "document_bootstrap_95pct": [
+          -1.2528473804100229,
+          1.3969732246798607
+        ]
+      }
+    },
+    "pair_review_minus_first_pass": {
+      "precision": {
+        "delta": 0.15240395675177876,
+        "document_bootstrap_95pct": [
+          -0.7985257985257954,
+          1.1432369557992705
+        ]
+      },
+      "recall": {
+        "delta": 0.22346368715083914,
+        "document_bootstrap_95pct": [
+          0.0,
+          0.5296610169491532
+        ]
+      }
+    },
+    "pair_review_minus_document_review": {
+      "precision": {
+        "delta": 1.2184574684574678,
+        "document_bootstrap_95pct": [
+          -2.3721730580137654,
+          5.016082956564771
+        ]
+      },
+      "recall": {
+        "delta": -0.4469273743016755,
+        "document_bootstrap_95pct": [
+          -1.2770137524557967,
+          0.13037809647979126
+        ]
+      }
+    },
+    "pair_review_minus_autore": {
+      "precision": {
+        "delta": -25.470057303967337,
+        "document_bootstrap_95pct": [
+          -41.80608748236242,
+          -9.357660114737138
+        ]
+      },
+      "recall": {
+        "delta": -31.396648044692732,
+        "document_bootstrap_95pct": [
+          -39.09415971394517,
+          -23.182297154899896
+        ]
+      }
+    }
+  },
+  "retrieval_and_yield": {
+    "first_pass_misses": 832,
+    "pair_review_proposed": 10,
+    "pair_review_located": 8,
+    "pair_review_accepted": 5,
+    "pair_review_added": 5,
+    "pair_review_new_matches": 2,
+    "document_review_proposed": 40,
+    "document_review_located": 37,
+    "document_review_accepted": 24,
+    "document_review_added": 24,
+    "document_review_new_matches": 6,
+    "matches_shared_by_autore_and_document_review": 46,
+    "autore_matches_absent_from_document_review": 300,
+    "document_missing_property_hits": 335,
+    "missing_both_endpoints_found": 557,
+    "missing_directed_pair_presented": 61,
+    "missing_pair_and_property_presented": 10
+  },
+  "luna_common_ceiling": 792000,
+  "finished_within_ceiling": {
+    "direct_review": true,
+    "first_pass": true,
+    "document_review": true,
+    "pair_review": true
+  },
+  "autore_compute": {
+    "generation_wall_seconds": 1110.5819373130798,
+    "output_limit_stops": 1,
+    "backend": "llama.cpp CPU, Q6_K Mistral plus three AutoRE adapters",
+    "sum_request_seconds": 10495.991351975128
+  }
+}

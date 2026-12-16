@@ -1,0 +1,533 @@
+{
+  "arms": {
+    "baseline": {
+      "tp": 56,
+      "predicted": 168,
+      "gold": 553,
+      "precision": 0.3333333333333333,
+      "recall": 0.10126582278481013,
+      "f1": 0.1553398058252427,
+      "tokens": {
+        "input_tokens": 363979,
+        "output_tokens": 34060,
+        "cache_read_input_tokens": 170496
+      }
+    },
+    "dates": {
+      "tp": 61,
+      "predicted": 173,
+      "gold": 553,
+      "precision": 0.35260115606936415,
+      "recall": 0.11030741410488246,
+      "f1": 0.16804407713498623,
+      "tokens": {
+        "input_tokens": 363979,
+        "output_tokens": 34060,
+        "cache_read_input_tokens": 170496
+      }
+    },
+    "fixed": {
+      "tp": 61,
+      "predicted": 173,
+      "gold": 553,
+      "precision": 0.35260115606936415,
+      "recall": 0.11030741410488246,
+      "f1": 0.16804407713498623,
+      "tokens": {
+        "input_tokens": 363979,
+        "output_tokens": 34060,
+        "cache_read_input_tokens": 170496
+      }
+    },
+    "direct": {
+      "tp": 62,
+      "predicted": 199,
+      "gold": 553,
+      "precision": 0.31155778894472363,
+      "recall": 0.11211573236889692,
+      "f1": 0.16489361702127658,
+      "tokens": {
+        "input_tokens": 255329,
+        "output_tokens": 12416,
+        "cache_read_input_tokens": 113664
+      }
+    }
+  },
+  "changes": [
+    {
+      "arm": "dates",
+      "change": "added",
+      "id": "203",
+      "title": "Henri de Boulainvilliers",
+      "subject": "Henri de Boulainvilliers",
+      "property": "P569",
+      "object": "21 October 1658",
+      "reference_match": true,
+      "quotes": [
+        "Henri de Boulainvilliers (; 21 October 1658 , Saint - Saire , Normandy – 23 January 1722 , Paris )"
+      ]
+    },
+    {
+      "arm": "dates",
+      "change": "added",
+      "id": "203",
+      "title": "Henri de Boulainvilliers",
+      "subject": "Henri de Boulainvilliers",
+      "property": "P570",
+      "object": "23 January 1722",
+      "reference_match": true,
+      "quotes": [
+        "Henri de Boulainvilliers (; 21 October 1658 , Saint - Saire , Normandy – 23 January 1722 , Paris )"
+      ]
+    },
+    {
+      "arm": "dates",
+      "change": "added",
+      "id": "315",
+      "title": "John Anderson Moore",
+      "subject": "John Anderson Moore",
+      "property": "P569",
+      "object": "January 12 , 1910",
+      "reference_match": true,
+      "quotes": [
+        "John Anderson Moore ( January 12 , 1910 – February 26 , 1944 )"
+      ]
+    },
+    {
+      "arm": "dates",
+      "change": "added",
+      "id": "315",
+      "title": "John Anderson Moore",
+      "subject": "John Anderson Moore",
+      "property": "P570",
+      "object": "February 26 , 1944",
+      "reference_match": true,
+      "quotes": [
+        "John Anderson Moore ( January 12 , 1910 – February 26 , 1944 )"
+      ]
+    },
+    {
+      "arm": "dates",
+      "change": "added",
+      "id": "175",
+      "title": "Yuri Ushakov",
+      "subject": "Yuri Viktorovich Ushakov",
+      "property": "P569",
+      "object": "13 March 1947",
+      "reference_match": true,
+      "quotes": [
+        "Yuri Viktorovich Ushakov ( ) ( born 13 March 1947 , in Moscow , Russia )"
+      ]
+    }
+  ],
+  "document_order": [
+    "316",
+    "196",
+    "203",
+    "151",
+    "315",
+    "175",
+    "215",
+    "321",
+    "135",
+    "8",
+    "325",
+    "469",
+    "355",
+    "375",
+    "492",
+    "287",
+    "50",
+    "314"
+  ],
+  "per_document_counts": {
+    "baseline": [
+      [
+        3,
+        8,
+        10
+      ],
+      [
+        5,
+        10,
+        27
+      ],
+      [
+        2,
+        3,
+        35
+      ],
+      [
+        3,
+        5,
+        28
+      ],
+      [
+        2,
+        11,
+        37
+      ],
+      [
+        1,
+        6,
+        26
+      ],
+      [
+        2,
+        11,
+        26
+      ],
+      [
+        3,
+        16,
+        68
+      ],
+      [
+        2,
+        10,
+        16
+      ],
+      [
+        6,
+        7,
+        13
+      ],
+      [
+        4,
+        7,
+        19
+      ],
+      [
+        6,
+        7,
+        18
+      ],
+      [
+        5,
+        13,
+        33
+      ],
+      [
+        1,
+        15,
+        29
+      ],
+      [
+        4,
+        6,
+        56
+      ],
+      [
+        5,
+        7,
+        38
+      ],
+      [
+        1,
+        10,
+        58
+      ],
+      [
+        1,
+        16,
+        16
+      ]
+    ],
+    "dates": [
+      [
+        3,
+        8,
+        10
+      ],
+      [
+        5,
+        10,
+        27
+      ],
+      [
+        4,
+        5,
+        35
+      ],
+      [
+        3,
+        5,
+        28
+      ],
+      [
+        4,
+        13,
+        37
+      ],
+      [
+        2,
+        7,
+        26
+      ],
+      [
+        2,
+        11,
+        26
+      ],
+      [
+        3,
+        16,
+        68
+      ],
+      [
+        2,
+        10,
+        16
+      ],
+      [
+        6,
+        7,
+        13
+      ],
+      [
+        4,
+        7,
+        19
+      ],
+      [
+        6,
+        7,
+        18
+      ],
+      [
+        5,
+        13,
+        33
+      ],
+      [
+        1,
+        15,
+        29
+      ],
+      [
+        4,
+        6,
+        56
+      ],
+      [
+        5,
+        7,
+        38
+      ],
+      [
+        1,
+        10,
+        58
+      ],
+      [
+        1,
+        16,
+        16
+      ]
+    ],
+    "fixed": [
+      [
+        3,
+        8,
+        10
+      ],
+      [
+        5,
+        10,
+        27
+      ],
+      [
+        4,
+        5,
+        35
+      ],
+      [
+        3,
+        5,
+        28
+      ],
+      [
+        4,
+        13,
+        37
+      ],
+      [
+        2,
+        7,
+        26
+      ],
+      [
+        2,
+        11,
+        26
+      ],
+      [
+        3,
+        16,
+        68
+      ],
+      [
+        2,
+        10,
+        16
+      ],
+      [
+        6,
+        7,
+        13
+      ],
+      [
+        4,
+        7,
+        19
+      ],
+      [
+        6,
+        7,
+        18
+      ],
+      [
+        5,
+        13,
+        33
+      ],
+      [
+        1,
+        15,
+        29
+      ],
+      [
+        4,
+        6,
+        56
+      ],
+      [
+        5,
+        7,
+        38
+      ],
+      [
+        1,
+        10,
+        58
+      ],
+      [
+        1,
+        16,
+        16
+      ]
+    ],
+    "direct": [
+      [
+        2,
+        7,
+        10
+      ],
+      [
+        5,
+        17,
+        27
+      ],
+      [
+        4,
+        5,
+        35
+      ],
+      [
+        2,
+        9,
+        28
+      ],
+      [
+        5,
+        20,
+        37
+      ],
+      [
+        2,
+        14,
+        26
+      ],
+      [
+        2,
+        9,
+        26
+      ],
+      [
+        6,
+        15,
+        68
+      ],
+      [
+        3,
+        12,
+        16
+      ],
+      [
+        6,
+        11,
+        13
+      ],
+      [
+        5,
+        7,
+        19
+      ],
+      [
+        7,
+        12,
+        18
+      ],
+      [
+        2,
+        5,
+        33
+      ],
+      [
+        1,
+        18,
+        29
+      ],
+      [
+        2,
+        9,
+        56
+      ],
+      [
+        6,
+        11,
+        38
+      ],
+      [
+        2,
+        14,
+        58
+      ],
+      [
+        0,
+        4,
+        16
+      ]
+    ]
+  },
+  "fixed_minus_baseline_points_95pct": {
+    "precision": [
+      0.0,
+      4.46528555431131
+    ],
+    "recall": [
+      0.0,
+      2.0484171322160143
+    ]
+  },
+  "fixed_minus_direct_points_95pct": {
+    "precision": [
+      -3.2579787234042534,
+      13.031045751633991
+    ],
+    "recall": [
+      -1.9834710743801651,
+      1.9762845849802368
+    ]
+  }
+}

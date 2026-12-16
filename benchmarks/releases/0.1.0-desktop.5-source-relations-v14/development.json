@@ -1,0 +1,3253 @@
+{
+  "document": "53719258",
+  "source_sha256": "cfe9ecb7b93b562d88c68e487e610b7a32ec8d90a927b0a6921b8c3d4fc32578",
+  "runs": {
+    "haiku": {
+      "control/ontolab": {
+        "counts": {
+          "typed": [
+            1,
+            40,
+            175
+          ],
+          "source_sentence": [
+            1,
+            40,
+            175
+          ],
+          "by_relation": {
+            "Benchmark-For": [
+              1,
+              2,
+              6
+            ],
+            "Compare-With": [
+              0,
+              5,
+              19
+            ],
+            "Evaluated-With": [
+              0,
+              7,
+              16
+            ],
+            "Part-Of": [
+              0,
+              2,
+              46
+            ],
+            "SubClass-Of": [
+              0,
+              5,
+              6
+            ],
+            "SubTask-Of": [
+              0,
+              1,
+              3
+            ],
+            "Synonym-Of": [
+              0,
+              0,
+              18
+            ],
+            "Trained-With": [
+              0,
+              4,
+              8
+            ],
+            "Used-For": [
+              0,
+              14,
+              53
+            ]
+          }
+        },
+        "predictions_with_sentence_ids": [
+          [
+            [
+              "(2+1)D network:Method",
+              "Benchmark-For",
+              "Recurrent Convolutional Network (RCN):Method"
+            ],
+            [
+              46
+            ]
+          ],
+          [
+            [
+              "(2+1)D network:Method",
+              "Compare-With",
+              "p3d:Method"
+            ],
+            [
+              45
+            ]
+          ],
+          [
+            [
+              "(2+1)D network:Method",
+              "Evaluated-With",
+              "UCF101:Dataset"
+            ],
+            [
+              98
+            ]
+          ],
+          [
+            [
+              "(2+1)D network:Method",
+              "SubClass-Of",
+              "p3d:Method"
+            ],
+            [
+              45
+            ]
+          ],
+          [
+            [
+              "(2+1)D network:Method",
+              "Trained-With",
+              "Kinetics:Dataset"
+            ],
+            [
+              101
+            ]
+          ],
+          [
+            [
+              "2D convolutional neural networks (2D CNNs):Method",
+              "Used-For",
+              "Action detection:Task"
+            ],
+            [
+              21
+            ]
+          ],
+          [
+            [
+              "2D convolutional neural networks (2D CNNs):Method",
+              "Used-For",
+              "Action recognition:Task"
+            ],
+            [
+              21
+            ]
+          ],
+          [
+            [
+              "3D convolutional neural networks (3D CNNs):Method",
+              "Evaluated-With",
+              "Sports-1M:Dataset"
+            ],
+            [
+              12
+            ]
+          ],
+          [
+            [
+              "3D convolutional neural networks (3D CNNs):Method",
+              "Used-For",
+              "Action recognition:Task"
+            ],
+            [
+              12
+            ]
+          ],
+          [
+            [
+              "Gating operation:Method",
+              "Part-Of",
+              "S3Dg:Method"
+            ],
+            [
+              90
+            ]
+          ],
+          [
+            [
+              "Inflated 3D network (I3D):Method",
+              "Evaluated-With",
+              "UCF101:Dataset"
+            ],
+            [
+              98
+            ]
+          ],
+          [
+            [
+              "Inflated 3D network (I3D):Method",
+              "SubClass-Of",
+              "3D convolutional neural networks (3D CNNs):Method"
+            ],
+            [
+              16
+            ]
+          ],
+          [
+            [
+              "Inflated 3D network (I3D):Method",
+              "Trained-With",
+              "ImageNet:Dataset"
+            ],
+            [
+              14,
+              26,
+              62,
+              102
+            ]
+          ],
+          [
+            [
+              "Inflated 3D network (I3D):Method",
+              "Trained-With",
+              "Kinetics:Dataset"
+            ],
+            [
+              26,
+              101
+            ]
+          ],
+          [
+            [
+              "Kinetics:Dataset",
+              "Benchmark-For",
+              "Action recognition:Task"
+            ],
+            [
+              66
+            ]
+          ],
+          [
+            [
+              "Long short-term memory (LSTM) networks:Method",
+              "Used-For",
+              "Action detection:Task"
+            ],
+            [
+              23
+            ]
+          ],
+          [
+            [
+              "Non-Local (NL) operations:Method",
+              "Used-For",
+              "(2+1)D network:Method"
+            ],
+            [
+              93
+            ]
+          ],
+          [
+            [
+              "Non-Local (NL) operations:Method",
+              "Used-For",
+              "Inflated 3D network (I3D):Method"
+            ],
+            [
+              92
+            ]
+          ],
+          [
+            [
+              "Online action detection:Task",
+              "SubTask-Of",
+              "Action detection:Task"
+            ],
+            [
+              7
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Compare-With",
+              "(2+1)D network:Method"
+            ],
+            [
+              81,
+              94
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Compare-With",
+              "3D convolutional neural networks (3D CNNs):Method"
+            ],
+            [
+              3,
+              30
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Compare-With",
+              "Inflated 3D network (I3D):Method"
+            ],
+            [
+              20,
+              76,
+              79,
+              99
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Evaluated-With",
+              "Kinetics:Dataset"
+            ],
+            [
+              3,
+              65
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Evaluated-With",
+              "MultiThumos:Dataset"
+            ],
+            [
+              3
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Evaluated-With",
+              "UCF101:Dataset"
+            ],
+            [
+              65,
+              98
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Trained-With",
+              "ImageNet:Dataset"
+            ],
+            [
+              19,
+              82,
+              102
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Used-For",
+              "Action detection:Task"
+            ],
+            [
+              86
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Used-For",
+              "Online action detection:Task"
+            ],
+            [
+              105
+            ]
+          ],
+          [
+            [
+              "ResNet-18:Method",
+              "Evaluated-With",
+              "Kinetics:Dataset"
+            ],
+            [
+              100
+            ]
+          ],
+          [
+            [
+              "ResNet-18:Method",
+              "Used-For",
+              "Inflated 3D network (I3D):Method"
+            ],
+            [
+              73
+            ]
+          ],
+          [
+            [
+              "UCF101:Dataset",
+              "Used-For",
+              "Action recognition:Task"
+            ],
+            [
+              67
+            ]
+          ],
+          [
+            [
+              "c-lstm:Method",
+              "Compare-With",
+              "Recurrent Convolutional Network (RCN):Method"
+            ],
+            [
+              32
+            ]
+          ],
+          [
+            [
+              "c-lstm:Method",
+              "SubClass-Of",
+              "Long short-term memory (LSTM) networks:Method"
+            ],
+            [
+              32
+            ]
+          ],
+          [
+            [
+              "c3d:Method",
+              "SubClass-Of",
+              "3D convolutional neural networks (3D CNNs):Method"
+            ],
+            [
+              24
+            ]
+          ],
+          [
+            [
+              "rcu:Method",
+              "Part-Of",
+              "Recurrent Convolutional Network (RCN):Method"
+            ],
+            [
+              50
+            ]
+          ],
+          [
+            [
+              "recurrent-convolutions:Method",
+              "Used-For",
+              "image-generation:Task"
+            ],
+            [
+              31
+            ]
+          ],
+          [
+            [
+              "recurrent-convolutions:Method",
+              "Used-For",
+              "scene-labeling:Task"
+            ],
+            [
+              31
+            ]
+          ],
+          [
+            [
+              "recurrent-convolutions:Method",
+              "Used-For",
+              "scene-text-recognition:Task"
+            ],
+            [
+              31
+            ]
+          ],
+          [
+            [
+              "shou-deconv:Method",
+              "Used-For",
+              "Action detection:Task"
+            ],
+            [
+              28
+            ]
+          ],
+          [
+            [
+              "two-stream-cnn:Method",
+              "SubClass-Of",
+              "2D convolutional neural networks (2D CNNs):Method"
+            ],
+            [
+              21
+            ]
+          ]
+        ]
+      },
+      "candidate/ontolab": {
+        "counts": {
+          "typed": [
+            1,
+            26,
+            175
+          ],
+          "source_sentence": [
+            1,
+            26,
+            175
+          ],
+          "by_relation": {
+            "Benchmark-For": [
+              1,
+              2,
+              6
+            ],
+            "Compare-With": [
+              0,
+              6,
+              19
+            ],
+            "Evaluated-With": [
+              0,
+              7,
+              16
+            ],
+            "Part-Of": [
+              0,
+              0,
+              46
+            ],
+            "SubClass-Of": [
+              0,
+              2,
+              6
+            ],
+            "SubTask-Of": [
+              0,
+              0,
+              3
+            ],
+            "Synonym-Of": [
+              0,
+              0,
+              18
+            ],
+            "Trained-With": [
+              0,
+              6,
+              8
+            ],
+            "Used-For": [
+              0,
+              3,
+              53
+            ]
+          }
+        },
+        "predictions_with_sentence_ids": [
+          [
+            [
+              "(2+1)D:Method",
+              "Compare-With",
+              "Pseudo-3D networks (P3D):Method"
+            ],
+            [
+              45
+            ]
+          ],
+          [
+            [
+              "(2+1)D:Method",
+              "Evaluated-With",
+              "UCF101:Dataset"
+            ],
+            [
+              98
+            ]
+          ],
+          [
+            [
+              "(2+1)D:Method",
+              "Trained-With",
+              "Kinetics:Dataset"
+            ],
+            [
+              101
+            ]
+          ],
+          [
+            [
+              "3D convolutional neural networks (3D CNNs):Method",
+              "Evaluated-With",
+              "Sports 1M:Dataset"
+            ],
+            [
+              12
+            ]
+          ],
+          [
+            [
+              "3D convolutional neural networks (3D CNNs):Method",
+              "Trained-With",
+              "ImageNet:Dataset"
+            ],
+            [
+              14,
+              104
+            ]
+          ],
+          [
+            [
+              "3D convolutional neural networks (3D CNNs):Method",
+              "Used-For",
+              "action recognition:Task"
+            ],
+            [
+              4
+            ]
+          ],
+          [
+            [
+              "C3D:Method",
+              "SubClass-Of",
+              "3D convolutional neural networks (3D CNNs):Method"
+            ],
+            [
+              39
+            ]
+          ],
+          [
+            [
+              "I3D (inflated 3D ConvNet):Method",
+              "Evaluated-With",
+              "UCF101:Dataset"
+            ],
+            [
+              98
+            ]
+          ],
+          [
+            [
+              "I3D (inflated 3D ConvNet):Method",
+              "SubClass-Of",
+              "3D convolutional neural networks (3D CNNs):Method"
+            ],
+            [
+              16,
+              39
+            ]
+          ],
+          [
+            [
+              "I3D (inflated 3D ConvNet):Method",
+              "Trained-With",
+              "ImageNet:Dataset"
+            ],
+            [
+              26,
+              62,
+              102
+            ]
+          ],
+          [
+            [
+              "I3D (inflated 3D ConvNet):Method",
+              "Trained-With",
+              "Kinetics:Dataset"
+            ],
+            [
+              26,
+              101
+            ]
+          ],
+          [
+            [
+              "Kinetics:Dataset",
+              "Benchmark-For",
+              "action recognition:Task"
+            ],
+            [
+              66
+            ]
+          ],
+          [
+            [
+              "Non-Local (NL) operations:Method",
+              "Compare-With",
+              "I3D (inflated 3D ConvNet):Method"
+            ],
+            [
+              92
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Compare-With",
+              "(2+1)D:Method"
+            ],
+            [
+              76,
+              94
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Compare-With",
+              "3D convolutional neural networks (3D CNNs):Method"
+            ],
+            [
+              3,
+              30,
+              65
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Compare-With",
+              "I3D (inflated 3D ConvNet):Method"
+            ],
+            [
+              20,
+              76,
+              94
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Compare-With",
+              "convolutional LSTM (C-LSTM):Method"
+            ],
+            [
+              32
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Evaluated-With",
+              "Kinetics:Dataset"
+            ],
+            [
+              3,
+              65,
+              100
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Evaluated-With",
+              "MultiThumos:Dataset"
+            ],
+            [
+              3
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Evaluated-With",
+              "UCF101:Dataset"
+            ],
+            [
+              65,
+              98
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Trained-With",
+              "ImageNet:Dataset"
+            ],
+            [
+              82,
+              102
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Trained-With",
+              "Kinetics:Dataset"
+            ],
+            [
+              101
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Used-For",
+              "action detection:Task"
+            ],
+            [
+              86
+            ]
+          ],
+          [
+            [
+              "S3Dg:Method",
+              "Evaluated-With",
+              "UCF101:Dataset"
+            ],
+            [
+              99
+            ]
+          ],
+          [
+            [
+              "UCF101:Dataset",
+              "Benchmark-For",
+              "action recognition:Task"
+            ],
+            [
+              67
+            ]
+          ],
+          [
+            [
+              "long short-term memory (LSTM) networks:Method",
+              "Used-For",
+              "action detection:Task"
+            ],
+            [
+              23
+            ]
+          ]
+        ]
+      },
+      "candidate/mentions": {
+        "counts": {
+          "typed": [
+            13,
+            40,
+            175
+          ],
+          "source_sentence": [
+            11,
+            40,
+            175
+          ],
+          "by_relation": {
+            "Benchmark-For": [
+              1,
+              2,
+              6
+            ],
+            "Compare-With": [
+              3,
+              11,
+              19
+            ],
+            "Evaluated-With": [
+              4,
+              10,
+              16
+            ],
+            "Part-Of": [
+              0,
+              0,
+              46
+            ],
+            "SubClass-Of": [
+              0,
+              3,
+              6
+            ],
+            "SubTask-Of": [
+              0,
+              0,
+              3
+            ],
+            "Synonym-Of": [
+              0,
+              0,
+              18
+            ],
+            "Trained-With": [
+              3,
+              11,
+              8
+            ],
+            "Used-For": [
+              2,
+              3,
+              53
+            ]
+          }
+        },
+        "predictions_with_sentence_ids": [
+          [
+            [
+              "( 2 + 1 )D model:Method",
+              "Compare-With",
+              "P 3 D:Method"
+            ],
+            [
+              45
+            ]
+          ],
+          [
+            [
+              "( 2 + 1 )D:Method",
+              "Evaluated-With",
+              "UCF 1 0 1:Dataset"
+            ],
+            [
+              98
+            ]
+          ],
+          [
+            [
+              "( 2 + 1 )D:Method",
+              "Trained-With",
+              "Kinetics:Dataset"
+            ],
+            [
+              101
+            ]
+          ],
+          [
+            [
+              "2D network weights:Method",
+              "Trained-With",
+              "ImageNet:Dataset"
+            ],
+            [
+              14
+            ]
+          ],
+          [
+            [
+              "3D CNNs:Method",
+              "Evaluated-With",
+              "Sports 1 M dataset:Dataset"
+            ],
+            [
+              12
+            ]
+          ],
+          [
+            [
+              "3D CNNs:Method",
+              "Trained-With",
+              "ImageNet:Dataset"
+            ],
+            [
+              104
+            ]
+          ],
+          [
+            [
+              "3D CNNs:Method",
+              "Used-For",
+              "action recognition:Task"
+            ],
+            [
+              4
+            ]
+          ],
+          [
+            [
+              "3D networks:Method",
+              "Trained-With",
+              "ImageNet:Dataset"
+            ],
+            [
+              26
+            ]
+          ],
+          [
+            [
+              "3D networks:Method",
+              "Trained-With",
+              "Kinetics dataset:Dataset"
+            ],
+            [
+              26
+            ]
+          ],
+          [
+            [
+              "CNN features in combination with LSTMs:Method",
+              "Used-For",
+              "temporal action detection:Task"
+            ],
+            [
+              23
+            ]
+          ],
+          [
+            [
+              "I 3 D model:Method",
+              "Trained-With",
+              "ImageNet:Dataset"
+            ],
+            [
+              62
+            ]
+          ],
+          [
+            [
+              "I 3 D:Method",
+              "Evaluated-With",
+              "UCF 1 0 1:Dataset"
+            ],
+            [
+              98
+            ]
+          ],
+          [
+            [
+              "I 3 D:Method",
+              "Trained-With",
+              "ImageNet:Dataset"
+            ],
+            [
+              102
+            ]
+          ],
+          [
+            [
+              "I 3 D:Method",
+              "Trained-With",
+              "Kinetics:Dataset"
+            ],
+            [
+              101
+            ]
+          ],
+          [
+            [
+              "Kinetics:Dataset",
+              "Benchmark-For",
+              "action recognition:Task"
+            ],
+            [
+              66
+            ]
+          ],
+          [
+            [
+              "Non - Local ( NL ) operations:Method",
+              "Compare-With",
+              "I 3 D:Method"
+            ],
+            [
+              92
+            ]
+          ],
+          [
+            [
+              "RCN:Method",
+              "Compare-With",
+              "( 2 + 1 )D:Method"
+            ],
+            [
+              94
+            ]
+          ],
+          [
+            [
+              "RCN:Method",
+              "Compare-With",
+              "3D CNN:Method"
+            ],
+            [
+              30
+            ]
+          ],
+          [
+            [
+              "RCN:Method",
+              "Compare-With",
+              "I 3 D:Method"
+            ],
+            [
+              20,
+              94
+            ]
+          ],
+          [
+            [
+              "RCN:Method",
+              "Evaluated-With",
+              "Kinetics:Dataset"
+            ],
+            [
+              100
+            ]
+          ],
+          [
+            [
+              "RCN:Method",
+              "Evaluated-With",
+              "UCF 1 0 1:Dataset"
+            ],
+            [
+              98
+            ]
+          ],
+          [
+            [
+              "RCN:Method",
+              "Trained-With",
+              "ImageNet:Dataset"
+            ],
+            [
+              102
+            ]
+          ],
+          [
+            [
+              "RCN:Method",
+              "Trained-With",
+              "Kinetics:Dataset"
+            ],
+            [
+              101
+            ]
+          ],
+          [
+            [
+              "RCN:Method",
+              "Used-For",
+              "action detection:Task"
+            ],
+            [
+              86
+            ]
+          ],
+          [
+            [
+              "S 3 Dg:Method",
+              "Evaluated-With",
+              "UCF 1 0 1:Dataset"
+            ],
+            [
+              99
+            ]
+          ],
+          [
+            [
+              "UCF 1 0 1 dataset:Dataset",
+              "Benchmark-For",
+              "action recognition:Task"
+            ],
+            [
+              67
+            ]
+          ],
+          [
+            [
+              "convolutional 3D network ( C 3 D ):Method",
+              "SubClass-Of",
+              "3D CNN:Method"
+            ],
+            [
+              39
+            ]
+          ],
+          [
+            [
+              "inflated 3D CNNs:Method",
+              "SubClass-Of",
+              "3D CNNs:Method"
+            ],
+            [
+              16
+            ]
+          ],
+          [
+            [
+              "inflated 3D network ( I 3 D ):Method",
+              "SubClass-Of",
+              "3D CNN:Method"
+            ],
+            [
+              39
+            ]
+          ],
+          [
+            [
+              "our RCN models:Method",
+              "Trained-With",
+              "ImageNet:Dataset"
+            ],
+            [
+              82
+            ]
+          ],
+          [
+            [
+              "our RCN:Method",
+              "Compare-With",
+              "( 2 + 1 )D:Method"
+            ],
+            [
+              76
+            ]
+          ],
+          [
+            [
+              "our RCN:Method",
+              "Compare-With",
+              "3D CNN:Method"
+            ],
+            [
+              65
+            ]
+          ],
+          [
+            [
+              "our RCN:Method",
+              "Compare-With",
+              "I 3 D:Method"
+            ],
+            [
+              76
+            ]
+          ],
+          [
+            [
+              "our proposed RCN:Method",
+              "Compare-With",
+              "baseline I 3 D models:Method"
+            ],
+            [
+              20
+            ]
+          ],
+          [
+            [
+              "our recurrent convolutional network:Method",
+              "Evaluated-With",
+              "Kinetics:Dataset"
+            ],
+            [
+              65
+            ]
+          ],
+          [
+            [
+              "our recurrent convolutional network:Method",
+              "Evaluated-With",
+              "UCF 1 0 1:Dataset"
+            ],
+            [
+              65
+            ]
+          ],
+          [
+            [
+              "our work:Method",
+              "Compare-With",
+              "C - LSTM:Method"
+            ],
+            [
+              32
+            ]
+          ],
+          [
+            [
+              "the proposed method:Method",
+              "Compare-With",
+              "anti - causal 3D CNNs:Method"
+            ],
+            [
+              3
+            ]
+          ],
+          [
+            [
+              "the proposed method:Method",
+              "Evaluated-With",
+              "Kinetics:Dataset"
+            ],
+            [
+              3
+            ]
+          ],
+          [
+            [
+              "the proposed method:Method",
+              "Evaluated-With",
+              "MultiThumos datasets:Dataset"
+            ],
+            [
+              3
+            ]
+          ]
+        ]
+      }
+    },
+    "luna": {
+      "control/ontolab": {
+        "counts": {
+          "typed": [
+            3,
+            40,
+            175
+          ],
+          "source_sentence": [
+            3,
+            40,
+            175
+          ],
+          "by_relation": {
+            "Benchmark-For": [
+              0,
+              2,
+              6
+            ],
+            "Compare-With": [
+              0,
+              7,
+              19
+            ],
+            "Evaluated-With": [
+              0,
+              7,
+              16
+            ],
+            "Part-Of": [
+              0,
+              1,
+              46
+            ],
+            "SubClass-Of": [
+              0,
+              1,
+              6
+            ],
+            "SubTask-Of": [
+              0,
+              0,
+              3
+            ],
+            "Synonym-Of": [
+              0,
+              0,
+              18
+            ],
+            "Trained-With": [
+              1,
+              6,
+              8
+            ],
+            "Used-For": [
+              2,
+              16,
+              53
+            ]
+          }
+        },
+        "predictions_with_sentence_ids": [
+          [
+            [
+              "(2+1)D model:Method",
+              "Compare-With",
+              "Pseudo-3D networks (P3D):Method"
+            ],
+            [
+              45
+            ]
+          ],
+          [
+            [
+              "(2+1)D model:Method",
+              "Compare-With",
+              "Recurrent Convolutional Network (RCN):Method"
+            ],
+            [
+              98,
+              99
+            ]
+          ],
+          [
+            [
+              "(2+1)D model:Method",
+              "Evaluated-With",
+              "UCF 101:Dataset"
+            ],
+            [
+              98,
+              99
+            ]
+          ],
+          [
+            [
+              "2D CNNs:Method",
+              "Trained-With",
+              "ImageNet:Dataset"
+            ],
+            [
+              26
+            ]
+          ],
+          [
+            [
+              "2D CNNs:Method",
+              "Used-For",
+              "Action recognition:Task"
+            ],
+            [
+              21
+            ]
+          ],
+          [
+            [
+              "3D convolutional neural networks (3D CNNs):Method",
+              "Used-For",
+              "Action recognition:Task"
+            ],
+            [
+              21,
+              24
+            ]
+          ],
+          [
+            [
+              "3D convolutional neural networks (3D CNNs):Method",
+              "Used-For",
+              "Video feature extraction:Task"
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          [
+            [
+              "Convolutional 3D network (C3D):Method",
+              "Used-For",
+              "Temporal action detection:Task"
+            ],
+            [
+              28
+            ]
+          ],
+          [
+            [
+              "Convolutional LSTM (C-LSTM):Method",
+              "Used-For",
+              "Precipitation forecasting:Task"
+            ],
+            [
+              32
+            ]
+          ],
+          [
+            [
+              "Convolutional LSTM (C-LSTM):Method",
+              "Used-For",
+              "Video representation:Task"
+            ],
+            [
+              34
+            ]
+          ],
+          [
+            [
+              "Inflated 3D CNNs (I3D):Method",
+              "Compare-With",
+              "Recurrent Convolutional Network (RCN):Method"
+            ],
+            [
+              3,
+              20,
+              56,
+              97,
+              98
+            ]
+          ],
+          [
+            [
+              "Inflated 3D CNNs (I3D):Method",
+              "Evaluated-With",
+              "Kinetics:Dataset"
+            ],
+            [
+              94,
+              102
+            ]
+          ],
+          [
+            [
+              "Inflated 3D CNNs (I3D):Method",
+              "Evaluated-With",
+              "UCF 101:Dataset"
+            ],
+            [
+              98,
+              99
+            ]
+          ],
+          [
+            [
+              "Inflated 3D CNNs (I3D):Method",
+              "Trained-With",
+              "ImageNet:Dataset"
+            ],
+            [
+              102,
+              104
+            ]
+          ],
+          [
+            [
+              "Inflated 3D CNNs (I3D):Method",
+              "Trained-With",
+              "Kinetics:Dataset"
+            ],
+            [
+              26
+            ]
+          ],
+          [
+            [
+              "LSTMs:Method",
+              "Used-For",
+              "Temporal action detection:Task"
+            ],
+            [
+              23
+            ]
+          ],
+          [
+            [
+              "Non-Local (NL) operations:Method",
+              "Used-For",
+              "Inflated 3D CNNs (I3D):Method"
+            ],
+            [
+              92
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Benchmark-For",
+              "Kinetics:Dataset"
+            ],
+            [
+              3,
+              20
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Benchmark-For",
+              "MultiThumos:Dataset"
+            ],
+            [
+              3,
+              20
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Compare-With",
+              "(2+1)D model:Method"
+            ],
+            [
+              70,
+              81,
+              98,
+              99
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Compare-With",
+              "Inflated 3D CNNs (I3D):Method"
+            ],
+            [
+              3,
+              20,
+              30,
+              70,
+              81,
+              97,
+              98,
+              99
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Evaluated-With",
+              "Kinetics:Dataset"
+            ],
+            [
+              97,
+              101,
+              102
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Evaluated-With",
+              "UCF 101:Dataset"
+            ],
+            [
+              98,
+              99
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "SubClass-Of",
+              "Inflated 3D CNNs (I3D):Method"
+            ],
+            [
+              51,
+              52
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Trained-With",
+              "ImageNet:Dataset"
+            ],
+            [
+              16,
+              19
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Trained-With",
+              "Kinetics:Dataset"
+            ],
+            [
+              65
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Trained-With",
+              "UCF 101:Dataset"
+            ],
+            [
+              65
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Used-For",
+              "Action prediction:Task"
+            ],
+            [
+              86
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Used-For",
+              "Action recognition:Task"
+            ],
+            [
+              21,
+              29,
+              65
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Used-For",
+              "Action tube detection:Task"
+            ],
+            [
+              59
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Used-For",
+              "Online action detection:Task"
+            ],
+            [
+              86,
+              105
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Used-For",
+              "Temporal action detection:Task"
+            ],
+            [
+              59
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Used-For",
+              "Temporal action segmentation:Task"
+            ],
+            [
+              59
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Used-For",
+              "Video feature extraction:Task"
+            ],
+            [
+              11,
+              19
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Unit (RCU):Method",
+              "Part-Of",
+              "Recurrent Convolutional Network (RCN):Method"
+            ],
+            [
+              50
+            ]
+          ],
+          [
+            [
+              "ResNet101-I3D-NL:Method",
+              "Compare-With",
+              "Inflated 3D CNNs (I3D):Method"
+            ],
+            [
+              96
+            ]
+          ],
+          [
+            [
+              "ResNet101-I3D-NL:Method",
+              "Evaluated-With",
+              "Kinetics:Dataset"
+            ],
+            [
+              91
+            ]
+          ],
+          [
+            [
+              "S3Dg:Method",
+              "Compare-With",
+              "Inflated 3D CNNs (I3D):Method"
+            ],
+            [
+              92,
+              95
+            ]
+          ],
+          [
+            [
+              "S3Dg:Method",
+              "Evaluated-With",
+              "Kinetics:Dataset"
+            ],
+            [
+              91,
+              99
+            ]
+          ],
+          [
+            [
+              "UCF 101:Dataset",
+              "Used-For",
+              "Action recognition:Task"
+            ],
+            [
+              67
+            ]
+          ]
+        ]
+      },
+      "candidate/ontolab": {
+        "counts": {
+          "typed": [
+            9,
+            64,
+            175
+          ],
+          "source_sentence": [
+            8,
+            64,
+            175
+          ],
+          "by_relation": {
+            "Benchmark-For": [
+              0,
+              2,
+              6
+            ],
+            "Compare-With": [
+              0,
+              7,
+              19
+            ],
+            "Evaluated-With": [
+              0,
+              4,
+              16
+            ],
+            "Part-Of": [
+              1,
+              8,
+              46
+            ],
+            "SubClass-Of": [
+              0,
+              1,
+              6
+            ],
+            "SubTask-Of": [
+              0,
+              0,
+              3
+            ],
+            "Synonym-Of": [
+              0,
+              0,
+              18
+            ],
+            "Trained-With": [
+              2,
+              5,
+              8
+            ],
+            "Used-For": [
+              6,
+              37,
+              53
+            ]
+          }
+        },
+        "predictions_with_sentence_ids": [
+          [
+            [
+              "( 2 + 1 )D model:Method",
+              "Compare-With",
+              "P 3 D:Method"
+            ],
+            [
+              45
+            ]
+          ],
+          [
+            [
+              "( 2 + 1 )D model:Method",
+              "Used-For",
+              "3D networks:Method"
+            ],
+            [
+              45
+            ]
+          ],
+          [
+            [
+              "2D CNNs:Method",
+              "Compare-With",
+              "3D CNNs:Method"
+            ],
+            [
+              12
+            ]
+          ],
+          [
+            [
+              "2D CNNs:Method",
+              "Evaluated-With",
+              "Sports 1 M dataset:Dataset"
+            ],
+            [
+              12
+            ]
+          ],
+          [
+            [
+              "2D CNNs:Method",
+              "Trained-With",
+              "ImageNet:Dataset"
+            ],
+            [
+              26
+            ]
+          ],
+          [
+            [
+              "2D CNNs:Method",
+              "Used-For",
+              "action recognition:Task"
+            ],
+            [
+              21
+            ]
+          ],
+          [
+            [
+              "2D features:Method",
+              "Used-For",
+              "temporal action detection:Task"
+            ],
+            [
+              23
+            ]
+          ],
+          [
+            [
+              "3D CNNs:Method",
+              "Evaluated-With",
+              "Sports 1 M dataset:Dataset"
+            ],
+            [
+              12
+            ]
+          ],
+          [
+            [
+              "3D CNNs:Method",
+              "Used-For",
+              "action recognition:Task"
+            ],
+            [
+              4
+            ]
+          ],
+          [
+            [
+              "3D CNNs:Method",
+              "Used-For",
+              "online action detection:Task"
+            ],
+            [
+              7
+            ]
+          ],
+          [
+            [
+              "3D networks:Method",
+              "Trained-With",
+              "large Kinetics:Dataset"
+            ],
+            [
+              26
+            ]
+          ],
+          [
+            [
+              "C 3 D architecture:Method",
+              "Used-For",
+              "spatial and temporal reasoning:Task"
+            ],
+            [
+              24
+            ]
+          ],
+          [
+            [
+              "C 3 D:Method",
+              "Part-Of",
+              "2D CNN architecture:Method"
+            ],
+            [
+              39
+            ]
+          ],
+          [
+            [
+              "CNN features in combination with LSTMs:Method",
+              "Used-For",
+              "temporal action detection:Task"
+            ],
+            [
+              23
+            ]
+          ],
+          [
+            [
+              "I 3 D:Method",
+              "Part-Of",
+              "2D CNN architecture:Method"
+            ],
+            [
+              38
+            ]
+          ],
+          [
+            [
+              "I 3 D:Method",
+              "Trained-With",
+              "ImageNet:Dataset"
+            ],
+            [
+              14,
+              62
+            ]
+          ],
+          [
+            [
+              "ImageNet - based initialisation:Method",
+              "Trained-With",
+              "ImageNet:Dataset"
+            ],
+            [
+              104
+            ]
+          ],
+          [
+            [
+              "LSTMs:Method",
+              "Part-Of",
+              "2D CNN features:Method"
+            ],
+            [
+              22
+            ]
+          ],
+          [
+            [
+              "Non - Local ( NL ) operations:Method",
+              "Compare-With",
+              "I 3 D:Method"
+            ],
+            [
+              92
+            ]
+          ],
+          [
+            [
+              "Non - Local ( NL ) operations:Method",
+              "Used-For",
+              "( 2 + 1 )D model:Method"
+            ],
+            [
+              93
+            ]
+          ],
+          [
+            [
+              "Non - Local ( NL ) operations:Method",
+              "Used-For",
+              "I 3 D:Method"
+            ],
+            [
+              93
+            ]
+          ],
+          [
+            [
+              "Non - Local ( NL ) operations:Method",
+              "Used-For",
+              "Recurrent Convolutional Network (RCN):Method"
+            ],
+            [
+              93
+            ]
+          ],
+          [
+            [
+              "Non - Local ( NL ) operations:Method",
+              "Used-For",
+              "S 3 D:Method"
+            ],
+            [
+              93
+            ]
+          ],
+          [
+            [
+              "RCU:Method",
+              "Part-Of",
+              "Recurrent Convolutional Network (RCN):Method"
+            ],
+            [
+              50
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Compare-With",
+              "( 2 + 1 )D model:Method"
+            ],
+            [
+              70,
+              79,
+              81,
+              83,
+              98
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Compare-With",
+              "3D CNNs:Method"
+            ],
+            [
+              3
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Compare-With",
+              "I 3 D:Method"
+            ],
+            [
+              20,
+              65,
+              79,
+              80,
+              81,
+              97
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Evaluated-With",
+              "MultiThumos:Dataset"
+            ],
+            [
+              3
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Evaluated-With",
+              "large Kinetics:Dataset"
+            ],
+            [
+              3
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Part-Of",
+              "I 3 D network architecture:Method"
+            ],
+            [
+              52
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Trained-With",
+              "ImageNet:Dataset"
+            ],
+            [
+              16,
+              79
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Used-For",
+              "action detection:Task"
+            ],
+            [
+              86
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Used-For",
+              "action recognition:Task"
+            ],
+            [
+              4,
+              20,
+              65
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Used-For",
+              "action tube detection:Task"
+            ],
+            [
+              59
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Used-For",
+              "causality:Task"
+            ],
+            [
+              29
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Used-For",
+              "future event/action prediction:Task"
+            ],
+            [
+              105
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Used-For",
+              "long - term dependencies:Task"
+            ],
+            [
+              29
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Used-For",
+              "online action detection:Task"
+            ],
+            [
+              105
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Used-For",
+              "online video processing:Task"
+            ],
+            [
+              19
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Used-For",
+              "prediction:Task"
+            ],
+            [
+              86
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Used-For",
+              "segmentation:Task"
+            ],
+            [
+              19
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Used-For",
+              "temporal action detection:Task"
+            ],
+            [
+              59
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Used-For",
+              "temporal action segmentation:Task"
+            ],
+            [
+              59
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Used-For",
+              "temporal resolution:Task"
+            ],
+            [
+              29
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network (RCN):Method",
+              "Used-For",
+              "video feature extraction:Task"
+            ],
+            [
+              19
+            ]
+          ],
+          [
+            [
+              "Recurrent convolutions:Method",
+              "Used-For",
+              "image generation:Task"
+            ],
+            [
+              31
+            ]
+          ],
+          [
+            [
+              "Recurrent convolutions:Method",
+              "Used-For",
+              "scene labeling:Task"
+            ],
+            [
+              31
+            ]
+          ],
+          [
+            [
+              "Recurrent convolutions:Method",
+              "Used-For",
+              "scene text recognition:Task"
+            ],
+            [
+              31
+            ]
+          ],
+          [
+            [
+              "Recurrent convolutions:Method",
+              "Used-For",
+              "video reperesnetations:Task"
+            ],
+            [
+              31
+            ]
+          ],
+          [
+            [
+              "ResNet:Method",
+              "Part-Of",
+              "I 3 D:Method"
+            ],
+            [
+              40
+            ]
+          ],
+          [
+            [
+              "S 3 D:Method",
+              "Compare-With",
+              "3D ( spatiotemporal ) convolutions:Method"
+            ],
+            [
+              6
+            ]
+          ],
+          [
+            [
+              "S 3 D:Method",
+              "SubClass-Of",
+              "3D CNNs:Method"
+            ],
+            [
+              43
+            ]
+          ],
+          [
+            [
+              "UCF 1 0 1 dataset:Dataset",
+              "Benchmark-For",
+              "action recognition:Task"
+            ],
+            [
+              67
+            ]
+          ],
+          [
+            [
+              "UCF 1 0 1 dataset:Dataset",
+              "Benchmark-For",
+              "transfer learning:Task"
+            ],
+            [
+              67
+            ]
+          ],
+          [
+            [
+              "conditional random field on series of 2D features:Method",
+              "Used-For",
+              "temporal action detection:Task"
+            ],
+            [
+              23
+            ]
+          ],
+          [
+            [
+              "convolutional LSTM ( C - LSTM ):Method",
+              "Used-For",
+              "precipitation forecasting:Task"
+            ],
+            [
+              32
+            ]
+          ],
+          [
+            [
+              "convolutional LSTM ( C - LSTM ):Method",
+              "Used-For",
+              "videos:Task"
+            ],
+            [
+              34
+            ]
+          ],
+          [
+            [
+              "gating operation:Method",
+              "Part-Of",
+              "S 3 Dg model:Method"
+            ],
+            [
+              90
+            ]
+          ],
+          [
+            [
+              "gating operation:Method",
+              "Used-For",
+              "( 2 + 1 )D model:Method"
+            ],
+            [
+              93
+            ]
+          ],
+          [
+            [
+              "gating operation:Method",
+              "Used-For",
+              "I 3 D:Method"
+            ],
+            [
+              93
+            ]
+          ],
+          [
+            [
+              "gating operation:Method",
+              "Used-For",
+              "Recurrent Convolutional Network (RCN):Method"
+            ],
+            [
+              93
+            ]
+          ],
+          [
+            [
+              "gating operation:Method",
+              "Used-For",
+              "S 3 D:Method"
+            ],
+            [
+              93
+            ]
+          ],
+          [
+            [
+              "temporal deconvolution layers:Method",
+              "Part-Of",
+              "C 3 D network:Method"
+            ],
+            [
+              28
+            ]
+          ],
+          [
+            [
+              "temporal deconvolution layers:Method",
+              "Used-For",
+              "temporal action detection:Task"
+            ],
+            [
+              28
+            ]
+          ]
+        ]
+      },
+      "candidate/mentions": {
+        "counts": {
+          "typed": [
+            15,
+            68,
+            175
+          ],
+          "source_sentence": [
+            14,
+            68,
+            175
+          ],
+          "by_relation": {
+            "Benchmark-For": [
+              0,
+              2,
+              6
+            ],
+            "Compare-With": [
+              2,
+              10,
+              19
+            ],
+            "Evaluated-With": [
+              0,
+              4,
+              16
+            ],
+            "Part-Of": [
+              1,
+              8,
+              46
+            ],
+            "SubClass-Of": [
+              0,
+              1,
+              6
+            ],
+            "SubTask-Of": [
+              0,
+              0,
+              3
+            ],
+            "Synonym-Of": [
+              0,
+              0,
+              18
+            ],
+            "Trained-With": [
+              4,
+              6,
+              8
+            ],
+            "Used-For": [
+              8,
+              37,
+              53
+            ]
+          }
+        },
+        "predictions_with_sentence_ids": [
+          [
+            [
+              "( 2 + 1 )D model:Method",
+              "Compare-With",
+              "P 3 D:Method"
+            ],
+            [
+              45
+            ]
+          ],
+          [
+            [
+              "( 2 + 1 )D model:Method",
+              "Used-For",
+              "3D networks:Method"
+            ],
+            [
+              45
+            ]
+          ],
+          [
+            [
+              "2D CNNs:Method",
+              "Compare-With",
+              "3D CNNs:Method"
+            ],
+            [
+              12
+            ]
+          ],
+          [
+            [
+              "2D CNNs:Method",
+              "Evaluated-With",
+              "Sports 1 M dataset:Dataset"
+            ],
+            [
+              12
+            ]
+          ],
+          [
+            [
+              "2D CNNs:Method",
+              "Trained-With",
+              "ImageNet:Dataset"
+            ],
+            [
+              26
+            ]
+          ],
+          [
+            [
+              "2D CNNs:Method",
+              "Used-For",
+              "action recognition:Task"
+            ],
+            [
+              21
+            ]
+          ],
+          [
+            [
+              "2D features:Method",
+              "Used-For",
+              "temporal action detection:Task"
+            ],
+            [
+              23
+            ]
+          ],
+          [
+            [
+              "3D CNNs:Method",
+              "Evaluated-With",
+              "Sports 1 M dataset:Dataset"
+            ],
+            [
+              12
+            ]
+          ],
+          [
+            [
+              "3D CNNs:Method",
+              "Used-For",
+              "action recognition:Task"
+            ],
+            [
+              4
+            ]
+          ],
+          [
+            [
+              "3D CNNs:Method",
+              "Used-For",
+              "online action detection:Task"
+            ],
+            [
+              7
+            ]
+          ],
+          [
+            [
+              "3D networks:Method",
+              "Trained-With",
+              "large scale Kinetics dataset:Dataset"
+            ],
+            [
+              26
+            ]
+          ],
+          [
+            [
+              "C - LSTM:Method",
+              "Used-For",
+              "video:Task"
+            ],
+            [
+              34
+            ]
+          ],
+          [
+            [
+              "C 3 D architecture:Method",
+              "Used-For",
+              "spatial and temporal reasoning:Task"
+            ],
+            [
+              24
+            ]
+          ],
+          [
+            [
+              "C 3 D:Method",
+              "Part-Of",
+              "2D CNN architecture:Method"
+            ],
+            [
+              39
+            ]
+          ],
+          [
+            [
+              "CNN features in combination with LSTMs:Method",
+              "Used-For",
+              "temporal action detection:Task"
+            ],
+            [
+              23
+            ]
+          ],
+          [
+            [
+              "I 3 D:Method",
+              "Part-Of",
+              "2D CNN architecture:Method"
+            ],
+            [
+              38
+            ]
+          ],
+          [
+            [
+              "I 3 D:Method",
+              "Trained-With",
+              "ImageNet:Dataset"
+            ],
+            [
+              14,
+              62
+            ]
+          ],
+          [
+            [
+              "ImageNet - based initialisation:Method",
+              "Trained-With",
+              "ImageNet:Dataset"
+            ],
+            [
+              104
+            ]
+          ],
+          [
+            [
+              "LSTMs:Method",
+              "Part-Of",
+              "2D CNN features:Method"
+            ],
+            [
+              22
+            ]
+          ],
+          [
+            [
+              "NL operations:Method",
+              "Used-For",
+              "( 2 + 1 )D:Method"
+            ],
+            [
+              93
+            ]
+          ],
+          [
+            [
+              "NL operations:Method",
+              "Used-For",
+              "I 3 D:Method"
+            ],
+            [
+              93
+            ]
+          ],
+          [
+            [
+              "NL operations:Method",
+              "Used-For",
+              "RCN model:Method"
+            ],
+            [
+              93
+            ]
+          ],
+          [
+            [
+              "NL operations:Method",
+              "Used-For",
+              "S 3 D:Method"
+            ],
+            [
+              93
+            ]
+          ],
+          [
+            [
+              "Non - Local ( NL ) operations:Method",
+              "Compare-With",
+              "I 3 D model:Method"
+            ],
+            [
+              92
+            ]
+          ],
+          [
+            [
+              "RCN:Method",
+              "Compare-With",
+              "( 2 + 1 )D model:Method"
+            ],
+            [
+              70
+            ]
+          ],
+          [
+            [
+              "RCN:Method",
+              "Compare-With",
+              "( 2 + 1 )D models:Method"
+            ],
+            [
+              81
+            ]
+          ],
+          [
+            [
+              "RCN:Method",
+              "Compare-With",
+              "( 2 + 1 )D:Method"
+            ],
+            [
+              79,
+              83,
+              98
+            ]
+          ],
+          [
+            [
+              "RCN:Method",
+              "Compare-With",
+              "I 3 D models:Method"
+            ],
+            [
+              20
+            ]
+          ],
+          [
+            [
+              "RCN:Method",
+              "Compare-With",
+              "I 3 D:Method"
+            ],
+            [
+              20,
+              65,
+              79,
+              80,
+              81,
+              97
+            ]
+          ],
+          [
+            [
+              "RCN:Method",
+              "Compare-With",
+              "anti - causal 3D CNNs:Method"
+            ],
+            [
+              3
+            ]
+          ],
+          [
+            [
+              "RCN:Method",
+              "Evaluated-With",
+              "MultiThumos:Dataset"
+            ],
+            [
+              3
+            ]
+          ],
+          [
+            [
+              "RCN:Method",
+              "Evaluated-With",
+              "large Kinetics:Dataset"
+            ],
+            [
+              3
+            ]
+          ],
+          [
+            [
+              "RCN:Method",
+              "Part-Of",
+              "I 3 D network architecture:Method"
+            ],
+            [
+              52
+            ]
+          ],
+          [
+            [
+              "RCN:Method",
+              "Trained-With",
+              "ImageNet:Dataset"
+            ],
+            [
+              79
+            ]
+          ],
+          [
+            [
+              "RCN:Method",
+              "Used-For",
+              "action detection:Task"
+            ],
+            [
+              86
+            ]
+          ],
+          [
+            [
+              "RCN:Method",
+              "Used-For",
+              "action recognition:Task"
+            ],
+            [
+              4,
+              20,
+              65
+            ]
+          ],
+          [
+            [
+              "RCN:Method",
+              "Used-For",
+              "action tube detection:Task"
+            ],
+            [
+              59
+            ]
+          ],
+          [
+            [
+              "RCN:Method",
+              "Used-For",
+              "causality:Task"
+            ],
+            [
+              29
+            ]
+          ],
+          [
+            [
+              "RCN:Method",
+              "Used-For",
+              "future event/action prediction:Task"
+            ],
+            [
+              105
+            ]
+          ],
+          [
+            [
+              "RCN:Method",
+              "Used-For",
+              "long - term dependencies:Task"
+            ],
+            [
+              29
+            ]
+          ],
+          [
+            [
+              "RCN:Method",
+              "Used-For",
+              "online action detection:Task"
+            ],
+            [
+              105
+            ]
+          ],
+          [
+            [
+              "RCN:Method",
+              "Used-For",
+              "online video processing:Task"
+            ],
+            [
+              19
+            ]
+          ],
+          [
+            [
+              "RCN:Method",
+              "Used-For",
+              "prediction:Task"
+            ],
+            [
+              86
+            ]
+          ],
+          [
+            [
+              "RCN:Method",
+              "Used-For",
+              "segmentation:Task"
+            ],
+            [
+              19
+            ]
+          ],
+          [
+            [
+              "RCN:Method",
+              "Used-For",
+              "temporal action detection:Task"
+            ],
+            [
+              59
+            ]
+          ],
+          [
+            [
+              "RCN:Method",
+              "Used-For",
+              "temporal action segmentation:Task"
+            ],
+            [
+              59
+            ]
+          ],
+          [
+            [
+              "RCN:Method",
+              "Used-For",
+              "temporal resolution:Task"
+            ],
+            [
+              29
+            ]
+          ],
+          [
+            [
+              "RCN:Method",
+              "Used-For",
+              "video feature extraction:Task"
+            ],
+            [
+              19
+            ]
+          ],
+          [
+            [
+              "RCU:Method",
+              "Part-Of",
+              "RCN:Method"
+            ],
+            [
+              50
+            ]
+          ],
+          [
+            [
+              "Recurrent Convolutional Network:Method",
+              "Trained-With",
+              "ImageNet:Dataset"
+            ],
+            [
+              16
+            ]
+          ],
+          [
+            [
+              "Recurrent convolutions:Method",
+              "Used-For",
+              "image generation:Task"
+            ],
+            [
+              31
+            ]
+          ],
+          [
+            [
+              "Recurrent convolutions:Method",
+              "Used-For",
+              "scene labeling:Task"
+            ],
+            [
+              31
+            ]
+          ],
+          [
+            [
+              "Recurrent convolutions:Method",
+              "Used-For",
+              "scene text recognition:Task"
+            ],
+            [
+              31
+            ]
+          ],
+          [
+            [
+              "Recurrent convolutions:Method",
+              "Used-For",
+              "video reperesnetations:Task"
+            ],
+            [
+              31
+            ]
+          ],
+          [
+            [
+              "ResNet:Method",
+              "Part-Of",
+              "I 3 D:Method"
+            ],
+            [
+              40
+            ]
+          ],
+          [
+            [
+              "S 3 D:Method",
+              "Compare-With",
+              "3D ( spatiotemporal ) convolutions:Method"
+            ],
+            [
+              6
+            ]
+          ],
+          [
+            [
+              "S 3 D:Method",
+              "SubClass-Of",
+              "3D CNNs:Method"
+            ],
+            [
+              43
+            ]
+          ],
+          [
+            [
+              "UCF 1 0 1 dataset:Dataset",
+              "Benchmark-For",
+              "action recognition:Task"
+            ],
+            [
+              67
+            ]
+          ],
+          [
+            [
+              "UCF 1 0 1 dataset:Dataset",
+              "Benchmark-For",
+              "transfer learning:Task"
+            ],
+            [
+              67
+            ]
+          ],
+          [
+            [
+              "conditional random field on series of 2D features:Method",
+              "Used-For",
+              "temporal action detection:Task"
+            ],
+            [
+              23
+            ]
+          ],
+          [
+            [
+              "convolutional LSTM ( C - LSTM ):Method",
+              "Used-For",
+              "precipitation forecasting:Task"
+            ],
+            [
+              32
+            ]
+          ],
+          [
+            [
+              "gating operation:Method",
+              "Part-Of",
+              "S 3 Dg model:Method"
+            ],
+            [
+              90
+            ]
+          ],
+          [
+            [
+              "gating:Method",
+              "Used-For",
+              "( 2 + 1 )D:Method"
+            ],
+            [
+              93
+            ]
+          ],
+          [
+            [
+              "gating:Method",
+              "Used-For",
+              "I 3 D:Method"
+            ],
+            [
+              93
+            ]
+          ],
+          [
+            [
+              "gating:Method",
+              "Used-For",
+              "RCN model:Method"
+            ],
+            [
+              93
+            ]
+          ],
+          [
+            [
+              "gating:Method",
+              "Used-For",
+              "S 3 D:Method"
+            ],
+            [
+              93
+            ]
+          ],
+          [
+            [
+              "temporal deconvolution layers:Method",
+              "Part-Of",
+              "C 3 D network:Method"
+            ],
+            [
+              28
+            ]
+          ],
+          [
+            [
+              "temporal deconvolution layers:Method",
+              "Used-For",
+              "temporal action detection:Task"
+            ],
+            [
+              28
+            ]
+          ]
+        ]
+      }
+    }
+  }
+}

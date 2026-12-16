@@ -1,0 +1,146 @@
+[
+  {
+    "document": "49",
+    "triple": [
+      "Shneur Zalman Baruchovitch",
+      "P22",
+      "Baruch"
+    ],
+    "reference_match": false
+  },
+  {
+    "document": "49",
+    "triple": [
+      "Chabad",
+      "P112",
+      "Shneur Zalman of Liady"
+    ],
+    "reference_match": true
+  },
+  {
+    "document": "128",
+    "triple": [
+      "The Ålgård Line",
+      "P131",
+      "Rogaland"
+    ],
+    "reference_match": true
+  },
+  {
+    "document": "128",
+    "triple": [
+      "The Ålgård Line",
+      "P131",
+      "Norway"
+    ],
+    "reference_match": true
+  },
+  {
+    "document": "128",
+    "triple": [
+      "The line",
+      "P127",
+      "the Norwegian National Rail Administration"
+    ],
+    "reference_match": false
+  },
+  {
+    "document": "299",
+    "triple": [
+      "Victoria",
+      "P570",
+      "1901"
+    ],
+    "reference_match": true
+  },
+  {
+    "document": "299",
+    "triple": [
+      "Great Britain",
+      "P35",
+      "George I"
+    ],
+    "reference_match": true
+  },
+  {
+    "document": "299",
+    "triple": [
+      "Ireland",
+      "P35",
+      "George I"
+    ],
+    "reference_match": false
+  },
+  {
+    "document": "345",
+    "triple": [
+      "Bicycles & Tricycles",
+      "P264",
+      "Cooking Vinyl"
+    ],
+    "reference_match": true
+  },
+  {
+    "document": "345",
+    "triple": [
+      "Bicycles & Tricycles",
+      "P264",
+      "Sanctuary Records"
+    ],
+    "reference_match": true
+  },
+  {
+    "document": "470",
+    "triple": [
+      "Appenzell",
+      "P1376",
+      "canton of Appenzell Innerrhoden"
+    ],
+    "reference_match": false
+  },
+  {
+    "document": "293",
+    "triple": [
+      "Concordia Research Station",
+      "P706",
+      "Antarctic Plateau"
+    ],
+    "reference_match": true
+  },
+  {
+    "document": "497",
+    "triple": [
+      "Tony Henry",
+      "P463",
+      "52nd Street"
+    ],
+    "reference_match": true
+  },
+  {
+    "document": "497",
+    "triple": [
+      "52nd Street",
+      "P264",
+      "A&M"
+    ],
+    "reference_match": true
+  },
+  {
+    "document": "497",
+    "triple": [
+      "52nd Street",
+      "P264",
+      "Profile Records"
+    ],
+    "reference_match": true
+  },
+  {
+    "document": "9",
+    "triple": [
+      "Shiizaki",
+      "P607",
+      "the Kyūjō incident"
+    ],
+    "reference_match": false
+  }
+]

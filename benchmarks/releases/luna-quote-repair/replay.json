@@ -1,0 +1,52 @@
+[
+  {
+    "id": "8",
+    "title": "The Sound Barrier",
+    "touched": [
+      {
+        "subjectId": "the-sound-barrier",
+        "property": "http://www.wikidata.org/prop/direct/P179",
+        "targetId": "in-which-we-serve",
+        "sourceLine": "Following on In Which We Serve ( 1942 ) , the film is another of Lean 's ventures into a genre of filmmaking where impressions of documentary film are created .",
+        "originalQuote": "Following on In Which We Serve ( 1942 ) , the film is another of Lean 's ventures into a genre of filmmaking where impressions of documentary film are created."
+      },
+      {
+        "subjectId": "in-which-we-serve",
+        "type": "urn:docred:class:MISC",
+        "sourceLine": "Following on In Which We Serve ( 1942 ) , the film is another of Lean 's ventures into a genre of filmmaking where impressions of documentary film are created .",
+        "originalQuote": "Following on In Which We Serve ( 1942 ) , the film is another of Lean 's ventures into a genre of filmmaking where impressions of documentary film are created."
+      }
+    ],
+    "originalRepairTokens": 10161,
+    "replayUsage": {
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    "identicalGraph": true
+  },
+  {
+    "id": "325",
+    "title": "Soldier (Gavin DeGraw song)",
+    "touched": [
+      {
+        "subjectId": "gavin-degraw",
+        "property": "http://www.wikidata.org/prop/direct/P1441",
+        "targetId": "one-tree-hill",
+        "sourceLine": "DeGraw appeared on the last episode of One Tree Hill and performed the track .",
+        "originalQuote": "DeGraw appeared on the last episode of One Tree Hill and performed the track."
+      },
+      {
+        "subjectId": "one-tree-hill",
+        "type": "urn:docred:class:MISC",
+        "sourceLine": "DeGraw appeared on the last episode of One Tree Hill and performed the track .",
+        "originalQuote": "DeGraw appeared on the last episode of One Tree Hill and performed the track."
+      }
+    ],
+    "originalRepairTokens": 10157,
+    "replayUsage": {
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    "identicalGraph": true
+  }
+]

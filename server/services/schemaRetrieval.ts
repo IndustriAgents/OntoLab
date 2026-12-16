@@ -66,7 +66,7 @@ export interface RetrievedSchema {
 /** Term embeddings per (embedder, T-Box), computed once per process. */
 const termVectors = new Map<string, Float32Array[]>();
 
-async function vectorsFor(tbox: TBoxModel, embedder: Embedder, key: string): Promise<Float32Array[]> {
+export async function vectorsFor(tbox: TBoxModel, embedder: Embedder, key: string): Promise<Float32Array[]> {
   const cacheKey = `${embedder.id}|${key}`;
   const hit = termVectors.get(cacheKey);
   if (hit) return hit;

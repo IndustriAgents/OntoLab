@@ -29,10 +29,10 @@ export function datatypeEnum(tbox: TBoxModel): string[] {
   return [...new Set([...declared, ...common])];
 }
 
-function individualSchema(tbox: TBoxModel, opts: { requireEvidence?: boolean } = {}): JsonSchema {
+function individualSchema(tbox: TBoxModel, opts: ExtractSchemaOptions = {}): JsonSchema {
   const classUris = tbox.classes.map((c) => c.uri);
   const dataPropUris = tbox.dataProps.map((p) => p.uri);
-  const objPropUris = tbox.objectProps.map((p) => p.uri);
+  const objPropUris = opts.relationRows ? [] : tbox.objectProps.map((p) => p.uri);
 
   const properties: Record<string, unknown> = {
     id: { type: "string", description: "stable lowercase-kebab identifier, unique within this result" },
@@ -107,6 +107,8 @@ function individualSchema(tbox: TBoxModel, opts: { requireEvidence?: boolean } =
 }
 
 export interface ExtractSchemaOptions {
+  /** Emit directed links as source mentions before assembling individuals. */
+  relationRows?: boolean;
   /** every individual must carry a verbatim quote (the evidence gate) */
   requireEvidence?: boolean;
   /** offer `proposedTerms` for facts no T-Box term can express (the improvement loop, EDC-style) */
@@ -137,10 +139,24 @@ export const PROPOSED_TERMS_SCHEMA: JsonSchema = {
   },
 };
 
+export function sourceRelationsSchema(tbox: TBoxModel): JsonSchema {
+  const mention = { type: "string", description: "Exact entity mention copied from this passage, preserving abbreviations and spelling." };
+  const id = { type: "string", description: "Stable individual ID. Reuse an existing ID only for the same real-world entity." };
+  const cls = { type: "string", enum: tbox.classes.map((c) => c.uri) };
+  const properties = {
+    subject: mention, subjectType: cls, subjectId: id,
+    propUri: { type: "string", enum: tbox.objectProps.map((p) => p.uri) },
+    object: mention, objectType: cls, objectId: id,
+    quote: { type: "string", description: "Verbatim supporting sentence or contiguous passage." },
+  };
+  return { type: "array", items: { type: "object", properties, required: Object.keys(properties), additionalProperties: false } };
+}
+
 /** Schema for extraction / interactive refinement. */
 export function buildExtractSchema(tbox: TBoxModel, withQuestions: boolean, opts: ExtractSchemaOptions = {}): JsonSchema {
   const properties: Record<string, unknown> = {
-    individuals: { type: "array", items: individualSchema(tbox, { requireEvidence: opts.requireEvidence }) },
+    ...(opts.relationRows ? { relations: sourceRelationsSchema(tbox) } : {}),
+    individuals: { type: "array", items: individualSchema(tbox, opts) },
   };
   if (opts.proposeTerms) properties.proposedTerms = PROPOSED_TERMS_SCHEMA;
   if (withQuestions) {
@@ -159,7 +175,7 @@ export function buildExtractSchema(tbox: TBoxModel, withQuestions: boolean, opts
       },
     };
   }
-  return { type: "object", properties, required: ["individuals"], additionalProperties: false };
+  return { type: "object", properties, required: opts.relationRows ? ["relations", "individuals"] : ["individuals"], additionalProperties: false };
 }
 
 /**

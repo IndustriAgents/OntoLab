@@ -1,0 +1,323 @@
+[
+  {
+    "doc": "315",
+    "title": "John Anderson Moore",
+    "gold": [
+      0,
+      "P241",
+      3
+    ],
+    "property": "military branch",
+    "direct_evidence": {
+      "confidence": 99,
+      "subject": "John Anderson Moore",
+      "property": "P241",
+      "object": "United States Navy",
+      "quote": "was a United States Navy submarine commander"
+    },
+    "other_properties_for_pair_in_raw": [],
+    "property_present_in_raw": false,
+    "shortlisted": true,
+    "recovered": true
+  },
+  {
+    "doc": "315",
+    "title": "John Anderson Moore",
+    "gold": [
+      10,
+      "P137",
+      3
+    ],
+    "property": "operator",
+    "direct_evidence": {
+      "confidence": 98,
+      "subject": "Grayback",
+      "property": "P137",
+      "object": "U.S. Navy",
+      "quote": "before assuming command of the submarine USS Grayback ( SS-208 ) on its last three patrols during 1943 - 1944 ."
+    },
+    "other_properties_for_pair_in_raw": [],
+    "property_present_in_raw": false,
+    "shortlisted": false,
+    "recovered": false
+  },
+  {
+    "doc": "215",
+    "title": "Bone Machine",
+    "gold": [
+      0,
+      "P264",
+      3
+    ],
+    "property": "record label",
+    "direct_evidence": {
+      "confidence": 100,
+      "subject": "Bone Machine",
+      "property": "P264",
+      "object": "Island Records",
+      "quote": "Bone Machine is the tenth studio album by Tom Waits , released in 1992 on Island Records ."
+    },
+    "other_properties_for_pair_in_raw": [
+      "P123"
+    ],
+    "property_present_in_raw": false,
+    "shortlisted": true,
+    "recovered": false
+  },
+  {
+    "doc": "321",
+    "title": "America's Sweetheart (album)",
+    "gold": [
+      0,
+      "P264",
+      4
+    ],
+    "property": "record label",
+    "direct_evidence": {
+      "confidence": 100,
+      "subject": "America 's Sweetheart",
+      "property": "P264",
+      "object": "Virgin Records",
+      "quote": "America 's Sweetheart is the debut studio album by American alternative rock musician Courtney Love , released worldwide on February 10 , 2004 by Virgin Records ."
+    },
+    "other_properties_for_pair_in_raw": [
+      "P123"
+    ],
+    "property_present_in_raw": false,
+    "shortlisted": true,
+    "recovered": false
+  },
+  {
+    "doc": "321",
+    "title": "America's Sweetheart (album)",
+    "gold": [
+      0,
+      "P495",
+      1
+    ],
+    "property": "country of origin",
+    "direct_evidence": {
+      "confidence": 93,
+      "subject": "America 's Sweetheart",
+      "property": "P495",
+      "object": "American",
+      "quote": "America 's Sweetheart is the debut studio album by American alternative rock musician Courtney Love , released worldwide on February 10 , 2004 by Virgin Records ."
+    },
+    "other_properties_for_pair_in_raw": [],
+    "property_present_in_raw": false,
+    "shortlisted": true,
+    "recovered": false
+  },
+  {
+    "doc": "321",
+    "title": "America's Sweetheart (album)",
+    "gold": [
+      0,
+      "P577",
+      3
+    ],
+    "property": "publication date",
+    "direct_evidence": {
+      "confidence": 100,
+      "subject": "America 's Sweetheart",
+      "property": "P577",
+      "object": "February 10 , 2004",
+      "quote": "America 's Sweetheart is the debut studio album by American alternative rock musician Courtney Love , released worldwide on February 10 , 2004 by Virgin Records ."
+    },
+    "other_properties_for_pair_in_raw": [],
+    "property_present_in_raw": false,
+    "shortlisted": true,
+    "recovered": true
+  },
+  {
+    "doc": "8",
+    "title": "The Sound Barrier",
+    "gold": [
+      0,
+      "P272",
+      7
+    ],
+    "property": "production company",
+    "direct_evidence": {
+      "confidence": 94,
+      "subject": "The Sound Barrier",
+      "property": "P272",
+      "object": "London Films",
+      "quote": "It was David Lean 's third and final film with his wife Ann Todd , but it was his first for Alexander Korda 's London Films following the break - up of Cineguild ."
+    },
+    "other_properties_for_pair_in_raw": [],
+    "property_present_in_raw": false,
+    "shortlisted": true,
+    "recovered": false
+  },
+  {
+    "doc": "325",
+    "title": "Soldier (Gavin DeGraw song)",
+    "gold": [
+      0,
+      "P495",
+      6
+    ],
+    "property": "country of origin",
+    "direct_evidence": {
+      "confidence": 96,
+      "subject": "Soldier",
+      "property": "P495",
+      "object": "United States",
+      "quote": "It was released as the third and final single from the album in the United States , on September 24 , 2012 ."
+    },
+    "other_properties_for_pair_in_raw": [],
+    "property_present_in_raw": false,
+    "shortlisted": false,
+    "recovered": false
+  },
+  {
+    "doc": "469",
+    "title": "Magic Eye (TV series)",
+    "gold": [
+      0,
+      "P161",
+      7
+    ],
+    "property": "cast member",
+    "direct_evidence": {
+      "confidence": 98,
+      "subject": "Magic Eye",
+      "property": "P161",
+      "object": "Lee Hyo - ri",
+      "quote": "It is hosted by singer Lee Hyo - ri , actress Moon So - ri , model Hong Jin - kyung , and comedian Kim Gu - ra ."
+    },
+    "other_properties_for_pair_in_raw": [],
+    "property_present_in_raw": false,
+    "shortlisted": true,
+    "recovered": false
+  },
+  {
+    "doc": "469",
+    "title": "Magic Eye (TV series)",
+    "gold": [
+      0,
+      "P161",
+      8
+    ],
+    "property": "cast member",
+    "direct_evidence": {
+      "confidence": 98,
+      "subject": "Magic Eye",
+      "property": "P161",
+      "object": "Moon So - ri",
+      "quote": "It is hosted by singer Lee Hyo - ri , actress Moon So - ri , model Hong Jin - kyung , and comedian Kim Gu - ra ."
+    },
+    "other_properties_for_pair_in_raw": [],
+    "property_present_in_raw": false,
+    "shortlisted": true,
+    "recovered": false
+  },
+  {
+    "doc": "469",
+    "title": "Magic Eye (TV series)",
+    "gold": [
+      0,
+      "P161",
+      9
+    ],
+    "property": "cast member",
+    "direct_evidence": {
+      "confidence": 98,
+      "subject": "Magic Eye",
+      "property": "P161",
+      "object": "Hong Jin - kyung",
+      "quote": "It is hosted by singer Lee Hyo - ri , actress Moon So - ri , model Hong Jin - kyung , and comedian Kim Gu - ra ."
+    },
+    "other_properties_for_pair_in_raw": [],
+    "property_present_in_raw": false,
+    "shortlisted": true,
+    "recovered": false
+  },
+  {
+    "doc": "469",
+    "title": "Magic Eye (TV series)",
+    "gold": [
+      0,
+      "P161",
+      10
+    ],
+    "property": "cast member",
+    "direct_evidence": {
+      "confidence": 98,
+      "subject": "Magic Eye",
+      "property": "P161",
+      "object": "Kim Gu - ra",
+      "quote": "It is hosted by singer Lee Hyo - ri , actress Moon So - ri , model Hong Jin - kyung , and comedian Kim Gu - ra ."
+    },
+    "other_properties_for_pair_in_raw": [],
+    "property_present_in_raw": false,
+    "shortlisted": true,
+    "recovered": false
+  },
+  {
+    "doc": "469",
+    "title": "Magic Eye (TV series)",
+    "gold": [
+      0,
+      "P495",
+      1
+    ],
+    "property": "country of origin",
+    "direct_evidence": {
+      "confidence": 99,
+      "subject": "Magic Eye",
+      "property": "P495",
+      "object": "South Korean",
+      "quote": "Magic Eye ( ) is a South Korean talk show which began airing on July 8 , 2014 on Tuesday nights at 11:15 pm KST on SBS ."
+    },
+    "other_properties_for_pair_in_raw": [],
+    "property_present_in_raw": true,
+    "shortlisted": false,
+    "recovered": false
+  },
+  {
+    "doc": "355",
+    "title": "Berlin-Hohenschönhausen Memorial",
+    "gold": [
+      0,
+      "P131",
+      3
+    ],
+    "property": "located in the administrative territorial entity",
+    "direct_evidence": {
+      "confidence": 98,
+      "subject": "Berlin - Hohenschönhausen Memorial",
+      "property": "P131",
+      "object": "Alt - Hohenschönhausen",
+      "quote": "in the locality of Alt - Hohenschönhausen"
+    },
+    "other_properties_for_pair_in_raw": [
+      "P276"
+    ],
+    "property_present_in_raw": false,
+    "shortlisted": false,
+    "recovered": false
+  },
+  {
+    "doc": "287",
+    "title": "Oakland/Troy Airport",
+    "gold": [
+      1,
+      "P131",
+      3
+    ],
+    "property": "located in the administrative territorial entity",
+    "direct_evidence": {
+      "confidence": 98,
+      "subject": "Troy",
+      "property": "P131",
+      "object": "Michigan",
+      "quote": "Oakland / Troy Airport is a county - owned public - use airport located east of the central business district of Troy , a city in Oakland County , Michigan , United States ."
+    },
+    "other_properties_for_pair_in_raw": [],
+    "property_present_in_raw": true,
+    "shortlisted": true,
+    "recovered": false
+  }
+]

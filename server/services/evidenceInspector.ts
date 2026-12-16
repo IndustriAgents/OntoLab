@@ -334,6 +334,7 @@ function projectSource(s: LoadedSource): EvidenceSource {
   return {
     reference: {
       quote: s.ref.quote.slice(0, 4000),
+      ...(s.ref.mentions ? { mentions: s.ref.mentions } : {}),
       status: s.ref.status,
       start: globalHighlight?.start,
       end: globalHighlight?.end,

@@ -1,0 +1,715 @@
+[
+  {
+    "document": "315",
+    "title": "John Anderson Moore",
+    "gold": [
+      0,
+      "P166",
+      7
+    ],
+    "property": "award received",
+    "direct_claims": [
+      {
+        "confidence": 99,
+        "subject": "John Anderson Moore",
+        "property": "P166",
+        "object": "Purple Heart Medal",
+        "quote": "He had been awarded three Navy Crosses and a Purple Heart Medal before his death ."
+      }
+    ],
+    "original_graph_signal": "named endpoints match",
+    "other_properties": [],
+    "original_stages_with_match": [],
+    "fresh_direct_match": false,
+    "control": {
+      "stages_with_match": [
+        "raw",
+        "assembled",
+        "conformed",
+        "repaired",
+        "final"
+      ],
+      "outcome": "recovered",
+      "same_property_in_raw": true,
+      "same_pair_other_properties_in_raw": []
+    },
+    "compact": {
+      "stages_with_match": [
+        "raw",
+        "assembled",
+        "conformed",
+        "repaired",
+        "final"
+      ],
+      "outcome": "recovered",
+      "same_property_in_raw": true,
+      "same_pair_other_properties_in_raw": []
+    }
+  },
+  {
+    "document": "315",
+    "title": "John Anderson Moore",
+    "gold": [
+      0,
+      "P241",
+      3
+    ],
+    "property": "military branch",
+    "direct_claims": [
+      {
+        "confidence": 99,
+        "subject": "John Anderson Moore",
+        "property": "P241",
+        "object": "United States Navy",
+        "quote": "was a United States Navy submarine commander"
+      },
+      {
+        "confidence": 99,
+        "subject": "John Anderson Moore",
+        "property": "P241",
+        "object": "United States Navy",
+        "quote": "He served on R and S class submarines"
+      },
+      {
+        "confidence": 98,
+        "subject": "John Anderson Moore",
+        "property": "P241",
+        "object": "U.S. Navy",
+        "quote": "John Anderson Moore ( January 12 , 1910 – February 26 , 1944 ) was a United States Navy submarine commander"
+      }
+    ],
+    "original_graph_signal": "missing directed pair",
+    "other_properties": [],
+    "original_stages_with_match": [],
+    "fresh_direct_match": true,
+    "control": {
+      "stages_with_match": [],
+      "outcome": "absent as scored in raw and downstream",
+      "same_property_in_raw": false,
+      "same_pair_other_properties_in_raw": []
+    },
+    "compact": {
+      "stages_with_match": [],
+      "outcome": "absent as scored in raw and downstream",
+      "same_property_in_raw": false,
+      "same_pair_other_properties_in_raw": []
+    }
+  },
+  {
+    "document": "315",
+    "title": "John Anderson Moore",
+    "gold": [
+      0,
+      "P607",
+      4
+    ],
+    "property": "conflict",
+    "direct_claims": [
+      {
+        "confidence": 98,
+        "subject": "John Anderson Moore",
+        "property": "P607",
+        "object": "World War II",
+        "quote": "was a United States Navy submarine commander who was killed in action during World War II ."
+      }
+    ],
+    "original_graph_signal": "missing directed pair",
+    "other_properties": [],
+    "original_stages_with_match": [],
+    "fresh_direct_match": true,
+    "control": {
+      "stages_with_match": [
+        "raw",
+        "assembled",
+        "conformed",
+        "repaired",
+        "final"
+      ],
+      "outcome": "recovered",
+      "same_property_in_raw": true,
+      "same_pair_other_properties_in_raw": []
+    },
+    "compact": {
+      "stages_with_match": [
+        "raw",
+        "assembled",
+        "conformed",
+        "repaired",
+        "final"
+      ],
+      "outcome": "recovered",
+      "same_property_in_raw": true,
+      "same_pair_other_properties_in_raw": []
+    }
+  },
+  {
+    "document": "315",
+    "title": "John Anderson Moore",
+    "gold": [
+      10,
+      "P137",
+      3
+    ],
+    "property": "operator",
+    "direct_claims": [
+      {
+        "confidence": 98,
+        "subject": "Grayback",
+        "property": "P137",
+        "object": "U.S. Navy",
+        "quote": "before assuming command of the submarine USS Grayback ( SS-208 ) on its last three patrols during 1943 - 1944 ."
+      }
+    ],
+    "original_graph_signal": "missing directed pair",
+    "other_properties": [],
+    "original_stages_with_match": [],
+    "fresh_direct_match": false,
+    "control": {
+      "stages_with_match": [],
+      "outcome": "absent as scored in raw and downstream",
+      "same_property_in_raw": false,
+      "same_pair_other_properties_in_raw": []
+    },
+    "compact": {
+      "stages_with_match": [],
+      "outcome": "absent as scored in raw and downstream",
+      "same_property_in_raw": false,
+      "same_pair_other_properties_in_raw": []
+    }
+  },
+  {
+    "document": "215",
+    "title": "Bone Machine",
+    "gold": [
+      0,
+      "P264",
+      3
+    ],
+    "property": "record label",
+    "direct_claims": [
+      {
+        "confidence": 100,
+        "subject": "Bone Machine",
+        "property": "P264",
+        "object": "Island Records",
+        "quote": "Bone Machine is the tenth studio album by Tom Waits , released in 1992 on Island Records ."
+      }
+    ],
+    "original_graph_signal": "same endpoints with different property",
+    "other_properties": [
+      "P123"
+    ],
+    "original_stages_with_match": [],
+    "fresh_direct_match": true,
+    "control": {
+      "stages_with_match": [],
+      "outcome": "absent as scored in raw and downstream",
+      "same_property_in_raw": false,
+      "same_pair_other_properties_in_raw": [
+        "P123"
+      ]
+    },
+    "compact": {
+      "stages_with_match": [],
+      "outcome": "absent as scored in raw and downstream",
+      "same_property_in_raw": false,
+      "same_pair_other_properties_in_raw": [
+        "P123"
+      ]
+    }
+  },
+  {
+    "document": "321",
+    "title": "America's Sweetheart (album)",
+    "gold": [
+      0,
+      "P264",
+      4
+    ],
+    "property": "record label",
+    "direct_claims": [
+      {
+        "confidence": 100,
+        "subject": "America 's Sweetheart",
+        "property": "P264",
+        "object": "Virgin Records",
+        "quote": "America 's Sweetheart is the debut studio album by American alternative rock musician Courtney Love , released worldwide on February 10 , 2004 by Virgin Records ."
+      }
+    ],
+    "original_graph_signal": "same endpoints with different property",
+    "other_properties": [
+      "P123"
+    ],
+    "original_stages_with_match": [],
+    "fresh_direct_match": true,
+    "control": {
+      "stages_with_match": [],
+      "outcome": "absent as scored in raw and downstream",
+      "same_property_in_raw": false,
+      "same_pair_other_properties_in_raw": [
+        "P123",
+        "P272"
+      ]
+    },
+    "compact": {
+      "stages_with_match": [],
+      "outcome": "absent as scored in raw and downstream",
+      "same_property_in_raw": false,
+      "same_pair_other_properties_in_raw": [
+        "P123"
+      ]
+    }
+  },
+  {
+    "document": "321",
+    "title": "America's Sweetheart (album)",
+    "gold": [
+      0,
+      "P495",
+      1
+    ],
+    "property": "country of origin",
+    "direct_claims": [
+      {
+        "confidence": 93,
+        "subject": "America 's Sweetheart",
+        "property": "P495",
+        "object": "American",
+        "quote": "America 's Sweetheart is the debut studio album by American alternative rock musician Courtney Love , released worldwide on February 10 , 2004 by Virgin Records ."
+      }
+    ],
+    "original_graph_signal": "missing directed pair",
+    "other_properties": [],
+    "original_stages_with_match": [],
+    "fresh_direct_match": true,
+    "control": {
+      "stages_with_match": [],
+      "outcome": "absent as scored in raw and downstream",
+      "same_property_in_raw": false,
+      "same_pair_other_properties_in_raw": []
+    },
+    "compact": {
+      "stages_with_match": [],
+      "outcome": "absent as scored in raw and downstream",
+      "same_property_in_raw": false,
+      "same_pair_other_properties_in_raw": []
+    }
+  },
+  {
+    "document": "321",
+    "title": "America's Sweetheart (album)",
+    "gold": [
+      0,
+      "P577",
+      3
+    ],
+    "property": "publication date",
+    "direct_claims": [
+      {
+        "confidence": 100,
+        "subject": "America 's Sweetheart",
+        "property": "P577",
+        "object": "February 10 , 2004",
+        "quote": "America 's Sweetheart is the debut studio album by American alternative rock musician Courtney Love , released worldwide on February 10 , 2004 by Virgin Records ."
+      }
+    ],
+    "original_graph_signal": "missing directed pair",
+    "other_properties": [],
+    "original_stages_with_match": [],
+    "fresh_direct_match": true,
+    "control": {
+      "stages_with_match": [
+        "raw",
+        "assembled",
+        "conformed",
+        "repaired",
+        "final"
+      ],
+      "outcome": "recovered",
+      "same_property_in_raw": true,
+      "same_pair_other_properties_in_raw": []
+    },
+    "compact": {
+      "stages_with_match": [],
+      "outcome": "absent as scored in raw and downstream",
+      "same_property_in_raw": false,
+      "same_pair_other_properties_in_raw": []
+    }
+  },
+  {
+    "document": "8",
+    "title": "The Sound Barrier",
+    "gold": [
+      0,
+      "P272",
+      7
+    ],
+    "property": "production company",
+    "direct_claims": [
+      {
+        "confidence": 94,
+        "subject": "The Sound Barrier",
+        "property": "P272",
+        "object": "London Films",
+        "quote": "It was David Lean 's third and final film with his wife Ann Todd , but it was his first for Alexander Korda 's London Films following the break - up of Cineguild ."
+      }
+    ],
+    "original_graph_signal": "missing directed pair",
+    "other_properties": [],
+    "original_stages_with_match": [],
+    "fresh_direct_match": true,
+    "control": {
+      "stages_with_match": [],
+      "outcome": "absent as scored in raw and downstream",
+      "same_property_in_raw": false,
+      "same_pair_other_properties_in_raw": [
+        "P123"
+      ]
+    },
+    "compact": {
+      "stages_with_match": [],
+      "outcome": "absent as scored in raw and downstream",
+      "same_property_in_raw": false,
+      "same_pair_other_properties_in_raw": []
+    }
+  },
+  {
+    "document": "8",
+    "title": "The Sound Barrier",
+    "gold": [
+      0,
+      "P577",
+      2
+    ],
+    "property": "publication date",
+    "direct_claims": [
+      {
+        "confidence": 98,
+        "subject": "The Sound Barrier",
+        "property": "P577",
+        "object": "1952",
+        "quote": "The Sound Barrier ( known in the United States , as Breaking Through the Sound Barrier and Breaking the Sound Barrier ) is a 1952 British film directed by David Lean ."
+      }
+    ],
+    "original_graph_signal": "missing directed pair",
+    "other_properties": [],
+    "original_stages_with_match": [],
+    "fresh_direct_match": true,
+    "control": {
+      "stages_with_match": [],
+      "outcome": "absent as scored in raw and downstream",
+      "same_property_in_raw": false,
+      "same_pair_other_properties_in_raw": []
+    },
+    "compact": {
+      "stages_with_match": [
+        "raw",
+        "assembled",
+        "conformed",
+        "repaired",
+        "final"
+      ],
+      "outcome": "recovered",
+      "same_property_in_raw": true,
+      "same_pair_other_properties_in_raw": []
+    }
+  },
+  {
+    "document": "325",
+    "title": "Soldier (Gavin DeGraw song)",
+    "gold": [
+      0,
+      "P495",
+      6
+    ],
+    "property": "country of origin",
+    "direct_claims": [
+      {
+        "confidence": 96,
+        "subject": "Soldier",
+        "property": "P495",
+        "object": "United States",
+        "quote": "It was released as the third and final single from the album in the United States , on September 24 , 2012 ."
+      }
+    ],
+    "original_graph_signal": "missing directed pair",
+    "other_properties": [],
+    "original_stages_with_match": [],
+    "fresh_direct_match": false,
+    "control": {
+      "stages_with_match": [],
+      "outcome": "absent as scored in raw and downstream",
+      "same_property_in_raw": false,
+      "same_pair_other_properties_in_raw": []
+    },
+    "compact": {
+      "stages_with_match": [],
+      "outcome": "absent as scored in raw and downstream",
+      "same_property_in_raw": false,
+      "same_pair_other_properties_in_raw": []
+    }
+  },
+  {
+    "document": "469",
+    "title": "Magic Eye (TV series)",
+    "gold": [
+      0,
+      "P161",
+      7
+    ],
+    "property": "cast member",
+    "direct_claims": [
+      {
+        "confidence": 98,
+        "subject": "Magic Eye",
+        "property": "P161",
+        "object": "Lee Hyo - ri",
+        "quote": "It is hosted by singer Lee Hyo - ri , actress Moon So - ri , model Hong Jin - kyung , and comedian Kim Gu - ra ."
+      }
+    ],
+    "original_graph_signal": "same endpoints with different property",
+    "other_properties": [
+      "P710"
+    ],
+    "original_stages_with_match": [],
+    "fresh_direct_match": true,
+    "control": {
+      "stages_with_match": [],
+      "outcome": "absent as scored in raw and downstream",
+      "same_property_in_raw": false,
+      "same_pair_other_properties_in_raw": [
+        "P175"
+      ]
+    },
+    "compact": {
+      "stages_with_match": [],
+      "outcome": "absent as scored in raw and downstream",
+      "same_property_in_raw": false,
+      "same_pair_other_properties_in_raw": []
+    }
+  },
+  {
+    "document": "469",
+    "title": "Magic Eye (TV series)",
+    "gold": [
+      0,
+      "P161",
+      8
+    ],
+    "property": "cast member",
+    "direct_claims": [
+      {
+        "confidence": 98,
+        "subject": "Magic Eye",
+        "property": "P161",
+        "object": "Moon So - ri",
+        "quote": "It is hosted by singer Lee Hyo - ri , actress Moon So - ri , model Hong Jin - kyung , and comedian Kim Gu - ra ."
+      }
+    ],
+    "original_graph_signal": "same endpoints with different property",
+    "other_properties": [
+      "P710"
+    ],
+    "original_stages_with_match": [],
+    "fresh_direct_match": true,
+    "control": {
+      "stages_with_match": [],
+      "outcome": "absent as scored in raw and downstream",
+      "same_property_in_raw": false,
+      "same_pair_other_properties_in_raw": [
+        "P175"
+      ]
+    },
+    "compact": {
+      "stages_with_match": [],
+      "outcome": "absent as scored in raw and downstream",
+      "same_property_in_raw": false,
+      "same_pair_other_properties_in_raw": []
+    }
+  },
+  {
+    "document": "469",
+    "title": "Magic Eye (TV series)",
+    "gold": [
+      0,
+      "P161",
+      9
+    ],
+    "property": "cast member",
+    "direct_claims": [
+      {
+        "confidence": 98,
+        "subject": "Magic Eye",
+        "property": "P161",
+        "object": "Hong Jin - kyung",
+        "quote": "It is hosted by singer Lee Hyo - ri , actress Moon So - ri , model Hong Jin - kyung , and comedian Kim Gu - ra ."
+      }
+    ],
+    "original_graph_signal": "same endpoints with different property",
+    "other_properties": [
+      "P710"
+    ],
+    "original_stages_with_match": [],
+    "fresh_direct_match": true,
+    "control": {
+      "stages_with_match": [],
+      "outcome": "absent as scored in raw and downstream",
+      "same_property_in_raw": false,
+      "same_pair_other_properties_in_raw": [
+        "P175"
+      ]
+    },
+    "compact": {
+      "stages_with_match": [],
+      "outcome": "absent as scored in raw and downstream",
+      "same_property_in_raw": false,
+      "same_pair_other_properties_in_raw": []
+    }
+  },
+  {
+    "document": "469",
+    "title": "Magic Eye (TV series)",
+    "gold": [
+      0,
+      "P161",
+      10
+    ],
+    "property": "cast member",
+    "direct_claims": [
+      {
+        "confidence": 98,
+        "subject": "Magic Eye",
+        "property": "P161",
+        "object": "Kim Gu - ra",
+        "quote": "It is hosted by singer Lee Hyo - ri , actress Moon So - ri , model Hong Jin - kyung , and comedian Kim Gu - ra ."
+      }
+    ],
+    "original_graph_signal": "same endpoints with different property",
+    "other_properties": [
+      "P710"
+    ],
+    "original_stages_with_match": [],
+    "fresh_direct_match": true,
+    "control": {
+      "stages_with_match": [],
+      "outcome": "absent as scored in raw and downstream",
+      "same_property_in_raw": false,
+      "same_pair_other_properties_in_raw": [
+        "P175"
+      ]
+    },
+    "compact": {
+      "stages_with_match": [],
+      "outcome": "absent as scored in raw and downstream",
+      "same_property_in_raw": false,
+      "same_pair_other_properties_in_raw": []
+    }
+  },
+  {
+    "document": "469",
+    "title": "Magic Eye (TV series)",
+    "gold": [
+      0,
+      "P495",
+      1
+    ],
+    "property": "country of origin",
+    "direct_claims": [
+      {
+        "confidence": 99,
+        "subject": "Magic Eye",
+        "property": "P495",
+        "object": "South Korean",
+        "quote": "Magic Eye ( ) is a South Korean talk show which began airing on July 8 , 2014 on Tuesday nights at 11:15 pm KST on SBS ."
+      }
+    ],
+    "original_graph_signal": "missing directed pair",
+    "other_properties": [],
+    "original_stages_with_match": [],
+    "fresh_direct_match": true,
+    "control": {
+      "stages_with_match": [],
+      "outcome": "absent as scored in raw and downstream",
+      "same_property_in_raw": false,
+      "same_pair_other_properties_in_raw": []
+    },
+    "compact": {
+      "stages_with_match": [],
+      "outcome": "absent as scored in raw and downstream",
+      "same_property_in_raw": true,
+      "same_pair_other_properties_in_raw": []
+    }
+  },
+  {
+    "document": "355",
+    "title": "Berlin-Hohenschönhausen Memorial",
+    "gold": [
+      0,
+      "P131",
+      3
+    ],
+    "property": "located in the administrative territorial entity",
+    "direct_claims": [
+      {
+        "confidence": 98,
+        "subject": "Berlin - Hohenschönhausen Memorial",
+        "property": "P131",
+        "object": "Alt - Hohenschönhausen",
+        "quote": "in the locality of Alt - Hohenschönhausen"
+      }
+    ],
+    "original_graph_signal": "missing directed pair",
+    "other_properties": [],
+    "original_stages_with_match": [],
+    "fresh_direct_match": false,
+    "control": {
+      "stages_with_match": [],
+      "outcome": "absent as scored in raw and downstream",
+      "same_property_in_raw": false,
+      "same_pair_other_properties_in_raw": []
+    },
+    "compact": {
+      "stages_with_match": [],
+      "outcome": "absent as scored in raw and downstream",
+      "same_property_in_raw": false,
+      "same_pair_other_properties_in_raw": [
+        "P276"
+      ]
+    }
+  },
+  {
+    "document": "287",
+    "title": "Oakland/Troy Airport",
+    "gold": [
+      1,
+      "P131",
+      3
+    ],
+    "property": "located in the administrative territorial entity",
+    "direct_claims": [
+      {
+        "confidence": 98,
+        "subject": "Troy",
+        "property": "P131",
+        "object": "Michigan",
+        "quote": "Oakland / Troy Airport is a county - owned public - use airport located east of the central business district of Troy , a city in Oakland County , Michigan , United States ."
+      }
+    ],
+    "original_graph_signal": "missing directed pair",
+    "other_properties": [],
+    "original_stages_with_match": [],
+    "fresh_direct_match": false,
+    "control": {
+      "stages_with_match": [],
+      "outcome": "absent as scored in raw and downstream",
+      "same_property_in_raw": true,
+      "same_pair_other_properties_in_raw": []
+    },
+    "compact": {
+      "stages_with_match": [],
+      "outcome": "absent as scored in raw and downstream",
+      "same_property_in_raw": true,
+      "same_pair_other_properties_in_raw": []
+    }
+  }
+]

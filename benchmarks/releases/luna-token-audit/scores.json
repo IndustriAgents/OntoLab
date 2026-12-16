@@ -1,0 +1,459 @@
+{
+  "arms": {
+    "direct": {
+      "tp": 59,
+      "predicted": 180,
+      "gold": 553,
+      "precision": 0.3277777777777778,
+      "recall": 0.10669077757685352,
+      "f1": 0.16098226466575716,
+      "tokens": {
+        "input_tokens": 255337,
+        "output_tokens": 11799,
+        "cache_read_input_tokens": 142080
+      },
+      "total_tokens": 267136,
+      "by_tool": {
+        "extract_facts": {
+          "input_tokens": 255337,
+          "output_tokens": 11799,
+          "cache_read_input_tokens": 142080,
+          "calls": 18
+        }
+      },
+      "estimated_visible_input_by_tool": {
+        "extract_facts": {
+          "instructions": 1692,
+          "catalogue": 72018,
+          "jsonSchema": 7074,
+          "docText": 3825,
+          "lead": 162
+        }
+      },
+      "cases": {
+        "316": [
+          3,
+          21,
+          10
+        ],
+        "196": [
+          5,
+          20,
+          27
+        ],
+        "203": [
+          4,
+          8,
+          35
+        ],
+        "151": [
+          1,
+          6,
+          28
+        ],
+        "315": [
+          6,
+          18,
+          37
+        ],
+        "175": [
+          3,
+          8,
+          26
+        ],
+        "215": [
+          3,
+          9,
+          26
+        ],
+        "321": [
+          8,
+          14,
+          68
+        ],
+        "135": [
+          3,
+          9,
+          16
+        ],
+        "8": [
+          7,
+          9,
+          13
+        ],
+        "325": [
+          0,
+          12,
+          19
+        ],
+        "469": [
+          7,
+          11,
+          18
+        ],
+        "355": [
+          2,
+          7,
+          33
+        ],
+        "375": [
+          0,
+          0,
+          29
+        ],
+        "492": [
+          3,
+          9,
+          56
+        ],
+        "287": [
+          4,
+          10,
+          38
+        ],
+        "50": [
+          0,
+          4,
+          58
+        ],
+        "314": [
+          0,
+          5,
+          16
+        ]
+      }
+    },
+    "legacy": {
+      "tp": 44,
+      "predicted": 143,
+      "gold": 553,
+      "precision": 0.3076923076923077,
+      "recall": 0.07956600361663653,
+      "f1": 0.12643678160919541,
+      "tokens": {
+        "input_tokens": 421495,
+        "output_tokens": 28854,
+        "cache_read_input_tokens": 216576
+      },
+      "total_tokens": 450349,
+      "by_tool": {
+        "emit_abox": {
+          "input_tokens": 401342,
+          "output_tokens": 28657,
+          "cache_read_input_tokens": 207360,
+          "calls": 18
+        },
+        "repair_source_quotes": {
+          "input_tokens": 20153,
+          "output_tokens": 197,
+          "cache_read_input_tokens": 9216,
+          "calls": 2
+        }
+      },
+      "estimated_visible_input_by_tool": {
+        "emit_abox": {
+          "instructions": 17982,
+          "catalogue": 121734,
+          "jsonSchema": 29754,
+          "docText": 3825,
+          "lead": 198
+        },
+        "repair_source_quotes": {
+          "instructions": 370,
+          "catalogue": 0,
+          "jsonSchema": 182,
+          "docText": 385,
+          "lead": 248
+        }
+      },
+      "cases": {
+        "316": [
+          2,
+          7,
+          10
+        ],
+        "196": [
+          5,
+          10,
+          27
+        ],
+        "203": [
+          5,
+          13,
+          35
+        ],
+        "151": [
+          0,
+          4,
+          28
+        ],
+        "315": [
+          4,
+          6,
+          37
+        ],
+        "175": [
+          2,
+          14,
+          26
+        ],
+        "215": [
+          2,
+          9,
+          26
+        ],
+        "321": [
+          3,
+          6,
+          68
+        ],
+        "135": [
+          0,
+          6,
+          16
+        ],
+        "8": [
+          4,
+          5,
+          13
+        ],
+        "325": [
+          2,
+          4,
+          19
+        ],
+        "469": [
+          6,
+          7,
+          18
+        ],
+        "355": [
+          2,
+          4,
+          33
+        ],
+        "375": [
+          0,
+          14,
+          29
+        ],
+        "492": [
+          2,
+          10,
+          56
+        ],
+        "287": [
+          5,
+          8,
+          38
+        ],
+        "50": [
+          0,
+          1,
+          58
+        ],
+        "314": [
+          0,
+          15,
+          16
+        ]
+      }
+    },
+    "compact": {
+      "tp": 61,
+      "predicted": 168,
+      "gold": 553,
+      "precision": 0.3630952380952381,
+      "recall": 0.11030741410488246,
+      "f1": 0.16920943134535368,
+      "tokens": {
+        "input_tokens": 283956,
+        "output_tokens": 27453,
+        "cache_read_input_tokens": 57856
+      },
+      "total_tokens": 311409,
+      "by_tool": {
+        "emit_abox": {
+          "input_tokens": 263839,
+          "output_tokens": 27252,
+          "cache_read_input_tokens": 48640,
+          "calls": 18
+        },
+        "repair_source_quotes": {
+          "input_tokens": 20117,
+          "output_tokens": 201,
+          "cache_read_input_tokens": 9216,
+          "calls": 2
+        }
+      },
+      "estimated_visible_input_by_tool": {
+        "emit_abox": {
+          "instructions": 17982,
+          "catalogue": 59742,
+          "jsonSchema": 11988,
+          "docText": 3825,
+          "lead": 198
+        },
+        "repair_source_quotes": {
+          "instructions": 370,
+          "catalogue": 0,
+          "jsonSchema": 182,
+          "docText": 385,
+          "lead": 212
+        }
+      },
+      "cases": {
+        "316": [
+          3,
+          5,
+          10
+        ],
+        "196": [
+          6,
+          11,
+          27
+        ],
+        "203": [
+          4,
+          7,
+          35
+        ],
+        "151": [
+          2,
+          7,
+          28
+        ],
+        "315": [
+          5,
+          5,
+          37
+        ],
+        "175": [
+          3,
+          16,
+          26
+        ],
+        "215": [
+          2,
+          10,
+          26
+        ],
+        "321": [
+          4,
+          8,
+          68
+        ],
+        "135": [
+          3,
+          9,
+          16
+        ],
+        "8": [
+          6,
+          9,
+          13
+        ],
+        "325": [
+          5,
+          7,
+          19
+        ],
+        "469": [
+          3,
+          5,
+          18
+        ],
+        "355": [
+          4,
+          10,
+          33
+        ],
+        "375": [
+          1,
+          25,
+          29
+        ],
+        "492": [
+          3,
+          10,
+          56
+        ],
+        "287": [
+          5,
+          7,
+          38
+        ],
+        "50": [
+          2,
+          7,
+          58
+        ],
+        "314": [
+          0,
+          10,
+          16
+        ]
+      }
+    }
+  },
+  "reference_delta_points": {
+    "compact_minus_legacy": {
+      "precision": {
+        "delta": 5.5402930402930375,
+        "document_bootstrap_95pct": [
+          -1.085271317829456,
+          12.5
+        ]
+      },
+      "recall": {
+        "delta": 3.074141048824593,
+        "document_bootstrap_95pct": [
+          0.9124087591240879,
+          5.5
+        ]
+      }
+    },
+    "compact_minus_direct": {
+      "precision": {
+        "delta": 3.5317460317460303,
+        "document_bootstrap_95pct": [
+          -11.282699860214338,
+          19.86681465038846
+        ]
+      },
+      "recall": {
+        "delta": 0.36166365280289325,
+        "document_bootstrap_95pct": [
+          -2.707275803722503,
+          3.508771929824561
+        ]
+      }
+    }
+  },
+  "historical_cost": {
+    "sorted_doc_input_gaps": [
+      4900,
+      4900,
+      4900,
+      4902,
+      4902,
+      4902,
+      4904,
+      4904,
+      4904,
+      4904,
+      4906,
+      4906,
+      4906,
+      4906,
+      4906,
+      4908,
+      15086,
+      15104
+    ],
+    "estimated_initial_input_gap": 88272.0,
+    "estimated_remaining_input_gap": 20378.0,
+    "exact_output_gap": 21644,
+    "exact_total_gap": 130294
+  }
+}

@@ -1,0 +1,7 @@
+# Relation coverage experiment
+
+Diagnose the 18 direct-only reference matches from the previous quote-repair experiment. Use original final graphs, evidence mentions, named graph endpoints and post-review snapshots; use a separately labeled unchanged instrumented generation for raw-to-final attribution. Preserve original reference scoring. Inspect weaker direct citations separately from reference matching.
+
+Test one change to the initial relation extraction instructions. Have Luna enumerate source clauses, compare the catalogue definitions for each supported pair, and resolve clear named antecedents while retaining the verbatim quote. No extra model pass. Keep the 18 documents, all 96 properties, compact identifiers, quote and schema checks, date/direction fixes, disabled pair-review pass and source-alias scorer. No reference labels, case-specific templates or direct outputs in extraction.
+
+Run direct Luna, unchanged instrumented OntoLab and candidate instrumented OntoLab separately, one generation per document per arm. Compare micro recall against both the archived 56/553 and the fresh unchanged control. Require candidate precision above fresh direct to retain the observed advantage, and report precision against the archived 35.0% and against the fresh control. Report provider tokens, missed-fact recovery and paired document-bootstrap uncertainty. This panel has already been inspected. Keep failed outcomes.

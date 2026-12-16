@@ -1,0 +1,3 @@
+# Reviewer availability amendment
+
+After 23 of 40 shuffled cards, the local CLI catalogue stopped offering GPT-6.2 Sol and rejected the next dispatch. The first reviewer produced an incomplete set. No arm totals were calculated from it. Before restarting review, we selected the available GPT-6.1 Sol at low reasoning effort and required it to grade every card from the beginning. All reported verdicts and latencies come from this second pass. The original protocol, inputs, extraction, queues, review instructions and budget are preserved. Setup downtime and the abandoned pass are excluded from the per-queue review timer.

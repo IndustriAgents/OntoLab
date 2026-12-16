@@ -1,0 +1,289 @@
+{
+  "conditions": {
+    "document": {
+      "confirmed": 33,
+      "incorrect": 0,
+      "unresolved": 2,
+      "unsupported": 24,
+      "supported": 35,
+      "confirmed_annotated": 27,
+      "approved_annotated": 29,
+      "cards": 59,
+      "resolved_approval_precision": 1.0,
+      "review_usage": {
+        "input_tokens": 77360,
+        "output_tokens": 6538,
+        "cache_read_input_tokens": 0
+      },
+      "review_tokens": 83898,
+      "tokens_with_prep": 83898,
+      "confirmed_per_100k_tokens": 39.333476364156475,
+      "confirmed_per_100k_review_tokens": 39.333476364156475,
+      "median_call_seconds": 26.386
+    },
+    "sentence": {
+      "confirmed": 33,
+      "incorrect": 0,
+      "unresolved": 5,
+      "unsupported": 21,
+      "supported": 38,
+      "confirmed_annotated": 27,
+      "approved_annotated": 31,
+      "same_as_suggestion": 27,
+      "cards": 59,
+      "resolved_approval_precision": 1.0,
+      "review_usage": {
+        "input_tokens": 77822,
+        "output_tokens": 6701,
+        "cache_read_input_tokens": 0
+      },
+      "review_tokens": 84523,
+      "tokens_with_prep": 84523,
+      "confirmed_per_100k_tokens": 39.04262745051643,
+      "confirmed_per_100k_review_tokens": 39.04262745051643,
+      "median_call_seconds": 22.4715
+    },
+    "ontolab": {
+      "confirmed": 33,
+      "incorrect": 0,
+      "unresolved": 3,
+      "unsupported": 23,
+      "supported": 36,
+      "confirmed_annotated": 27,
+      "approved_annotated": 30,
+      "same_as_suggestion": 29,
+      "cards": 59,
+      "resolved_approval_precision": 1.0,
+      "review_usage": {
+        "input_tokens": 77811,
+        "output_tokens": 7014,
+        "cache_read_input_tokens": 0
+      },
+      "review_tokens": 84825,
+      "tokens_with_prep": 151522,
+      "confirmed_per_100k_tokens": 21.7790155884954,
+      "confirmed_per_100k_review_tokens": 38.90362511052166,
+      "median_call_seconds": 25.632
+    }
+  },
+  "by_document": {
+    "138": {
+      "document": {
+        "confirmed": 3,
+        "incorrect": 0,
+        "unresolved": 0,
+        "unsupported": 6,
+        "supported": 3,
+        "confirmed_annotated": 1,
+        "approved_annotated": 1
+      },
+      "sentence": {
+        "confirmed": 3,
+        "incorrect": 0,
+        "unresolved": 0,
+        "unsupported": 6,
+        "supported": 3,
+        "confirmed_annotated": 1,
+        "approved_annotated": 1,
+        "same_as_suggestion": 2
+      },
+      "ontolab": {
+        "confirmed": 3,
+        "incorrect": 0,
+        "unresolved": 0,
+        "unsupported": 6,
+        "supported": 3,
+        "confirmed_annotated": 1,
+        "approved_annotated": 1,
+        "same_as_suggestion": 3
+      }
+    },
+    "164": {
+      "document": {
+        "confirmed": 8,
+        "incorrect": 0,
+        "unresolved": 2,
+        "supported": 10,
+        "confirmed_annotated": 8,
+        "approved_annotated": 10
+      },
+      "sentence": {
+        "confirmed": 8,
+        "incorrect": 0,
+        "unresolved": 2,
+        "supported": 10,
+        "confirmed_annotated": 8,
+        "approved_annotated": 10,
+        "same_as_suggestion": 7
+      },
+      "ontolab": {
+        "confirmed": 8,
+        "incorrect": 0,
+        "unresolved": 2,
+        "supported": 10,
+        "confirmed_annotated": 8,
+        "approved_annotated": 10,
+        "same_as_suggestion": 8
+      }
+    },
+    "228": {
+      "document": {
+        "confirmed": 5,
+        "incorrect": 0,
+        "unresolved": 0,
+        "supported": 5,
+        "confirmed_annotated": 2,
+        "approved_annotated": 2,
+        "unsupported": 5
+      },
+      "sentence": {
+        "confirmed": 5,
+        "incorrect": 0,
+        "unresolved": 1,
+        "supported": 6,
+        "confirmed_annotated": 2,
+        "approved_annotated": 3,
+        "same_as_suggestion": 2,
+        "unsupported": 4
+      },
+      "ontolab": {
+        "confirmed": 5,
+        "incorrect": 0,
+        "unresolved": 1,
+        "supported": 6,
+        "confirmed_annotated": 2,
+        "approved_annotated": 3,
+        "same_as_suggestion": 4,
+        "unsupported": 4
+      }
+    },
+    "357": {
+      "document": {
+        "confirmed": 8,
+        "incorrect": 0,
+        "unresolved": 0,
+        "unsupported": 2,
+        "supported": 8,
+        "confirmed_annotated": 7,
+        "approved_annotated": 7
+      },
+      "sentence": {
+        "confirmed": 8,
+        "incorrect": 0,
+        "unresolved": 0,
+        "unsupported": 2,
+        "supported": 8,
+        "confirmed_annotated": 7,
+        "approved_annotated": 7,
+        "same_as_suggestion": 7
+      },
+      "ontolab": {
+        "confirmed": 8,
+        "incorrect": 0,
+        "unresolved": 0,
+        "unsupported": 2,
+        "supported": 8,
+        "confirmed_annotated": 7,
+        "approved_annotated": 7,
+        "same_as_suggestion": 8
+      }
+    },
+    "271": {
+      "document": {
+        "confirmed": 2,
+        "incorrect": 0,
+        "unresolved": 0,
+        "unsupported": 8,
+        "supported": 2,
+        "confirmed_annotated": 2,
+        "approved_annotated": 2
+      },
+      "sentence": {
+        "confirmed": 2,
+        "incorrect": 0,
+        "unresolved": 2,
+        "unsupported": 6,
+        "supported": 4,
+        "confirmed_annotated": 2,
+        "approved_annotated": 3,
+        "same_as_suggestion": 3
+      },
+      "ontolab": {
+        "confirmed": 2,
+        "incorrect": 0,
+        "unresolved": 0,
+        "unsupported": 8,
+        "supported": 2,
+        "confirmed_annotated": 2,
+        "approved_annotated": 2,
+        "same_as_suggestion": 2
+      }
+    },
+    "418": {
+      "document": {
+        "confirmed": 7,
+        "incorrect": 0,
+        "unresolved": 0,
+        "supported": 7,
+        "confirmed_annotated": 7,
+        "approved_annotated": 7,
+        "unsupported": 3
+      },
+      "sentence": {
+        "confirmed": 7,
+        "incorrect": 0,
+        "unresolved": 0,
+        "supported": 7,
+        "confirmed_annotated": 7,
+        "approved_annotated": 7,
+        "same_as_suggestion": 6,
+        "unsupported": 3
+      },
+      "ontolab": {
+        "confirmed": 7,
+        "incorrect": 0,
+        "unresolved": 0,
+        "supported": 7,
+        "confirmed_annotated": 7,
+        "approved_annotated": 7,
+        "same_as_suggestion": 4,
+        "unsupported": 3
+      }
+    }
+  },
+  "assessor_agreement": {
+    "unsupported": 21,
+    "supported": 33,
+    "annotated_cards": 38,
+    "disagreement": 5
+  },
+  "ontolab_minus": {
+    "document": {
+      "confirmed_delta": 0,
+      "bootstrap_95_percent": [
+        0,
+        0
+      ]
+    },
+    "sentence": {
+      "confirmed_delta": 0,
+      "bootstrap_95_percent": [
+        0,
+        0
+      ]
+    }
+  },
+  "ontolab_quote_prep_tokens": 66697,
+  "evaluation_only_usage": {
+    "assess-61": {
+      "input_tokens": 67999,
+      "output_tokens": 1598,
+      "cache_read_input_tokens": 0
+    },
+    "assess-62": {
+      "input_tokens": 77771,
+      "output_tokens": 1461,
+      "cache_read_input_tokens": 0
+    }
+  }
+}

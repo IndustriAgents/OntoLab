@@ -1,0 +1,773 @@
+{
+  "trials": [
+    "source-relations-v14-haiku",
+    "source-relations-v14-luna"
+  ],
+  "arms": [
+    "source-relations-v14-haiku/ontolab",
+    "source-relations-v14-haiku/direct",
+    "source-relations-v14-luna/ontolab",
+    "source-relations-v14-luna/direct",
+    "dictionary",
+    "source-relations-v14-haiku/mentions",
+    "source-relations-v14-luna/mentions"
+  ],
+  "dataset": {
+    "revision": "db347813de379eb200e0813bbfee350d67e7c701",
+    "sha256": {
+      "train": "b31c78f33cc307e6826411a99f3e59fc9d0e3ec212d4ab89ef394745596643ad",
+      "test": "a90aba6c52c43ff4f5762d79121ac35379bd220c6172ae2b04ca8b27043f4115",
+      "test_ood": "1db0d82a47271504af83abd5a0d5eced9735be3eca69a3a614b27625ce3ec345"
+    },
+    "types": [
+      "Method",
+      "Task",
+      "Dataset"
+    ],
+    "relations": [
+      "Benchmark-For",
+      "Compare-With",
+      "Evaluated-With",
+      "Part-Of",
+      "SubClass-Of",
+      "SubTask-Of",
+      "Synonym-Of",
+      "Trained-With",
+      "Used-For"
+    ]
+  },
+  "runs": [
+    {
+      "run_id": "source-relations-v14-haiku/ontolab",
+      "system": "OntoLab + haiku",
+      "dataset": "db347813de379eb200e0813bbfee350d67e7c701",
+      "inputs": [
+        [
+          "test",
+          "160009536",
+          "67eec085bc9d4b8491686894ca46163393b7d0bda8434d9dc94388ae078effd2"
+        ],
+        [
+          "test",
+          "192546007",
+          "91954f8bc8a7f678c363020964667e70b1c9d909e0096640a08da3a50b9fb140"
+        ],
+        [
+          "test",
+          "202719492",
+          "aa7882746e0e0878ef52ad654ce9735a83f98806f9a041a8c3bd3764e969eebf"
+        ],
+        [
+          "test",
+          "202888938",
+          "32bf8470edbcd92179aa90b9fc0e1629cd5815f048f489252341e65bad6bb8c6"
+        ],
+        [
+          "test",
+          "210157153",
+          "5be9be3ee9461740eafed2b60f4bddd9e7d62e1a289716361085663b55f00b8c"
+        ],
+        [
+          "test",
+          "210702798",
+          "8032dca1abe17dffb4ba97cb9f0874bd6d33a836f5f44a209aa585110633f2be"
+        ],
+        [
+          "test",
+          "244256",
+          "1c0fcffd234ab6ad5b70c5d73c9ed10c0c835270ceb6bb109c3289bcc6b6d5da"
+        ],
+        [
+          "test",
+          "3627225",
+          "7bf1c4f50a975595a0e76a01cbcbd18e28af2fd68707370d529425c3823045c0"
+        ],
+        [
+          "test",
+          "52169846",
+          "1fa5caeb2f0593238d2f00c4fa6feedb79c495236fccc54c4a6c38c967854499"
+        ],
+        [
+          "test",
+          "53109398",
+          "a361989dd125a8940d85211a80185a611a4afdfd29cb5b625f3655ab62e53fa8"
+        ],
+        [
+          "test_ood",
+          "AAAI2024",
+          "0dcc17674248c013f701838b2304ba715dff2dc1475351550b6d950d072b96a4"
+        ],
+        [
+          "test_ood",
+          "CVPR2023",
+          "55358f3ead67273da65c3fb5c00cfdfacfbf51b0bfc6063c87f8c42f9949e118"
+        ],
+        [
+          "test_ood",
+          "EMNLP2023",
+          "84530dfcbeef3aba0b37e5e5d42af72ded5a62161f72b29630f574ce681483cc"
+        ],
+        [
+          "test_ood",
+          "ICLR2024-AI4Material",
+          "6cb8d5468e3bb96762268380422100850f636931b6c2367ea979d4e86c52ec00"
+        ],
+        [
+          "test_ood",
+          "ICLR2024-AI4Science-Protein",
+          "7a1ba8bb7ead6336303be569f8ba9f03a1e3e6227b104502dc454d3e99bf240c"
+        ],
+        [
+          "test_ood",
+          "NeurIPS2023-AI4Science",
+          "d16c9599dffc3a010a1147cfaf6e916fdaf82a91d873a8a96e2e4b888f86480f"
+        ]
+      ],
+      "provider": "claude-cli",
+      "model": "haiku",
+      "arm": "ontolab",
+      "trial": "source-relations-v14-haiku",
+      "chunking": {
+        "method": "paragraph",
+        "maxChars": 6000,
+        "overlap": 0.12
+      },
+      "workers": 3,
+      "options": {
+        "reuseCache": false,
+        "incremental": false
+      },
+      "embeddings": "local",
+      "entailment": "local",
+      "schema": "@prefix s: <https://example.org/scier#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\ns:Method a owl:Class ; rdfs:label \"Method\" .\ns:Task a owl:Class ; rdfs:label \"Task\" .\ns:Dataset a owl:Class ; rdfs:label \"Dataset\" .\ns:Benchmark-For a owl:ObjectProperty ; rdfs:label \"Benchmark-For\" .\ns:Compare-With a owl:ObjectProperty ; rdfs:label \"Compare-With\" .\ns:Evaluated-With a owl:ObjectProperty ; rdfs:label \"Evaluated-With\" .\ns:Part-Of a owl:ObjectProperty ; rdfs:label \"Part-Of\" .\ns:SubClass-Of a owl:ObjectProperty ; rdfs:label \"SubClass-Of\" .\ns:SubTask-Of a owl:ObjectProperty ; rdfs:label \"SubTask-Of\" .\ns:Synonym-Of a owl:ObjectProperty ; rdfs:label \"Synonym-Of\" .\ns:Trained-With a owl:ObjectProperty ; rdfs:label \"Trained-With\" .\ns:Used-For a owl:ObjectProperty ; rdfs:label \"Used-For\" .",
+      "directPrompt": "Extract every supported relation between named scientific entities. Use the supplied ontology, preserve the subject-to-object direction, and use entity labels as written. Include a verbatim source quotation for each fact. Return an empty list when there are no supported relations.",
+      "productionPrompt": "2026-12-source-relations-v14",
+      "commit": "cb4fdd8a8bea134d913881ae4b099cd9602fa255",
+      "sourceFiles": {
+        "server/extract.ts": "49afa878c77563d5afdae0a59eead178260317c9eb7666a7c656c0a2a0080869",
+        "server/sourceRelations.ts": "244c9343fd2f8812604ece4925383c4d558c6fb65698d216a302c260e7a7ecf1",
+        "server/schemas.ts": "48f3576c34768c224a3c7ba85d1e93c415ec77f1fb1c5c60f757f24250838010",
+        "server/prompts.ts": "7bfa8000740727f681e97117ed7228d24a2c5ac4cb71c9be8d165bf929e0a10a",
+        "server/services/runs.ts": "dfde3513501bf742c871b511dbbbef180ac6de7843417387c8af8823b272f6ac",
+        "server/services/evidence.ts": "362dc8be133acc0f847098e1b03467157ae95892df36648f09dde20faf6e13c2",
+        "server/services/quoteRepair.ts": "ec947c51145fed5728270f4d94ff16822a6a199d1f65e7a5b33c1a1707601533",
+        "server/validation.ts": "c936df7cc471abc9c237bc546c3809881022e20b619a16120bec868c18ecbf46",
+        "src/lib/ontology/aboxMerge.ts": "7ae04631b3c4b4820d3b87dde27ace6021afefbb9846ab62b075a02876bc3949"
+      },
+      "saveMentions": true,
+      "runnerSha256": "abebc4583d1e3b41d47b5d4aefc964e40dcd15d0853df2c2b4ebd0b4dfe84b39"
+    },
+    {
+      "run_id": "source-relations-v14-haiku/direct",
+      "system": "Direct haiku",
+      "dataset": "db347813de379eb200e0813bbfee350d67e7c701",
+      "inputs": [
+        [
+          "test",
+          "160009536",
+          "67eec085bc9d4b8491686894ca46163393b7d0bda8434d9dc94388ae078effd2"
+        ],
+        [
+          "test",
+          "192546007",
+          "91954f8bc8a7f678c363020964667e70b1c9d909e0096640a08da3a50b9fb140"
+        ],
+        [
+          "test",
+          "202719492",
+          "aa7882746e0e0878ef52ad654ce9735a83f98806f9a041a8c3bd3764e969eebf"
+        ],
+        [
+          "test",
+          "202888938",
+          "32bf8470edbcd92179aa90b9fc0e1629cd5815f048f489252341e65bad6bb8c6"
+        ],
+        [
+          "test",
+          "210157153",
+          "5be9be3ee9461740eafed2b60f4bddd9e7d62e1a289716361085663b55f00b8c"
+        ],
+        [
+          "test",
+          "210702798",
+          "8032dca1abe17dffb4ba97cb9f0874bd6d33a836f5f44a209aa585110633f2be"
+        ],
+        [
+          "test",
+          "244256",
+          "1c0fcffd234ab6ad5b70c5d73c9ed10c0c835270ceb6bb109c3289bcc6b6d5da"
+        ],
+        [
+          "test",
+          "3627225",
+          "7bf1c4f50a975595a0e76a01cbcbd18e28af2fd68707370d529425c3823045c0"
+        ],
+        [
+          "test",
+          "52169846",
+          "1fa5caeb2f0593238d2f00c4fa6feedb79c495236fccc54c4a6c38c967854499"
+        ],
+        [
+          "test",
+          "53109398",
+          "a361989dd125a8940d85211a80185a611a4afdfd29cb5b625f3655ab62e53fa8"
+        ],
+        [
+          "test_ood",
+          "AAAI2024",
+          "0dcc17674248c013f701838b2304ba715dff2dc1475351550b6d950d072b96a4"
+        ],
+        [
+          "test_ood",
+          "CVPR2023",
+          "55358f3ead67273da65c3fb5c00cfdfacfbf51b0bfc6063c87f8c42f9949e118"
+        ],
+        [
+          "test_ood",
+          "EMNLP2023",
+          "84530dfcbeef3aba0b37e5e5d42af72ded5a62161f72b29630f574ce681483cc"
+        ],
+        [
+          "test_ood",
+          "ICLR2024-AI4Material",
+          "6cb8d5468e3bb96762268380422100850f636931b6c2367ea979d4e86c52ec00"
+        ],
+        [
+          "test_ood",
+          "ICLR2024-AI4Science-Protein",
+          "7a1ba8bb7ead6336303be569f8ba9f03a1e3e6227b104502dc454d3e99bf240c"
+        ],
+        [
+          "test_ood",
+          "NeurIPS2023-AI4Science",
+          "d16c9599dffc3a010a1147cfaf6e916fdaf82a91d873a8a96e2e4b888f86480f"
+        ]
+      ],
+      "provider": "claude-cli",
+      "model": "haiku",
+      "arm": "direct",
+      "trial": "source-relations-v14-haiku",
+      "chunking": {
+        "method": "paragraph",
+        "maxChars": 6000,
+        "overlap": 0.12
+      },
+      "workers": 3,
+      "options": {
+        "reuseCache": false,
+        "incremental": false
+      },
+      "embeddings": "local",
+      "entailment": "local",
+      "schema": "@prefix s: <https://example.org/scier#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\ns:Method a owl:Class ; rdfs:label \"Method\" .\ns:Task a owl:Class ; rdfs:label \"Task\" .\ns:Dataset a owl:Class ; rdfs:label \"Dataset\" .\ns:Benchmark-For a owl:ObjectProperty ; rdfs:label \"Benchmark-For\" .\ns:Compare-With a owl:ObjectProperty ; rdfs:label \"Compare-With\" .\ns:Evaluated-With a owl:ObjectProperty ; rdfs:label \"Evaluated-With\" .\ns:Part-Of a owl:ObjectProperty ; rdfs:label \"Part-Of\" .\ns:SubClass-Of a owl:ObjectProperty ; rdfs:label \"SubClass-Of\" .\ns:SubTask-Of a owl:ObjectProperty ; rdfs:label \"SubTask-Of\" .\ns:Synonym-Of a owl:ObjectProperty ; rdfs:label \"Synonym-Of\" .\ns:Trained-With a owl:ObjectProperty ; rdfs:label \"Trained-With\" .\ns:Used-For a owl:ObjectProperty ; rdfs:label \"Used-For\" .",
+      "directPrompt": "Extract every supported relation between named scientific entities. Use the supplied ontology, preserve the subject-to-object direction, and use entity labels as written. Include a verbatim source quotation for each fact. Return an empty list when there are no supported relations.",
+      "productionPrompt": "2026-12-source-relations-v14",
+      "commit": "cb4fdd8a8bea134d913881ae4b099cd9602fa255",
+      "sourceFiles": {
+        "server/extract.ts": "49afa878c77563d5afdae0a59eead178260317c9eb7666a7c656c0a2a0080869",
+        "server/sourceRelations.ts": "244c9343fd2f8812604ece4925383c4d558c6fb65698d216a302c260e7a7ecf1",
+        "server/schemas.ts": "48f3576c34768c224a3c7ba85d1e93c415ec77f1fb1c5c60f757f24250838010",
+        "server/prompts.ts": "7bfa8000740727f681e97117ed7228d24a2c5ac4cb71c9be8d165bf929e0a10a",
+        "server/services/runs.ts": "dfde3513501bf742c871b511dbbbef180ac6de7843417387c8af8823b272f6ac",
+        "server/services/evidence.ts": "362dc8be133acc0f847098e1b03467157ae95892df36648f09dde20faf6e13c2",
+        "server/services/quoteRepair.ts": "ec947c51145fed5728270f4d94ff16822a6a199d1f65e7a5b33c1a1707601533",
+        "server/validation.ts": "c936df7cc471abc9c237bc546c3809881022e20b619a16120bec868c18ecbf46",
+        "src/lib/ontology/aboxMerge.ts": "7ae04631b3c4b4820d3b87dde27ace6021afefbb9846ab62b075a02876bc3949"
+      },
+      "saveMentions": true,
+      "runnerSha256": "abebc4583d1e3b41d47b5d4aefc964e40dcd15d0853df2c2b4ebd0b4dfe84b39"
+    },
+    {
+      "run_id": "source-relations-v14-luna/ontolab",
+      "system": "OntoLab + gpt-6-luna",
+      "dataset": "db347813de379eb200e0813bbfee350d67e7c701",
+      "inputs": [
+        [
+          "test",
+          "160009536",
+          "67eec085bc9d4b8491686894ca46163393b7d0bda8434d9dc94388ae078effd2"
+        ],
+        [
+          "test",
+          "192546007",
+          "91954f8bc8a7f678c363020964667e70b1c9d909e0096640a08da3a50b9fb140"
+        ],
+        [
+          "test",
+          "202719492",
+          "aa7882746e0e0878ef52ad654ce9735a83f98806f9a041a8c3bd3764e969eebf"
+        ],
+        [
+          "test",
+          "202888938",
+          "32bf8470edbcd92179aa90b9fc0e1629cd5815f048f489252341e65bad6bb8c6"
+        ],
+        [
+          "test",
+          "210157153",
+          "5be9be3ee9461740eafed2b60f4bddd9e7d62e1a289716361085663b55f00b8c"
+        ],
+        [
+          "test",
+          "210702798",
+          "8032dca1abe17dffb4ba97cb9f0874bd6d33a836f5f44a209aa585110633f2be"
+        ],
+        [
+          "test",
+          "244256",
+          "1c0fcffd234ab6ad5b70c5d73c9ed10c0c835270ceb6bb109c3289bcc6b6d5da"
+        ],
+        [
+          "test",
+          "3627225",
+          "7bf1c4f50a975595a0e76a01cbcbd18e28af2fd68707370d529425c3823045c0"
+        ],
+        [
+          "test",
+          "52169846",
+          "1fa5caeb2f0593238d2f00c4fa6feedb79c495236fccc54c4a6c38c967854499"
+        ],
+        [
+          "test",
+          "53109398",
+          "a361989dd125a8940d85211a80185a611a4afdfd29cb5b625f3655ab62e53fa8"
+        ],
+        [
+          "test_ood",
+          "AAAI2024",
+          "0dcc17674248c013f701838b2304ba715dff2dc1475351550b6d950d072b96a4"
+        ],
+        [
+          "test_ood",
+          "CVPR2023",
+          "55358f3ead67273da65c3fb5c00cfdfacfbf51b0bfc6063c87f8c42f9949e118"
+        ],
+        [
+          "test_ood",
+          "EMNLP2023",
+          "84530dfcbeef3aba0b37e5e5d42af72ded5a62161f72b29630f574ce681483cc"
+        ],
+        [
+          "test_ood",
+          "ICLR2024-AI4Material",
+          "6cb8d5468e3bb96762268380422100850f636931b6c2367ea979d4e86c52ec00"
+        ],
+        [
+          "test_ood",
+          "ICLR2024-AI4Science-Protein",
+          "7a1ba8bb7ead6336303be569f8ba9f03a1e3e6227b104502dc454d3e99bf240c"
+        ],
+        [
+          "test_ood",
+          "NeurIPS2023-AI4Science",
+          "d16c9599dffc3a010a1147cfaf6e916fdaf82a91d873a8a96e2e4b888f86480f"
+        ]
+      ],
+      "provider": "codex-cli",
+      "model": "gpt-6-luna",
+      "arm": "ontolab",
+      "trial": "source-relations-v14-luna",
+      "chunking": {
+        "method": "paragraph",
+        "maxChars": 6000,
+        "overlap": 0.12
+      },
+      "workers": 3,
+      "options": {
+        "reuseCache": false,
+        "incremental": false
+      },
+      "embeddings": "local",
+      "entailment": "local",
+      "schema": "@prefix s: <https://example.org/scier#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\ns:Method a owl:Class ; rdfs:label \"Method\" .\ns:Task a owl:Class ; rdfs:label \"Task\" .\ns:Dataset a owl:Class ; rdfs:label \"Dataset\" .\ns:Benchmark-For a owl:ObjectProperty ; rdfs:label \"Benchmark-For\" .\ns:Compare-With a owl:ObjectProperty ; rdfs:label \"Compare-With\" .\ns:Evaluated-With a owl:ObjectProperty ; rdfs:label \"Evaluated-With\" .\ns:Part-Of a owl:ObjectProperty ; rdfs:label \"Part-Of\" .\ns:SubClass-Of a owl:ObjectProperty ; rdfs:label \"SubClass-Of\" .\ns:SubTask-Of a owl:ObjectProperty ; rdfs:label \"SubTask-Of\" .\ns:Synonym-Of a owl:ObjectProperty ; rdfs:label \"Synonym-Of\" .\ns:Trained-With a owl:ObjectProperty ; rdfs:label \"Trained-With\" .\ns:Used-For a owl:ObjectProperty ; rdfs:label \"Used-For\" .",
+      "directPrompt": "Extract every supported relation between named scientific entities. Use the supplied ontology, preserve the subject-to-object direction, and use entity labels as written. Include a verbatim source quotation for each fact. Return an empty list when there are no supported relations.",
+      "productionPrompt": "2026-12-source-relations-v14",
+      "commit": "cb4fdd8a8bea134d913881ae4b099cd9602fa255",
+      "sourceFiles": {
+        "server/extract.ts": "49afa878c77563d5afdae0a59eead178260317c9eb7666a7c656c0a2a0080869",
+        "server/sourceRelations.ts": "244c9343fd2f8812604ece4925383c4d558c6fb65698d216a302c260e7a7ecf1",
+        "server/schemas.ts": "48f3576c34768c224a3c7ba85d1e93c415ec77f1fb1c5c60f757f24250838010",
+        "server/prompts.ts": "7bfa8000740727f681e97117ed7228d24a2c5ac4cb71c9be8d165bf929e0a10a",
+        "server/services/runs.ts": "dfde3513501bf742c871b511dbbbef180ac6de7843417387c8af8823b272f6ac",
+        "server/services/evidence.ts": "362dc8be133acc0f847098e1b03467157ae95892df36648f09dde20faf6e13c2",
+        "server/services/quoteRepair.ts": "ec947c51145fed5728270f4d94ff16822a6a199d1f65e7a5b33c1a1707601533",
+        "server/validation.ts": "c936df7cc471abc9c237bc546c3809881022e20b619a16120bec868c18ecbf46",
+        "src/lib/ontology/aboxMerge.ts": "7ae04631b3c4b4820d3b87dde27ace6021afefbb9846ab62b075a02876bc3949"
+      },
+      "saveMentions": true,
+      "runnerSha256": "abebc4583d1e3b41d47b5d4aefc964e40dcd15d0853df2c2b4ebd0b4dfe84b39"
+    },
+    {
+      "run_id": "source-relations-v14-luna/direct",
+      "system": "Direct gpt-6-luna",
+      "dataset": "db347813de379eb200e0813bbfee350d67e7c701",
+      "inputs": [
+        [
+          "test",
+          "160009536",
+          "67eec085bc9d4b8491686894ca46163393b7d0bda8434d9dc94388ae078effd2"
+        ],
+        [
+          "test",
+          "192546007",
+          "91954f8bc8a7f678c363020964667e70b1c9d909e0096640a08da3a50b9fb140"
+        ],
+        [
+          "test",
+          "202719492",
+          "aa7882746e0e0878ef52ad654ce9735a83f98806f9a041a8c3bd3764e969eebf"
+        ],
+        [
+          "test",
+          "202888938",
+          "32bf8470edbcd92179aa90b9fc0e1629cd5815f048f489252341e65bad6bb8c6"
+        ],
+        [
+          "test",
+          "210157153",
+          "5be9be3ee9461740eafed2b60f4bddd9e7d62e1a289716361085663b55f00b8c"
+        ],
+        [
+          "test",
+          "210702798",
+          "8032dca1abe17dffb4ba97cb9f0874bd6d33a836f5f44a209aa585110633f2be"
+        ],
+        [
+          "test",
+          "244256",
+          "1c0fcffd234ab6ad5b70c5d73c9ed10c0c835270ceb6bb109c3289bcc6b6d5da"
+        ],
+        [
+          "test",
+          "3627225",
+          "7bf1c4f50a975595a0e76a01cbcbd18e28af2fd68707370d529425c3823045c0"
+        ],
+        [
+          "test",
+          "52169846",
+          "1fa5caeb2f0593238d2f00c4fa6feedb79c495236fccc54c4a6c38c967854499"
+        ],
+        [
+          "test",
+          "53109398",
+          "a361989dd125a8940d85211a80185a611a4afdfd29cb5b625f3655ab62e53fa8"
+        ],
+        [
+          "test_ood",
+          "AAAI2024",
+          "0dcc17674248c013f701838b2304ba715dff2dc1475351550b6d950d072b96a4"
+        ],
+        [
+          "test_ood",
+          "CVPR2023",
+          "55358f3ead67273da65c3fb5c00cfdfacfbf51b0bfc6063c87f8c42f9949e118"
+        ],
+        [
+          "test_ood",
+          "EMNLP2023",
+          "84530dfcbeef3aba0b37e5e5d42af72ded5a62161f72b29630f574ce681483cc"
+        ],
+        [
+          "test_ood",
+          "ICLR2024-AI4Material",
+          "6cb8d5468e3bb96762268380422100850f636931b6c2367ea979d4e86c52ec00"
+        ],
+        [
+          "test_ood",
+          "ICLR2024-AI4Science-Protein",
+          "7a1ba8bb7ead6336303be569f8ba9f03a1e3e6227b104502dc454d3e99bf240c"
+        ],
+        [
+          "test_ood",
+          "NeurIPS2023-AI4Science",
+          "d16c9599dffc3a010a1147cfaf6e916fdaf82a91d873a8a96e2e4b888f86480f"
+        ]
+      ],
+      "provider": "codex-cli",
+      "model": "gpt-6-luna",
+      "arm": "direct",
+      "trial": "source-relations-v14-luna",
+      "chunking": {
+        "method": "paragraph",
+        "maxChars": 6000,
+        "overlap": 0.12
+      },
+      "workers": 3,
+      "options": {
+        "reuseCache": false,
+        "incremental": false
+      },
+      "embeddings": "local",
+      "entailment": "local",
+      "schema": "@prefix s: <https://example.org/scier#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\ns:Method a owl:Class ; rdfs:label \"Method\" .\ns:Task a owl:Class ; rdfs:label \"Task\" .\ns:Dataset a owl:Class ; rdfs:label \"Dataset\" .\ns:Benchmark-For a owl:ObjectProperty ; rdfs:label \"Benchmark-For\" .\ns:Compare-With a owl:ObjectProperty ; rdfs:label \"Compare-With\" .\ns:Evaluated-With a owl:ObjectProperty ; rdfs:label \"Evaluated-With\" .\ns:Part-Of a owl:ObjectProperty ; rdfs:label \"Part-Of\" .\ns:SubClass-Of a owl:ObjectProperty ; rdfs:label \"SubClass-Of\" .\ns:SubTask-Of a owl:ObjectProperty ; rdfs:label \"SubTask-Of\" .\ns:Synonym-Of a owl:ObjectProperty ; rdfs:label \"Synonym-Of\" .\ns:Trained-With a owl:ObjectProperty ; rdfs:label \"Trained-With\" .\ns:Used-For a owl:ObjectProperty ; rdfs:label \"Used-For\" .",
+      "directPrompt": "Extract every supported relation between named scientific entities. Use the supplied ontology, preserve the subject-to-object direction, and use entity labels as written. Include a verbatim source quotation for each fact. Return an empty list when there are no supported relations.",
+      "productionPrompt": "2026-12-source-relations-v14",
+      "commit": "cb4fdd8a8bea134d913881ae4b099cd9602fa255",
+      "sourceFiles": {
+        "server/extract.ts": "49afa878c77563d5afdae0a59eead178260317c9eb7666a7c656c0a2a0080869",
+        "server/sourceRelations.ts": "244c9343fd2f8812604ece4925383c4d558c6fb65698d216a302c260e7a7ecf1",
+        "server/schemas.ts": "48f3576c34768c224a3c7ba85d1e93c415ec77f1fb1c5c60f757f24250838010",
+        "server/prompts.ts": "7bfa8000740727f681e97117ed7228d24a2c5ac4cb71c9be8d165bf929e0a10a",
+        "server/services/runs.ts": "dfde3513501bf742c871b511dbbbef180ac6de7843417387c8af8823b272f6ac",
+        "server/services/evidence.ts": "362dc8be133acc0f847098e1b03467157ae95892df36648f09dde20faf6e13c2",
+        "server/services/quoteRepair.ts": "ec947c51145fed5728270f4d94ff16822a6a199d1f65e7a5b33c1a1707601533",
+        "server/validation.ts": "c936df7cc471abc9c237bc546c3809881022e20b619a16120bec868c18ecbf46",
+        "src/lib/ontology/aboxMerge.ts": "7ae04631b3c4b4820d3b87dde27ace6021afefbb9846ab62b075a02876bc3949"
+      },
+      "saveMentions": true,
+      "runnerSha256": "abebc4583d1e3b41d47b5d4aefc964e40dcd15d0853df2c2b4ebd0b4dfe84b39"
+    },
+    {
+      "run_id": "dictionary",
+      "system": "Training dictionary",
+      "model": null,
+      "method": "training dictionary"
+    },
+    {
+      "run_id": "source-relations-v14-haiku/mentions",
+      "system": "OntoLab + haiku (source mentions)",
+      "dataset": "db347813de379eb200e0813bbfee350d67e7c701",
+      "inputs": [
+        [
+          "test",
+          "160009536",
+          "67eec085bc9d4b8491686894ca46163393b7d0bda8434d9dc94388ae078effd2"
+        ],
+        [
+          "test",
+          "192546007",
+          "91954f8bc8a7f678c363020964667e70b1c9d909e0096640a08da3a50b9fb140"
+        ],
+        [
+          "test",
+          "202719492",
+          "aa7882746e0e0878ef52ad654ce9735a83f98806f9a041a8c3bd3764e969eebf"
+        ],
+        [
+          "test",
+          "202888938",
+          "32bf8470edbcd92179aa90b9fc0e1629cd5815f048f489252341e65bad6bb8c6"
+        ],
+        [
+          "test",
+          "210157153",
+          "5be9be3ee9461740eafed2b60f4bddd9e7d62e1a289716361085663b55f00b8c"
+        ],
+        [
+          "test",
+          "210702798",
+          "8032dca1abe17dffb4ba97cb9f0874bd6d33a836f5f44a209aa585110633f2be"
+        ],
+        [
+          "test",
+          "244256",
+          "1c0fcffd234ab6ad5b70c5d73c9ed10c0c835270ceb6bb109c3289bcc6b6d5da"
+        ],
+        [
+          "test",
+          "3627225",
+          "7bf1c4f50a975595a0e76a01cbcbd18e28af2fd68707370d529425c3823045c0"
+        ],
+        [
+          "test",
+          "52169846",
+          "1fa5caeb2f0593238d2f00c4fa6feedb79c495236fccc54c4a6c38c967854499"
+        ],
+        [
+          "test",
+          "53109398",
+          "a361989dd125a8940d85211a80185a611a4afdfd29cb5b625f3655ab62e53fa8"
+        ],
+        [
+          "test_ood",
+          "AAAI2024",
+          "0dcc17674248c013f701838b2304ba715dff2dc1475351550b6d950d072b96a4"
+        ],
+        [
+          "test_ood",
+          "CVPR2023",
+          "55358f3ead67273da65c3fb5c00cfdfacfbf51b0bfc6063c87f8c42f9949e118"
+        ],
+        [
+          "test_ood",
+          "EMNLP2023",
+          "84530dfcbeef3aba0b37e5e5d42af72ded5a62161f72b29630f574ce681483cc"
+        ],
+        [
+          "test_ood",
+          "ICLR2024-AI4Material",
+          "6cb8d5468e3bb96762268380422100850f636931b6c2367ea979d4e86c52ec00"
+        ],
+        [
+          "test_ood",
+          "ICLR2024-AI4Science-Protein",
+          "7a1ba8bb7ead6336303be569f8ba9f03a1e3e6227b104502dc454d3e99bf240c"
+        ],
+        [
+          "test_ood",
+          "NeurIPS2023-AI4Science",
+          "d16c9599dffc3a010a1147cfaf6e916fdaf82a91d873a8a96e2e4b888f86480f"
+        ]
+      ],
+      "provider": "claude-cli",
+      "model": "haiku",
+      "arm": "ontolab",
+      "trial": "source-relations-v14-haiku",
+      "chunking": {
+        "method": "paragraph",
+        "maxChars": 6000,
+        "overlap": 0.12
+      },
+      "workers": 3,
+      "options": {
+        "reuseCache": false,
+        "incremental": false
+      },
+      "embeddings": "local",
+      "entailment": "local",
+      "schema": "@prefix s: <https://example.org/scier#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\ns:Method a owl:Class ; rdfs:label \"Method\" .\ns:Task a owl:Class ; rdfs:label \"Task\" .\ns:Dataset a owl:Class ; rdfs:label \"Dataset\" .\ns:Benchmark-For a owl:ObjectProperty ; rdfs:label \"Benchmark-For\" .\ns:Compare-With a owl:ObjectProperty ; rdfs:label \"Compare-With\" .\ns:Evaluated-With a owl:ObjectProperty ; rdfs:label \"Evaluated-With\" .\ns:Part-Of a owl:ObjectProperty ; rdfs:label \"Part-Of\" .\ns:SubClass-Of a owl:ObjectProperty ; rdfs:label \"SubClass-Of\" .\ns:SubTask-Of a owl:ObjectProperty ; rdfs:label \"SubTask-Of\" .\ns:Synonym-Of a owl:ObjectProperty ; rdfs:label \"Synonym-Of\" .\ns:Trained-With a owl:ObjectProperty ; rdfs:label \"Trained-With\" .\ns:Used-For a owl:ObjectProperty ; rdfs:label \"Used-For\" .",
+      "directPrompt": "Extract every supported relation between named scientific entities. Use the supplied ontology, preserve the subject-to-object direction, and use entity labels as written. Include a verbatim source quotation for each fact. Return an empty list when there are no supported relations.",
+      "productionPrompt": "2026-12-source-relations-v14",
+      "commit": "cb4fdd8a8bea134d913881ae4b099cd9602fa255",
+      "sourceFiles": {
+        "server/extract.ts": "49afa878c77563d5afdae0a59eead178260317c9eb7666a7c656c0a2a0080869",
+        "server/sourceRelations.ts": "244c9343fd2f8812604ece4925383c4d558c6fb65698d216a302c260e7a7ecf1",
+        "server/schemas.ts": "48f3576c34768c224a3c7ba85d1e93c415ec77f1fb1c5c60f757f24250838010",
+        "server/prompts.ts": "7bfa8000740727f681e97117ed7228d24a2c5ac4cb71c9be8d165bf929e0a10a",
+        "server/services/runs.ts": "dfde3513501bf742c871b511dbbbef180ac6de7843417387c8af8823b272f6ac",
+        "server/services/evidence.ts": "362dc8be133acc0f847098e1b03467157ae95892df36648f09dde20faf6e13c2",
+        "server/services/quoteRepair.ts": "ec947c51145fed5728270f4d94ff16822a6a199d1f65e7a5b33c1a1707601533",
+        "server/validation.ts": "c936df7cc471abc9c237bc546c3809881022e20b619a16120bec868c18ecbf46",
+        "src/lib/ontology/aboxMerge.ts": "7ae04631b3c4b4820d3b87dde27ace6021afefbb9846ab62b075a02876bc3949"
+      },
+      "saveMentions": true,
+      "runnerSha256": "abebc4583d1e3b41d47b5d4aefc964e40dcd15d0853df2c2b4ebd0b4dfe84b39",
+      "projection": "source mentions",
+      "from_run": "source-relations-v14-haiku/ontolab"
+    },
+    {
+      "run_id": "source-relations-v14-luna/mentions",
+      "system": "OntoLab + gpt-6-luna (source mentions)",
+      "dataset": "db347813de379eb200e0813bbfee350d67e7c701",
+      "inputs": [
+        [
+          "test",
+          "160009536",
+          "67eec085bc9d4b8491686894ca46163393b7d0bda8434d9dc94388ae078effd2"
+        ],
+        [
+          "test",
+          "192546007",
+          "91954f8bc8a7f678c363020964667e70b1c9d909e0096640a08da3a50b9fb140"
+        ],
+        [
+          "test",
+          "202719492",
+          "aa7882746e0e0878ef52ad654ce9735a83f98806f9a041a8c3bd3764e969eebf"
+        ],
+        [
+          "test",
+          "202888938",
+          "32bf8470edbcd92179aa90b9fc0e1629cd5815f048f489252341e65bad6bb8c6"
+        ],
+        [
+          "test",
+          "210157153",
+          "5be9be3ee9461740eafed2b60f4bddd9e7d62e1a289716361085663b55f00b8c"
+        ],
+        [
+          "test",
+          "210702798",
+          "8032dca1abe17dffb4ba97cb9f0874bd6d33a836f5f44a209aa585110633f2be"
+        ],
+        [
+          "test",
+          "244256",
+          "1c0fcffd234ab6ad5b70c5d73c9ed10c0c835270ceb6bb109c3289bcc6b6d5da"
+        ],
+        [
+          "test",
+          "3627225",
+          "7bf1c4f50a975595a0e76a01cbcbd18e28af2fd68707370d529425c3823045c0"
+        ],
+        [
+          "test",
+          "52169846",
+          "1fa5caeb2f0593238d2f00c4fa6feedb79c495236fccc54c4a6c38c967854499"
+        ],
+        [
+          "test",
+          "53109398",
+          "a361989dd125a8940d85211a80185a611a4afdfd29cb5b625f3655ab62e53fa8"
+        ],
+        [
+          "test_ood",
+          "AAAI2024",
+          "0dcc17674248c013f701838b2304ba715dff2dc1475351550b6d950d072b96a4"
+        ],
+        [
+          "test_ood",
+          "CVPR2023",
+          "55358f3ead67273da65c3fb5c00cfdfacfbf51b0bfc6063c87f8c42f9949e118"
+        ],
+        [
+          "test_ood",
+          "EMNLP2023",
+          "84530dfcbeef3aba0b37e5e5d42af72ded5a62161f72b29630f574ce681483cc"
+        ],
+        [
+          "test_ood",
+          "ICLR2024-AI4Material",
+          "6cb8d5468e3bb96762268380422100850f636931b6c2367ea979d4e86c52ec00"
+        ],
+        [
+          "test_ood",
+          "ICLR2024-AI4Science-Protein",
+          "7a1ba8bb7ead6336303be569f8ba9f03a1e3e6227b104502dc454d3e99bf240c"
+        ],
+        [
+          "test_ood",
+          "NeurIPS2023-AI4Science",
+          "d16c9599dffc3a010a1147cfaf6e916fdaf82a91d873a8a96e2e4b888f86480f"
+        ]
+      ],
+      "provider": "codex-cli",
+      "model": "gpt-6-luna",
+      "arm": "ontolab",
+      "trial": "source-relations-v14-luna",
+      "chunking": {
+        "method": "paragraph",
+        "maxChars": 6000,
+        "overlap": 0.12
+      },
+      "workers": 3,
+      "options": {
+        "reuseCache": false,
+        "incremental": false
+      },
+      "embeddings": "local",
+      "entailment": "local",
+      "schema": "@prefix s: <https://example.org/scier#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\ns:Method a owl:Class ; rdfs:label \"Method\" .\ns:Task a owl:Class ; rdfs:label \"Task\" .\ns:Dataset a owl:Class ; rdfs:label \"Dataset\" .\ns:Benchmark-For a owl:ObjectProperty ; rdfs:label \"Benchmark-For\" .\ns:Compare-With a owl:ObjectProperty ; rdfs:label \"Compare-With\" .\ns:Evaluated-With a owl:ObjectProperty ; rdfs:label \"Evaluated-With\" .\ns:Part-Of a owl:ObjectProperty ; rdfs:label \"Part-Of\" .\ns:SubClass-Of a owl:ObjectProperty ; rdfs:label \"SubClass-Of\" .\ns:SubTask-Of a owl:ObjectProperty ; rdfs:label \"SubTask-Of\" .\ns:Synonym-Of a owl:ObjectProperty ; rdfs:label \"Synonym-Of\" .\ns:Trained-With a owl:ObjectProperty ; rdfs:label \"Trained-With\" .\ns:Used-For a owl:ObjectProperty ; rdfs:label \"Used-For\" .",
+      "directPrompt": "Extract every supported relation between named scientific entities. Use the supplied ontology, preserve the subject-to-object direction, and use entity labels as written. Include a verbatim source quotation for each fact. Return an empty list when there are no supported relations.",
+      "productionPrompt": "2026-12-source-relations-v14",
+      "commit": "cb4fdd8a8bea134d913881ae4b099cd9602fa255",
+      "sourceFiles": {
+        "server/extract.ts": "49afa878c77563d5afdae0a59eead178260317c9eb7666a7c656c0a2a0080869",
+        "server/sourceRelations.ts": "244c9343fd2f8812604ece4925383c4d558c6fb65698d216a302c260e7a7ecf1",
+        "server/schemas.ts": "48f3576c34768c224a3c7ba85d1e93c415ec77f1fb1c5c60f757f24250838010",
+        "server/prompts.ts": "7bfa8000740727f681e97117ed7228d24a2c5ac4cb71c9be8d165bf929e0a10a",
+        "server/services/runs.ts": "dfde3513501bf742c871b511dbbbef180ac6de7843417387c8af8823b272f6ac",
+        "server/services/evidence.ts": "362dc8be133acc0f847098e1b03467157ae95892df36648f09dde20faf6e13c2",
+        "server/services/quoteRepair.ts": "ec947c51145fed5728270f4d94ff16822a6a199d1f65e7a5b33c1a1707601533",
+        "server/validation.ts": "c936df7cc471abc9c237bc546c3809881022e20b619a16120bec868c18ecbf46",
+        "src/lib/ontology/aboxMerge.ts": "7ae04631b3c4b4820d3b87dde27ace6021afefbb9846ab62b075a02876bc3949"
+      },
+      "saveMentions": true,
+      "runnerSha256": "abebc4583d1e3b41d47b5d4aefc964e40dcd15d0853df2c2b4ebd0b4dfe84b39",
+      "projection": "source mentions",
+      "from_run": "source-relations-v14-luna/ontolab"
+    }
+  ],
+  "predictions_sha256": "57f03e23df1e2417e3c7592a484989f21fdf0492b9a41340bfda24f6bfbaa1d3",
+  "scorer_sha256": "4d778dd3e1dab597e249ed00d6bf04643182c0a4b850ae075d176c22e8c24a3e"
+}

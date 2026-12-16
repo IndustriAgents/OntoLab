@@ -1,0 +1,106 @@
+{
+  "135": {
+    "notes": [],
+    "input_delta": 4906,
+    "output_delta": 1029
+  },
+  "151": {
+    "notes": [],
+    "input_delta": 4906,
+    "output_delta": 910
+  },
+  "175": {
+    "notes": [],
+    "input_delta": 4902,
+    "output_delta": 597
+  },
+  "196": {
+    "notes": [],
+    "input_delta": 4906,
+    "output_delta": 1014
+  },
+  "203": {
+    "notes": [],
+    "input_delta": 4900,
+    "output_delta": 182
+  },
+  "215": {
+    "notes": [
+      "Source quote repair requested for 4 assertions using original source line ranges.",
+      "Evidence E1 replaced by source 1 lines 9–9; prior unlocated quote: \"Bone Machine was included on many Best Albums of the 1990s lists , including Pitchfork where it was number 49 , and Rolling Stone where it was number 53.\". Model-selected source location; claim support and human acceptance remain separate.",
+      "Evidence E2 replaced by source 1 lines 9–9; prior unlocated quote: \"Bone Machine was included on many Best Albums of the 1990s lists , including Pitchfork where it was number 49 , and Rolling Stone where it was number 53.\". Model-selected source location; claim support and human acceptance remain separate.",
+      "Evidence E3 replaced by source 1 lines 9–9; prior unlocated quote: \"Bone Machine was included on many Best Albums of the 1990s lists , including Pitchfork where it was number 49 , and Rolling Stone where it was number 53.\". Model-selected source location; claim support and human acceptance remain separate.",
+      "Evidence E4 replaced by source 1 lines 9–9; prior unlocated quote: \"Bone Machine was included on many Best Albums of the 1990s lists , including Pitchfork where it was number 49 , and Rolling Stone where it was number 53.\". Model-selected source location; claim support and human acceptance remain separate."
+    ],
+    "input_delta": 15104,
+    "output_delta": 1893
+  },
+  "287": {
+    "notes": [],
+    "input_delta": 4904,
+    "output_delta": 731
+  },
+  "314": {
+    "notes": [],
+    "input_delta": 4902,
+    "output_delta": 2697
+  },
+  "315": {
+    "notes": [],
+    "input_delta": 4906,
+    "output_delta": 769
+  },
+  "316": {
+    "notes": [],
+    "input_delta": 4900,
+    "output_delta": 1391
+  },
+  "321": {
+    "notes": [],
+    "input_delta": 4904,
+    "output_delta": 2166
+  },
+  "325": {
+    "notes": [
+      "Source quote repair requested for 6 assertions using original source line ranges.",
+      "Evidence E1 replaced by source 1 lines 7–7; prior unlocated quote: \"The song was written by DeGraw and produced by Butch Walker.\". Model-selected source location; claim support and human acceptance remain separate.",
+      "Evidence E2 replaced by source 1 lines 7–7; prior unlocated quote: \"The song was written by DeGraw and produced by Butch Walker.\". Model-selected source location; claim support and human acceptance remain separate.",
+      "Evidence E3 replaced by source 1 lines 13–13; prior unlocated quote: \"DeGraw appeared on the last episode of One Tree Hill and performed the track.\". Model-selected source location; claim support and human acceptance remain separate.",
+      "Evidence E4 replaced by source 1 lines 13–13; prior unlocated quote: \"DeGraw appeared on the last episode of One Tree Hill and performed the track.\". Model-selected source location; claim support and human acceptance remain separate.",
+      "Evidence E5 replaced by source 1 lines 7–7; prior unlocated quote: \"The song was written by DeGraw and produced by Butch Walker.\". Model-selected source location; claim support and human acceptance remain separate.",
+      "Evidence E6 replaced by source 1 lines 13–13; prior unlocated quote: \"DeGraw appeared on the last episode of One Tree Hill and performed the track.\". Model-selected source location; claim support and human acceptance remain separate."
+    ],
+    "input_delta": 15086,
+    "output_delta": 835
+  },
+  "355": {
+    "notes": [],
+    "input_delta": 4902,
+    "output_delta": 1800
+  },
+  "375": {
+    "notes": [],
+    "input_delta": 4906,
+    "output_delta": 1855
+  },
+  "469": {
+    "notes": [],
+    "input_delta": 4904,
+    "output_delta": 409
+  },
+  "492": {
+    "notes": [],
+    "input_delta": 4900,
+    "output_delta": 1271
+  },
+  "50": {
+    "notes": [],
+    "input_delta": 4908,
+    "output_delta": 1300
+  },
+  "8": {
+    "notes": [],
+    "input_delta": 4904,
+    "output_delta": 795
+  }
+}

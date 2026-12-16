@@ -1,0 +1,7 @@
+# Frozen evidence-check protocol
+
+Use every raw AutoRE triple from the archived 24-document pair-retrieval panel. Do not edit endpoints or relations, add facts, or expose reference entities, labels, prior decisions or the list of 300 to either model. Use one Luna quote-repair call per document, requesting source line coordinates for named subject–property–object claims only, with the supplied ontology property label. Copy the contiguous passage from the source with the existing repair and evidence-resolution services. Preserve abstentions.
+
+Run OntoLab's local DeBERTa verifier on located quotations using the production surrounding-context function. The primary evidence pass requires a located quote and a score at or above the existing 0.35 local review threshold. Report the quote-location stage and the stricter 0.80 evidence threshold as separate rows. A pass denotes machine-assessed support for the unchanged triple. No threshold selection, human adjudication, retries of model decisions, or tuning on the reference set.
+
+Score distinct directed facts using the frozen source-alias matcher, counting an alias cluster once if any of its AutoRE predictions survives. Report micro precision and recall on all 895 reference facts, the survival of the 300 baseline-matched facts absent from the OntoLab document-shortlist graph, paired 95% document-bootstrap intervals for the primary differences, and incremental Luna input and output tokens. Keep the 272,899 original Mistral tokens and local NLI compute separate.

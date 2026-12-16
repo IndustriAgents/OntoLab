@@ -23,7 +23,7 @@ const evKey = (e: EvidenceRef) =>
 export function mergeEvidence(a: EvidenceRef[] | undefined, b: EvidenceRef[] | undefined): EvidenceRef[] | undefined {
   const byKey = new Map<string, EvidenceRef>();
   for (const e of [...(a ?? []), ...(b ?? [])]) {
-    const key = evKey(e),
+    const key = JSON.stringify([evKey(e), e.mentions?.subject, e.mentions?.object]),
       old = byKey.get(key);
     if (!old || (old.status !== "verified" && e.status === "verified")) byKey.set(key, e);
   }

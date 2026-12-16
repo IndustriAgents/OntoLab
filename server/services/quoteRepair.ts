@@ -3,11 +3,13 @@ import { localName } from "../../src/lib/ontology/iri.ts";
 import { locateQuote } from "../../src/lib/sourceQuote.ts";
 import { callStructured, type StructuredCall, type Usage } from "../structured.ts";
 
-/** One bounded model judgment selects source coordinates, never replacement prose. */
+/** Restore a unique spacing-only match locally, then ask for coordinates for unresolved references. */
 export async function repairSourceQuotes(
   input: ABoxResult,
   documents: ExtractDoc[],
   ctx: Pick<StructuredCall, "provider" | "model" | "reasoningEffort" | "signal">,
+  // Triple-only imports have no type or literal assertions to repair.
+  linksOnly?: { propertyLabels: ReadonlyMap<string, string> },
 ): Promise<{ abox: ABoxResult; usage: Usage; notes: string[] }> {
   const abox = structuredClone(input);
   const sources = documents.map((d) => {
@@ -21,43 +23,65 @@ export async function repairSourceQuotes(
     return { text, lines };
   });
   const targets: { id: string; claim: string; previousQuote: string; set: (quote: string) => void }[] = [];
+  const notes: string[] = [];
+  // Tokenized corpora can detach the sentence terminator. Require a unique,
+  // complete line and preserve every other character, including internal spaces.
+  const terminalKey = (line: string) => line.trim().replace(/[ \t]+([.!?])$/u, "$1");
+  let terminalLines: Map<string, string | null> | undefined;
+  const localLine = (quote: string) => {
+    if (quote.length < 4 || quote.length > 4000 || !/[.!?]$/u.test(quote.trim())) return;
+    if (!terminalLines) {
+      terminalLines = new Map();
+      for (const { lines } of sources) {
+        for (const { text } of lines) {
+          const key = terminalKey(text);
+          if (/[.!?]$/u.test(key)) terminalLines.set(key, terminalLines.has(key) || text.length > 4000 ? null : text);
+        }
+      }
+    }
+    return terminalLines.get(terminalKey(quote));
+  };
   const collect = (claim: string, refs: EvidenceRef[], setRefs: (refs: EvidenceRef[]) => void) => {
     const values = refs.length ? refs : [{ quote: "", status: "unverified" as const }];
     values.forEach((ref, index) => {
       if (sources.some((d) => locateQuote(ref.quote, d.text))) return;
-      targets.push({
-        id: `E${targets.length + 1}`,
-        claim,
-        previousQuote: ref.quote,
-        set: (quote) => {
-          values[index] = { quote, status: "unverified" };
-          setRefs(values);
-        },
-      });
+      const set = (quote: string) => {
+        values[index] = { ...ref, quote, status: "unverified" };
+        setRefs(values);
+      };
+      const line = localLine(ref.quote);
+      if (line && locateQuote(line, line)) {
+        set(line);
+        notes.push(`Restored source punctuation spacing for ${claim}; prior unlocated quote: ${JSON.stringify(ref.quote)}.`);
+      } else {
+        targets.push({ id: `E${targets.length + 1}`, claim, previousQuote: ref.quote, set });
+      }
     });
   };
   const labels = new Map(abox.individuals.map((i) => [i.id, i.label || i.id]));
   for (const i of abox.individuals) {
     const subject = i.label || i.id;
-    collect(
-      `${subject} is a ${localName(i.classUri)}`,
-      i.evidence ?? (i.sourceEvidence ? [{ quote: i.sourceEvidence, status: "unverified" }] : []),
-      (refs) => {
-        i.evidence = refs;
-        i.sourceEvidence = refs[0]?.quote;
-      },
-    );
-    for (const p of i.dataProperties ?? [])
-      collect(`${subject} ${localName(p.propUri)}: ${p.value}`, p.evidence ?? [], (refs) => {
-        p.evidence = refs;
-      });
+    if (!linksOnly) {
+      collect(
+        `${subject} is a ${localName(i.classUri)}`,
+        i.evidence ?? (i.sourceEvidence ? [{ quote: i.sourceEvidence, status: "unverified" }] : []),
+        (refs) => {
+          i.evidence = refs;
+          i.sourceEvidence = refs[0]?.quote;
+        },
+      );
+      for (const p of i.dataProperties ?? [])
+        collect(`${subject} ${localName(p.propUri)}: ${p.value}`, p.evidence ?? [], (refs) => {
+          p.evidence = refs;
+        });
+    }
     for (const p of i.objectProperties ?? [])
-      collect(`${subject} ${localName(p.propUri)}: ${labels.get(p.targetId) || p.targetId}`, p.evidence ?? [], (refs) => {
+      collect(`${subject} ${linksOnly?.propertyLabels.get(p.propUri) ?? localName(p.propUri)}: ${labels.get(p.targetId) || p.targetId}`, p.evidence ?? [], (refs) => {
         p.evidence = refs;
       });
   }
-  if (!targets.length) return { abox, usage: { input_tokens: 0, output_tokens: 0 }, notes: [] };
-  const notes = [`Source quote repair requested for ${targets.length} assertions using original source line ranges.`];
+  if (!targets.length) return { abox, usage: { input_tokens: 0, output_tokens: 0 }, notes };
+  notes.push(`Source quote repair requested for ${targets.length} assertions using original source line ranges.`);
   const { data, usage } = await callStructured({
     ...ctx,
     system:

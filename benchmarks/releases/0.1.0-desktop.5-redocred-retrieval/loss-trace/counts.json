@@ -1,0 +1,74 @@
+{
+  "haiku": {
+    "original": {
+      "strict match": 46,
+      "no final match": 227,
+      "entity matching": 4
+    },
+    "rerun": {
+      "strict match": 52,
+      "other pairs proposed for property": 148,
+      "property never proposed": 62,
+      "entity matching": 6,
+      "source assembly": 9
+    },
+    "strict_stages": {
+      "raw": 52,
+      "assembled": 52,
+      "conformed": 52,
+      "repaired": 52,
+      "final": 52
+    },
+    "reviewed_stages": {
+      "raw": 67,
+      "assembled": 58,
+      "conformed": 58,
+      "repaired": 58,
+      "final": 58
+    },
+    "family_rule_original": {
+      "additional_edges": 7,
+      "reference_matches": 7
+    },
+    "family_rule_rerun": {
+      "additional_edges": 11,
+      "reference_matches": 11
+    }
+  },
+  "luna": {
+    "original": {
+      "strict match": 29,
+      "no final match": 224,
+      "entity matching": 24
+    },
+    "rerun": {
+      "strict match": 57,
+      "property never proposed": 73,
+      "other pairs proposed for property": 142,
+      "entity matching": 3,
+      "source assembly": 2
+    },
+    "strict_stages": {
+      "raw": 57,
+      "assembled": 57,
+      "conformed": 57,
+      "repaired": 57,
+      "final": 57
+    },
+    "reviewed_stages": {
+      "raw": 62,
+      "assembled": 60,
+      "conformed": 60,
+      "repaired": 60,
+      "final": 60
+    },
+    "family_rule_original": {
+      "additional_edges": 10,
+      "reference_matches": 10
+    },
+    "family_rule_rerun": {
+      "additional_edges": 11,
+      "reference_matches": 11
+    }
+  }
+}

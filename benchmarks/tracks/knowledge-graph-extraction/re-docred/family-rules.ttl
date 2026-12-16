@@ -1,0 +1,11 @@
+@prefix wdt: <http://www.wikidata.org/prop/direct/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Optional reasoning evaluation. These axioms are never included in the extraction prompt.
+wdt:P26 a owl:ObjectProperty, owl:SymmetricProperty .
+wdt:P3373 a owl:ObjectProperty, owl:SymmetricProperty .
+wdt:P22 a owl:ObjectProperty ; rdfs:subPropertyOf <urn:ontolab:benchmark:hasParent> .
+wdt:P25 a owl:ObjectProperty ; rdfs:subPropertyOf <urn:ontolab:benchmark:hasParent> .
+<urn:ontolab:benchmark:hasParent> a owl:ObjectProperty ; owl:inverseOf wdt:P40 .
+wdt:P40 a owl:ObjectProperty .

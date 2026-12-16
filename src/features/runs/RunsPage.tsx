@@ -43,6 +43,7 @@ export function NewRun({ onCreated, documentIds }: { onCreated: (run: RunView) =
     relevanceScreen: true,
     resolveEntities: true,
     verifyEvidence: true,
+    reviewRelationPairs: true,
   });
   const { config } = useAuth();
   useEffect(() => {
@@ -174,6 +175,11 @@ export function NewRun({ onCreated, documentIds }: { onCreated: (run: RunView) =
                 "Add to the current graph",
                 `Merge into the ${current.stats.individuals} individuals of revision ${current.number} instead of replacing them.`,
               ],
+              [
+                "reviewRelationPairs",
+                "Check for missing relation pairs",
+                "With evidence checks enabled, make an extra model call to look for additional relations.",
+              ],
               ["relevanceScreen", "Skip unrelated parts", "A free similarity check skips parts that mention nothing the ontology covers."],
               [
                 "resolveEntities",
@@ -189,7 +195,12 @@ export function NewRun({ onCreated, documentIds }: { onCreated: (run: RunView) =
           ).map(([key, label, hint]) => (
             <li key={key}>
               <label className="check">
-                <input type="checkbox" checked={options[key]} onChange={(e) => setOptions((o) => ({ ...o, [key]: e.target.checked }))} />
+                <input
+                  type="checkbox"
+                  checked={options[key]}
+                  disabled={key === "reviewRelationPairs" && !options.verifyEvidence}
+                  onChange={(e) => setOptions((o) => ({ ...o, [key]: e.target.checked }))}
+                />
                 {label}
                 <span className="row-sub">{hint}</span>
               </label>

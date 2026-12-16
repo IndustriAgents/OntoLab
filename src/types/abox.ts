@@ -12,6 +12,8 @@
 export type EvidenceStatus = "verified" | "unverified" | "vision" | "legacy";
 
 export interface EvidenceRef {
+  /** Original endpoint names for this occurrence of a directed relation. */
+  mentions?: { subject: string; object: string };
   /** Immutable extraction snapshot which contains this evidence. */
   runId?: string;
   /** Recorded producing stage, when available. */

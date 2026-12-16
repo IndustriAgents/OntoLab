@@ -1,0 +1,18 @@
+{
+  "haiku": {
+    "provider": "claude-cli",
+    "model": "haiku",
+    "status": "blocked_before_generation",
+    "attempt": "ranked direct extraction of geography document 13",
+    "http_status": 429,
+    "provider_limit": "weekly account quota",
+    "reset_at": "2026-12-06T19:00:00Z",
+    "available_anthropic_api_key": false,
+    "completed_extractions": 0,
+    "reported_extraction_tokens": null,
+    "status_as_of": "2026-12-05T06:06:27Z",
+    "one_time_retry_at": "2026-12-06T19:05:00Z",
+    "systemd_user_timer": "ontolab-top20-haiku-dec7.timer",
+    "completed_result_path": "haiku/summary.json"
+  }
+}

@@ -7,6 +7,8 @@
 // conformAbox() before it reaches the client, so unknown terms, duplicate ids
 // and dangling links can never escape into the graph or the export.
 
+import { reviewRelationCoverage } from "./services/relationCoverage.ts";
+import { assembleSourceRelations } from "./sourceRelations.ts";
 import { foldProposedFacts } from "./proposedFacts.ts";
 import type { TBoxModel } from "../src/types/tbox.ts";
 import type { ABoxResult, ABoxIndividual, ExtractDoc, ClarifyQuestion, Clarification } from "../src/types/abox.ts";
@@ -17,16 +19,19 @@ import { parseTBox } from "../src/lib/ontology/tboxParser.ts";
 import { serializeABox } from "../src/lib/ontology/aboxSerializer.ts";
 import { buildUpdatedModule, localNameToUri, renameTargetUri } from "../src/lib/ontology/tboxEdit.ts";
 import { localName, RDFS, RDFS_LABEL, RDF_TYPE } from "../src/lib/ontology/iri.ts";
-import { callStructured, type Usage } from "./structured.ts";
+import { callStructured, type StructuredCall, type Usage } from "./structured.ts";
 import { buildExtractSchema, buildEditSchema, buildTBoxSchema, buildSuggestSchema, buildCQSchema } from "./schemas.ts";
 import { systemPrompt, describeTBox, describeStandardsVocab, clarificationsText, ABOX_LEAD } from "./prompts.ts";
 import { conformAbox } from "./validation.ts";
 import { HttpError } from "./http.ts";
-import { MAX_SPARQL_ROWS, SPARQL_TIMEOUT_MS } from "./config.ts";
+import { PROMPT_STYLE, MAX_SPARQL_ROWS, SPARQL_TIMEOUT_MS } from "./config.ts";
 import { assertReadOnlyQuery } from "./services/sparqlGuard.ts";
 import { repairSourceQuotes } from "./services/quoteRepair.ts";
 import { reviewExtractionAssertions } from "./services/assertionReview.ts";
 import { omitUnlocatedTitleDuplicates } from "./services/documentTitle.ts";
+import { correctRelationDirection } from "./services/relationDirection.ts";
+import { compactRelationSchema } from "./services/compactRelationSchema.ts";
+import { addBiographyDates } from "./services/biographyDates.ts";
 import { groundEntityNames } from "./services/sourceNames.ts";
 
 const TOOL_NAME = "emit_abox";
@@ -41,6 +46,7 @@ export interface BaseRequest {
 
 /** Resolved provider/model plus the caller's cancellation signal. */
 export interface CallContext {
+  onUsage?: StructuredCall["onUsage"];
   provider: ProviderId;
   model: string;
   reasoningEffort?: string;
@@ -64,14 +70,21 @@ export interface ExtractRequest extends BaseRequest {
   proposeTerms?: boolean;
   /** every individual must carry a verbatim quote */
   requireEvidence?: boolean;
-  /** Bounded source-grounded review of literal coverage and property mappings. */
+  /** Source-grounded review of relation pairs, literal coverage and property mappings. */
   reviewAssertions?: boolean;
+  reviewRelationPairs?: boolean;
+  /** Historical benchmark replays can opt out of deterministic source corrections. */
+  sourceFixes?: boolean;
+  compactRelations?: boolean;
+  /** Check coverage of source clauses and compare property meanings during the initial call. */
+  relationCoveragePrompt?: boolean;
   /** Previously emitted identities from the current document only. */
   assertionSubjects?: ABoxResult;
   style?: "code" | "tree";
 }
 
 export interface ExtractResponse {
+  relationTrace?: { candidates: unknown; droppedBeforeConformance: number };
   abox: ABoxResult;
   usage: Usage;
   /** what the conformance pass corrected, surfaced in the UI */
@@ -108,27 +121,66 @@ export function readProposedTerms(raw: unknown): UnmatchedTerm[] {
   return out;
 }
 
-export async function extractABox(req: ExtractRequest, ctx: CallContext): Promise<ExtractResponse> {
-  const extra = [req.context, knownIndividualsText(req.knownIndividuals)].filter(Boolean).join("\n\n");
+export async function extractABox(
+  req: ExtractRequest,
+  ctx: CallContext,
+  observe?: (stage: "raw" | "firstAssembly" | "pairReview" | "assembled" | "conformed" | "repaired" | "beforeSourceFixes" | "withDates", payload: unknown) => void,
+): Promise<ExtractResponse> {
+  const relationRows = !!req.tbox.objectProps.length && !!req.tbox.classes.length && req.documents.length > 0 &&
+    req.documents.every((d) => !d.asVision && d.text?.trim());
+  const relationInstructions = "First read each sentence for directed relations in the supplied ontology. Emit every supported subject–predicate–object row with the two exact mentions, their types and a verbatim supporting quotation. Expand parallel lists into one assertion per supported pair. Check direction against the property meaning. Use distinct source mentions for explicitly stated synonym relations. Then assign stable IDs, reusing known entities where justified. Entities in relations are materialized from their IDs and types. Use the individuals array for standalone entities, literal attributes or other additional identity information; omit redundant endpoint declarations. Preserve the wording of mentions even when several names share one entity ID.";
+  const isLuna = ctx.provider === "codex-cli" && ctx.model === "gpt-6-luna";
+  const useCompact = req.compactRelations ?? isLuna;
+  const candidate = useCompact && relationRows && (req.style ?? PROMPT_STYLE) === "tree" ? compactRelationSchema(req.tbox) : undefined;
+  const compact = candidate && (req.compactRelations === true || candidate.catalogue.length < describeTBox(req.tbox).length) ? candidate : undefined;
+  const useCoveragePrompt = req.relationCoveragePrompt ?? (isLuna && !!compact);
+  const coverageInstructions = useCoveragePrompt && relationRows
+    ? "Work clause by clause before filling the entity list. In each sentence, identify who or what did what to whom, where and when. A single clause can state several independent relations. For each pair compare the definitions of the applicable properties and select the most specific meaning supported by the words, in its declared direction. Do not substitute a generic association for a stated role. For lists, check that the role applies to each member. If a pronoun or short description refers unambiguously to a named entity, use its named source mention for the endpoint and quote the original clause with enough surrounding text to establish the reference. Recheck named entities that have no links for an explicitly stated relation. Omit conjectures, ambiguous referents and links that merely follow from background knowledge."
+    : undefined;
+  const extra = [req.context, knownIndividualsText(req.knownIndividuals, compact?.className)].filter(Boolean).join("\n\n");
+  const basePrompt = systemPrompt(req.tbox, "extract", { catalogue: compact?.catalogue, relationRows, style: req.style, proposeTerms: req.proposeTerms, requireEvidence: req.requireEvidence });
   const request = {
     ...ctx,
-    system: systemPrompt(req.tbox, "extract", { style: req.style, proposeTerms: req.proposeTerms, requireEvidence: req.requireEvidence }),
-    schema: buildExtractSchema(req.tbox, false, { proposeTerms: req.proposeTerms, requireEvidence: req.requireEvidence }),
+    system: relationRows ? [basePrompt, relationInstructions, coverageInstructions].filter(Boolean).join("\n\n") : basePrompt,
+    schema: buildExtractSchema(compact?.schema ?? req.tbox, false, { relationRows, proposeTerms: req.proposeTerms, requireEvidence: req.requireEvidence }),
     docs: req.documents,
     extra: extra || undefined,
-    lead: ABOX_LEAD,
+    lead: relationRows ? "Extract the source relations and individuals from the following passages." : ABOX_LEAD,
     toolName: TOOL_NAME,
     toolDesc: TOOL_DESC,
   };
-  const { data, usage: initialUsage } = await callStructured(request);
+  const { data: raw, usage: initialUsage } = await callStructured(request);
+  const data: Record<string, unknown> = compact ? compact.decode(raw) : raw;
+  observe?.("raw", data);
   let usage = initialUsage;
   const knownIds = new Set(req.knownIndividuals?.individuals.map((i) => i.id) ?? []);
+  let assembled = relationRows
+    ? assembleSourceRelations(data.individuals, data.relations, req.tbox, req.documents, req.knownIndividuals?.individuals)
+    : { individuals: data.individuals, dropped: 0 };
+  let candidates = data.relations;
+  if (relationRows && req.requireEvidence && req.reviewAssertions && req.reviewRelationPairs !== false && Array.isArray(candidates) && Array.isArray(assembled.individuals)) {
+    observe?.("firstAssembly", assembled.individuals);
+    const review = await reviewRelationCoverage(assembled.individuals, req.tbox, req.documents, ctx, extra);
+    observe?.("pairReview", review.additions);
+    candidates = [...candidates, ...review.additions];
+    if (review.additions.length) {
+      assembled = assembleSourceRelations(data.individuals, candidates, req.tbox, req.documents, req.knownIndividuals?.individuals);
+    }
+    usage = {
+      input_tokens: usage.input_tokens + review.usage.input_tokens,
+      output_tokens: usage.output_tokens + review.usage.output_tokens,
+      cache_read_input_tokens: (usage.cache_read_input_tokens ?? 0) + (review.usage.cache_read_input_tokens ?? 0),
+    };
+  }
+  observe?.("assembled", assembled.individuals);
   // proposals that are existing properties under another name become ordinary assertions first
   const folded = req.proposeTerms
-    ? foldProposedFacts(data.individuals, data.proposedTerms, req.tbox, req.documents.map((d) => d.text ?? ""), knownIds)
-    : { individuals: data.individuals, proposedTerms: data.proposedTerms, notes: [] };
+    ? foldProposedFacts(assembled.individuals, data.proposedTerms, req.tbox, req.documents.map((d) => d.text ?? ""), knownIds)
+    : { individuals: assembled.individuals, proposedTerms: data.proposedTerms, notes: [] };
   const conformed = conformAbox(folded.individuals, req.tbox, { knownIds });
+  observe?.("conformed", conformed.abox);
   const groundingNotes: string[] = [...folded.notes];
+  if (assembled.dropped) groundingNotes.push(`Omitted ${assembled.dropped} source relation rows with missing source mentions or invalid schema/identity fields.`);
   if (req.requireEvidence && !req.documents.some((d) => d.asVision)) {
     const titles = omitUnlocatedTitleDuplicates(conformed.abox, req.assertionSubjects ?? { individuals: [] }, req.documents);
     conformed.abox = titles.abox;
@@ -137,6 +189,7 @@ export async function extractABox(req: ExtractRequest, ctx: CallContext): Promis
     // earlier identities, whose type evidence belongs to an earlier chunk.
     const repaired = await repairSourceQuotes(conformed.abox, req.documents, ctx);
     conformed.abox = repaired.abox;
+    observe?.("repaired", repaired.abox);
     groundingNotes.push(...repaired.notes);
     usage = {
       input_tokens: usage.input_tokens + repaired.usage.input_tokens,
@@ -160,15 +213,21 @@ export async function extractABox(req: ExtractRequest, ctx: CallContext): Promis
     conformed.abox = names.abox;
     groundingNotes.push(...names.notes);
   }
+  if (req.requireEvidence && req.sourceFixes !== false && req.documents.length === 1 && !req.documents[0].asVision) {
+    observe?.("beforeSourceFixes", conformed.abox);
+    addBiographyDates(conformed.abox, req.tbox, req.documents[0].text, req.knownIndividuals?.individuals);
+    observe?.("withDates", conformed.abox);
+    correctRelationDirection(conformed.abox, req.tbox, req.documents[0].text);
+  }
   const { abox, notes, unmatched } = conformed;
   notes.push(...groundingNotes);
-  return { abox, usage, notes, unmatched: [...readProposedTerms(folded.proposedTerms), ...unmatched] };
+  return { abox, usage, notes, ...(relationRows ? { relationTrace: { candidates, droppedBeforeConformance: assembled.dropped } } : {}), unmatched: [...readProposedTerms(folded.proposedTerms), ...unmatched] };
 }
 
 /** Compact id index of earlier chunks' individuals (ids, classes, labels only). */
-function knownIndividualsText(known: ABoxResult | undefined): string | undefined {
+function knownIndividualsText(known: ABoxResult | undefined, className = localName): string | undefined {
   if (!known?.individuals.length) return undefined;
-  const lines = known.individuals.slice(0, 400).map((i) => `${i.id} [${localName(i.classUri)}]${i.label ? ` "${i.label}"` : ""}`);
+  const lines = known.individuals.slice(0, 400).map((i) => `${i.id} [${className(i.classUri)}]${i.label ? ` "${i.label}"` : ""}`);
   return [
     "=== KNOWN INDIVIDUALS (from earlier parts of the same documents) ===",
     "Reuse these exact ids when this part mentions the same entity, and link to them via objectProperties. Re-emit one only to add new assertions. Do NOT give a different entity an id from this list just because the names look alike.",

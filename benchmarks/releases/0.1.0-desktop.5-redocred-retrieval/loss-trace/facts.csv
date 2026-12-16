@@ -1,0 +1,278 @@
+document,title,head_id,subject,property,label,tail_id,object,haiku_original,haiku_rerun,haiku_raw_reversed,haiku_raw_other_property_for_pair,luna_original,luna_rerun,luna_raw_reversed,luna_raw_other_property_for_pair
+80,Berge Meere und Giganten,0,Berge Meere und Giganten,P50,author,3,Alfred Döblin,strict match,strict match,False,False,strict match,strict match,False,False
+80,Berge Meere und Giganten,0,Berge Meere und Giganten,P577,publication date,1,1924,strict match,strict match,False,False,strict match,strict match,False,False
+80,Berge Meere und Giganten,3,Alfred Döblin,P800,notable work,0,Berge Meere und Giganten,no final match,other pairs proposed for property,False,False,no final match,property never proposed,False,False
+80,Berge Meere und Giganten,3,Alfred Döblin,P800,notable work,7,Berlin Alexanderplatz,no final match,strict match,False,False,no final match,property never proposed,False,False
+80,Berge Meere und Giganten,7,Berlin Alexanderplatz,P170,creator,3,Alfred Döblin,no final match,property never proposed,False,True,no final match,property never proposed,False,False
+80,Berge Meere und Giganten,7,Berlin Alexanderplatz,P50,author,3,Alfred Döblin,no final match,strict match,False,False,no final match,other pairs proposed for property,False,False
+80,Berge Meere und Giganten,7,Berlin Alexanderplatz,P577,publication date,8,1929,no final match,strict match,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,0,Laytongku,P131,located in the administrative territorial entity,4,Tambon Mae Chan,entity matching,entity matching,False,False,no final match,entity matching,False,False
+426,Laytongku,0,Laytongku,P131,located in the administrative territorial entity,5,Umphang District,no final match,other pairs proposed for property,False,False,strict match,strict match,False,False
+426,Laytongku,0,Laytongku,P131,located in the administrative territorial entity,6,Thailand,no final match,other pairs proposed for property,False,True,no final match,other pairs proposed for property,False,True
+426,Laytongku,0,Laytongku,P131,located in the administrative territorial entity,7,Tak Province,no final match,strict match,False,False,strict match,strict match,False,False
+426,Laytongku,0,Laytongku,P131,located in the administrative territorial entity,18,Thai,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,0,Laytongku,P17,country,6,Thailand,strict match,strict match,False,False,strict match,strict match,False,False
+426,Laytongku,0,Laytongku,P17,country,18,Thai,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,1,Letawkho,P131,located in the administrative territorial entity,4,Tambon Mae Chan,no final match,other pairs proposed for property,False,False,no final match,entity matching,False,False
+426,Laytongku,1,Letawkho,P131,located in the administrative territorial entity,5,Umphang District,no final match,other pairs proposed for property,False,False,no final match,strict match,False,False
+426,Laytongku,1,Letawkho,P131,located in the administrative territorial entity,6,Thailand,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,True
+426,Laytongku,1,Letawkho,P131,located in the administrative territorial entity,7,Tak Province,no final match,other pairs proposed for property,False,False,no final match,strict match,False,False
+426,Laytongku,1,Letawkho,P131,located in the administrative territorial entity,18,Thai,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,1,Letawkho,P17,country,6,Thailand,no final match,other pairs proposed for property,False,False,no final match,strict match,False,False
+426,Laytongku,1,Letawkho,P17,country,18,Thai,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,2,S'gaw Karen,P131,located in the administrative territorial entity,6,Thailand,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,2,S'gaw Karen,P17,country,6,Thailand,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,3,Karen,P131,located in the administrative territorial entity,6,Thailand,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,3,Karen,P17,country,6,Thailand,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,4,Tambon Mae Chan,P131,located in the administrative territorial entity,5,Umphang District,entity matching,entity matching,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,4,Tambon Mae Chan,P131,located in the administrative territorial entity,6,Thailand,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,4,Tambon Mae Chan,P131,located in the administrative territorial entity,7,Tak Province,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,4,Tambon Mae Chan,P131,located in the administrative territorial entity,18,Thai,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,4,Tambon Mae Chan,P17,country,6,Thailand,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,4,Tambon Mae Chan,P17,country,18,Thai,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,5,Umphang District,P131,located in the administrative territorial entity,6,Thailand,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,5,Umphang District,P131,located in the administrative territorial entity,7,Tak Province,strict match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,5,Umphang District,P131,located in the administrative territorial entity,18,Thai,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,5,Umphang District,P150,contains administrative territorial entity,0,Laytongku,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+426,Laytongku,5,Umphang District,P150,contains administrative territorial entity,1,Letawkho,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+426,Laytongku,5,Umphang District,P150,contains administrative territorial entity,4,Tambon Mae Chan,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+426,Laytongku,5,Umphang District,P17,country,6,Thailand,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,5,Umphang District,P17,country,18,Thai,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,6,Thailand,P150,contains administrative territorial entity,4,Tambon Mae Chan,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+426,Laytongku,6,Thailand,P150,contains administrative territorial entity,5,Umphang District,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+426,Laytongku,6,Thailand,P150,contains administrative territorial entity,7,Tak Province,no final match,property never proposed,False,False,strict match,property never proposed,False,False
+426,Laytongku,6,Thailand,P150,contains administrative territorial entity,8,Kanchanaburi Province,no final match,property never proposed,False,False,strict match,property never proposed,False,False
+426,Laytongku,7,Tak Province,P131,located in the administrative territorial entity,6,Thailand,strict match,strict match,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,7,Tak Province,P131,located in the administrative territorial entity,18,Thai,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,7,Tak Province,P150,contains administrative territorial entity,4,Tambon Mae Chan,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+426,Laytongku,7,Tak Province,P150,contains administrative territorial entity,5,Umphang District,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+426,Laytongku,7,Tak Province,P17,country,6,Thailand,no final match,other pairs proposed for property,False,True,no final match,other pairs proposed for property,False,False
+426,Laytongku,7,Tak Province,P17,country,18,Thai,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,8,Kanchanaburi Province,P131,located in the administrative territorial entity,6,Thailand,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,8,Kanchanaburi Province,P131,located in the administrative territorial entity,18,Thai,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,8,Kanchanaburi Province,P17,country,6,Thailand,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,8,Kanchanaburi Province,P17,country,18,Thai,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,9,Dawna Range,P131,located in the administrative territorial entity,6,Thailand,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,9,Dawna Range,P131,located in the administrative territorial entity,18,Thai,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,9,Dawna Range,P17,country,6,Thailand,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,9,Dawna Range,P17,country,18,Thai,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,10,Thungyai Naresuan Wildlife Sanctuary,P131,located in the administrative territorial entity,6,Thailand,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,10,Thungyai Naresuan Wildlife Sanctuary,P131,located in the administrative territorial entity,18,Thai,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,10,Thungyai Naresuan Wildlife Sanctuary,P17,country,6,Thailand,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,10,Thungyai Naresuan Wildlife Sanctuary,P17,country,18,Thai,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,11,Umphang Wildlife Sanctuary,P131,located in the administrative territorial entity,6,Thailand,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,11,Umphang Wildlife Sanctuary,P131,located in the administrative territorial entity,7,Tak Province,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,11,Umphang Wildlife Sanctuary,P131,located in the administrative territorial entity,18,Thai,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,11,Umphang Wildlife Sanctuary,P17,country,6,Thailand,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,11,Umphang Wildlife Sanctuary,P17,country,18,Thai,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,15,Karen Hill Tribe,P131,located in the administrative territorial entity,6,Thailand,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,15,Karen Hill Tribe,P17,country,6,Thailand,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,18,Thai,P150,contains administrative territorial entity,7,Tak Province,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+426,Laytongku,18,Thai,P150,contains administrative territorial entity,8,Kanchanaburi Province,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+426,Laytongku,19,Myanmar,P150,contains administrative territorial entity,20,Karen State of Burma,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+426,Laytongku,20,Karen State of Burma,P131,located in the administrative territorial entity,19,Myanmar,no final match,source assembly,False,False,no final match,other pairs proposed for property,False,False
+426,Laytongku,20,Karen State of Burma,P17,country,19,Myanmar,no final match,other pairs proposed for property,False,True,no final match,other pairs proposed for property,False,False
+350,Laurence M. Keitt,0,Keitt,P1344,participant of,8,American Civil War,no final match,other pairs proposed for property,False,True,no final match,property never proposed,False,False
+350,Laurence M. Keitt,0,Keitt,P1344,participant of,18,Civil War,no final match,other pairs proposed for property,False,False,no final match,property never proposed,False,False
+350,Laurence M. Keitt,0,Keitt,P1344,participant of,21,Battle of Cold Harbor,no final match,other pairs proposed for property,False,True,strict match,property never proposed,False,True
+350,Laurence M. Keitt,0,Keitt,P241,military branch,20,Confederate States Army,no final match,source assembly,False,False,strict match,strict match,False,False
+350,Laurence M. Keitt,0,Keitt,P569,date of birth,1,"October 4 , 1824",no final match,source assembly,False,False,no final match,strict match,False,False
+350,Laurence M. Keitt,0,Keitt,P570,date of death,2,"June 2 , 1864",no final match,source assembly,False,False,no final match,strict match,False,False
+350,Laurence M. Keitt,0,Keitt,P570,date of death,22,June 1864,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+350,Laurence M. Keitt,0,Keitt,P607,conflict,8,American Civil War,no final match,source assembly,False,False,no final match,other pairs proposed for property,False,False
+350,Laurence M. Keitt,0,Keitt,P607,conflict,18,Civil War,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+350,Laurence M. Keitt,0,Keitt,P607,conflict,21,Battle of Cold Harbor,no final match,source assembly,False,False,no final match,strict match,False,False
+350,Laurence M. Keitt,3,American,P194,legislative body,9,Congressional,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+350,Laurence M. Keitt,3,American,P194,legislative body,19,Provisional Confederate States Congress,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+350,Laurence M. Keitt,5,the United States,P194,legislative body,9,Congressional,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+350,Laurence M. Keitt,5,the United States,P194,legislative body,17,U.S. House,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+350,Laurence M. Keitt,5,the United States,P194,legislative body,19,Provisional Confederate States Congress,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+350,Laurence M. Keitt,8,American Civil War,P31,instance of,18,Civil War,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+350,Laurence M. Keitt,17,U.S. House,P31,instance of,6,House of Representatives,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+350,Laurence M. Keitt,20,Confederate States Army,P1344,participant of,8,American Civil War,no final match,other pairs proposed for property,False,False,no final match,property never proposed,False,False
+350,Laurence M. Keitt,20,Confederate States Army,P1344,participant of,18,Civil War,no final match,other pairs proposed for property,False,False,no final match,property never proposed,False,False
+350,Laurence M. Keitt,20,Confederate States Army,P607,conflict,8,American Civil War,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+350,Laurence M. Keitt,20,Confederate States Army,P607,conflict,18,Civil War,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+350,Laurence M. Keitt,21,Battle of Cold Harbor,P585,point in time,22,June 1864,strict match,strict match,False,False,no final match,property never proposed,False,False
+222,The Legend of Zelda: The Minish Cap,0,The Legend of Zelda : The Minish Cap,P179,series,1,The Legend of Zelda,entity matching,entity matching,False,False,entity matching,strict match,False,False
+222,The Legend of Zelda: The Minish Cap,0,The Legend of Zelda : The Minish Cap,P179,series,13,Zelda,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+222,The Legend of Zelda: The Minish Cap,0,The Legend of Zelda : The Minish Cap,P400,platform,4,Game Boy Advance,strict match,strict match,False,False,strict match,other pairs proposed for property,False,False
+222,The Legend of Zelda: The Minish Cap,0,The Legend of Zelda : The Minish Cap,P400,platform,11,Wii U Virtual Console,strict match,strict match,False,False,no final match,other pairs proposed for property,False,False
+222,The Legend of Zelda: The Minish Cap,0,The Legend of Zelda : The Minish Cap,P674,characters,16,Link,strict match,strict match,False,False,strict match,other pairs proposed for property,False,False
+222,The Legend of Zelda: The Minish Cap,1,The Legend of Zelda,P400,platform,4,Game Boy Advance,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+222,The Legend of Zelda: The Minish Cap,1,The Legend of Zelda,P400,platform,11,Wii U Virtual Console,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+222,The Legend of Zelda: The Minish Cap,1,The Legend of Zelda,P674,characters,13,Zelda,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+222,The Legend of Zelda: The Minish Cap,1,The Legend of Zelda,P674,characters,15,Ezlo,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+222,The Legend of Zelda: The Minish Cap,1,The Legend of Zelda,P674,characters,16,Link,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+222,The Legend of Zelda: The Minish Cap,1,The Legend of Zelda,P674,characters,17,Minish,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+222,The Legend of Zelda: The Minish Cap,1,The Legend of Zelda,P674,characters,19,Gorons,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+222,The Legend of Zelda: The Minish Cap,3,Nintendo,P17,country,5,Japan,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+222,The Legend of Zelda: The Minish Cap,4,Game Boy Advance,P176,manufacturer,3,Nintendo,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+222,The Legend of Zelda: The Minish Cap,12,The Minish Cap,P179,series,1,The Legend of Zelda,no final match,other pairs proposed for property,False,False,no final match,strict match,False,False
+222,The Legend of Zelda: The Minish Cap,12,The Minish Cap,P179,series,13,Zelda,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+222,The Legend of Zelda: The Minish Cap,12,The Minish Cap,P400,platform,4,Game Boy Advance,no final match,other pairs proposed for property,False,False,no final match,strict match,False,False
+222,The Legend of Zelda: The Minish Cap,12,The Minish Cap,P400,platform,11,Wii U Virtual Console,no final match,other pairs proposed for property,False,False,no final match,strict match,False,False
+222,The Legend of Zelda: The Minish Cap,12,The Minish Cap,P674,characters,16,Link,no final match,other pairs proposed for property,False,False,no final match,strict match,False,False
+222,The Legend of Zelda: The Minish Cap,13,Zelda,P400,platform,4,Game Boy Advance,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+222,The Legend of Zelda: The Minish Cap,13,Zelda,P400,platform,11,Wii U Virtual Console,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+222,The Legend of Zelda: The Minish Cap,13,Zelda,P674,characters,15,Ezlo,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+222,The Legend of Zelda: The Minish Cap,13,Zelda,P674,characters,16,Link,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+222,The Legend of Zelda: The Minish Cap,13,Zelda,P674,characters,17,Minish,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+222,The Legend of Zelda: The Minish Cap,13,Zelda,P674,characters,19,Gorons,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+222,The Legend of Zelda: The Minish Cap,14,Four Sword,P179,series,1,The Legend of Zelda,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+222,The Legend of Zelda: The Minish Cap,14,Four Sword,P400,platform,4,Game Boy Advance,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+222,The Legend of Zelda: The Minish Cap,14,Four Sword,P400,platform,11,Wii U Virtual Console,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+415,Chuck Domanico,0,Charles Louis Domanico,P20,place of death,6,Los Angeles,strict match,strict match,False,True,strict match,strict match,False,True
+415,Chuck Domanico,0,Charles Louis Domanico,P569,date of birth,1,"January 20 , 1944",strict match,source assembly,False,False,strict match,source assembly,False,False
+415,Chuck Domanico,0,Charles Louis Domanico,P570,date of death,2,"October 17 , 2002",strict match,source assembly,False,False,strict match,source assembly,False,False
+254,Avery Fisher Career Grant,10,Charlie Albright,P166,award received,0,Avery Fisher Career Grant,strict match,strict match,False,False,entity matching,strict match,False,False
+254,Avery Fisher Career Grant,11,Joshua Bell,P166,award received,0,Avery Fisher Career Grant,strict match,strict match,False,False,entity matching,strict match,False,False
+254,Avery Fisher Career Grant,11,Joshua Bell,P166,award received,5,Avery Fisher Prize,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+254,Avery Fisher Career Grant,12,Demarre McGill,P166,award received,0,Avery Fisher Career Grant,strict match,strict match,False,False,entity matching,strict match,False,False
+254,Avery Fisher Career Grant,13,Anthony McGill,P166,award received,0,Avery Fisher Career Grant,strict match,strict match,False,False,entity matching,strict match,False,False
+254,Avery Fisher Career Grant,14,Edgar Meyer,P166,award received,0,Avery Fisher Career Grant,strict match,strict match,False,False,entity matching,strict match,False,False
+254,Avery Fisher Career Grant,15,Sarah Chang,P166,award received,0,Avery Fisher Career Grant,strict match,strict match,False,False,entity matching,strict match,False,False
+254,Avery Fisher Career Grant,15,Sarah Chang,P166,award received,5,Avery Fisher Prize,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+254,Avery Fisher Career Grant,16,Hillary Hahn,P166,award received,0,Avery Fisher Career Grant,strict match,strict match,False,False,entity matching,strict match,False,False
+254,Avery Fisher Career Grant,17,Nadja Salerno-Sonnenberg,P166,award received,0,Avery Fisher Career Grant,strict match,strict match,False,False,entity matching,strict match,False,False
+254,Avery Fisher Career Grant,18,Ignat Solzhenitsyn,P166,award received,0,Avery Fisher Career Grant,strict match,strict match,False,False,entity matching,strict match,False,False
+254,Avery Fisher Career Grant,19,Richard Stoltzman,P166,award received,0,Avery Fisher Career Grant,strict match,strict match,False,False,entity matching,strict match,False,False
+254,Avery Fisher Career Grant,20,Conrad Tao,P166,award received,0,Avery Fisher Career Grant,strict match,strict match,False,False,entity matching,strict match,False,False
+254,Avery Fisher Career Grant,21,Peter Wiley,P166,award received,0,Avery Fisher Career Grant,strict match,strict match,False,False,entity matching,strict match,False,False
+254,Avery Fisher Career Grant,22,Dmitri Sitkovetsky,P166,award received,0,Avery Fisher Career Grant,strict match,strict match,False,False,entity matching,strict match,False,False
+254,Avery Fisher Career Grant,23,Heidi Lehwalder,P166,award received,0,Avery Fisher Career Grant,strict match,strict match,False,False,entity matching,strict match,False,False
+254,Avery Fisher Career Grant,24,Jose Franch-Ballester,P166,award received,0,Avery Fisher Career Grant,strict match,strict match,False,False,entity matching,strict match,False,False
+254,Avery Fisher Career Grant,25,George Li,P166,award received,0,Avery Fisher Career Grant,strict match,strict match,False,False,entity matching,strict match,False,False
+254,Avery Fisher Career Grant,25,George Li,P166,award received,5,Avery Fisher Prize,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+254,Avery Fisher Career Grant,26,Yuja Wang,P166,award received,0,Avery Fisher Career Grant,strict match,strict match,False,False,entity matching,strict match,False,False
+254,Avery Fisher Career Grant,27,Jay Campbell,P166,award received,0,Avery Fisher Career Grant,strict match,strict match,False,False,entity matching,strict match,False,False
+192,Sidney Peel,0,Sidney Cornwallis Peel,P22,father,5,Arthur Peel,no final match,strict match,False,False,entity matching,strict match,False,False
+192,Sidney Peel,0,Sidney Cornwallis Peel,P22,father,6,Viscount Peel,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+192,Sidney Peel,0,Sidney Cornwallis Peel,P241,military branch,3,British,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+192,Sidney Peel,0,Sidney Cornwallis Peel,P241,military branch,14,British Army,no final match,entity matching,False,False,no final match,strict match,False,False
+192,Sidney Peel,0,Sidney Cornwallis Peel,P25,mother,9,Adelaide,no final match,strict match,False,False,entity matching,strict match,False,False
+192,Sidney Peel,0,Sidney Cornwallis Peel,P26,spouse,18,Lady Adelaide Margaret Delia,no final match,strict match,False,False,entity matching,strict match,False,False
+192,Sidney Peel,0,Sidney Cornwallis Peel,P26,spouse,23,Lady Peel,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+192,Sidney Peel,0,Sidney Cornwallis Peel,P463,member of,4,Conservative,no final match,property never proposed,False,True,no final match,property never proposed,False,False
+192,Sidney Peel,0,Sidney Cornwallis Peel,P569,date of birth,1,3 June 1870,no final match,strict match,False,False,no final match,strict match,False,False
+192,Sidney Peel,0,Sidney Cornwallis Peel,P570,date of death,2,19 December 1938,no final match,strict match,False,False,no final match,strict match,False,False
+192,Sidney Peel,0,Sidney Cornwallis Peel,P570,date of death,21,December 1938,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+192,Sidney Peel,5,Arthur Peel,P22,father,8,Robert Peel,no final match,entity matching,False,False,entity matching,entity matching,False,False
+192,Sidney Peel,5,Arthur Peel,P40,child,0,Sidney Cornwallis Peel,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+192,Sidney Peel,5,Arthur Peel,P463,member of,4,Conservative,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+192,Sidney Peel,6,Viscount Peel,P22,father,8,Robert Peel,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+192,Sidney Peel,6,Viscount Peel,P241,military branch,14,British Army,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+192,Sidney Peel,6,Viscount Peel,P40,child,0,Sidney Cornwallis Peel,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+192,Sidney Peel,6,Viscount Peel,P463,member of,4,Conservative,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+192,Sidney Peel,8,Robert Peel,P40,child,5,Arthur Peel,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+192,Sidney Peel,8,Robert Peel,P40,child,6,Viscount Peel,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+192,Sidney Peel,8,Robert Peel,P463,member of,4,Conservative,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+192,Sidney Peel,9,Adelaide,P22,father,10,William Stratford Dugdale,strict match,strict match,False,False,no final match,strict match,False,False
+192,Sidney Peel,9,Adelaide,P40,child,0,Sidney Cornwallis Peel,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+192,Sidney Peel,10,William Stratford Dugdale,P40,child,9,Adelaide,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+192,Sidney Peel,18,Lady Adelaide Margaret Delia,P22,father,19,Charles Spencer,entity matching,entity matching,False,False,strict match,strict match,False,False
+192,Sidney Peel,18,Lady Adelaide Margaret Delia,P26,spouse,0,Sidney Cornwallis Peel,no final match,other pairs proposed for property,True,False,no final match,other pairs proposed for property,True,False
+192,Sidney Peel,18,Lady Adelaide Margaret Delia,P570,date of death,25,January 1981,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+192,Sidney Peel,19,Charles Spencer,P40,child,18,Lady Adelaide Margaret Delia,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+192,Sidney Peel,19,Charles Spencer,P40,child,23,Lady Peel,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+192,Sidney Peel,23,Lady Peel,P22,father,19,Charles Spencer,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+192,Sidney Peel,23,Lady Peel,P26,spouse,0,Sidney Cornwallis Peel,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+192,Sidney Peel,23,Lady Peel,P570,date of death,25,January 1981,strict match,strict match,False,False,no final match,other pairs proposed for property,False,False
+220,Jan Betley,0,Jan Betley,P19,place of birth,5,Płock,strict match,strict match,False,False,strict match,strict match,False,False
+220,Jan Betley,0,Jan Betley,P20,place of death,11,Warsaw,strict match,strict match,False,False,strict match,strict match,False,False
+220,Jan Betley,0,Jan Betley,P569,date of birth,1,1908,strict match,strict match,False,False,strict match,property never proposed,False,False
+220,Jan Betley,0,Jan Betley,P570,date of death,2,1980,strict match,strict match,False,False,strict match,property never proposed,False,False
+220,Jan Betley,0,Jan Betley,P69,educated at,10,Academy of Fine Arts,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+220,Jan Betley,0,Jan Betley,P69,educated at,12,ASP,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+220,Jan Betley,4,Betley,P19,place of birth,5,Płock,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+220,Jan Betley,4,Betley,P20,place of death,11,Warsaw,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+220,Jan Betley,4,Betley,P569,date of birth,1,1908,no final match,other pairs proposed for property,False,False,no final match,property never proposed,False,False
+220,Jan Betley,4,Betley,P570,date of death,2,1980,no final match,other pairs proposed for property,False,False,no final match,property never proposed,False,False
+220,Jan Betley,4,Betley,P69,educated at,10,Academy of Fine Arts,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+220,Jan Betley,8,Tadeusz Pruszkowski,P1412,"languages spoken, written or signed",3,Polish,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+220,Jan Betley,9,Felicjan Kowarski,P1412,"languages spoken, written or signed",3,Polish,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+167,"Medan, son of Abraham",1,Medan,P22,father,3,Abraham,strict match,strict match,False,False,strict match,strict match,False,False
+167,"Medan, son of Abraham",1,Medan,P3373,sibling,8,Zimran,strict match,strict match,False,False,strict match,strict match,False,False
+167,"Medan, son of Abraham",1,Medan,P3373,sibling,9,Jokshan,strict match,strict match,False,False,strict match,strict match,False,False
+167,"Medan, son of Abraham",1,Medan,P3373,sibling,10,Midian,strict match,strict match,False,False,strict match,strict match,False,False
+167,"Medan, son of Abraham",1,Medan,P3373,sibling,11,Ishbak,strict match,strict match,False,False,strict match,strict match,False,False
+167,"Medan, son of Abraham",1,Medan,P3373,sibling,12,Shuah,strict match,strict match,False,False,strict match,strict match,False,False
+167,"Medan, son of Abraham",2,Madan,P22,father,3,Abraham,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",2,Madan,P3373,sibling,8,Zimran,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",2,Madan,P3373,sibling,9,Jokshan,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",2,Madan,P3373,sibling,10,Midian,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",2,Madan,P3373,sibling,11,Ishbak,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",2,Madan,P3373,sibling,12,Shuah,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",8,Zimran,P22,father,3,Abraham,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",8,Zimran,P3373,sibling,1,Medan,no final match,other pairs proposed for property,True,False,no final match,other pairs proposed for property,True,False
+167,"Medan, son of Abraham",8,Zimran,P3373,sibling,2,Madan,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",8,Zimran,P3373,sibling,9,Jokshan,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",8,Zimran,P3373,sibling,10,Midian,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",8,Zimran,P3373,sibling,11,Ishbak,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",8,Zimran,P3373,sibling,12,Shuah,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",9,Jokshan,P22,father,3,Abraham,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",9,Jokshan,P3373,sibling,1,Medan,no final match,other pairs proposed for property,True,False,no final match,other pairs proposed for property,True,False
+167,"Medan, son of Abraham",9,Jokshan,P3373,sibling,2,Madan,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",9,Jokshan,P3373,sibling,8,Zimran,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",9,Jokshan,P3373,sibling,10,Midian,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",9,Jokshan,P3373,sibling,11,Ishbak,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",9,Jokshan,P3373,sibling,12,Shuah,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",10,Midian,P22,father,3,Abraham,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",10,Midian,P3373,sibling,1,Medan,no final match,other pairs proposed for property,True,False,no final match,other pairs proposed for property,True,False
+167,"Medan, son of Abraham",10,Midian,P3373,sibling,2,Madan,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",10,Midian,P3373,sibling,8,Zimran,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",10,Midian,P3373,sibling,9,Jokshan,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",10,Midian,P3373,sibling,11,Ishbak,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",10,Midian,P3373,sibling,12,Shuah,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",11,Ishbak,P22,father,3,Abraham,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",11,Ishbak,P3373,sibling,1,Medan,no final match,other pairs proposed for property,True,False,no final match,other pairs proposed for property,True,False
+167,"Medan, son of Abraham",11,Ishbak,P3373,sibling,2,Madan,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",11,Ishbak,P3373,sibling,8,Zimran,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",11,Ishbak,P3373,sibling,9,Jokshan,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",11,Ishbak,P3373,sibling,10,Midian,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",11,Ishbak,P3373,sibling,12,Shuah,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",12,Shuah,P22,father,3,Abraham,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",12,Shuah,P3373,sibling,1,Medan,no final match,other pairs proposed for property,True,False,no final match,other pairs proposed for property,True,False
+167,"Medan, son of Abraham",12,Shuah,P3373,sibling,2,Madan,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",12,Shuah,P3373,sibling,8,Zimran,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",12,Shuah,P3373,sibling,9,Jokshan,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",12,Shuah,P3373,sibling,10,Midian,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",12,Shuah,P3373,sibling,11,Ishbak,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+167,"Medan, son of Abraham",18,Isaac,P22,father,3,Abraham,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+335,Europafilm,0,Europafilm,P749,parent organization,9,Bonnier,no final match,property never proposed,False,False,no final match,property never proposed,False,True
+335,Europafilm,9,Bonnier,P355,subsidiary,0,Europafilm,no final match,property never proposed,False,False,no final match,other pairs proposed for property,False,False
+335,Europafilm,11,Svensk Filmindustri,P576,"dissolved, abolished or demolished",12,1985,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+356,Word to the Mutha!,0,Word to the Mutha,P175,performer,3,Bell Biv DeVoe,strict match,source assembly,False,False,strict match,strict match,False,False
+356,Word to the Mutha!,0,Word to the Mutha,P175,performer,9,New Edition,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+356,Word to the Mutha!,0,Word to the Mutha,P495,country of origin,1,American,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+356,Word to the Mutha!,3,Bell Biv DeVoe,P136,genre,2,R&B,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+356,Word to the Mutha!,4,Poison,P136,genre,2,R&B,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+356,Word to the Mutha!,4,Poison,P175,performer,3,Bell Biv DeVoe,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+356,Word to the Mutha!,4,Poison,P495,country of origin,1,American,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+356,Word to the Mutha!,5,Bobby Brown,P136,genre,2,R&B,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+356,Word to the Mutha!,5,Bobby Brown,P463,member of,9,New Edition,no final match,strict match,False,False,strict match,strict match,False,False
+356,Word to the Mutha!,6,Ralph Tresvant,P136,genre,2,R&B,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+356,Word to the Mutha!,6,Ralph Tresvant,P463,member of,9,New Edition,no final match,strict match,False,False,strict match,strict match,False,False
+356,Word to the Mutha!,7,Johnny Gill,P136,genre,2,R&B,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+356,Word to the Mutha!,7,Johnny Gill,P463,member of,9,New Edition,no final match,strict match,False,False,strict match,strict match,False,False
+356,Word to the Mutha!,9,New Edition,P136,genre,2,R&B,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+356,Word to the Mutha!,10,A Star in the Ghetto,P175,performer,11,Average White Band,strict match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+356,Word to the Mutha!,12,The Jam,P175,performer,13,Graham Central Station,strict match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+208,North American Agreement on Environmental Cooperation,1,United States of America,P463,member of,0,NAAEC,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+208,North American Agreement on Environmental Cooperation,1,United States of America,P463,member of,4,North American Free Trade Agreement,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+208,North American Agreement on Environmental Cooperation,2,Canada,P361,part of,4,North American Free Trade Agreement,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+208,North American Agreement on Environmental Cooperation,2,Canada,P463,member of,0,NAAEC,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+208,North American Agreement on Environmental Cooperation,2,Canada,P463,member of,4,North American Free Trade Agreement,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+208,North American Agreement on Environmental Cooperation,3,Mexico,P361,part of,4,North American Free Trade Agreement,no final match,other pairs proposed for property,False,False,no final match,other pairs proposed for property,False,False
+208,North American Agreement on Environmental Cooperation,3,Mexico,P463,member of,0,NAAEC,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+208,North American Agreement on Environmental Cooperation,3,Mexico,P463,member of,4,North American Free Trade Agreement,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+208,North American Agreement on Environmental Cooperation,8,CEC,P131,located in the administrative territorial entity,1,United States of America,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+208,North American Agreement on Environmental Cooperation,8,CEC,P131,located in the administrative territorial entity,2,Canada,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+208,North American Agreement on Environmental Cooperation,8,CEC,P131,located in the administrative territorial entity,11,Montreal,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+208,North American Agreement on Environmental Cooperation,8,CEC,P17,country,1,United States of America,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+208,North American Agreement on Environmental Cooperation,8,CEC,P17,country,2,Canada,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+208,North American Agreement on Environmental Cooperation,10,Secretariat,P361,part of,8,CEC,strict match,strict match,False,False,entity matching,strict match,False,False
+208,North American Agreement on Environmental Cooperation,11,Montreal,P131,located in the administrative territorial entity,2,Canada,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+208,North American Agreement on Environmental Cooperation,11,Montreal,P17,country,2,Canada,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+208,North American Agreement on Environmental Cooperation,12,Joint Public Advisory Committee,P131,located in the administrative territorial entity,1,United States of America,no final match,property never proposed,False,False,no final match,property never proposed,False,False
+208,North American Agreement on Environmental Cooperation,12,Joint Public Advisory Committee,P17,country,1,United States of America,no final match,property never proposed,False,False,no final match,property never proposed,False,False

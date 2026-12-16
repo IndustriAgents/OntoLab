@@ -110,12 +110,12 @@ async function loadGold(dir: string, name: string): Promise<Gold> {
 }
 
 let reqSeq = 0;
-function ctxFor(dataDir: string): ServiceCtx {
+export function ctxFor(dataDir: string): ServiceCtx {
   const user = { id: "eval" };
   return { store: createLocalStore(dataDir).forUser(user), user, now: () => new Date(), log: silentLogger, requestId: `eval${String(++reqSeq).padStart(8, "0")}` };
 }
 
-async function drive(ctx: ServiceCtx, pid: string, runId: string): Promise<ExtractionRun> {
+export async function drive(ctx: ServiceCtx, pid: string, runId: string): Promise<ExtractionRun> {
   for (let i = 0; i < 5000; i++) {
     const r = await runs.advanceRun(ctx, pid, runId);
     if (["ready_for_review", "failed", "cancelled", "awaiting_answers"].includes(r.run.status)) return r.run;
