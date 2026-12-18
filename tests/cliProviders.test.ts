@@ -166,6 +166,26 @@ describe("local CLI provider contract", () => {
       }),
     ).rejects.toThrow("not supported");
   });
+  it("uses compact instructions only for Luna extraction and preserves read-only controls", async () => {
+    enable();
+    vi.stubEnv("ONTOLAB_CODEX_MODELS", "default,gpt-5.6-luna");
+    vi.stubEnv("ONTOLAB_CODEX_EXTRACTION_CONTEXT", undefined);
+    for (const toolName of ["emit_abox", "answer", "review_source_relations"]) {
+      await callStructured({
+        provider: "codex-cli",
+        model: "gpt-5.6-luna",
+        system: "Return data",
+        lead: "fixture:valid",
+        schema,
+        toolName,
+        toolDesc: "Test",
+      });
+      const { args } = await lastCall();
+      expect(args.some((s: string) => s.startsWith("model_instructions_file="))).toBe(toolName !== "answer");
+      expect(args).toContain("read-only");
+      expect(args).toContain("features.shell_tool=false");
+    }
+  });
   it("requires explicit opt-in for a production build", () => {
     vi.stubEnv("NODE_ENV", "production");
     vi.stubEnv("LOCAL_CLI_ENABLED", "");

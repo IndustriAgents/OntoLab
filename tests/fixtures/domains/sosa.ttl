@@ -1,0 +1,131 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix v: <http://www.w3.org/ns/sosa/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+v:ActuatableProperty a owl:Class ;
+    rdfs:label "Actuatable Property"@en .
+
+v:Actuation a owl:Class ;
+    rdfs:label "Actuation"@en .
+
+v:Actuator a owl:Class ;
+    rdfs:label "Actuator"@en .
+
+v:FeatureOfInterest a owl:Class ;
+    rdfs:label "Feature Of Interest"@en .
+
+v:ObservableProperty a owl:Class ;
+    rdfs:label "Observable Property"@en .
+
+v:Observation a owl:Class ;
+    rdfs:label "Observation"@en .
+
+v:Platform a owl:Class ;
+    rdfs:label "Platform"@en .
+
+v:Procedure a owl:Class ;
+    rdfs:label "Procedure"@en .
+
+v:Result a owl:Class ;
+    rdfs:label "Result"@en .
+
+v:Sample a owl:Class ;
+    rdfs:label "Sample"@en .
+
+v:Sampler a owl:Class ;
+    rdfs:label "Sampler"@en .
+
+v:Sampling a owl:Class ;
+    rdfs:label "Sampling"@en .
+
+v:Sensor a owl:Class ;
+    rdfs:label "Sensor"@en .
+
+v:hasSimpleResult a owl:DatatypeProperty ;
+    rdfs:label "has simple result"@en .
+
+v:observedProperty a owl:ObjectProperty ;
+    rdfs:label "observed property"@en .
+
+v:phenomenonTime a owl:ObjectProperty ;
+    rdfs:label "phenomenon time"@en .
+
+v:resultTime a owl:DatatypeProperty ;
+    rdfs:label "result time"@en ;
+    rdfs:range xsd:dateTime .
+
+v:usedProcedure a owl:ObjectProperty ;
+    rdfs:label "used procedure"@en .
+
+v:actsOnProperty a owl:ObjectProperty ;
+    rdfs:label "acts on property"@en ;
+    owl:inverseOf v:isActedOnBy .
+
+v:hasFeatureOfInterest a owl:ObjectProperty ;
+    rdfs:label "has feature of interest"@en ;
+    owl:inverseOf v:isFeatureOfInterestOf .
+
+v:hasResult a owl:ObjectProperty ;
+    rdfs:label "has result"@en ;
+    owl:inverseOf v:isResultOf .
+
+v:hasSample a owl:ObjectProperty ;
+    rdfs:label "has sample"@en ;
+    owl:inverseOf v:isSampleOf .
+
+v:hosts a owl:ObjectProperty ;
+    rdfs:label "hosts"@en ;
+    owl:inverseOf v:isHostedBy .
+
+v:isActedOnBy a owl:ObjectProperty ;
+    rdfs:label "is acted on by"@en ;
+    owl:inverseOf v:actsOnProperty .
+
+v:isFeatureOfInterestOf a owl:ObjectProperty ;
+    rdfs:label "is feature of interest of"@en ;
+    owl:inverseOf v:hasFeatureOfInterest .
+
+v:isHostedBy a owl:ObjectProperty ;
+    rdfs:label "is hosted by"@en ;
+    owl:inverseOf v:hosts .
+
+v:isObservedBy a owl:ObjectProperty ;
+    rdfs:label "is observed by"@en ;
+    owl:inverseOf v:observes .
+
+v:isResultOf a owl:ObjectProperty ;
+    rdfs:label "is result of"@en ;
+    owl:inverseOf v:hasResult .
+
+v:isSampleOf a owl:ObjectProperty ;
+    rdfs:label "is sample of"@en ;
+    owl:inverseOf v:hasSample .
+
+v:madeActuation a owl:ObjectProperty ;
+    rdfs:label "made actuation"@en ;
+    owl:inverseOf v:madeByActuator .
+
+v:madeByActuator a owl:ObjectProperty ;
+    rdfs:label "made by actuator"@en ;
+    owl:inverseOf v:madeActuation .
+
+v:madeBySampler a owl:ObjectProperty ;
+    rdfs:label "made by sampler"@en ;
+    owl:inverseOf v:madeSampling .
+
+v:madeBySensor a owl:ObjectProperty ;
+    rdfs:label "made by sensor"@en ;
+    owl:inverseOf v:madeObservation .
+
+v:madeObservation a owl:ObjectProperty ;
+    rdfs:label "made observation"@en ;
+    owl:inverseOf v:madeBySensor .
+
+v:madeSampling a owl:ObjectProperty ;
+    rdfs:label "made sampling"@en ;
+    owl:inverseOf v:madeBySampler .
+
+v:observes a owl:ObjectProperty ;
+    rdfs:label "observes"@en ;
+    owl:inverseOf v:isObservedBy .

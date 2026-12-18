@@ -1,0 +1,204 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix v: <http://www.w3.org/ns/org#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+v:OrganizationalCollaboration a owl:Class ;
+    rdfs:label "Endeavour"@en ;
+    rdfs:subClassOf v:Organization .
+
+v:basedAt a owl:ObjectProperty ;
+    rdfs:label "based At"@en ;
+    rdfs:range v:Site .
+
+v:classification a owl:ObjectProperty ;
+    rdfs:label "classification"@en ;
+    rdfs:domain v:Organization .
+
+v:hasRegisteredSite a owl:ObjectProperty ;
+    rdfs:label "registered Site"@en ;
+    rdfs:domain v:FormalOrganization ;
+    rdfs:range v:Site ;
+    rdfs:subPropertyOf v:hasPrimarySite .
+
+v:headOf a owl:ObjectProperty ;
+    rdfs:label "head of"@en ;
+    rdfs:range v:Organization ;
+    rdfs:subPropertyOf v:memberOf .
+
+v:holds a owl:ObjectProperty ;
+    rdfs:label "holds"@en ;
+    rdfs:range v:Post ;
+    owl:inverseOf v:heldBy .
+
+v:identifier a owl:DatatypeProperty ;
+    rdfs:label "identifier"@en ;
+    rdfs:domain v:Organization .
+
+v:linkedTo a owl:ObjectProperty ;
+    rdfs:label "linked to"@en ;
+    rdfs:domain v:Organization ;
+    rdfs:range v:Organization .
+
+v:location a owl:DatatypeProperty ;
+    rdfs:label "location"@en ;
+    rdfs:range xsd:string .
+
+v:memberDuring a owl:ObjectProperty ;
+    rdfs:label "member During"@en ;
+    rdfs:domain v:Membership .
+
+v:organization a owl:ObjectProperty ;
+    rdfs:label "organization"@en ;
+    rdfs:domain v:Membership ;
+    rdfs:range v:Organization .
+
+v:postIn a owl:ObjectProperty ;
+    rdfs:label "post in"@en ;
+    rdfs:domain v:Post ;
+    rdfs:range v:Organization ;
+    owl:inverseOf v:hasPost .
+
+v:remuneration a owl:ObjectProperty ;
+    rdfs:label "remuneration"@en ;
+    rdfs:domain v:Role .
+
+v:reportsTo a owl:ObjectProperty ;
+    rdfs:label "reports to"@en .
+
+v:role a owl:ObjectProperty ;
+    rdfs:label "role"@en ;
+    rdfs:range v:Role .
+
+v:siteAddress a owl:ObjectProperty ;
+    rdfs:label "site Address"@en ;
+    rdfs:domain v:Site .
+
+v:changedBy a owl:ObjectProperty ;
+    rdfs:label "changed by"@en ;
+    rdfs:domain v:Organization ;
+    rdfs:range v:ChangeEvent ;
+    owl:inverseOf v:originalOrganization .
+
+v:hasMember a owl:ObjectProperty ;
+    rdfs:label "has member"@en ;
+    rdfs:domain v:Organization ;
+    owl:inverseOf v:memberOf .
+
+v:hasMembership a owl:ObjectProperty ;
+    rdfs:label "membership"@en ;
+    rdfs:range v:Membership ;
+    owl:inverseOf v:member .
+
+v:hasPost a owl:ObjectProperty ;
+    rdfs:label "post"@en ;
+    rdfs:domain v:Organization ;
+    rdfs:range v:Post .
+
+v:hasPrimarySite a owl:ObjectProperty ;
+    rdfs:label "primary Site"@en ;
+    rdfs:domain v:Organization ;
+    rdfs:range v:Site ;
+    rdfs:subPropertyOf v:hasSite .
+
+v:hasUnit a owl:ObjectProperty ;
+    rdfs:label "has Unit"@en ;
+    rdfs:domain v:FormalOrganization ;
+    rdfs:range v:OrganizationalUnit ;
+    rdfs:subPropertyOf v:hasSubOrganization ;
+    owl:inverseOf v:unitOf .
+
+v:heldBy a owl:ObjectProperty ;
+    rdfs:label "held by"@en ;
+    rdfs:domain v:Post .
+
+v:member a owl:ObjectProperty ;
+    rdfs:label "member"@en ;
+    rdfs:domain v:Membership ;
+    owl:inverseOf v:hasMembership .
+
+v:originalOrganization a owl:ObjectProperty ;
+    rdfs:label "original organization"@en ;
+    rdfs:domain v:ChangeEvent ;
+    rdfs:range v:Organization ;
+    owl:inverseOf v:changedBy .
+
+v:resultedFrom a owl:ObjectProperty ;
+    rdfs:label "resulted from"@en ;
+    rdfs:domain v:Organization ;
+    rdfs:range v:ChangeEvent ;
+    owl:inverseOf v:resultingOrganization .
+
+v:resultingOrganization a owl:ObjectProperty ;
+    rdfs:label "resulted in"@en ;
+    rdfs:domain v:ChangeEvent ;
+    rdfs:range v:Organization ;
+    owl:inverseOf v:resultedFrom .
+
+v:siteOf a owl:ObjectProperty ;
+    rdfs:label "site Of"@en ;
+    rdfs:domain v:Site ;
+    rdfs:range v:Organization ;
+    owl:inverseOf v:hasSite .
+
+v:transitiveSubOrganizationOf a owl:ObjectProperty ;
+    rdfs:label "transitive sub-organization"@en ;
+    rdfs:domain v:Organization ;
+    rdfs:range v:Organization .
+
+v:unitOf a owl:ObjectProperty ;
+    rdfs:label "unit Of"@en ;
+    rdfs:domain v:OrganizationalUnit ;
+    rdfs:range v:FormalOrganization ;
+    rdfs:subPropertyOf v:subOrganizationOf ;
+    owl:inverseOf v:hasUnit .
+
+v:OrganizationalUnit a owl:Class ;
+    rdfs:label "OrganizationalUnit"@en ;
+    rdfs:subClassOf v:Organization .
+
+v:Role a owl:Class ;
+    rdfs:label "Role"@en .
+
+v:hasSite a owl:ObjectProperty ;
+    rdfs:label "has site"@en ;
+    rdfs:domain v:Organization ;
+    rdfs:range v:Site ;
+    owl:inverseOf v:siteOf .
+
+v:hasSubOrganization a owl:ObjectProperty ;
+    rdfs:label "has SubOrganization"@en ;
+    rdfs:domain v:Organization ;
+    rdfs:range v:Organization ;
+    owl:inverseOf v:subOrganizationOf .
+
+v:memberOf a owl:ObjectProperty ;
+    rdfs:label "member of"@en ;
+    rdfs:range v:Organization ;
+    owl:inverseOf v:hasMember .
+
+v:subOrganizationOf a owl:ObjectProperty ;
+    rdfs:label "subOrganization of"@en ;
+    rdfs:domain v:Organization ;
+    rdfs:range v:Organization ;
+    rdfs:subPropertyOf v:transitiveSubOrganizationOf ;
+    owl:inverseOf v:hasSubOrganization .
+
+v:FormalOrganization a owl:Class ;
+    rdfs:label "Formal Organization"@en ;
+    rdfs:subClassOf v:Organization .
+
+v:ChangeEvent a owl:Class ;
+    rdfs:label "Change Event"@en .
+
+v:Membership a owl:Class ;
+    rdfs:label "Membership"@en .
+
+v:Post a owl:Class ;
+    rdfs:label "Post"@en .
+
+v:Site a owl:Class ;
+    rdfs:label "Site"@en .
+
+v:Organization a owl:Class ;
+    rdfs:label "Organization"@en .

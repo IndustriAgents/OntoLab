@@ -24,6 +24,10 @@ import { listProviders, resolveModel } from "../providers.ts";
 import { iso, newId, type ServiceCtx } from "./context.ts";
 import { requireProject } from "./projects.ts";
 import { createRevision, currentRevision, requireRevision, listRevisions, updateDraft } from "./revisions.ts";
+import { compactOntology } from "../cli/extractionContext.ts";
+import { recordWindowOptions, recordWindowVersion, supportsDirectRecord } from "./recordExtraction.ts";
+import { boundedSchema } from "./adaptiveReview.ts";
+import { compactRelationSchema } from "./compactRelationSchema.ts";
 import { tboxHash, tboxOf, contentHash, contentStats } from "./ontology.ts";
 import { uploadDocument } from "./documents.ts";
 import { previewChunks, saveChunkVariant, validateChunkSettings } from "./research.ts";
@@ -431,7 +435,7 @@ export async function planUpdate(
   id: string,
   mode: CorpusUpdateMode = "changes",
   selected: string[] = [],
-  options: { external?: boolean; localDecision?: boolean; recheckDecision?: boolean } = {},
+  options: { discoverTerms?: boolean; directRecord?: boolean; external?: boolean; localDecision?: boolean; recheckDecision?: boolean } = {},
 ): Promise<CorpusPlan> {
   const p = await requireCorpus(ctx, id),
     c = p.settings.corpus!,
@@ -530,6 +534,15 @@ export async function planUpdate(
     !options.external && provider && model
       ? { provider, model, evidenceGate: managedOptions.evidenceGate, reviewPolicy: "accepted-only" as const }
       : undefined;
+  let adaptive: boolean | undefined;
+  let directRecord: boolean | undefined;
+  const windows = recordWindowOptions();
+  if (execution && !decision && compactOntology(execution.provider, execution.model) && p.settings.models?.nli !== "off") {
+    const schema = tboxOf((await requireRevision(ctx, ontology.projectId, ontology.revisionId)).content);
+    if (boundedSchema(schema) || (schema.classes.length + schema.objectProps.length <= 64 && compactRelationSchema(schema, true)))
+      adaptive = !options.discoverTerms;
+    if (adaptive !== undefined && supportsDirectRecord(schema, windows.windowedRecord)) directRecord = adaptive && options.directRecord === true;
+  }
   if (execution && process.length && !errors.length) {
     try {
       const estimate = await estimateRun(ctx, id, {
@@ -538,7 +551,7 @@ export async function planUpdate(
         mode: "automatic",
         provider: execution.provider,
         model: execution.model,
-        options: managedOptions,
+        options: { ...managedOptions, adaptive, directRecord },
         corpus: {
           corpusId: id,
           mode,
@@ -562,6 +575,8 @@ export async function planUpdate(
   const plan: CorpusPlan = {
     membersVersion: c.version,
     ...(execution ? { execution } : {}),
+    ...(adaptive !== undefined ? { adaptive } : {}),
+    ...(directRecord !== undefined ? { directRecord } : {}),
     ...(decision ? { decision } : {}),
     corpusId: id,
     hash: hash([
@@ -569,6 +584,9 @@ export async function planUpdate(
       mode,
       [...selected].sort(),
       ontology.revisionId,
+      ...(adaptive !== undefined ? [adaptive] : []),
+      ...(directRecord ? ["direct-record-v1"] : []),
+      ...(directRecord ? recordWindowVersion(windows) : []),
       ...(decision ? [decision] : []),
       sources.map((s) => [s.member.id, s.member.headDocumentId, s.member.removed, s.fingerprint]),
     ]),
@@ -593,10 +611,12 @@ export async function planUpdate(
 export async function startUpdate(
   ctx: ServiceCtx,
   id: string,
-  input: { hash: string; mode?: CorpusUpdateMode; selected?: string[]; interactive?: boolean; localDecision?: boolean },
+  input: { hash: string; discoverTerms?: boolean; directRecord?: boolean; mode?: CorpusUpdateMode; selected?: string[]; interactive?: boolean; localDecision?: boolean },
 ) {
   const plan = await planUpdate(ctx, id, input.mode ?? "changes", input.selected ?? [], {
     localDecision: input.localDecision,
+    discoverTerms: input.discoverTerms,
+    directRecord: input.directRecord,
     recheckDecision: true,
   });
   if (plan.hash !== input.hash)
@@ -692,7 +712,7 @@ export async function startUpdate(
       mode: input.interactive ? "interactive" : "automatic",
       provider: plan.execution!.provider,
       model: plan.execution!.model,
-      options: managedOptions,
+      options: { ...managedOptions, adaptive: plan.adaptive, directRecord: plan.directRecord },
       corpus,
     });
     return { run };

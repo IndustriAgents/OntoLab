@@ -6,8 +6,8 @@
 // person to add a term that already exists. Before conformance, each such
 // proposal is turned back into an assertion on the existing property, so it
 // gets the same quote location, entailment check and review as every other
-// fact. Deterministic and name-based: a compound that ends in an existing
-// property's name names a sub-property of it, so the general assertion holds.
+// fact. Require a declared domain prefix for compounds. A suffix alone
+// can reverse the meaning, e.g. excludesIngredient versus hasIngredient.
 
 import type { TBoxModel, TBoxProperty } from "../src/types/tbox.ts";
 import { localName } from "../src/lib/ontology/iri.ts";
@@ -17,19 +17,35 @@ type Raw = Record<string, unknown>;
 const isObj = (v: unknown): v is Raw => !!v && typeof v === "object" && !Array.isArray(v);
 const str = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : undefined);
 // compare names ignoring case, separators and a leading has/is ("hasArtist", "release_date" ~ "artist", "releaseDate")
-const key = (s: string) => toTermLocalName(s).replace(/^(has|is)(?=[A-Z_-])/, "").replace(/[_-]/g, "").toLowerCase();
+const key = (s: string) =>
+  toTermLocalName(s)
+    .replace(/^(has|is)(?=[A-Z_-])/, "")
+    .replace(/[_-]/g, "")
+    .toLowerCase();
 
-/** The existing property a proposed name stands for, or null. Equal names first, then the longest existing name the proposal ends with. */
+/** Only unambiguous aliases and domain-qualified property names are folded. */
 export function existingPropertyFor(name: string, props: TBoxProperty[]): TBoxProperty | null {
   const k = key(name);
   if (!k) return null;
-  const equal = props.find((p) => key(localName(p.uri)) === k);
-  if (equal) return equal;
-  const ends = props
-    .map((p) => ({ p, ln: key(localName(p.uri)) }))
-    .filter(({ ln }) => ln.length >= 4 && k.length > ln.length && k.endsWith(ln))
-    .sort((a, b) => b.ln.length - a.ln.length);
-  return ends[0]?.p ?? null;
+  const equal = props.filter((p) => key(localName(p.uri)) === k);
+  if (equal.length) return equal.length === 1 ? equal[0] : null;
+  const labelled = props.filter((p) => p.label && key(p.label) === k);
+  if (labelled.length) return labelled.length === 1 ? labelled[0] : null;
+  const qualified = props.filter((p) => {
+    const suffix = key(localName(p.uri));
+    return (
+      suffix.length >= 4 &&
+      p.domain.some((uri) => {
+        const domain = key(localName(uri));
+        // A compound can repeat the domain noun, e.g. organizationalUnit + unitOf.
+        return (
+          domain + suffix === k ||
+          (domain.length >= 6 && suffix.endsWith("of") && domain.endsWith(suffix.slice(0, -2)) && k === domain + "of")
+        );
+      })
+    );
+  });
+  return qualified.length === 1 ? qualified[0] : null;
 }
 
 /** The text's own spelling of a kebab/snake id ("year-of-no-light" → "Year of No Light"), or the words of the id. */
@@ -59,7 +75,13 @@ export interface FoldResult {
  * and a class for any individual it must create are all known; anything else
  * stays a proposal.
  */
-export function foldProposedFacts(rawIndividuals: unknown, rawProposed: unknown, tbox: TBoxModel, texts: string[] = [], knownIds: Set<string> = new Set()): FoldResult {
+export function foldProposedFacts(
+  rawIndividuals: unknown,
+  rawProposed: unknown,
+  tbox: TBoxModel,
+  texts: string[] = [],
+  knownIds: Set<string> = new Set(),
+): FoldResult {
   const individuals = (Array.isArray(rawIndividuals) ? rawIndividuals : []).map((i) => (isObj(i) ? { ...i } : i));
   const proposed = Array.isArray(rawProposed) ? rawProposed : [];
   if (!proposed.length) return { individuals, proposedTerms: proposed, notes: [] };
@@ -74,7 +96,12 @@ export function foldProposedFacts(rawIndividuals: unknown, rawProposed: unknown,
     const have = byId.get(id);
     if (have) return have;
     if (!cls) return null;
-    const ind: Raw = { id, classUri: cls, label: label ?? labelFromId(id, [quote ?? "", ...texts]), ...(quote ? { sourceEvidence: quote } : {}) };
+    const ind: Raw = {
+      id,
+      classUri: cls,
+      label: label ?? labelFromId(id, [quote ?? "", ...texts]),
+      ...(quote ? { sourceEvidence: quote } : {}),
+    };
     individuals.push(ind);
     byId.set(id, ind);
     return ind;
@@ -117,7 +144,9 @@ export function foldProposedFacts(rawIndividuals: unknown, rawProposed: unknown,
     folded.set(label, (folded.get(label) ?? 0) + 1);
   }
   const notes = folded.size
-    ? [`${[...folded.values()].reduce((a, b) => a + b, 0)} proposed fact(s) used an existing property under another name and were asserted on it: ${[...folded.entries()].map(([l, n]) => (n > 1 ? `${l} (${n})` : l)).join(", ")}`]
+    ? [
+        `${[...folded.values()].reduce((a, b) => a + b, 0)} proposed fact(s) used an existing property under another name and were asserted on it: ${[...folded.entries()].map(([l, n]) => (n > 1 ? `${l} (${n})` : l)).join(", ")}`,
+      ]
     : [];
   return { individuals, proposedTerms: kept, notes };
 }

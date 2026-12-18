@@ -1,0 +1,31 @@
+Consolidated case file | administrative transfer
+Part I. Finding and interpretation
+
+The registered bodies North Ferry Board (NFB) and North Freight Board (also abbreviated NFB in the older ledger) were separate formal organizations. Their registry identifiers were NF-010 and NF-100 respectively. References to "Ferry" below mean the former and references to "Freight" the latter. The shared shorthand cannot be used to distinguish them.
+
+The change event Harbour Merger had two original organizations, Ferry and Freight. The only resulting organization of Harbour Merger was North Harbour Authority (NHA), a new formal organization. No old identifier was transferred. Its registry identifier is NH-001. A memorandum describing Freight as the successor was withdrawn before signature. References to that memorandum in the annex do not amount to a second change event.
+
+Part II. Current premises and internal structure
+
+The sites Old Quay and New Quay share a delivery route. The address for legal service (registered site) of NHA is Old Quay. New Quay is its primary site. The duplicate printout that swaps these two sites was voided. Neither address is evidence of a separate branch.
+
+Schedule 1 | Organizational units
+Code   Official name      Parent code
+M      Marine Office      NHA
+R      Rail Office        NHA
+D      Dispatch Cell      M
+A      Assurance Cell     R
+
+The parent code names the unit or organization of which each row is an immediate unit. The codes are references, not registration numbers. An unratified proposal to transfer D to R has no effect on the table. The schedule describes the structure after the merger only.
+
+Schedule 2 | Authorized posts
+Name                   Unit code     Reports to
+Marine Director        M             —
+Rail Director          R             —
+Dispatch Officer       D             Marine Director
+Assurance Officer      A             Marine Director [see correction]
+
+The entries name posts, not people. A dash means no reporting line is specified. The unit code identifies the unit in which the post exists. The reporting column is independent of the unit hierarchy.
+
+Signed correction to schedule 2
+For Assurance Officer only, delete the reporting entry Marine Director and substitute Rail Director. The Assurance Officer reports to the Rail Director alone. All other rows stand. The correction concerns supervision and does not transfer the post. No person has been appointed to either director position. Vacancy notices repeated at the foot of the original pages have been suppressed.

@@ -1,3 +1,8 @@
+import { auditPercent } from "./claimEvidence.ts";
+import { compactRelationSchema } from "./compactRelationSchema.ts";
+import { documentPair, MAX_PAIR_CHARS } from "./documentPair.ts";
+import { resumeExtraction } from "./extractionRetry.ts";
+import { compactExtraction, compactOntology, batchDocuments } from "../cli/extractionContext.ts";
 import { DecisionInputCoverageError } from "../decisions/client.ts";
 import { defaultGenerationBudget } from "../ml/tokenization.ts";
 import { loadBank } from "../decisions/bank.ts";
@@ -93,6 +98,7 @@ import {
   FACT_ACCEPT_THRESHOLD,
   LEASE_TTL_MS,
   MAX_ACTIVE_STEPS,
+  MAX_OUTPUT_TOKENS,
   NLI_BACKEND,
   nliReviewThreshold,
   PARALLEL_STEPS,
@@ -109,8 +115,12 @@ import { createRevision, currentRevision, requireRevision } from "./revisions.ts
 import { locateQuote, resolveEvidence } from "./evidence.ts";
 import { preserveDocumentTitle, omitSectionHeadingTitles } from "./documentTitle.ts";
 import { tboxOf, tboxHash } from "./ontology.ts";
+import { recordWindowOptions, recordWindowVersion } from "./recordExtraction.ts";
+import { repairDocumentLinks } from "./documentRepair.ts";
+import { documentContinuity, reconciliationNotes } from "./documentContinuity.ts";
 import { retrieveSchema, scoreTermsDetailed, termCount } from "./schemaRetrieval.ts";
 import { costUsd, priceOf, round4, tokensOf } from "./pricing.ts";
+import { assessChanges } from "../../src/lib/knowledge/assessment.ts";
 import { findMergeCandidates } from "./resolution.ts";
 import { availableSources, groundAbox, type GroundingSource } from "./grounding.ts";
 import { contextAround, verifyAbox } from "./verification.ts";
@@ -276,15 +286,21 @@ export interface CreateRunInput {
   options?: Partial<RunOptions>;
 }
 
-function defaultOptions(project: Project, input: Partial<RunOptions> | undefined, embedder: Embedder | null): RunOptions {
+function defaultOptions(project: Project, input: Partial<RunOptions> | undefined, embedder: Embedder | null, kind: RunKind): RunOptions {
+  const hybridBytes = Number(process.env.ONTOLAB_HYBRID_SCHEMA_BYTES);
+  const hybrid = kind === "extraction" && !!embedder && Number.isSafeInteger(hybridBytes) && hybridBytes > 0 && !input?.decision && input?.schemaRetrieval !== "off";
   const grounding = availableSources(input?.grounding ?? project.settings.grounding ?? []);
   return {
     incremental: input?.incremental ?? true,
     reuseCache: input?.reuseCache !== false,
-    relevanceScreen: (input?.relevanceScreen ?? true) && !!embedder && RELEVANCE_THRESHOLD > 0,
+    ...(hybrid ? { hybridBytes } : {}),
+    ...(kind === "extraction" && input?.adaptive && input.directRecord && !input.decision ? recordWindowOptions() : {}),
+    relevanceScreen: !hybrid && (input?.relevanceScreen ?? true) && !!embedder && RELEVANCE_THRESHOLD > 0,
     resolveEntities: input?.resolveEntities ?? true,
     verifyEvidence: (input?.verifyEvidence ?? true) && project.settings.models?.nli !== "off",
     reviewRelationPairs: input?.reviewRelationPairs !== false,
+    ...(input?.adaptive === true ? { adaptive: true } : {}),
+    ...(input?.adaptive && input.directRecord ? { directRecord: true } : {}),
     grounding,
     ...(input?.reasoningEffort ? { reasoningEffort: input.reasoningEffort } : {}),
     ...(input?.promptStyle === "code" || input?.promptStyle === "tree" ? { promptStyle: input.promptStyle } : {}),
@@ -306,13 +322,18 @@ function defaultOptions(project: Project, input: Partial<RunOptions> | undefined
 }
 
 /** The settings a run's output depends on, resolved against the deployment defaults. */
-export function runConfigFor(project: Project, options: RunOptions, embedder: Embedder | null): RunConfig {
+export function runConfigFor(project: Project, options: RunOptions, embedder: Embedder | null, promptVersion = PROMPT_VERSION): RunConfig {
   return {
-    promptVersion: PROMPT_VERSION,
+    promptVersion,
     promptStyle: options.promptStyle ?? PROMPT_STYLE,
     schemaRetrieval: options.schemaRetrieval ?? "auto",
     schemaTopK: options.schemaTopK ?? SCHEMA_TOP_K,
     reviewRelationPairs: options.reviewRelationPairs !== false,
+    ...(options.adaptive ? { adaptive: true } : {}),
+    ...(options.hybridBytes ? { hybridBytes: options.hybridBytes } : {}),
+    ...(options.directRecord ? { directRecord: true } : {}),
+    ...(options.windowedRecord ? { windowedRecord: true } : {}),
+    ...(options.expandEvidence ? { expandEvidence: true } : {}),
     schemaMinTerms: SCHEMA_RETRIEVAL_MIN_TERMS,
     relevanceThreshold: RELEVANCE_THRESHOLD,
     nliReviewThreshold: nliReviewThreshold(project.settings.models?.nli ?? NLI_BACKEND),
@@ -330,6 +351,10 @@ function extractionVariant(options: RunOptions | undefined): string {
   return [
     options?.promptStyle ?? PROMPT_STYLE,
     mode,
+    ...(options?.adaptive ? ["adaptive-v3", auditPercent()] : []),
+    ...(options?.hybridBytes ? ["hybrid-v2", options.hybridBytes] : []),
+    ...(options?.directRecord ? ["direct-record-v1"] : []),
+    ...recordWindowVersion(options),
     ...(options?.reviewRelationPairs === false ? ["single-pass-relations"] : []),
     mode === "off" ? 0 : (options?.schemaTopK ?? SCHEMA_TOP_K),
     ...(options?.reasoningEffort ? [`reasoning:${options.reasoningEffort}`] : []),
@@ -355,7 +380,7 @@ function schemaFor(tbox: TBoxModel, text: string, embedder: Embedder | null, tbo
       },
     });
   }
-  return retrieveSchema(tbox, text, embedder, tboxKey, { force: mode === "force", k: options?.schemaTopK });
+  return retrieveSchema(tbox, text, embedder, tboxKey, { force: mode === "force", k: options?.schemaTopK, hybridBytes: options?.hybridBytes });
 }
 
 function planExtractionSteps(docs: ProjectDocument[], allChunks: DocumentChunk[], vision: Set<string>, opts: RunOptions): RunStep[] {
@@ -500,7 +525,7 @@ export async function createRun(ctx: ServiceCtx, projectId: string, input: Creat
     : selectedTokenSettings(docs, provider, model);
   const embedder = decision ? null : configuredEmbedder(project, tokenization);
   const options = {
-    ...defaultOptions(project, input.options, embedder),
+    ...defaultOptions(project, input.options, embedder, kind),
     ...(tokenization ? { tokenization } : {}),
     ...(decision
       ? { decision, relevanceScreen: false, resolveEntities: false, verifyEvidence: false, grounding: [], evidenceGate: "flag" as const }
@@ -559,7 +584,7 @@ export async function createRun(ctx: ServiceCtx, projectId: string, input: Creat
     kind,
     mode: kind === "extraction" && !decision && input.mode === "interactive" ? "interactive" : "automatic",
     options,
-    config: runConfigFor(project, options, embedder),
+    config: runConfigFor(project, options, embedder, kind === "extraction" ? extractionVersion(provider, model) : PROMPT_VERSION),
     cost: { estimatedUsd: estimate.usd, actualUsd: estimate.priced ? 0 : null, priced: estimate.priced },
     documentIds: docs.map((d) => d.id),
     documentChecksums: Object.fromEntries(docs.map((d) => [d.id, d.checksum])),
@@ -658,7 +683,7 @@ async function estimateFor(
     const tbox = tboxOf(base!.content);
     const total = termCount(tbox);
     const tboxTokens = tokensOf(renderTBox(tbox).length);
-    const retrievedShare = total >= 60 ? Math.min(1, (SCHEMA_TOP_K * 3) / total) : 1;
+    const retrievedShare = !options.hybridBytes && total >= 60 ? Math.min(1, (SCHEMA_TOP_K * 3) / total) : 1;
     const system = Math.round(tboxTokens * retrievedShare) + 900;
     const knownTokens = Math.min(400, base!.content.abox?.individuals.length ?? 0) * 12;
     const byId = new Map(chunks.map((c) => [c.id, c]));
@@ -673,7 +698,7 @@ async function estimateFor(
         const c = byId.get(s.chunkId!);
         if (!c) continue;
         if (
-          options.reuseCache !== false &&
+          !options.hybridBytes && !options.windowedRecord && options.reuseCache !== false &&
           (await cacheHas(ctx, project.id, extractionCacheKey(c, key, provider, model, embedder, extractionVariant(options))))
         ) {
           cached++;
@@ -750,7 +775,7 @@ export async function estimateRun(ctx: ServiceCtx, projectId: string, input: Cre
     : selectedTokenSettings(docs, provider, model);
   const embedder = decision ? null : configuredEmbedder(project, tokenization);
   const options = {
-    ...defaultOptions(project, input.options, embedder),
+    ...defaultOptions(project, input.options, embedder, kind),
     ...(tokenization ? { tokenization } : {}),
     ...(decision
       ? { decision, relevanceScreen: false, resolveEntities: false, verifyEvidence: false, grounding: [], evidenceGate: "flag" as const }
@@ -770,6 +795,14 @@ export async function estimateRun(ctx: ServiceCtx, projectId: string, input: Cre
 const CACHE_DIR = "cache";
 const cachePath = (projectId: string, key: string) => `${projectId}/${CACHE_DIR}/${key}.json`;
 
+function extractionVersion(provider: string, model: string) {
+  if (compactOntology(provider, model)) {
+    const version = process.env.ONTOLAB_DIRECT_RECORDS === "0" ? "-spans-v2" : "-records-v1";
+    return PROMPT_VERSION + version + (batchDocuments(provider, model) ? "-paired-v1" : "-short-v1");
+  }
+  return compactExtraction(provider, model) ? PROMPT_VERSION + "-compact1" : PROMPT_VERSION;
+}
+
 export function extractionCacheKey(
   chunk: Pick<DocumentChunk, "text" | "sectionPath" | "overlap">,
   tboxKey: string,
@@ -781,7 +814,8 @@ export function extractionCacheKey(
   return createHash("sha256")
     .update(
       JSON.stringify([
-        PROMPT_VERSION,
+        extractionVersion(provider, model),
+        "claim-evidence-v2",
         variant,
         provider,
         model,
@@ -860,8 +894,8 @@ export interface AdvanceResult {
   waitMs?: number;
 }
 
-function isTransient(e: unknown): boolean {
-  if (e instanceof ProviderError) return e.retryable || e.status === 429 || e.status >= 500;
+export function isTransient(e: unknown): boolean {
+  if (e instanceof ProviderError) return e.retryable;
   if (e instanceof TruncatedOutputError) return false;
   if (e instanceof HttpError) return false;
   // network failures, timeouts
@@ -1014,6 +1048,40 @@ function chunkContext(cps: JobCheckpoint[], chunk: DocumentChunk, docName: strin
   return parts.length ? parts.join("\n") : undefined;
 }
 
+// A pair is a transport optimization. Keep the original run plan, pinned
+// document checks, cache lookups, evidence resolution and checkpoints.
+async function documentPairSteps(ctx: ServiceCtx, run: ExtractionRun, cps: JobCheckpoint[], tbox: TBoxModel) {
+  if (
+    !run.corpus ||
+    run.mode !== "automatic" ||
+    !batchDocuments(run.provider, run.model) ||
+    run.options?.directRecord ||
+    run.options?.verifyEvidence === false ||
+    (run.options?.tokenization?.generation?.outputTokens ?? MAX_OUTPUT_TOKENS) < 4096
+  )
+    return;
+  const candidates = nextSteps(run, stepsDone(cps), 2);
+  if (
+    candidates.length !== 2 ||
+    candidates[0].documentId === candidates[1].documentId ||
+    !candidates.every(
+      (step) => step.kind === "chunk" && run.steps.filter((s) => s.documentId === step.documentId && s.kind === "chunk").length === 1,
+    ) ||
+    !compactRelationSchema(tbox, true)
+  )
+    return;
+  const chunks = await ctx.store.documents.chunks(
+    run.projectId,
+    candidates.map((s) => s.documentId!),
+  );
+  if (
+    chunks.length === 2 &&
+    chunks.every((c) => c.text.length <= MAX_PAIR_CHARS && c.text.trim() && !c.overlap) &&
+    chunks[0].text !== chunks[1].text
+  )
+    return candidates;
+}
+
 async function runExtractionStep(
   ctx: ServiceCtx,
   run: ExtractionRun,
@@ -1149,8 +1217,8 @@ async function runExtractionStep(
     const documentText = await ctx.store.documents.getText(run.projectId, doc.id);
     const pages = documentText?.pages;
     const trace: NonNullable<JobCheckpoint["trace"]> = { durationMs: 0, input: { chunkIds: [chunk.id] } };
-    const located = (out: CachedExtraction, usage: StepOutput["usage"], via?: JobCheckpoint["via"]): StepOutput => ({
-      abox: run.corpus
+    const located = (out: CachedExtraction, usage: StepOutput["usage"], via?: JobCheckpoint["via"]): StepOutput => {
+      const abox = run.corpus
         ? respectCorpusEdits(
             documentOrigins(
               normalizeCorpusLiterals(
@@ -1168,13 +1236,19 @@ async function runExtractionStep(
             base.content.abox ?? { individuals: [] },
             base.content.corpus?.suppressed ?? [],
           )
-        : resolveEvidence(out.abox, { documentId: doc.id, chunk, pages, runId: run.id }),
-      notes: out.notes,
-      unmatched: out.unmatched.map((u) => ({ ...u, documentId: doc.id, chunkId: chunk.id })),
-      usage,
-      via,
-      trace,
-    });
+        : resolveEvidence(out.abox, { documentId: doc.id, chunk, pages, runId: run.id });
+      const leads = run.options?.hybridBytes && documentText && doc.chunkCount > 1
+        ? reconciliationNotes(abox.individuals, doc.id, documentText.text)
+        : [];
+      return {
+        abox,
+        notes: [...out.notes, ...leads],
+        unmatched: out.unmatched.map((u) => ({ ...u, documentId: doc.id, chunkId: chunk.id })),
+        usage,
+        via,
+        trace,
+      };
+    };
 
     if (step.kind === "decision" || step.kind === "decision_fallback") {
       const config = run.options?.decision;
@@ -1234,8 +1308,8 @@ async function runExtractionStep(
       };
     }
 
-    const key = extractionCacheKey(chunk, tboxKey, run.provider, run.model, embedder, extractionVariant(run.options));
-    const hit = run.options?.reuseCache === false ? null : await cacheGet(ctx, run.projectId, key);
+    let key = extractionCacheKey(chunk, tboxKey, run.provider, run.model, embedder, extractionVariant(run.options));
+    const hit = run.options?.hybridBytes || run.options?.windowedRecord || run.options?.reuseCache === false ? null : await cacheGet(ctx, run.projectId, key);
     if (hit) return located(hit, { inputTokens: 0, outputTokens: 0 }, "cache");
     if (run.options?.relevanceScreen && embedder && !(await relevant(tbox, chunk, embedder, tboxKey, trace))) {
       return {
@@ -1264,6 +1338,7 @@ async function runExtractionStep(
       .map((i) => ({ ...i, dataProperties: i.dataProperties?.filter((p) => p.evidence?.some((e) => e.documentId === doc.id)) }));
     const context = [
       chunkContext(cps, chunk, doc.name),
+      run.options?.hybridBytes ? documentContinuity(sameDocument, doc.id, chunk.text) : undefined,
       sameDocument.length
         ? `IDENTITY CONTINUITY (orientation only): These identities were already extracted from this same document. Reuse them when a section describes the same subject; a new section does not create a new study or document.\n${sameDocument.map((i) => `${i.id}: ${i.label ?? i.id}`).join("\n")}`
         : undefined,
@@ -1271,13 +1346,21 @@ async function runExtractionStep(
       .filter(Boolean)
       .join("\n\n");
     trace.input = { chunkIds: [chunk.id], schema: schema.tbox, knownIndividuals, context: context ?? null };
+    if (run.options?.hybridBytes || run.options?.windowedRecord) {
+      // Defer reuse until all source-dependent extraction inputs are known.
+      key = createHash("sha256").update(JSON.stringify([key, trace.input, doc.id, doc.chunkCount, doc.checksum, run.options.verifyEvidence])).digest("hex");
+      if (run.options.reuseCache !== false) {
+        const cached = await cacheGet(ctx, run.projectId, key);
+        if (cached) return located(cached, { inputTokens: 0, outputTokens: 0 }, "cache");
+      }
+    }
     trace.diagnostics = {
       fullSchema: schema.full,
       retrievedTerms: schema.retrievedTerms,
       totalTerms: schema.totalTerms,
       embedder: embedder?.id ?? null,
     };
-    const res = await extractABox(
+    const extract = (firstExtraction?: CallContext["firstExtraction"]) => extractABox(
       {
         tbox: schema.tbox,
         style: run.options?.promptStyle,
@@ -1288,10 +1371,17 @@ async function runExtractionStep(
         requireEvidence: run.options?.verifyEvidence !== false,
         reviewAssertions: true,
         reviewRelationPairs: run.options?.reviewRelationPairs,
+        directRecord: run.options?.directRecord,
+        windowedRecord: run.options?.windowedRecord,
+        expandEvidence: run.options?.expandEvidence,
+        adaptive: run.options?.adaptive && schema.full && doc.chunkCount === 1 && !chunk.overlap,
         assertionSubjects: { individuals: sameDocument },
       },
-      call,
+      { ...call, firstExtraction },
     );
+    const res = run.provider === "codex-cli"
+      ? await resumeExtraction([run.ownerId, run.projectId, run.id, step.key, key], extract)
+      : await extract();
     if (res.relationTrace) trace.diagnostics.sourceRelations = res.relationTrace;
     const title = preserveDocumentTitle(res.abox, schema.tbox, chunk, documentText?.sections ?? []);
     res.abox = title.abox;
@@ -1482,6 +1572,15 @@ async function finalizeExtraction(
   const tbox = tboxOf(base.content);
   const { notes } = assemble(run, cps, base);
   let abox = latestAbox(run, cps, base);
+  let held: Set<string> | undefined;
+  if (run.options?.hybridBytes || run.options?.windowedRecord) {
+    const documents = new Set(Object.keys(run.documentChecksums));
+    for (const id of documents) await verifyPinnedDocument(ctx, run, id);
+    const repaired = repairDocumentLinks(abox, tbox, run.id, documents);
+    abox = repaired.abox;
+    held = repaired.held;
+    notes.push(...repaired.notes);
+  }
   if (run.corpus)
     abox = suppressFacts(preserveCorpusDecisions(abox, storedBase.content.abox ?? EMPTY), base.content.corpus?.suppressed ?? []);
   if (run.options?.decision?.policy === DECISION_POLICY) {
@@ -1498,9 +1597,11 @@ async function finalizeExtraction(
       individual.additionalTypes = [currentType, ...individual.additionalTypes.filter((type) => type !== individual.classUri)];
     }
   }
-  const candidates = cps.find((c) => c.key === "resolve")?.candidates ?? [];
+  const assessment = assessChanges(abox, tbox);
+  const candidates = (cps.find((c) => c.key === "resolve")?.candidates ?? []).filter((c) => !assessment.mergeConflict(c.ids));
+  if (assessment.shared.length) notes.push("Review shared instances before accepting proposals (" + assessment.shared.length + ").");
   if (!run.options?.resolveEntities) {
-    const dups = findPossibleDuplicates(abox);
+    const dups = findPossibleDuplicates(abox).filter((g) => !assessment.mergeConflict(g.ids));
     if (dups.length)
       notes.push(
         `${dups.length} possible duplicate group${dups.length === 1 ? "" : "s"} (same label, different ids) — review before committing`,
@@ -1522,12 +1623,17 @@ async function finalizeExtraction(
   // no validation finding points at them; the committed graph's facts keep their state.
   const incremental = run.options?.incremental !== false;
   const baseKeys = new Set(incremental && base.content.abox ? listFacts(base.content.abox).map((f) => f.key) : []);
-  const reviewed = autoReview(abox, validateABox(abox, tbox, base.content.baseIri || tbox.baseIri), {
+  const validation = validateABox(abox, tbox, base.content.baseIri || tbox.baseIri);
+  for (const { owners, property, target } of assessment.shared) {
+    for (const owner of owners)
+      validation.push({ severity: "warn", id: owner.id, prop: property, where: owner.id, message: "Check shared instance " + target.id });
+  }
+  const reviewed = autoReview(abox, validation, {
     gate: run.options?.evidenceGate ?? "auto-accept",
     acceptAt: FACT_ACCEPT_THRESHOLD,
     runId: run.id,
     at: iso(ctx.now()),
-    skip: baseKeys,
+    skip: held?.size ? new Set([...baseKeys, ...held]) : baseKeys,
   });
   if (run.options?.evidenceGate !== "off") {
     const fresh = listFacts(reviewed.abox).filter((f) => !baseKeys.has(f.key));
@@ -1771,16 +1877,29 @@ async function advanceRunWithSettings(ctx: ServiceCtx, projectId: string, id: st
     const storedBase = run.kind !== "alignment" && run.baseRevisionId ? await requireRevision(ctx, projectId, run.baseRevisionId) : null;
     const base = storedBase && run.corpus ? { ...storedBase, content: run.corpus.baseContent } : storedBase;
     const tbox = base && base.content.modules.length ? tboxOf(base.content) : null;
+    const candidates = batch[0].kind === "chunk" && tbox ? await documentPairSteps(ctx, run, cps, tbox) : undefined;
+    const pair = candidates ? documentPair() : undefined;
+    if (candidates) batch = candidates;
     const results = await Promise.allSettled(
-      batch.map(async (step) => {
+      batch.map(async (step, index) => {
         const stepStarted = Date.now();
         const checked = await withGenerationBudget(run.options?.tokenization?.generation, () =>
           kind === "alignment"
             ? alignmentJobs.runAlignmentStep(run, step, cps, call)
             : kind === "induction"
               ? induction.runStep(ctx, run, step, cps, call, embedder, base)
-              : runExtractionStep(ctx, run, step, base!, tbox!, cps, call, embedder, project),
-        );
+              : runExtractionStep(
+                  ctx,
+                  run,
+                  step,
+                  base!,
+                  tbox!,
+                  cps,
+                  pair ? { ...call, pairedSend: pair.sender(index) } : call,
+                  embedder,
+                  project,
+                ),
+        ).finally(() => pair?.finish());
         const out = checked.value;
         return {
           ...out,
@@ -1789,7 +1908,15 @@ async function advanceRunWithSettings(ctx: ServiceCtx, projectId: string, id: st
             durationMs: Date.now() - stepStarted,
             diagnostics: {
               tokenRequestChecks: checked.checks,
-              configurationAtExecution: runConfigFor(project, run.options ?? defaultOptions(project, undefined, embedder), embedder),
+              ...(pair?.sharedStages.length
+                ? { documentBatch: { steps: batch.map((s) => s.key), stages: [...pair.sharedStages], usageAllocation: "equal split" } }
+                : {}),
+              configurationAtExecution: runConfigFor(
+                project,
+                run.options ?? defaultOptions(project, undefined, embedder, kind),
+                embedder,
+                kind === "extraction" ? extractionVersion(run.provider, run.model) : PROMPT_VERSION,
+              ),
               ...out.trace?.diagnostics,
             },
             input: {

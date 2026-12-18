@@ -67,6 +67,7 @@ async function dispatch(call: StructuredCall): Promise<Parsed> {
     if (call.docs?.some((doc) => doc.asVision && doc.pdfBase64))
       throw new ProviderError("CLI providers use parsed document text. Choose an API provider for PDF vision.", 400, false);
     return callCli({
+      operation: call.toolName,
       provider: call.provider,
       model: call.model,
       reasoningEffort: call.reasoningEffort,

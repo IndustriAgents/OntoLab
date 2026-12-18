@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { parseTBox } from "../src/lib/ontology/tboxParser";
 import { expect, it } from "vitest";
 import { compactRelationSchema } from "../server/services/compactRelationSchema.ts";
 import type { TBoxModel } from "../src/types/tbox.ts";
@@ -36,4 +38,26 @@ it("retains the original representation for ambiguous, external or constrained t
     { ...schema, objectProps: [{ ...schema.objectProps[0], functional: true }] },
   ])
     expect(compactRelationSchema(s)).toBeUndefined();
+});
+
+it("retains the Pizza hierarchy, constraints and canonical IRIs in both structured stages", () => {
+  const pizza = parseTBox(readFileSync(new URL("./fixtures/pizza/published-subset.ttl", import.meta.url), "utf8"));
+  const compact = compactRelationSchema(pizza, true)!;
+  expect(compact.schema.subClassOf.Margherita).toContain("NamedPizza");
+  expect(compact.schema.classes.find((c) => c.uri === "DeepPanBase")?.disjointWith).toContain("ThinAndCrispyBase");
+  expect(compact.schema.objectProps.find((p) => p.uri === "hasBase")).toMatchObject({
+    functional: true,
+    characteristics: ["inverseFunctional"],
+    subPropertyOf: ["hasIngredient"],
+    domain: ["Pizza"],
+    range: ["PizzaBase"],
+  });
+  expect(compact.catalogue).toContain("inverseFunctional");
+  const ns = "http://www.co-ode.org/ontologies/pizza/pizza.owl#";
+  expect(
+    compact.decode({ relations: [{ subjectType: "Margherita", propUri: "hasBase", objectType: "DeepPanBase", quote: "hasBase" }] })
+      .relations,
+  ).toEqual([{ subjectType: ns + "Margherita", propUri: ns + "hasBase", objectType: ns + "DeepPanBase", quote: "hasBase" }]);
+  expect(compactRelationSchema({ ...pizza, subClassOf: { [ns + "Pizza"]: ["urn:external"] } }, true)).toBeUndefined();
+  expect(compactRelationSchema({ ...pizza, dataProps: [{ uri: ns + "cost", domain: [], range: [], kind: "data" }] }, true)).toBeUndefined();
 });

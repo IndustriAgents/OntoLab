@@ -44,6 +44,7 @@ export function assembleSourceRelations(raw: unknown, rows: unknown, tbox: TBoxM
   const types = new Set(tbox.classes.map((c) => c.uri));
   const properties = new Set(tbox.objectProps.map((p) => p.uri));
   const emitted = new Set<string>();
+  const rejected: { index: number; reason: string }[] = [];
   let dropped = 0;
   function node(id: string, classUri: string, label: string, quote: string) {
     const existing = nodes.get(id);
@@ -53,8 +54,9 @@ export function assembleSourceRelations(raw: unknown, rows: unknown, tbox: TBoxM
     nodes.set(id, created);
     return created;
   }
-  for (const row of rows) {
+  for (const [index, row] of rows.entries()) {
     if (!isRecord(row)) {
+      rejected.push({ index, reason: "Malformed candidate" });
       dropped++;
       continue;
     }
@@ -79,6 +81,7 @@ export function assembleSourceRelations(raw: unknown, rows: unknown, tbox: TBoxM
       !compatible(oid, ot) ||
       (sid === oid && st !== ot)
     ) {
+      rejected.push({ index, reason: "Unknown property, missing evidence or conflicting endpoint identity" });
       dropped++;
       continue;
     }
@@ -95,6 +98,7 @@ export function assembleSourceRelations(raw: unknown, rows: unknown, tbox: TBoxM
       }
     }
     if (!mentions) {
+      rejected.push({ index, reason: "Source mention not located" });
       dropped++;
       continue;
     }
@@ -104,8 +108,8 @@ export function assembleSourceRelations(raw: unknown, rows: unknown, tbox: TBoxM
     const head = node(sid, st, mentions.subject, quote);
     node(oid, ot, mentions.object, quote);
     const edges = Array.isArray(head.objectProperties) ? head.objectProperties : [];
-    edges.push({ propUri, targetId: oid, quote, mentions });
+    edges.push({ propUri, targetId: oid, quote, mentions, ...(Array.isArray(row.moreQuotes) ? { moreQuotes: row.moreQuotes } : {}) });
     head.objectProperties = edges;
   }
-  return { individuals, dropped };
+  return { individuals, dropped, rejected };
 }

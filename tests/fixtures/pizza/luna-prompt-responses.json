@@ -1,0 +1,504 @@
+{
+  "original": {
+    "direct": {
+      "nodes": [
+        {
+          "id": "roma",
+          "label": "Roma",
+          "type": "Margherita",
+          "doc": "lunch.md",
+          "quote": "The Roma is a Margherita pizza."
+        },
+        {
+          "id": "roma-thin-crispy-base",
+          "label": "thin and crispy base",
+          "type": "ThinAndCrispyBase",
+          "doc": "lunch.md",
+          "quote": "The Roma has a thin and crispy base."
+        },
+        {
+          "id": "roma-mozzarella",
+          "label": "mozzarella",
+          "type": "MozzarellaTopping",
+          "doc": "lunch.md",
+          "quote": "The Roma has mozzarella and tomato toppings."
+        },
+        {
+          "id": "roma-tomato",
+          "label": "tomato",
+          "type": "TomatoTopping",
+          "doc": "lunch.md",
+          "quote": "The Roma has mozzarella and tomato toppings."
+        },
+        {
+          "id": "brooklyn",
+          "label": "Brooklyn",
+          "type": "American",
+          "doc": "dinner.md",
+          "quote": "The Brooklyn is an American pizza."
+        },
+        {
+          "id": "brooklyn-deep-pan-base",
+          "label": "deep pan base",
+          "type": "DeepPanBase",
+          "doc": "dinner.md",
+          "quote": "The Brooklyn has a deep pan base."
+        },
+        {
+          "id": "brooklyn-pepperoni-sausage",
+          "label": "pepperoni sausage",
+          "type": "PeperoniSausageTopping",
+          "doc": "dinner.md",
+          "quote": "The Brooklyn has pepperoni sausage, mozzarella and tomato toppings."
+        },
+        {
+          "id": "brooklyn-mozzarella",
+          "label": "mozzarella",
+          "type": "MozzarellaTopping",
+          "doc": "dinner.md",
+          "quote": "The Brooklyn has pepperoni sausage, mozzarella and tomato toppings."
+        },
+        {
+          "id": "brooklyn-tomato",
+          "label": "tomato",
+          "type": "TomatoTopping",
+          "doc": "dinner.md",
+          "quote": "The Brooklyn has pepperoni sausage, mozzarella and tomato toppings."
+        }
+      ],
+      "links": [
+        {
+          "from": "roma",
+          "property": "hasBase",
+          "to": "roma-thin-crispy-base",
+          "doc": "lunch.md",
+          "quote": "The Roma has a thin and crispy base."
+        },
+        {
+          "from": "roma",
+          "property": "hasTopping",
+          "to": "roma-mozzarella",
+          "doc": "lunch.md",
+          "quote": "The Roma has mozzarella and tomato toppings."
+        },
+        {
+          "from": "roma",
+          "property": "hasTopping",
+          "to": "roma-tomato",
+          "doc": "lunch.md",
+          "quote": "The Roma has mozzarella and tomato toppings."
+        },
+        {
+          "from": "brooklyn",
+          "property": "hasBase",
+          "to": "brooklyn-deep-pan-base",
+          "doc": "dinner.md",
+          "quote": "The Brooklyn has a deep pan base."
+        },
+        {
+          "from": "brooklyn",
+          "property": "hasTopping",
+          "to": "brooklyn-pepperoni-sausage",
+          "doc": "dinner.md",
+          "quote": "The Brooklyn has pepperoni sausage, mozzarella and tomato toppings."
+        },
+        {
+          "from": "brooklyn",
+          "property": "hasTopping",
+          "to": "brooklyn-mozzarella",
+          "doc": "dinner.md",
+          "quote": "The Brooklyn has pepperoni sausage, mozzarella and tomato toppings."
+        },
+        {
+          "from": "brooklyn",
+          "property": "hasTopping",
+          "to": "brooklyn-tomato",
+          "doc": "dinner.md",
+          "quote": "The Brooklyn has pepperoni sausage, mozzarella and tomato toppings."
+        }
+      ]
+    },
+    "adaptive": [
+      {
+        "doc": "lunch.md",
+        "raw": {
+          "relations": [
+            {
+              "subject": "The Roma",
+              "subjectType": "http://www.co-ode.org/ontologies/pizza/pizza.owl#Margherita",
+              "subjectId": "roma",
+              "propUri": "http://www.co-ode.org/ontologies/pizza/pizza.owl#hasBase",
+              "object": "a thin and crispy base",
+              "objectType": "http://www.co-ode.org/ontologies/pizza/pizza.owl#ThinAndCrispyBase",
+              "objectId": "roma-thin-and-crispy-base",
+              "quote": "The Roma has a thin and crispy base."
+            },
+            {
+              "subject": "The Roma",
+              "subjectType": "http://www.co-ode.org/ontologies/pizza/pizza.owl#Margherita",
+              "subjectId": "roma",
+              "propUri": "http://www.co-ode.org/ontologies/pizza/pizza.owl#hasTopping",
+              "object": "mozzarella",
+              "objectType": "http://www.co-ode.org/ontologies/pizza/pizza.owl#MozzarellaTopping",
+              "objectId": "roma-mozzarella",
+              "quote": "The Roma has mozzarella and tomato toppings."
+            },
+            {
+              "subject": "The Roma",
+              "subjectType": "http://www.co-ode.org/ontologies/pizza/pizza.owl#Margherita",
+              "subjectId": "roma",
+              "propUri": "http://www.co-ode.org/ontologies/pizza/pizza.owl#hasTopping",
+              "object": "tomato",
+              "objectType": "http://www.co-ode.org/ontologies/pizza/pizza.owl#TomatoTopping",
+              "objectId": "roma-tomato",
+              "quote": "The Roma has mozzarella and tomato toppings."
+            }
+          ],
+          "individuals": [
+            {
+              "id": "roma",
+              "classUri": "http://www.co-ode.org/ontologies/pizza/pizza.owl#Margherita",
+              "label": "The Roma",
+              "sourceEvidence": "The Roma is a Margherita pizza."
+            },
+            {
+              "id": "roma-thin-and-crispy-base",
+              "classUri": "http://www.co-ode.org/ontologies/pizza/pizza.owl#ThinAndCrispyBase",
+              "label": "a thin and crispy base",
+              "sourceEvidence": "The Roma has a thin and crispy base."
+            },
+            {
+              "id": "roma-mozzarella",
+              "classUri": "http://www.co-ode.org/ontologies/pizza/pizza.owl#MozzarellaTopping",
+              "label": "mozzarella",
+              "sourceEvidence": "The Roma has mozzarella and tomato toppings."
+            },
+            {
+              "id": "roma-tomato",
+              "classUri": "http://www.co-ode.org/ontologies/pizza/pizza.owl#TomatoTopping",
+              "label": "tomato",
+              "sourceEvidence": "The Roma has mozzarella and tomato toppings."
+            }
+          ]
+        },
+        "additions": []
+      },
+      {
+        "doc": "dinner.md",
+        "raw": {
+          "relations": [
+            {
+              "subject": "The Brooklyn",
+              "subjectType": "http://www.co-ode.org/ontologies/pizza/pizza.owl#American",
+              "subjectId": "brooklyn",
+              "propUri": "http://www.co-ode.org/ontologies/pizza/pizza.owl#hasBase",
+              "object": "a deep pan base",
+              "objectType": "http://www.co-ode.org/ontologies/pizza/pizza.owl#DeepPanBase",
+              "objectId": "brooklyn-deep-pan-base",
+              "quote": "The Brooklyn has a deep pan base."
+            },
+            {
+              "subject": "The Brooklyn",
+              "subjectType": "http://www.co-ode.org/ontologies/pizza/pizza.owl#American",
+              "subjectId": "brooklyn",
+              "propUri": "http://www.co-ode.org/ontologies/pizza/pizza.owl#hasTopping",
+              "object": "pepperoni sausage",
+              "objectType": "http://www.co-ode.org/ontologies/pizza/pizza.owl#PeperoniSausageTopping",
+              "objectId": "brooklyn-pepperoni-sausage",
+              "quote": "The Brooklyn has pepperoni sausage, mozzarella and tomato toppings."
+            },
+            {
+              "subject": "The Brooklyn",
+              "subjectType": "http://www.co-ode.org/ontologies/pizza/pizza.owl#American",
+              "subjectId": "brooklyn",
+              "propUri": "http://www.co-ode.org/ontologies/pizza/pizza.owl#hasTopping",
+              "object": "mozzarella",
+              "objectType": "http://www.co-ode.org/ontologies/pizza/pizza.owl#MozzarellaTopping",
+              "objectId": "brooklyn-mozzarella",
+              "quote": "The Brooklyn has pepperoni sausage, mozzarella and tomato toppings."
+            },
+            {
+              "subject": "The Brooklyn",
+              "subjectType": "http://www.co-ode.org/ontologies/pizza/pizza.owl#American",
+              "subjectId": "brooklyn",
+              "propUri": "http://www.co-ode.org/ontologies/pizza/pizza.owl#hasTopping",
+              "object": "tomato",
+              "objectType": "http://www.co-ode.org/ontologies/pizza/pizza.owl#TomatoTopping",
+              "objectId": "brooklyn-tomato",
+              "quote": "The Brooklyn has pepperoni sausage, mozzarella and tomato toppings."
+            }
+          ],
+          "individuals": [
+            {
+              "id": "brooklyn",
+              "classUri": "http://www.co-ode.org/ontologies/pizza/pizza.owl#American",
+              "label": "The Brooklyn",
+              "sourceEvidence": "The Brooklyn is an American pizza."
+            },
+            {
+              "id": "brooklyn-deep-pan-base",
+              "classUri": "http://www.co-ode.org/ontologies/pizza/pizza.owl#DeepPanBase",
+              "label": "a deep pan base",
+              "sourceEvidence": "The Brooklyn has a deep pan base."
+            },
+            {
+              "id": "brooklyn-pepperoni-sausage",
+              "classUri": "http://www.co-ode.org/ontologies/pizza/pizza.owl#PeperoniSausageTopping",
+              "label": "pepperoni sausage",
+              "sourceEvidence": "The Brooklyn has pepperoni sausage, mozzarella and tomato toppings."
+            },
+            {
+              "id": "brooklyn-mozzarella",
+              "classUri": "http://www.co-ode.org/ontologies/pizza/pizza.owl#MozzarellaTopping",
+              "label": "mozzarella",
+              "sourceEvidence": "The Brooklyn has pepperoni sausage, mozzarella and tomato toppings."
+            },
+            {
+              "id": "brooklyn-tomato",
+              "classUri": "http://www.co-ode.org/ontologies/pizza/pizza.owl#TomatoTopping",
+              "label": "tomato",
+              "sourceEvidence": "The Brooklyn has pepperoni sausage, mozzarella and tomato toppings."
+            }
+          ]
+        },
+        "additions": []
+      }
+    ]
+  },
+  "contrast": {
+    "direct": {
+      "nodes": [
+        {
+          "id": "lunch-roma",
+          "label": "Roma",
+          "type": "Margherita",
+          "doc": "lunch.md",
+          "quote": "The Roma is a Margherita pizza."
+        },
+        {
+          "id": "lunch-thin-crispy-base",
+          "label": "thin and crispy base",
+          "type": "ThinAndCrispyBase",
+          "doc": "lunch.md",
+          "quote": "It has a thin and crispy base."
+        },
+        {
+          "id": "lunch-mozzarella",
+          "label": "mozzarella",
+          "type": "MozzarellaTopping",
+          "doc": "lunch.md",
+          "quote": "Its toppings are mozzarella and tomato."
+        },
+        {
+          "id": "lunch-tomato",
+          "label": "tomato",
+          "type": "TomatoTopping",
+          "doc": "lunch.md",
+          "quote": "Its toppings are mozzarella and tomato."
+        },
+        {
+          "id": "dinner-brooklyn",
+          "label": "Brooklyn",
+          "type": "American",
+          "doc": "dinner.md",
+          "quote": "The Brooklyn is an American pizza with a deep pan base."
+        },
+        {
+          "id": "dinner-deep-pan-base",
+          "label": "deep pan base",
+          "type": "DeepPanBase",
+          "doc": "dinner.md",
+          "quote": "The Brooklyn is an American pizza with a deep pan base."
+        },
+        {
+          "id": "dinner-pepperoni-sausage",
+          "label": "pepperoni sausage",
+          "type": "PeperoniSausageTopping",
+          "doc": "dinner.md",
+          "quote": "It has pepperoni sausage and mozzarella toppings."
+        },
+        {
+          "id": "dinner-mozzarella",
+          "label": "mozzarella",
+          "type": "MozzarellaTopping",
+          "doc": "dinner.md",
+          "quote": "It has pepperoni sausage and mozzarella toppings."
+        }
+      ],
+      "links": [
+        {
+          "from": "lunch-roma",
+          "property": "hasBase",
+          "to": "lunch-thin-crispy-base",
+          "doc": "lunch.md",
+          "quote": "It has a thin and crispy base."
+        },
+        {
+          "from": "lunch-roma",
+          "property": "hasTopping",
+          "to": "lunch-mozzarella",
+          "doc": "lunch.md",
+          "quote": "Its toppings are mozzarella and tomato."
+        },
+        {
+          "from": "lunch-roma",
+          "property": "hasTopping",
+          "to": "lunch-tomato",
+          "doc": "lunch.md",
+          "quote": "Its toppings are mozzarella and tomato."
+        },
+        {
+          "from": "dinner-brooklyn",
+          "property": "hasBase",
+          "to": "dinner-deep-pan-base",
+          "doc": "dinner.md",
+          "quote": "The Brooklyn is an American pizza with a deep pan base."
+        },
+        {
+          "from": "dinner-brooklyn",
+          "property": "hasTopping",
+          "to": "dinner-pepperoni-sausage",
+          "doc": "dinner.md",
+          "quote": "It has pepperoni sausage and mozzarella toppings."
+        },
+        {
+          "from": "dinner-brooklyn",
+          "property": "hasTopping",
+          "to": "dinner-mozzarella",
+          "doc": "dinner.md",
+          "quote": "It has pepperoni sausage and mozzarella toppings."
+        }
+      ]
+    },
+    "adaptive": [
+      {
+        "doc": "lunch.md",
+        "raw": {
+          "relations": [
+            {
+              "subject": "Roma",
+              "subjectType": "http://www.co-ode.org/ontologies/pizza/pizza.owl#Margherita",
+              "subjectId": "roma",
+              "propUri": "http://www.co-ode.org/ontologies/pizza/pizza.owl#hasBase",
+              "object": "thin and crispy base",
+              "objectType": "http://www.co-ode.org/ontologies/pizza/pizza.owl#ThinAndCrispyBase",
+              "objectId": "roma-thin-and-crispy-base",
+              "quote": "It has a thin and crispy base."
+            },
+            {
+              "subject": "Roma",
+              "subjectType": "http://www.co-ode.org/ontologies/pizza/pizza.owl#Margherita",
+              "subjectId": "roma",
+              "propUri": "http://www.co-ode.org/ontologies/pizza/pizza.owl#hasTopping",
+              "object": "mozzarella",
+              "objectType": "http://www.co-ode.org/ontologies/pizza/pizza.owl#MozzarellaTopping",
+              "objectId": "roma-mozzarella",
+              "quote": "Its toppings are mozzarella and tomato."
+            },
+            {
+              "subject": "Roma",
+              "subjectType": "http://www.co-ode.org/ontologies/pizza/pizza.owl#Margherita",
+              "subjectId": "roma",
+              "propUri": "http://www.co-ode.org/ontologies/pizza/pizza.owl#hasTopping",
+              "object": "tomato",
+              "objectType": "http://www.co-ode.org/ontologies/pizza/pizza.owl#TomatoTopping",
+              "objectId": "roma-tomato",
+              "quote": "Its toppings are mozzarella and tomato."
+            }
+          ],
+          "individuals": [
+            {
+              "id": "roma",
+              "classUri": "http://www.co-ode.org/ontologies/pizza/pizza.owl#Margherita",
+              "label": "Roma",
+              "sourceEvidence": "The Roma is a Margherita pizza."
+            },
+            {
+              "id": "roma-thin-and-crispy-base",
+              "classUri": "http://www.co-ode.org/ontologies/pizza/pizza.owl#ThinAndCrispyBase",
+              "label": "thin and crispy base",
+              "sourceEvidence": "It has a thin and crispy base."
+            },
+            {
+              "id": "roma-mozzarella",
+              "classUri": "http://www.co-ode.org/ontologies/pizza/pizza.owl#MozzarellaTopping",
+              "label": "mozzarella",
+              "sourceEvidence": "Its toppings are mozzarella and tomato."
+            },
+            {
+              "id": "roma-tomato",
+              "classUri": "http://www.co-ode.org/ontologies/pizza/pizza.owl#TomatoTopping",
+              "label": "tomato",
+              "sourceEvidence": "Its toppings are mozzarella and tomato."
+            }
+          ]
+        },
+        "additions": []
+      },
+      {
+        "doc": "dinner.md",
+        "raw": {
+          "relations": [
+            {
+              "subject": "Brooklyn",
+              "subjectType": "http://www.co-ode.org/ontologies/pizza/pizza.owl#American",
+              "subjectId": "brooklyn",
+              "propUri": "http://www.co-ode.org/ontologies/pizza/pizza.owl#hasBase",
+              "object": "deep pan base",
+              "objectType": "http://www.co-ode.org/ontologies/pizza/pizza.owl#DeepPanBase",
+              "objectId": "brooklyn-deep-pan-base",
+              "quote": "The Brooklyn is an American pizza with a deep pan base."
+            },
+            {
+              "subject": "Brooklyn",
+              "subjectType": "http://www.co-ode.org/ontologies/pizza/pizza.owl#American",
+              "subjectId": "brooklyn",
+              "propUri": "http://www.co-ode.org/ontologies/pizza/pizza.owl#hasTopping",
+              "object": "pepperoni sausage",
+              "objectType": "http://www.co-ode.org/ontologies/pizza/pizza.owl#PeperoniSausageTopping",
+              "objectId": "brooklyn-pepperoni-sausage",
+              "quote": "It has pepperoni sausage and mozzarella toppings."
+            },
+            {
+              "subject": "Brooklyn",
+              "subjectType": "http://www.co-ode.org/ontologies/pizza/pizza.owl#American",
+              "subjectId": "brooklyn",
+              "propUri": "http://www.co-ode.org/ontologies/pizza/pizza.owl#hasTopping",
+              "object": "mozzarella",
+              "objectType": "http://www.co-ode.org/ontologies/pizza/pizza.owl#MozzarellaTopping",
+              "objectId": "brooklyn-mozzarella",
+              "quote": "It has pepperoni sausage and mozzarella toppings."
+            }
+          ],
+          "individuals": [
+            {
+              "id": "brooklyn",
+              "classUri": "http://www.co-ode.org/ontologies/pizza/pizza.owl#American",
+              "label": "Brooklyn",
+              "sourceEvidence": "The Brooklyn is an American pizza with a deep pan base."
+            },
+            {
+              "id": "brooklyn-deep-pan-base",
+              "classUri": "http://www.co-ode.org/ontologies/pizza/pizza.owl#DeepPanBase",
+              "label": "deep pan base",
+              "sourceEvidence": "The Brooklyn is an American pizza with a deep pan base."
+            },
+            {
+              "id": "brooklyn-pepperoni-sausage",
+              "classUri": "http://www.co-ode.org/ontologies/pizza/pizza.owl#PeperoniSausageTopping",
+              "label": "pepperoni sausage",
+              "sourceEvidence": "It has pepperoni sausage and mozzarella toppings."
+            },
+            {
+              "id": "brooklyn-mozzarella",
+              "classUri": "http://www.co-ode.org/ontologies/pizza/pizza.owl#MozzarellaTopping",
+              "label": "mozzarella",
+              "sourceEvidence": "It has pepperoni sausage and mozzarella toppings."
+            }
+          ]
+        },
+        "additions": []
+      }
+    ]
+  }
+}
