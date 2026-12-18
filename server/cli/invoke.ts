@@ -1,3 +1,5 @@
+import { compactExtraction, extractionInstructions } from "./extractionContext.ts";
+import { channel } from "node:diagnostics_channel";
 import { execFile } from "node:child_process";
 import { mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -45,7 +47,10 @@ async function acquire(signal: AbortSignal): Promise<() => void> {
   };
 }
 
+const extractionTasks = new Set(["emit_abox", "review_source_relations", "review_extracted_assertions", "repair_source_quotes"]);
+export const cliUsage = channel("ontolab.cli.usage");
 export interface CliCall {
+  operation?: string;
   provider: CliProviderId;
   model: string;
   reasoningEffort?: string;
@@ -167,6 +172,11 @@ export async function callCli(call: CliCall): Promise<Parsed> {
         call.model,
       ];
     } else if (call.provider === "codex-cli") {
+      // Replace coding-specific context only for extraction tasks. No provider
+      // or document text is written into the instruction file.
+      const instructions = join(root, "extract.md");
+      const extraction = extractionTasks.has(call.operation ?? "") && compactExtraction(call.provider, call.model);
+      if (extraction) await writeFile(instructions, extractionInstructions, { mode: 0o600 });
       launch.args = [
         "exec",
         "--json",
@@ -180,6 +190,7 @@ export async function callCli(call: CliCall): Promise<Parsed> {
         'approval_policy="never"',
         "-c",
         "features.shell_tool=false",
+        ...(extraction ? ["-c", "model_instructions_file=" + JSON.stringify(instructions)] : []),
         "-c",
         "features.view_image=false",
         "-c",
@@ -269,12 +280,28 @@ export async function callCli(call: CliCall): Promise<Parsed> {
         }
       },
     });
+    if (completed && cliUsage.hasSubscribers)
+      cliUsage.publish({
+        operation: call.operation,
+        provider: call.provider,
+        model: call.model,
+        systemChars: call.system.length,
+        promptChars: prompt.length,
+        schemaChars: JSON.stringify(schema).length,
+        ...usage,
+      });
     if (error || outcome.code !== 0 || !completed) {
       const detail = `${error}\n${outcome.stderr}`;
+      if (call.provider === "codex-cli" && !cliModels(call.provider).includes(call.model))
+        throw new ProviderError(
+          `${label} no longer lists model "${call.model}". Refresh available models and choose a new plan.`,
+          400,
+          false,
+        );
       if (/max.?tokens|output.?limit|token.?limit|truncat/i.test(detail))
         throw new TruncatedOutputError(label, completed ? usage : undefined);
       if (
-        /connection.?(failed|refused|reset)|ECONNREFUSED|ECONNRESET|ETIMEDOUT|ENOTFOUND|EAI_AGAIN|network is unreachable|socket hang up/i.test(
+        /connection.?(failed|refused|reset)|ECONNREFUSED|ECONNRESET|ETIMEDOUT|ENOTFOUND|EAI_AGAIN|network is unreachable|socket hang up|stream disconnected|temporarily unavailable|service unavailable|bad gateway|gateway timeout|server overloaded/i.test(
           detail,
         )
       )
@@ -292,7 +319,7 @@ export async function callCli(call: CliCall): Promise<Parsed> {
       if (/authenticat|unauthori[sz]ed|\blog.?in\b|sign.?in|credential|oauth|\b401\b/i.test(detail))
         throw new ProviderError(`${label} needs authentication. Sign in using the official CLI on this server and retry.`, 401, false);
       throw new ProviderError(
-        `${label} did not complete successfully. Check the CLI installation and login; no result was applied.`,
+        `${label} did not complete successfully. No result was applied. Check the CLI status before retrying.`,
         502,
         false,
         completed ? usage : undefined,

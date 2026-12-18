@@ -118,6 +118,8 @@ export function registerCorpusRoutes(r: Router<RouteCtx>) {
   r.post("/api/projects/:pid/corpus/plan", async ({ svc, params, req, json }) => {
     const b = await json();
     return corpora.planUpdate(svc, params.pid, mode(b.mode), b.selected === undefined ? [] : ids(b.selected), {
+      discoverTerms: b.discoverTerms === true,
+      directRecord: b.directRecord === true,
       localDecision: localDecision(req),
     });
   });
@@ -126,6 +128,8 @@ export function registerCorpusRoutes(r: Router<RouteCtx>) {
     async ({ svc, params, req, json }) => {
       const b = await json();
       return corpora.startUpdate(svc, params.pid, {
+        discoverTerms: b.discoverTerms === true,
+        directRecord: b.directRecord === true,
         hash: requireString(b.hash, "hash", { max: 100 }),
         mode: mode(b.mode),
         localDecision: localDecision(req),

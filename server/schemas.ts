@@ -38,6 +38,14 @@ function individualSchema(tbox: TBoxModel, opts: ExtractSchemaOptions = {}): Jso
     id: { type: "string", description: "stable lowercase-kebab identifier, unique within this result" },
     classUri: { type: "string", enum: classUris, description: "the most specific T-Box class this individual instantiates" },
     label: { type: "string", description: "human-readable label" },
+    ...(opts.indexed
+      ? {
+          mention: {
+            type: "string",
+            description: "A literal source phrase naming this participant or describing the event. Copy it exactly.",
+          },
+        }
+      : {}),
     sourceEvidence: { type: "string", description: "short verbatim quote from the documents supporting this individual" },
   };
   // NOTE: `additionalTypes` is deliberately NOT offered to the model. Multi-typing
@@ -66,7 +74,8 @@ function individualSchema(tbox: TBoxModel, opts: ExtractSchemaOptions = {}): Jso
             type: "array",
             maxItems: 3,
             items: { type: "string" },
-            description: "other verbatim sentences in the documents that state this same value, one quote per sentence; omit when only one sentence does",
+            description:
+              "other verbatim sentences in the documents that state this same value, one quote per sentence; omit when only one sentence does",
           },
         },
         required: ["propUri", "value", ...(opts.requireEvidence ? ["quote"] : [])],
@@ -87,7 +96,8 @@ function individualSchema(tbox: TBoxModel, opts: ExtractSchemaOptions = {}): Jso
             type: "array",
             maxItems: 3,
             items: { type: "string" },
-            description: "other verbatim sentences in the documents that state this same relation, one quote per sentence; omit when only one sentence does",
+            description:
+              "other verbatim sentences in the documents that state this same relation, one quote per sentence; omit when only one sentence does",
           },
         },
         required: ["propUri", "targetId", ...(opts.requireEvidence ? ["quote"] : [])],
@@ -99,6 +109,7 @@ function individualSchema(tbox: TBoxModel, opts: ExtractSchemaOptions = {}): Jso
   const required = [
     "id",
     "classUri",
+    ...(opts.indexed ? ["mention", "label"] : []),
     ...(opts.requireEvidence
       ? ["sourceEvidence", ...(dataPropUris.length ? ["dataProperties"] : []), ...(objPropUris.length ? ["objectProperties"] : [])]
       : []),
@@ -107,6 +118,7 @@ function individualSchema(tbox: TBoxModel, opts: ExtractSchemaOptions = {}): Jso
 }
 
 export interface ExtractSchemaOptions {
+  indexed?: boolean;
   /** Emit directed links as source mentions before assembling individuals. */
   relationRows?: boolean;
   /** every individual must carry a verbatim quote (the evidence gate) */
@@ -144,9 +156,13 @@ export function sourceRelationsSchema(tbox: TBoxModel): JsonSchema {
   const id = { type: "string", description: "Stable individual ID. Reuse an existing ID only for the same real-world entity." };
   const cls = { type: "string", enum: tbox.classes.map((c) => c.uri) };
   const properties = {
-    subject: mention, subjectType: cls, subjectId: id,
+    subject: mention,
+    subjectType: cls,
+    subjectId: id,
     propUri: { type: "string", enum: tbox.objectProps.map((p) => p.uri) },
-    object: mention, objectType: cls, objectId: id,
+    object: mention,
+    objectType: cls,
+    objectId: id,
     quote: { type: "string", description: "Verbatim supporting sentence or contiguous passage." },
   };
   return { type: "array", items: { type: "object", properties, required: Object.keys(properties), additionalProperties: false } };
@@ -155,9 +171,21 @@ export function sourceRelationsSchema(tbox: TBoxModel): JsonSchema {
 /** Schema for extraction / interactive refinement. */
 export function buildExtractSchema(tbox: TBoxModel, withQuestions: boolean, opts: ExtractSchemaOptions = {}): JsonSchema {
   const properties: Record<string, unknown> = {
-    ...(opts.relationRows ? { relations: sourceRelationsSchema(tbox) } : {}),
+    ...(opts.relationRows && !opts.indexed ? { relations: sourceRelationsSchema(tbox) } : {}),
     individuals: { type: "array", items: individualSchema(tbox, opts) },
   };
+  if (opts.indexed) {
+    const edge = {
+      subjectId: { type: "string" },
+      propUri: { type: "string", enum: tbox.objectProps.map((p) => p.uri) },
+      objectId: { type: "string" },
+      quote: { type: "string", description: "Sentence ID or range supporting this edge." },
+    };
+    properties.relations = {
+      type: "array",
+      items: { type: "object", properties: edge, required: Object.keys(edge), additionalProperties: false },
+    };
+  }
   if (opts.proposeTerms) properties.proposedTerms = PROPOSED_TERMS_SCHEMA;
   if (withQuestions) {
     properties.questions = {
@@ -175,7 +203,12 @@ export function buildExtractSchema(tbox: TBoxModel, withQuestions: boolean, opts
       },
     };
   }
-  return { type: "object", properties, required: opts.relationRows ? ["relations", "individuals"] : ["individuals"], additionalProperties: false };
+  return {
+    type: "object",
+    properties,
+    required: opts.relationRows ? ["relations", "individuals"] : ["individuals"],
+    additionalProperties: false,
+  };
 }
 
 /**

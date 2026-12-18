@@ -92,3 +92,33 @@ describe("foldProposedFacts", () => {
     expect(foldProposedFacts(inds, undefined, tbox)).toEqual({ individuals: inds, proposedTerms: [], notes: [] });
   });
 });
+
+it("keeps excluded, optional and historical relations in review even when the suffix is a property", () => {
+  const schema = parseTBox(`
+    @prefix : <https://example.test/> .
+    @prefix owl: <http://www.w3.org/2002/07/owl#> .
+    @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+    :Pizza a owl:Class . :Food a owl:Class .
+    :hasIngredient a owl:ObjectProperty ; rdfs:domain :Food ; rdfs:range :Food .
+    :hasTopping a owl:ObjectProperty ; rdfs:domain :Pizza ; rdfs:range :Food .
+  `);
+  const proposals = ["hasExcludedIngredient", "excludesIngredient", "excludesTopping", "optionalTopping", "previousIngredient"].map(
+    (name) => ({
+      name,
+      kind: "objectProperty",
+      subject: "roma",
+      object: "pepperoni",
+      quote: "Pepperoni sausage is not included.",
+    }),
+  );
+  const result = foldProposedFacts([], proposals, schema);
+  expect(result.individuals).toEqual([]);
+  expect(result.proposedTerms).toEqual(proposals);
+  expect(existingPropertyFor("pizzaTopping", schema.objectProps)?.uri).toBe("https://example.test/hasTopping");
+  expect(
+    existingPropertyFor("artist", [
+      ...tbox.objectProps,
+      { ...tbox.objectProps.find((p) => p.uri === NS + "artist")!, uri: "https://other.example/artist" },
+    ]),
+  ).toBeNull();
+});

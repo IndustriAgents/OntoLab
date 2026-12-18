@@ -6,6 +6,7 @@
 // domain/range classes of the chosen properties, so the sub-schema stays
 // consistent (every property's subject and object types are present).
 
+import { fuseTerms } from "./hybridRanking.ts";
 import type { TechnicalResult } from "../../src/types/research.ts";
 import type { TBoxModel, TBoxProperty } from "../../src/types/tbox.ts";
 import { localName } from "../../src/lib/ontology/iri.ts";
@@ -137,7 +138,7 @@ export async function retrieveSchema(
   text: string,
   embedder: Embedder | null,
   tboxKey: string,
-  opts: { force?: boolean; k?: number } = {},
+  opts: { force?: boolean; k?: number; hybridBytes?: number } = {},
 ): Promise<RetrievedSchema> {
   const total = termCount(tbox);
   if (!embedder || (!opts.force && total < SCHEMA_RETRIEVAL_MIN_TERMS))
@@ -160,6 +161,17 @@ export async function retrieveSchema(
     };
   const k = opts.k ?? SCHEMA_TOP_K;
   const scored = await scoreTermsDetailed(tbox, text, embedder, tboxKey);
+  return selectRankedSchema(tbox, text, scored, total, k, opts.hybridBytes);
+}
+
+function selectRankedSchema(
+  tbox: TBoxModel,
+  text: string,
+  scored: Awaited<ReturnType<typeof scoreTermsDetailed>>,
+  total: number,
+  k: number,
+  hybridBytes?: number,
+): RetrievedSchema {
   const scores = scored.rows.map((r) => r.score);
   const nC = tbox.classes.length;
   const props = [...tbox.objectProps, ...tbox.dataProps];
@@ -168,9 +180,27 @@ export async function retrieveSchema(
       .sort((a, b) => scores[b] - scores[a])
       .slice(0, k);
 
+  const all = [...tbox.classes, ...props];
+  const fusion = hybridBytes
+    ? fuseTerms(
+        text,
+        all.map((t, i) => termText(t, i < nC ? "class" : i < nC + tbox.objectProps.length ? "object" : "data")),
+        scored.rows.map((r) => r.maxCosine),
+      )
+    : undefined;
   const direct = new Set([...rank(0, nC), ...rank(nC, nC + props.length)]);
   const classUris = new Set(rank(0, nC).map((i) => tbox.classes[i].uri));
   const propUris = new Set(rank(nC, nC + props.length).map((i) => props[i - nC].uri));
+  if (fusion) {
+    // Preserve the original shortlist. Rank extra definitions separately.
+    const extra = fusion
+      .filter((r) => !direct.has(r.i))
+      .sort((a, b) => b.score - a.score)
+      .slice(0, k);
+    for (const { i } of extra) direct.add(i);
+    for (const [i, row] of scored.rows.entries()) if (row.lexicalBonus) direct.add(i);
+    for (const i of direct) (i < nC ? classUris : propUris).add(all[i].uri);
+  }
   // The chosen properties' subject and object classes come along…
   for (const p of props) if (propUris.has(p.uri)) for (const c of [...p.domain, ...(p.kind === "object" ? p.range : [])]) classUris.add(c);
   // …and every chosen class's ancestors, so inheritance still reads correctly.
@@ -181,29 +211,73 @@ export async function retrieveSchema(
   for (const p of props)
     if (p.domain.length && p.domain.every((d) => classes.has(d)) && (p.kind === "data" || p.range.every((r) => classes.has(r))))
       propUris.add(p.uri);
-  const sub = subTBox(tbox, classes, propUris);
+  let sub = subTBox(tbox, classes, propUris);
+  let route = "retrieved";
+  if (fusion && hybridBytes) {
+    const keep = new Set([...direct].map((i) => all[i].uri));
+    const compact = <T extends { uri: string; comment?: string }>(term: T) => (keep.has(term.uri) ? term : { ...term, comment: undefined });
+    const catalogue = {
+      ...tbox,
+      classes: tbox.classes.map(compact),
+      objectProps: tbox.objectProps.map(compact),
+      dataProps: tbox.dataProps.map(compact),
+    };
+    if (Buffer.byteLength(JSON.stringify(tbox)) <= hybridBytes) {
+      sub = tbox;
+      route = "full";
+    } else if (Buffer.byteLength(JSON.stringify(catalogue)) <= hybridBytes) {
+      sub = catalogue;
+      route = "all labels";
+    } else if (Buffer.byteLength(JSON.stringify(sub)) > hybridBytes) {
+      const fallback = selectRankedSchema(tbox, text, scored, total, k);
+      if (fallback.technical)
+        fallback.technical.parameters = { ...fallback.technical.parameters, route: "hybrid budget exceeded, standard retrieval" };
+      return fallback;
+    }
+  }
   const rows = scored.rows
     .map((r, i) => ({
       ...r,
-      decision: direct.has(i)
-        ? "Top-k selection"
-        : (r.kind === "class" ? classes.has(r.term) : propUris.has(r.term))
-          ? "Included by schema closure"
-          : "Excluded",
+      ...(fusion ? { fusionScore: fusion[i].score, semanticRank: fusion[i].semanticRank, lexicalRank: fusion[i].lexicalRank ?? 0 } : {}),
+      decision:
+        route === "full"
+          ? "Full schema"
+          : route === "all labels" && !direct.has(i)
+            ? "Label only"
+            : direct.has(i)
+              ? "Top-k selection"
+              : (r.kind === "class" ? classes.has(r.term) : propUris.has(r.term))
+                ? "Included by schema closure"
+                : "Excluded",
     }))
     .sort((a, b) => Number(a.decision === "Excluded") - Number(b.decision === "Excluded") || b.score - a.score);
   return {
     tbox: sub,
-    full: false,
+    full: route === "full",
     retrievedTerms: termCount(sub),
     totalTerms: total,
     technical: {
       title: "Schema retrieval scores",
-      method: "score = max cosine(term, chunk window) + lexical bonus; top-k classes and top-k properties, then schema closure",
-      parameters: { ...scored.parameters, topKPerKind: k },
+      method: fusion
+        ? "Hybrid retrieval with protected baseline and schema closure"
+        : "score = max cosine(term, chunk window) + lexical bonus; top-k classes and top-k properties, then schema closure",
+      parameters: {
+        ...scored.parameters,
+        topKPerKind: k,
+        ...(fusion ? { route, hybridBytes: hybridBytes!, expandedBytes: Buffer.byteLength(JSON.stringify(sub)) } : {}),
+      },
       rows: rows.slice(0, 2000),
       totalRows: rows.length,
-      columns: ["term", "kind", "maxCosine", "lexicalBonus", "score", "decision", "windowCosines"],
+      columns: [
+        "term",
+        "kind",
+        ...(fusion ? ["fusionScore", "semanticRank", "lexicalRank"] : []),
+        "maxCosine",
+        "lexicalBonus",
+        "score",
+        "decision",
+        "windowCosines",
+      ],
       note: "Scores can exceed 1 because the lexical bonus is added. Ancestors and property domain/range terms may be included without a top-k rank. Window cosines follow source order, with at most six 1,500-character windows.",
     },
   };

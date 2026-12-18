@@ -158,7 +158,12 @@ export async function decisionConnection(refresh = false): Promise<DecisionConne
   return { ...(await probe.work), connectionId: connection.connectionId };
 }
 
-export function decide(config: DecisionRunConfig, state: string, questions: Record<string, Question>, signal: AbortSignal) {
+export function decide(
+  config: Pick<DecisionRunConfig, "connectionId">,
+  state: string,
+  questions: Record<string, Question>,
+  signal: AbortSignal,
+) {
   const connection = profile();
   if (connection.connectionId !== config.connectionId) throw new Error("The decision connection changed. Start a new extraction plan.");
   return request(connection, state, questions, signal);
@@ -168,7 +173,12 @@ const EXPANDED_TOKEN_BUDGET = 6400;
 const MAX_CAPACITY_RETRIES = 4;
 let encoder: ReturnType<typeof getEncoding> | undefined;
 
-export async function decideInBatches(config: DecisionRunConfig, state: string, questions: Record<string, Question>, signal: AbortSignal) {
+export async function decideInBatches(
+  config: Pick<DecisionRunConfig, "connectionId">,
+  state: string,
+  questions: Record<string, Question>,
+  signal: AbortSignal,
+) {
   const entries = Object.entries(questions);
   const answers: Record<string, Answer> = {};
   const trace: DecisionBatchTrace[] = [];
@@ -193,26 +203,81 @@ export async function decideInBatches(config: DecisionRunConfig, state: string, 
   }
   if (batch.length) batches.push(batch);
   let retries = MAX_CAPACITY_RETRIES;
-  for (let i = 0; i < batches.length && !signal.aborted; i++) {
-    const entries = batches[i];
+  const results = batches.map(() => [] as DecisionBatchTrace[]);
+  async function run(entries: (typeof batches)[number], log: DecisionBatchTrace[]): Promise<void> {
+    if (signal.aborted) return;
     const batch = Object.fromEntries(entries);
     try {
-      const response = await decide(config, state, batch, signal);
-      trace.push({ questions: batch, ...response });
-      Object.assign(answers, response.answers);
+      const response = await scheduledDecision(() => decide(config, state, batch, signal), signal);
+      log.push({ questions: batch, ...response });
     } catch (error) {
       if (signal.aborted) {
-        trace.push({ questions: batch, answers: {}, error: "The decision assessment timed out." });
-        break;
+        log.push({ questions: batch, answers: {}, error: "The decision assessment timed out." });
+        return;
       }
       if (!(error instanceof DecisionInputCoverageError)) throw error;
-      trace.push({ questions: batch, answers: {}, error: error.message, ...error.usage });
+      log.push({ questions: batch, answers: {}, error: error.message, ...error.usage });
       if (entries.length > 1 && retries > 0) {
         retries--;
         const middle = Math.ceil(entries.length / 2);
-        batches.splice(i + 1, 0, entries.slice(0, middle), entries.slice(middle));
+        await run(entries.slice(0, middle), log);
+        await run(entries.slice(middle), log);
       }
     }
   }
+  let next = 0;
+  let failed = false;
+  async function worker() {
+    while (!failed && !signal.aborted && next < batches.length) {
+      const i = next++;
+      try {
+        await run(batches[i], results[i]);
+      } catch (e) {
+        failed = true;
+        throw e;
+      }
+    }
+  }
+  const done = await Promise.allSettled(Array.from({ length: Math.min(decisionConcurrency(), batches.length) }, worker));
+  for (const item of done) if (item.status === "rejected") throw item.reason;
+  for (const item of results.flat()) {
+    trace.push(item);
+    Object.assign(answers, item.answers);
+  }
   return { answers, trace };
+}
+
+// One queue per server process. Keep the existing serial behavior unless explicitly enabled.
+function decisionConcurrency() {
+  const value = Number(process.env.ONTOLAB_DECISION_CONCURRENCY);
+  return Number.isInteger(value) && value >= 1 ? Math.min(value, 8) : 1;
+}
+let active = 0;
+const waiting = new Set<() => void>();
+export async function scheduledDecision<T>(work: () => Promise<T>, signal: AbortSignal): Promise<T> {
+  signal.throwIfAborted();
+  if (!process.env.ONTOLAB_DECISION_CONCURRENCY) return work();
+  if (active >= decisionConcurrency()) {
+    await new Promise<void>((resolve, reject) => {
+      const cancel = () => {
+        waiting.delete(resume);
+        reject(signal.reason);
+      };
+      const resume = () => {
+        waiting.delete(resume);
+        signal.removeEventListener("abort", cancel);
+        resolve();
+      };
+      waiting.add(resume);
+      signal.addEventListener("abort", cancel, { once: true });
+    });
+  } else active++;
+  try {
+    signal.throwIfAborted();
+    return await work();
+  } finally {
+    const next = waiting.values().next().value;
+    if (next) next();
+    else active--;
+  }
 }

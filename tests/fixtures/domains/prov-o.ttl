@@ -1,0 +1,400 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix v: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+v:Bundle a owl:Class ;
+    rdfs:label "Bundle" ;
+    rdfs:subClassOf v:Entity .
+
+v:EmptyCollection a owl:Class ;
+    rdfs:label "EmptyCollection"@en ;
+    rdfs:subClassOf v:Collection .
+
+v:Organization a owl:Class ;
+    rdfs:label "Organization" ;
+    rdfs:subClassOf v:Agent .
+
+v:Person a owl:Class ;
+    rdfs:label "Person" ;
+    rdfs:subClassOf v:Agent .
+
+v:SoftwareAgent a owl:Class ;
+    rdfs:label "SoftwareAgent" ;
+    rdfs:subClassOf v:Agent .
+
+v:actedOnBehalfOf a owl:ObjectProperty ;
+    rdfs:label "actedOnBehalfOf" ;
+    rdfs:domain v:Agent ;
+    rdfs:range v:Agent ;
+    rdfs:subPropertyOf v:wasInfluencedBy .
+
+v:activity a owl:ObjectProperty ;
+    rdfs:label "activity" ;
+    rdfs:domain v:ActivityInfluence ;
+    rdfs:range v:Activity ;
+    rdfs:subPropertyOf v:influencer .
+
+v:agent a owl:ObjectProperty ;
+    rdfs:label "agent" ;
+    rdfs:domain v:AgentInfluence ;
+    rdfs:range v:Agent ;
+    rdfs:subPropertyOf v:influencer .
+
+v:atLocation a owl:ObjectProperty ;
+    rdfs:label "atLocation" ;
+    rdfs:range v:Location .
+
+v:atTime a owl:DatatypeProperty ;
+    rdfs:label "atTime" ;
+    rdfs:domain v:InstantaneousEvent ;
+    rdfs:range xsd:dateTime .
+
+v:endedAtTime a owl:DatatypeProperty ;
+    rdfs:label "endedAtTime" ;
+    rdfs:domain v:Activity ;
+    rdfs:range xsd:dateTime .
+
+v:entity a owl:ObjectProperty ;
+    rdfs:label "entity" ;
+    rdfs:domain v:EntityInfluence ;
+    rdfs:range v:Entity ;
+    rdfs:subPropertyOf v:influencer .
+
+v:generated a owl:ObjectProperty ;
+    rdfs:label "generated" ;
+    rdfs:domain v:Activity ;
+    rdfs:range v:Entity ;
+    rdfs:subPropertyOf v:influenced ;
+    owl:inverseOf v:wasGeneratedBy .
+
+v:generatedAtTime a owl:DatatypeProperty ;
+    rdfs:label "generatedAtTime" ;
+    rdfs:domain v:Entity ;
+    rdfs:range xsd:dateTime .
+
+v:hadActivity a owl:ObjectProperty ;
+    rdfs:label "hadActivity" ;
+    rdfs:domain v:Influence ;
+    rdfs:range v:Activity .
+
+v:hadGeneration a owl:ObjectProperty ;
+    rdfs:label "hadGeneration" ;
+    rdfs:domain v:Derivation ;
+    rdfs:range v:Generation .
+
+v:hadMember a owl:ObjectProperty ;
+    rdfs:label "hadMember" ;
+    rdfs:domain v:Collection ;
+    rdfs:range v:Entity ;
+    rdfs:subPropertyOf v:wasInfluencedBy .
+
+v:hadPlan a owl:ObjectProperty ;
+    rdfs:label "hadPlan" ;
+    rdfs:domain v:Association ;
+    rdfs:range v:Plan .
+
+v:hadPrimarySource a owl:ObjectProperty ;
+    rdfs:label "hadPrimarySource" ;
+    rdfs:domain v:Entity ;
+    rdfs:range v:Entity ;
+    rdfs:subPropertyOf v:wasDerivedFrom .
+
+v:hadRole a owl:ObjectProperty ;
+    rdfs:label "hadRole" ;
+    rdfs:domain v:Influence ;
+    rdfs:range v:Role .
+
+v:hadUsage a owl:ObjectProperty ;
+    rdfs:label "hadUsage" ;
+    rdfs:domain v:Derivation ;
+    rdfs:range v:Usage .
+
+v:invalidated a owl:ObjectProperty ;
+    rdfs:label "invalidated" ;
+    rdfs:domain v:Activity ;
+    rdfs:range v:Entity ;
+    rdfs:subPropertyOf v:influenced ;
+    owl:inverseOf v:wasInvalidatedBy .
+
+v:invalidatedAtTime a owl:DatatypeProperty ;
+    rdfs:label "invalidatedAtTime" ;
+    rdfs:domain v:Entity ;
+    rdfs:range xsd:dateTime .
+
+v:qualifiedAssociation a owl:ObjectProperty ;
+    rdfs:label "qualifiedAssociation" ;
+    rdfs:domain v:Activity ;
+    rdfs:range v:Association ;
+    rdfs:subPropertyOf v:qualifiedInfluence .
+
+v:qualifiedAttribution a owl:ObjectProperty ;
+    rdfs:label "qualifiedAttribution" ;
+    rdfs:domain v:Entity ;
+    rdfs:range v:Attribution ;
+    rdfs:subPropertyOf v:qualifiedInfluence .
+
+v:qualifiedCommunication a owl:ObjectProperty ;
+    rdfs:label "qualifiedCommunication" ;
+    rdfs:domain v:Activity ;
+    rdfs:range v:Communication ;
+    rdfs:subPropertyOf v:qualifiedInfluence .
+
+v:qualifiedDelegation a owl:ObjectProperty ;
+    rdfs:label "qualifiedDelegation" ;
+    rdfs:domain v:Agent ;
+    rdfs:range v:Delegation ;
+    rdfs:subPropertyOf v:qualifiedInfluence .
+
+v:qualifiedDerivation a owl:ObjectProperty ;
+    rdfs:label "qualifiedDerivation" ;
+    rdfs:domain v:Entity ;
+    rdfs:range v:Derivation ;
+    rdfs:subPropertyOf v:qualifiedInfluence .
+
+v:qualifiedEnd a owl:ObjectProperty ;
+    rdfs:label "qualifiedEnd" ;
+    rdfs:domain v:Activity ;
+    rdfs:range v:End ;
+    rdfs:subPropertyOf v:qualifiedInfluence .
+
+v:qualifiedGeneration a owl:ObjectProperty ;
+    rdfs:label "qualifiedGeneration" ;
+    rdfs:domain v:Entity ;
+    rdfs:range v:Generation ;
+    rdfs:subPropertyOf v:qualifiedInfluence .
+
+v:qualifiedInvalidation a owl:ObjectProperty ;
+    rdfs:label "qualifiedInvalidation" ;
+    rdfs:domain v:Entity ;
+    rdfs:range v:Invalidation ;
+    rdfs:subPropertyOf v:qualifiedInfluence .
+
+v:qualifiedPrimarySource a owl:ObjectProperty ;
+    rdfs:label "qualifiedPrimarySource" ;
+    rdfs:domain v:Entity ;
+    rdfs:range v:PrimarySource ;
+    rdfs:subPropertyOf v:qualifiedInfluence .
+
+v:qualifiedQuotation a owl:ObjectProperty ;
+    rdfs:label "qualifiedQuotation" ;
+    rdfs:domain v:Entity ;
+    rdfs:range v:Quotation ;
+    rdfs:subPropertyOf v:qualifiedInfluence .
+
+v:qualifiedRevision a owl:ObjectProperty ;
+    rdfs:label "qualifiedRevision" ;
+    rdfs:domain v:Entity ;
+    rdfs:range v:Revision ;
+    rdfs:subPropertyOf v:qualifiedInfluence .
+
+v:qualifiedStart a owl:ObjectProperty ;
+    rdfs:label "qualifiedStart" ;
+    rdfs:domain v:Activity ;
+    rdfs:range v:Start ;
+    rdfs:subPropertyOf v:qualifiedInfluence .
+
+v:qualifiedUsage a owl:ObjectProperty ;
+    rdfs:label "qualifiedUsage" ;
+    rdfs:domain v:Activity ;
+    rdfs:range v:Usage ;
+    rdfs:subPropertyOf v:qualifiedInfluence .
+
+v:specializationOf a owl:ObjectProperty ;
+    rdfs:label "specializationOf" ;
+    rdfs:domain v:Entity ;
+    rdfs:range v:Entity ;
+    rdfs:subPropertyOf v:alternateOf .
+
+v:startedAtTime a owl:DatatypeProperty ;
+    rdfs:label "startedAtTime" ;
+    rdfs:domain v:Activity ;
+    rdfs:range xsd:dateTime .
+
+v:used a owl:ObjectProperty ;
+    rdfs:label "used" ;
+    rdfs:domain v:Activity ;
+    rdfs:range v:Entity ;
+    rdfs:subPropertyOf v:wasInfluencedBy .
+
+v:value a owl:DatatypeProperty ;
+    rdfs:label "value" ;
+    rdfs:domain v:Entity .
+
+v:wasAssociatedWith a owl:ObjectProperty ;
+    rdfs:label "wasAssociatedWith" ;
+    rdfs:domain v:Activity ;
+    rdfs:range v:Agent ;
+    rdfs:subPropertyOf v:wasInfluencedBy .
+
+v:wasAttributedTo a owl:ObjectProperty ;
+    rdfs:label "wasAttributedTo" ;
+    rdfs:domain v:Entity ;
+    rdfs:range v:Agent ;
+    rdfs:subPropertyOf v:wasInfluencedBy .
+
+v:wasEndedBy a owl:ObjectProperty ;
+    rdfs:label "wasEndedBy" ;
+    rdfs:domain v:Activity ;
+    rdfs:range v:Entity ;
+    rdfs:subPropertyOf v:wasInfluencedBy .
+
+v:wasInformedBy a owl:ObjectProperty ;
+    rdfs:label "wasInformedBy" ;
+    rdfs:domain v:Activity ;
+    rdfs:range v:Activity ;
+    rdfs:subPropertyOf v:wasInfluencedBy .
+
+v:wasQuotedFrom a owl:ObjectProperty ;
+    rdfs:label "wasQuotedFrom" ;
+    rdfs:domain v:Entity ;
+    rdfs:range v:Entity ;
+    rdfs:subPropertyOf v:wasDerivedFrom .
+
+v:wasRevisionOf a owl:ObjectProperty ;
+    rdfs:label "wasRevisionOf" ;
+    rdfs:domain v:Entity ;
+    rdfs:range v:Entity ;
+    rdfs:subPropertyOf v:wasDerivedFrom .
+
+v:wasStartedBy a owl:ObjectProperty ;
+    rdfs:label "wasStartedBy" ;
+    rdfs:domain v:Activity ;
+    rdfs:range v:Entity ;
+    rdfs:subPropertyOf v:wasInfluencedBy .
+
+v:Attribution a owl:Class ;
+    rdfs:label "Attribution" ;
+    rdfs:subClassOf v:AgentInfluence .
+
+v:Communication a owl:Class ;
+    rdfs:label "Communication" ;
+    rdfs:subClassOf v:ActivityInfluence .
+
+v:Delegation a owl:Class ;
+    rdfs:label "Delegation" ;
+    rdfs:subClassOf v:AgentInfluence .
+
+v:End a owl:Class ;
+    rdfs:label "End" ;
+    rdfs:subClassOf v:EntityInfluence,
+        v:InstantaneousEvent .
+
+v:Invalidation a owl:Class ;
+    rdfs:label "Invalidation" ;
+    rdfs:subClassOf v:ActivityInfluence,
+        v:InstantaneousEvent .
+
+v:Location a owl:Class ;
+    rdfs:label "Location" .
+
+v:Plan a owl:Class ;
+    rdfs:label "Plan" ;
+    rdfs:subClassOf v:Entity .
+
+v:PrimarySource a owl:Class ;
+    rdfs:label "PrimarySource" ;
+    rdfs:subClassOf v:Derivation .
+
+v:Quotation a owl:Class ;
+    rdfs:label "Quotation" ;
+    rdfs:subClassOf v:Derivation .
+
+v:Revision a owl:Class ;
+    rdfs:label "Revision" ;
+    rdfs:subClassOf v:Derivation .
+
+v:Role a owl:Class ;
+    rdfs:label "Role" .
+
+v:Start a owl:Class ;
+    rdfs:label "Start" ;
+    rdfs:subClassOf v:EntityInfluence,
+        v:InstantaneousEvent .
+
+v:alternateOf a owl:ObjectProperty ;
+    rdfs:label "alternateOf" ;
+    rdfs:domain v:Entity ;
+    rdfs:range v:Entity .
+
+v:wasGeneratedBy a owl:ObjectProperty ;
+    rdfs:label "wasGeneratedBy" ;
+    rdfs:domain v:Entity ;
+    rdfs:range v:Activity ;
+    rdfs:subPropertyOf v:wasInfluencedBy .
+
+v:wasInvalidatedBy a owl:ObjectProperty ;
+    rdfs:label "wasInvalidatedBy" ;
+    rdfs:domain v:Entity ;
+    rdfs:range v:Activity ;
+    rdfs:subPropertyOf v:wasInfluencedBy .
+
+v:Association a owl:Class ;
+    rdfs:label "Association" ;
+    rdfs:subClassOf v:AgentInfluence .
+
+v:Collection a owl:Class ;
+    rdfs:label "Collection" ;
+    rdfs:subClassOf v:Entity .
+
+v:Generation a owl:Class ;
+    rdfs:label "Generation" ;
+    rdfs:subClassOf v:ActivityInfluence,
+        v:InstantaneousEvent .
+
+v:Usage a owl:Class ;
+    rdfs:label "Usage" ;
+    rdfs:subClassOf v:EntityInfluence,
+        v:InstantaneousEvent .
+
+v:influenced a owl:ObjectProperty ;
+    rdfs:label "influenced" ;
+    owl:inverseOf v:wasInfluencedBy .
+
+v:influencer a owl:ObjectProperty ;
+    rdfs:label "influencer" ;
+    rdfs:domain v:Influence .
+
+v:wasDerivedFrom a owl:ObjectProperty ;
+    rdfs:label "wasDerivedFrom" ;
+    rdfs:domain v:Entity ;
+    rdfs:range v:Entity ;
+    rdfs:subPropertyOf v:wasInfluencedBy .
+
+v:ActivityInfluence a owl:Class ;
+    rdfs:label "ActivityInfluence" ;
+    rdfs:subClassOf v:Influence .
+
+v:AgentInfluence a owl:Class ;
+    rdfs:label "AgentInfluence" ;
+    rdfs:subClassOf v:Influence .
+
+v:EntityInfluence a owl:Class ;
+    rdfs:label "EntityInfluence" ;
+    rdfs:subClassOf v:Influence .
+
+v:Derivation a owl:Class ;
+    rdfs:label "Derivation" ;
+    rdfs:subClassOf v:EntityInfluence .
+
+v:InstantaneousEvent a owl:Class ;
+    rdfs:label "InstantaneousEvent" .
+
+v:Influence a owl:Class ;
+    rdfs:label "Influence" .
+
+v:Agent a owl:Class ;
+    rdfs:label "Agent" .
+
+v:wasInfluencedBy a owl:ObjectProperty ;
+    rdfs:label "wasInfluencedBy" .
+
+v:qualifiedInfluence a owl:ObjectProperty ;
+    rdfs:label "qualifiedInfluence" ;
+    rdfs:range v:Influence .
+
+v:Activity a owl:Class ;
+    rdfs:label "Activity" .
+
+v:Entity a owl:Class ;
+    rdfs:label "Entity" .
