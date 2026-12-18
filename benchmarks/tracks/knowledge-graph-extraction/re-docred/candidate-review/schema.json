@@ -1,0 +1,22 @@
+{
+  "P17": "country of place or organization",
+  "P131": "located in administrative territory (include higher levels)",
+  "P150": "contains administrative subdivision",
+  "P27": "citizenship",
+  "P19": "birthplace",
+  "P569": "birth date",
+  "P570": "death date",
+  "P361": "part of",
+  "P527": "has part",
+  "P710": "has participant",
+  "P1344": "participant in",
+  "P54": "sports team membership",
+  "P463": "member of",
+  "P175": "performer of work (work to performer)",
+  "P161": "cast member (film to actor)",
+  "P577": "publication or release date",
+  "P495": "country of origin",
+  "P800": "notable work (person to work)",
+  "P571": "inception date",
+  "P127": "owned by"
+}

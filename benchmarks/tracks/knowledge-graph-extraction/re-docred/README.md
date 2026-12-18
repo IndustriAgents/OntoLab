@@ -2,6 +2,8 @@
 
 Can OntoLab use a small part of an ontology and still extract the facts in a document? This benchmark measures both stages using 96 Wikidata properties, six entity types and the 500-document revised test split. Each model sees the same document text. Gold entity clusters and relations are available only to the scorer. [Dataset](https://github.com/tonytan48/Re-DocRED) · [Paper](https://aclanthology.org/2022.emnlp-main.580/) · [Property definitions and types](https://github.com/LiUSemWeb/document-contextualization/blob/170b27fc8b7500bb210a407fa8a667fa897da911/data/re-docred/rel_info_full.json)
 
+The [candidate review experiment](candidate-review/README.md) evaluates a separate task with supplied entity clusters and 20 properties on 100 development articles.
+
 ## Measures
 
 1. **Property selection**. For each document, count each distinct reference property once. Precision measures the share of selected properties present in the reference. Recall measures the share of reference properties selected. Also count the share of individual reference facts whose property survived. That last measure is the highest fact recall the selected schema permits.
