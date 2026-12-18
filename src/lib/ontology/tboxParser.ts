@@ -58,11 +58,7 @@ type Subject = NamedNode | BlankNode;
 /** Pick the best label/comment: an English one, else an untagged one, else the first. */
 function pickText(literals: { value: string; lang: string }[]): string | undefined {
   if (!literals.length) return undefined;
-  return (
-    literals.find((l) => /^en(-|$)/i.test(l.lang))?.value ??
-    literals.find((l) => !l.lang)?.value ??
-    literals[0].value
-  );
+  return literals.find((l) => /^en(-|$)/i.test(l.lang))?.value ?? literals.find((l) => !l.lang)?.value ?? literals[0].value;
 }
 
 /**
@@ -97,7 +93,7 @@ export function parseTBox(text: string, baseIriOverride?: string, opts: { reason
   const lists = store.extractLists({ ignoreErrors: true }) as Record<string, Term[]>;
   const objects = (s: Subject, p: string): Term[] => store.getObjects(s, p, null);
   const firstObj = (s: Subject, p: string): Term | undefined => objects(s, p)[0];
-  const listItems = (head: Term | undefined): Term[] => (head && head.termType === "BlankNode" ? lists[head.value] ?? [] : []);
+  const listItems = (head: Term | undefined): Term[] => (head && head.termType === "BlankNode" ? (lists[head.value] ?? []) : []);
 
   /**
    * Expand a class/datatype expression to the named URIs it accepts:
@@ -126,6 +122,8 @@ export function parseTBox(text: string, baseIriOverride?: string, opts: { reason
   const comments = new Map<string, { value: string; lang: string }[]>();
   const prefLabels = new Map<string, { value: string; lang: string }[]>();
   const definitions = new Map<string, { value: string; lang: string }[]>();
+  const domainHints = new Map<string, string[]>(),
+    rangeHints = new Map<string, string[]>();
   const domainOf = new Map<string, string[]>();
   const rangeOf = new Map<string, string[]>();
   const subclassOf = new Map<string, string[]>();
@@ -217,6 +215,8 @@ export function parseTBox(text: string, baseIriOverride?: string, opts: { reason
       pushText(prefLabels, s, o);
     } else if (p === DEFINITION) {
       pushText(definitions, s, o);
+    } else if (/^https?:\/\/schema\.org\/(domain|range)Includes$/.test(p) && o.termType === "NamedNode") {
+      push(p.endsWith("domainIncludes") ? domainHints : rangeHints, s, o.value);
     } else if (p === DOMAIN) {
       push(domainOf, s, ...expand(o));
     } else if (p === RANGE) {
@@ -273,11 +273,24 @@ export function parseTBox(text: string, baseIriOverride?: string, opts: { reason
   const classes: TBoxClass[] = [];
   const objectProps: TBoxProperty[] = [];
   const dataProps: TBoxProperty[] = [];
+  // Reserved vocabularies also serve as domain ontologies. Keep explicit
+  // declarations in a coherent module, never incidental metadata references.
+  const domainNamespaces = new Set<string>();
+  const declaredProperties = new Set<string>();
+  for (const [uri, types] of typeOf) {
+    if (types.has(OBJ_PROP) || types.has(DATA_PROP)) declaredProperties.add(namespaceOf(uri));
+  }
+  for (const [uri, types] of typeOf) {
+    const ns = namespaceOf(uri);
+    if (![OWL, RDF, RDFS, XSD].includes(ns) && declaredProperties.has(ns) && [...types].some((t) => CLASS_TYPES.has(t)))
+      domainNamespaces.add(ns);
+  }
+  const metadataOnly = (uri: string) => isStandardTerm(uri) && !domainNamespaces.has(namespaceOf(uri));
   const seenClass = new Set<string>();
   const seenProp = new Set<string>();
 
   const addClass = (uri: string) => {
-    if (seenClass.has(uri) || isStandardTerm(uri)) return;
+    if (seenClass.has(uri) || metadataOnly(uri)) return;
     seenClass.add(uri);
     const dj = disjoint.get(uri);
     const eq = equivClass.get(uri);
@@ -290,13 +303,15 @@ export function parseTBox(text: string, baseIriOverride?: string, opts: { reason
     });
   };
   const addProp = (uri: string, kind: "object" | "data") => {
-    if (seenProp.has(uri) || isStandardTerm(uri)) return;
+    if (seenProp.has(uri) || metadataOnly(uri)) return;
     seenProp.add(uri);
     const types = typeOf.get(uri);
     const prop: TBoxProperty = {
       uri,
       label: pickText(labels.get(uri) ?? []) ?? pickText(prefLabels.get(uri) ?? []),
       comment: pickText(comments.get(uri) ?? []) ?? pickText(definitions.get(uri) ?? []),
+      ...(domainHints.has(uri) ? { domainHints: domainHints.get(uri) } : {}),
+      ...(rangeHints.has(uri) ? { rangeHints: rangeHints.get(uri) } : {}),
       domain: domainOf.get(uri) ?? [],
       range: rangeOf.get(uri) ?? [],
       kind,
@@ -373,7 +388,8 @@ export function parseTBox(text: string, baseIriOverride?: string, opts: { reason
   objectProps.sort(byLocal);
   dataProps.sort(byLocal);
 
-  const tboxNamespace = prefixMap[""] || (classes[0] ? namespaceOf(classes[0].uri) : "") || (ontologyIri ? namespaceOf(ontologyIri + "#") : "");
+  const tboxNamespace =
+    prefixMap[""] || (classes[0] ? namespaceOf(classes[0].uri) : "") || (ontologyIri ? namespaceOf(ontologyIri + "#") : "");
   const baseIri = baseIriOverride || defaultAboxNamespace(tboxNamespace);
 
   const model: TBoxModel = {
@@ -406,7 +422,7 @@ export function mergeTBox(models: TBoxModel[], baseIriOverride?: string): TBoxMo
   const imports = new Set<string>();
   let ontologyIri: string | undefined;
 
-  const union = <T,>(a: T[] | undefined, b: T[] | undefined): T[] | undefined => {
+  const union = <T>(a: T[] | undefined, b: T[] | undefined): T[] | undefined => {
     if (!b?.length) return a;
     return [...new Set([...(a ?? []), ...b])].sort();
   };

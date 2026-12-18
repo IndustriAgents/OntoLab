@@ -425,9 +425,15 @@ define(
   "create_knowledge_graph",
   "Create a knowledge graph pinned to a saved ontology version. External authoring requires no OntoLab generation provider.",
   "draft",
-  { projectId: id, name: { ...text, maxLength: 200 }, ontologyRevisionId: id },
+  {
+    projectId: id,
+    name: { ...text, maxLength: 200 },
+    ontologyRevisionId: id,
+    provider: { ...text, maxLength: 40 },
+    model: { ...text, maxLength: 160 },
+  },
   ["projectId", "name", "ontologyRevisionId"],
-  async (ctx, input: { projectId: string; name: string; ontologyRevisionId: string }) => {
+  async (ctx, input: { projectId: string; name: string; ontologyRevisionId: string; provider?: string; model?: string }) => {
     await editable(ctx, input.projectId);
     const pid = identity(ctx, "cor");
     const existing = await ctx.store.projects.get(pid);

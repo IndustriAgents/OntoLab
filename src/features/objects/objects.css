@@ -1,0 +1,77 @@
+.object-index .card {
+  margin-block: 18px;
+}
+.object-index ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.object-index .card-head,
+.object-filters,
+.object-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.object-index .card-head {
+  justify-content: space-between;
+}
+.object-index .card-head h2 {
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.object-filters {
+  align-items: end;
+  margin: 20px 0;
+}
+.object-filters .field {
+  flex: 1 1 240px;
+  min-width: 0;
+  margin: 0;
+}
+.object-filters .muted {
+  padding-bottom: 8px;
+}
+.object-row {
+  border-top: 1px solid var(--hf-border);
+  padding: 16px 0;
+}
+.object-row > div:first-child {
+  flex: 1 1 280px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.object-row small {
+  display: block;
+  color: var(--hf-muted);
+  margin-top: 5px;
+  font-size: 12px;
+}
+.object-row .row-actions {
+  margin: 0;
+}
+@media (max-width: 720px) {
+  .object-row,
+  .object-filters {
+    gap: 10px;
+  }
+  .object-row > div:first-child {
+    flex-basis: 100%;
+  }
+}
+.reuse-document {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.reuse-document small {
+  color: var(--ink-soft);
+  font-family: monospace;
+}
+.reuse-document .field {
+  min-width: 0;
+  margin: 0;
+}

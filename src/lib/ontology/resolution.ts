@@ -110,6 +110,9 @@ export function applyMerge(abox: ABoxResult, ids: string[]): { abox: ABoxResult;
     .filter((i) => !gone.has(i.id))
     .map((i) => (i.id === keepId ? merged : i))
     .map((i) => {
+      for (const field of ["differentFrom", "keepSeparate"] as const) {
+        if (i[field]?.some((id) => gone.has(id))) i = { ...i, [field]: [...new Set(i[field]!.map((id) => (gone.has(id) ? keepId : id)))] };
+      }
       if (!i.objectProperties?.some((op) => gone.has(op.targetId))) return i;
       // Links that become identical after retargeting are one claim: keep the
       // first and fold the others' evidence, origins and review into it.

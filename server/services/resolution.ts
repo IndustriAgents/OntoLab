@@ -1,3 +1,4 @@
+import { assessChanges } from "../../src/lib/knowledge/assessment.ts";
 // Entity resolution (B3). Instead of matching by id and exact label only:
 //
 //   1. block   — candidate pairs from name similarity (normalised names,
@@ -273,9 +274,11 @@ export async function findMergeCandidates(abox: ABoxResult, tbox: TBoxModel, opt
   };
   if (inds.length < 2)
     return { candidates: [], usage, llmCalls: 0, technical: [{ ...trace, method: "Not performed: fewer than two individuals" }] };
-  const pairs = await blockPairs(inds, tbox, opts.embedder, trace);
+  const assessment = assessChanges(abox, tbox);
+  const pairs = (await blockPairs(inds, tbox, opts.embedder, trace)).filter((p) => !assessment.mergeConflict([inds[p.a].id, inds[p.b].id]));
 
-  const decided = new Map<string, { decision: MergeCandidate["decision"]; method: MergeCandidate["method"]; score: number; why: string }>();
+  type PairDecision = { decision: MergeCandidate["decision"]; method: MergeCandidate["method"]; score: number; why: string };
+  const decided = new Map<string, PairDecision>();
   const key = (a: number, b: number) => (a < b ? `${a}|${b}` : `${b}|${a}`);
   const ambiguous: Pair[] = [];
   for (const p of pairs) {
@@ -331,19 +334,26 @@ export async function findMergeCandidates(abox: ABoxResult, tbox: TBoxModel, opt
       return by - bx || weight(inds[y]) - weight(inds[x]);
     });
 
+  // Group explanations once instead of rescanning every pair for each component.
+  const reasonsByRoot = new Map<number, PairDecision[]>();
+  const contradictory = new Set<number>();
+  for (const [k, d] of decided) {
+    const [a, b] = k.split("|").map(Number);
+    const root = find(a);
+    if (root !== find(b)) continue;
+    if (d.decision === "distinct") contradictory.add(root);
+    if (d.decision !== "merge") continue;
+    if (!reasonsByRoot.has(root)) reasonsByRoot.set(root, []);
+    reasonsByRoot.get(root)!.push(d);
+  }
   const candidates: MergeCandidate[] = [];
   for (const members of clusters.values()) {
     if (members.length < 2) continue;
     const ordered = keepFirst(members);
-    const reasons = [...decided.entries()].filter(
-      ([k, d]) =>
-        d.decision === "merge" &&
-        k
-          .split("|")
-          .map(Number)
-          .every((x) => members.includes(x)),
-    );
-    const best = reasons.sort((x, y) => y[1].score - x[1].score)[0]?.[1];
+    const root = find(members[0]);
+    if (contradictory.has(root) || assessment.mergeConflict(ordered.map((k) => inds[k].id))) continue;
+    const reasons = reasonsByRoot.get(root) ?? [];
+    const best = reasons.sort((x, y) => y.score - x.score)[0];
     candidates.push({
       id: newId("mc"),
       ids: ordered.map((k) => inds[k].id),
@@ -352,7 +362,7 @@ export async function findMergeCandidates(abox: ABoxResult, tbox: TBoxModel, opt
       method: best?.method ?? "label",
       decision: "merge",
       explanation: reasons
-        .map(([, d]) => d.why)
+        .map((d) => d.why)
         .slice(0, 3)
         .join("; "),
     });
@@ -360,7 +370,7 @@ export async function findMergeCandidates(abox: ABoxResult, tbox: TBoxModel, opt
   for (const [k, d] of decided) {
     if (d.decision === "merge") continue;
     const [a, b] = k.split("|").map(Number);
-    if (find(a) === find(b)) continue;
+    if (find(a) === find(b) || assessment.mergeConflict([inds[a].id, inds[b].id])) continue;
     const ordered = keepFirst([a, b]);
     candidates.push({
       id: newId("mc"),

@@ -1,3 +1,5 @@
+import { previewReuse, reuseDocument } from "./services/documentReuse.ts";
+import { activeWork, graphResults, projectObjects } from "./services/projectObjects.ts";
 import type { IncomingMessage } from "node:http";
 import { isLocalCliConnection } from "./cli/localAccess.ts";
 import { localCliEnabled } from "./cli/catalog.ts";
@@ -24,6 +26,9 @@ const mode = (value: unknown): CorpusUpdateMode => {
 const localDecision = (req: IncomingMessage) => localCliEnabled() && isLocalCliConnection(req.headers.host, req.socket.remoteAddress);
 
 export function registerCorpusRoutes(r: Router<RouteCtx>) {
+  r.get("/api/projects/:pid/graph-results", ({ svc, params, query }) => graphResults(svc, params.pid, query.getAll("id")));
+  r.get("/api/projects/:pid/objects", ({ svc, params, query }) => projectObjects(svc, params.pid, query));
+  r.get("/api/projects/:pid/active-work", ({ svc, params }) => activeWork(svc, params.pid));
   r.get("/api/projects/:pid/corpora", async ({ svc, params }) => ({ corpora: await corpora.listCorpora(svc, params.pid) }));
   r.post("/api/projects/:pid/corpora", async ({ svc, params, json }) => {
     const b = await json();
@@ -55,6 +60,17 @@ export function registerCorpusRoutes(r: Router<RouteCtx>) {
         detail.corpus.settings.corpus!.members.some((m) => !m.removed && m.headDocumentId === d.id),
       ),
     };
+  });
+  r.get("/api/projects/:pid/documents/:did/reuse", ({ svc, params }) => previewReuse(svc, params.pid, params.did));
+  r.post("/api/projects/:pid/corpus/documents/from-project", async ({ svc, params, json }) => {
+    const body = await json();
+    const result = await reuseDocument(
+      svc,
+      params.pid,
+      requireString(body.documentId, "documentId", { max: 100 }),
+      requireString(body.expectedChecksum, "expectedChecksum", { max: 64 }),
+    );
+    return new StatusResponse(result.duplicate ? 200 : 201, result);
   });
   r.post("/api/projects/:pid/corpus/documents", async ({ svc, params, query, req, raw }) => {
     let name = headerString(req, "x-file-name") ?? "document";

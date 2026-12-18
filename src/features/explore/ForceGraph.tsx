@@ -448,6 +448,9 @@ export function ForceGraph({
       c.style.cursor = "grab";
     };
     const wheel = (e: WheelEvent) => {
+      // Let the page scroll over the canvas. Pinch or Ctrl/Cmd + wheel still zooms.
+      const workspace = c.closest(".graph-workspace");
+      if (workspace && workspace.scrollHeight > workspace.clientHeight && !e.ctrlKey && !e.metaKey) return;
       e.preventDefault();
       const p = point(e);
       fn.current.zoom(Math.exp(-e.deltaY * 0.0015), p.x, p.y);
@@ -472,8 +475,16 @@ export function ForceGraph({
   // Find: any individual, drawn or not. One outside the graph is shown with
   // what's around it.
   const term = search.trim().toLowerCase();
-  const matches = term ? all.filter((n) => n.label.toLowerCase().includes(term) || n.id.toLowerCase().includes(term)).slice(0, 8) : [];
-  const matchTotal = term ? all.filter((n) => n.label.toLowerCase().includes(term) || n.id.toLowerCase().includes(term)).length : 0;
+  const { matches, matchTotal } = useMemo(() => {
+    const matches: GraphNode[] = [];
+    let matchTotal = 0;
+    if (term) for (const node of all) {
+      if (!node.label.toLowerCase().includes(term) && !node.id.toLowerCase().includes(term)) continue;
+      if (matches.length < 8) matches.push(node);
+      matchTotal++;
+    }
+    return { matches, matchTotal };
+  }, [term, all]);
   const choose = (n: GraphNode) => {
     if (hidden.has(n.type)) onToggleType(n.type);
     if (!byId.has(n.id)) onFocus?.(n.id);

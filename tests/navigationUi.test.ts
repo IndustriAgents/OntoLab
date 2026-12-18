@@ -24,6 +24,15 @@ function render(project: ProjectNavInfo, location: string) {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("sidebar scope", () => {
+  it("keeps the project library and draft queue rooted across managed and connected graphs", () => {
+    for (const scope of [parent, graph, { ...graph, external: true }]) {
+      const html = render({ ...scope, objectNavigation: true }, scope === parent ? "/p/science/library" : "/p/research/graph");
+      expect(html).toContain('href="/p/science/library"');
+      expect(html).toContain('href="/p/science/review"');
+      expect(html).not.toContain('href="/p/research/library"');
+    }
+    expect(render({ ...parent, objectNavigation: false }, "/p/science")).not.toContain('href="/p/science/library"');
+  });
   it("restores both collapsed sections even when their pages are active", () => {
     vi.stubGlobal("localStorage", {
       getItem: (key: string) => (key === "ontolab-navigation-expanded:science" ? JSON.stringify({ ontology: false, graphs: false }) : null),

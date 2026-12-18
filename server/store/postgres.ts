@@ -308,6 +308,16 @@ export function createPostgresStore(connectionString: string): Store {
           }),
       },
       revisions: {
+        graphResults: (projectIds, currentIds) =>
+          tx(async (db) =>
+            (await db.query<Row<OntologyRevision>>(
+              `select data from ontolab.records
+               where owner_id=$1 and project_id=any($2::text[]) and kind='revision'
+                 and (data->>'status'='draft' or id=any($3::text[]))
+               order by data->>'createdAt' desc, id`,
+              [user.id, projectIds, currentIds],
+            )).rows.map(r => r.data)
+          ),
         list: (pid) => list<OntologyRevision>(pid, "revision", true),
         get: (pid, id) =>
           tx(async (db) => {

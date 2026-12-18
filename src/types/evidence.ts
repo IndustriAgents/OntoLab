@@ -47,6 +47,7 @@ export interface EvidenceSource {
   document?: Pick<ProjectDocument, "id" | "name" | "kind" | "mediaType" | "checksum" | "parsing" | "createdAt" | "ocr">;
   snapshot: boolean;
   unavailable?: string;
+  relatedLines?:string[];
   excerpt?: { text: string; start: number; end: number; total: number; highlight?: { start: number; end: number } };
   section?: string[];
   paths: string[];

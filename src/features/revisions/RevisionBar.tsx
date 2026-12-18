@@ -46,10 +46,16 @@ export function CommitDialog({
   const lost = corpus ? (working.content?.corpus?.losses.filter((l) => l.decision === "pending").length ?? 0) : 0;
   const [ackStale, setAckStale] = useState(false);
   const [ackWarnings, setAckWarnings] = useState(false);
-  const diff = useQuery({ queryKey: ["diff", pid, revision.id, revision.contentHash], queryFn: () => api.diff(pid, revision.id) });
+  const diff = useQuery({
+    queryKey: ["diff", pid, revision.id, revision.contentHash],
+    enabled: working.save !== "saving",
+    queryFn: () => api.diff(pid, revision.id),
+  });
   // The change is judged against its parent: what it introduces must validate, older findings don't count against it.
   const check = useQuery({
     queryKey: qk.check(pid, revision.id, revision.contentHash),
+    // A cached result for the previous autosave cannot authorize this publication.
+    refetchOnMount: "always",
     queryFn: async () => {
       await working.flush();
       return api.check(pid, revision.id);
@@ -94,7 +100,11 @@ export function CommitDialog({
           <button className="btn ghost" onClick={onClose}>
             Cancel
           </button>
-          <button className="btn" onClick={() => commit.mutate()} disabled={commit.isPending || check.isLoading || blocked || needsAck}>
+          <button
+            className="btn"
+            onClick={() => commit.mutate()}
+            disabled={commit.isPending || working.save === "saving" || check.isFetching || check.isError || !c || blocked || needsAck}
+          >
             {commit.isPending ? "Saving…" : "Save version"}
           </button>
         </>

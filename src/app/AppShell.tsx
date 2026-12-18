@@ -17,6 +17,7 @@ import "../features/settings/settings.css";
 
 export interface ProjectNavInfo {
   external?: boolean;
+  objectNavigation?: boolean;
   flush?: () => Promise<string | null>;
   corpus?: { parentId: string; parentName: string };
   id: string;
@@ -123,12 +124,7 @@ export function AppShell({ project, children }: { project?: ProjectNavInfo; chil
     };
   }, [navOpen]);
 
-  if (isSettings)
-    return (
-      <SettingsLayout>
-        {children}
-      </SettingsLayout>
-    );
+  if (isSettings) return <SettingsLayout>{children}</SettingsLayout>;
 
   const base = project ? `/p/${project.id}` : "";
   const projectBase = project?.corpus ? `/p/${project.corpus.parentId}` : base;

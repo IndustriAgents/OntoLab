@@ -30,6 +30,17 @@ export function ChangeCheckPanel({ tbox, abox, onSelect }: Props) {
     enabled: !!baseId && baseId !== rev?.id,
   });
   const baseAbox = baseId === rev?.id ? (rev?.content.abox ?? null) : (base.data?.content.abox ?? null);
+  const losses = working.content?.corpus?.losses.some((l) => l.decision === "pending");
+  const pending = useMemo(
+    () =>
+      abox.individuals.some(
+        (i) =>
+          i.review?.status === "candidate" ||
+          i.objectProperties?.some((o) => o.review?.status === "candidate") ||
+          i.dataProperties?.some((o) => o.review?.status === "candidate"),
+      ),
+    [abox],
+  );
   const local = useMemo(() => checkChange(baseAbox, abox, tbox, working.baseIri), [baseAbox, abox, tbox, working.baseIri]);
 
   const saved = working.isDraft && working.save !== "saving" && working.save !== "conflict" && !!rev;
@@ -65,14 +76,16 @@ export function ChangeCheckPanel({ tbox, abox, onSelect }: Props) {
             {warnings.length} warning{warnings.length === 1 ? "" : "s"} to confirm at commit
           </StatusBadge>
         ) : (
-          <StatusBadge tone="ok">Ready to commit</StatusBadge>
+          <StatusBadge tone={pending || losses ? "warn" : "ok"}>
+            {losses ? "Review proposed removals" : pending ? "Review proposals before publishing" : "Ready to commit"}
+          </StatusBadge>
         )}{" "}
         {server.isFetching ? (
           <span className="muted small">Reasoning…</span>
         ) : server.data?.reasoner ? (
           server.data.reasoner.consistent ? (
             <StatusBadge tone="ok" title={`${server.data.reasoner.tier.toUpperCase()} reasoner`}>
-              Consistent
+              {pending ? "Consistent for checked facts" : "Consistent"}
             </StatusBadge>
           ) : (
             <StatusBadge tone="alert">Inconsistent</StatusBadge>
@@ -84,7 +97,12 @@ export function ChangeCheckPanel({ tbox, abox, onSelect }: Props) {
         ) : null}
       </p>
       <div className="tabbar" role="tablist" aria-label="Change check">
-        <button role="tab" aria-selected={tab === "check"} className={"tab" + (tab === "check" ? " on" : "")} onClick={() => setTab("check")}>
+        <button
+          role="tab"
+          aria-selected={tab === "check"}
+          className={"tab" + (tab === "check" ? " on" : "")}
+          onClick={() => setTab("check")}
+        >
           New findings<span className="count">{errors.length + warnings.length}</span>
         </button>
         <button role="tab" aria-selected={tab === "log"} className={"tab" + (tab === "log" ? " on" : "")} onClick={() => setTab("log")}>
@@ -110,6 +128,14 @@ export function ChangeCheckPanel({ tbox, abox, onSelect }: Props) {
                 <span className="muted small">
                   {e.by} · {fmtDate(e.at)}
                 </span>
+                {!!e.previousEvidence?.length && (
+                  <details>
+                    <summary>Evidence before this edit</summary>
+                    {e.previousEvidence.map((ref, index) => (
+                      <blockquote key={index}>{ref.quote}</blockquote>
+                    ))}
+                  </details>
+                )}
               </li>
             ))}
           {edits.length > 50 && <li className="muted small">…and {edits.length - 50} earlier</li>}

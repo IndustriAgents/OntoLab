@@ -71,6 +71,11 @@ export function ProviderModelSelect({
       <div className="field">
         <label htmlFor={modelId}>Model</label>
         <select id={modelId} value={model} title={model} disabled={disabled || !usable.length} onChange={(e) => onModel(e.target.value)}>
+          {model && !usable.includes(model) && (
+            <option value={model} disabled>
+              {model} (unavailable)
+            </option>
+          )}
           {usable.map((m) => (
             <option key={m} value={m}>
               {m === "default" && selected?.kind === "cli" ? "Provider default" : m}

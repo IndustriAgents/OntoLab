@@ -114,6 +114,11 @@ export const api = {
   listProjects: () => request<{ projects: ProjectSummary[] }>("GET", "api/projects").then((r) => r.projects),
   createProject: (body: Partial<Pick<Project, "name" | "purpose" | "scope" | "competencyQuestions">>) =>
     request<{ project: Project }>("POST", "api/projects", { body }).then((r) => r.project),
+  createReviewedSample: () =>
+    request<{ project: Project; individualId: string; graphId: string; revisionId: string; draftId: string }>(
+      "POST",
+      "api/projects/sample/reviewed",
+    ),
   createSample: () => request<{ project: Project }>("POST", "api/projects/sample").then((r) => r.project),
   listTemplates: () => request<{ templates: TemplateInfo[] }>("GET", "api/templates").then((r) => r.templates),
   applyTemplate: (pid: string, templateId: string) =>

@@ -286,11 +286,21 @@ export function EvidenceItem({ ev, docName, onOpen }: { ev: EvidenceRef; docName
   return (
     <div className="evidence-item">
       <blockquote>“{ev.quote}”</blockquote>
+      {ev.check && ev.check.premise !== ev.quote && (
+        <details>
+          <summary>Context used for the automatic check</summary>
+          <p>{ev.check.premise}</p>
+          <p className="field-hint">The check includes surrounding text. Verify the highlighted quote separately.</p>
+        </details>
+      )}
       <div className="evidence-meta">
         <EvidenceStatusBadge status={ev.status} />
         {ev.confidence !== undefined && (
-          <StatusBadge tone={ev.review ? "warn" : "ok"} title={ev.claim ? `Checked claim: ${ev.claim}` : undefined}>
-            {ev.review ? "doubtful" : "supported"} {Math.round(ev.confidence * 100)}%
+          <StatusBadge
+            tone={ev.review ? "warn" : "ok"}
+            title={`Text support ${Math.round(ev.confidence * 100)}% · ${ev.claim ?? "Automatic check"}`}
+          >
+            {ev.review ? "Check interpretation" : "Text supports claim"}
           </StatusBadge>
         )}
         {where && <span className="muted">{where}</span>}

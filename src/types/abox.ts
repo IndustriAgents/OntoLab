@@ -69,6 +69,8 @@ export interface ManualEdit {
   kind: "add" | "change" | "remove";
   /** factKey of the assertion, or `<id>#label` for a relabel */
   target: string;
+  /** Superseded evidence for audit only, never support for the replacement. */
+  previousEvidence?: EvidenceRef[];
   /** readable summary, e.g. "pump-1 hasPart → valve-2" */
   summary: string;
 }
@@ -123,6 +125,10 @@ export interface ABoxObjectProp {
 }
 
 export interface ABoxIndividual {
+  /** Operational exclusions do not assert owl:differentFrom. */
+  keepSeparate?: string[];
+  /** A reviewer partitioned a shared instance by its owning relationship. */
+  splitFrom?: { id: string; owner: string; property: string };
   origins?: FactOrigin[];
   id: string;
   classUri: string;

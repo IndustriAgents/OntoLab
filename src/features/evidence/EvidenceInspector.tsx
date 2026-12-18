@@ -222,6 +222,12 @@ function SourcePane({ pid, data }: { pid: string; data: EvidenceInspection }) {
           The parsed text differs from its recorded hash. Review source integrity before trusting its locations.
         </p>
       )}
+      {(view === "text" || view === "table") && !!s.relatedLines?.length && (
+        <details open className="ei-note">
+          <summary>Related source lines · check headers, references and corrections</summary>
+          <pre className="ei-code">{s.relatedLines.join("\n")}</pre>
+        </details>
+      )}
       {view === "original" ? (
         <OriginalSource pid={pid} data={data} />
       ) : view === "structure" ? (
@@ -422,7 +428,11 @@ export function EvidenceInspector({
                   : `Saved graph version ${data.revision.number ?? ""}`
                 : "Source inspection"}
             </p>
-            {ref?.mentions && <p className="ei-note">Source mentions: {ref.mentions.subject} → {ref.mentions.object}</p>}
+            {ref?.mentions && (
+              <p className="ei-note">
+                Source mentions: {ref.mentions.subject} → {ref.mentions.object}
+              </p>
+            )}
             <ul className="ei-checks" aria-label="Independent evidence checks">
               {match && (ref?.quote || match === "vision") && (
                 <li>

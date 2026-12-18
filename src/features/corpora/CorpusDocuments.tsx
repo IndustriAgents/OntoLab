@@ -1,5 +1,5 @@
 import { useRef, useState, useCallback, useEffect, type ReactNode } from "react";
-import { useSearchParams } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { corpusApi, type CorpusDetail } from "../../lib/corpusApi";
 import { api } from "../../lib/projectApi";
@@ -107,6 +107,7 @@ function SourceList({ sources, render }: { sources: CorpusSourceView[]; render: 
   );
 }
 export function CorpusDocuments({
+  allowReuse,
   pid,
   detail,
   plan,
@@ -115,6 +116,7 @@ export function CorpusDocuments({
   onSelected,
   refresh,
 }: {
+  allowReuse?: boolean;
   pid: string;
   detail: CorpusDetail;
   plan?: CorpusPlan;
@@ -124,6 +126,7 @@ export function CorpusDocuments({
   refresh: () => void;
 }) {
   const [params, setParams] = useSearchParams();
+  const parent = detail.corpus.settings.corpus!.parentProjectId;
   const evidence = useEvidenceViewer(pid);
   const input = useRef<HTMLInputElement>(null),
     versionInput = useRef<HTMLInputElement>(null);
@@ -368,6 +371,11 @@ export function CorpusDocuments({
           <p>Add new documents or replace an existing one. Preparation is automatic; your saved graph stays available.</p>
         </div>
         <div className="row-actions">
+          {allowReuse && (
+            <Link className="btn ghost" to={`/p/${parent}/library?scope=${parent}&destination=${pid}`}>
+              Use project document
+            </Link>
+          )}
           <button className="btn ghost" disabled={upload.busy} onClick={() => input.current?.click()}>
             {upload.busy ? "Uploading…" : "Add documents"}
           </button>

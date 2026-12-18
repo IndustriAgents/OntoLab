@@ -128,6 +128,13 @@ export async function createProject(ctx: ServiceCtx, input: ProjectInput, identi
 
 export async function listProjects(ctx: ServiceCtx): Promise<ProjectSummary[]> {
   const projects = await ctx.store.projects.list();
+  const graphSources = new Map<string, number>();
+  for (const graph of projects) {
+    const meta = graph.settings.corpus;
+    if (!meta || graph.archived || !graph.currentRevisionId) continue;
+    const count = meta.members.filter((m) => !m.removed).length;
+    graphSources.set(meta.parentProjectId, (graphSources.get(meta.parentProjectId) ?? 0) + count);
+  }
   const out: ProjectSummary[] = [];
   for (const p of projects.filter((p) => !p.settings.corpus && !p.settings.externalGraph)) {
     const [docs, revs, runs] = await Promise.all([
@@ -140,6 +147,7 @@ export async function listProjects(ctx: ServiceCtx): Promise<ProjectSummary[]> {
     out.push({
       ...p,
       documentCount: docs.length,
+      graphDocumentCount: graphSources.get(p.id) ?? 0,
       revisionNumber: current?.number ?? null,
       activeRun: active ? { id: active.id, status: active.status } : null,
     });
@@ -218,7 +226,7 @@ export async function touchProject(ctx: ServiceCtx, id: string): Promise<void> {
 
 /* ───────────────────────── bundled sample ───────────────────────── */
 
-const SAMPLES_DIR = process.env.SAMPLES_DIR || resolve(process.cwd(), "samples");
+export const SAMPLES_DIR = process.env.SAMPLES_DIR || resolve(process.cwd(), "samples");
 
 /**
  * The bundled sample (the technical-manuals template with a synthetic manual): the

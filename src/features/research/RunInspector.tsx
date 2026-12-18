@@ -290,7 +290,9 @@ function StageView({ report, step, cp, pid }: { report: RunResearch; step: RunSt
             {report.run.kind === "extraction" && report.run.config?.reviewRelationPairs !== undefined && (
               <>
                 <dt>Check for missing relation pairs</dt>
-                <dd>{report.run.config.reviewRelationPairs && report.run.options?.verifyEvidence !== false ? "Enabled" : "Off"}</dd>
+                <dd>{report.run.config.reviewRelationPairs && report.run.options?.verifyEvidence !== false
+                  ? report.run.config.adaptive ? "Selective for short passages" : "Enabled"
+                  : "Off"}</dd>
               </>
             )}
             <dt>Embedding model</dt>

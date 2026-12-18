@@ -105,12 +105,13 @@ function renderReview(content: RevisionContent, original = oldGraph()) {
   return render(h(CorpusReview, { pid: "cor", revisionId: "draft", refresh: () => {} }), "/p/cor/workflows/abox?tab=updates&rev=draft");
 }
 describe("continuous ABox workflow", () => {
-  it("offers a direct graph update for changed documents while keeping the saved version visible", () => {
+  it.each([undefined, false, true])("keeps the saved version visible with direct record support %s", (directRecord) => {
     const graph = revision("saved", oldGraph());
     const detail: CorpusDetail = { corpus: state.project, graph, documents: [], revisions: [graph] };
     const plan: CorpusPlan = {
       corpusId: "cor",
       hash: "plan",
+      ...(directRecord === undefined ? {} : { adaptive: true, directRecord }),
       mode: "changes",
       ontology: pin,
       currentOntology: pin,
@@ -136,6 +137,11 @@ describe("continuous ABox workflow", () => {
     expect(html).toContain("Ontology v1 · pinned");
     expect(html).toContain("Your saved graph stays available");
     expect(html).not.toContain("Review extraction plan");
+    client.setQueryData(corpusKeys.detail("cor"), detail);
+    client.setQueryData([...corpusKeys.plan("cor"), "changes", [], 1, []], plan);
+    const updates = render(h(CorpusPage), "/p/cor/graph?tab=updates");
+    expect(updates.includes("Direct extraction · one subject per document")).toBe(directRecord !== undefined);
+    expect(updates.includes("Use only for documents about one subject")).toBe(directRecord === true);
   });
   it("defaults review to entity changes, compares old and new values, and leaves unchanged facts out of the list", () => {
     const base = revision("saved", oldGraph());

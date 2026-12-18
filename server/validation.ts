@@ -199,7 +199,7 @@ export function conformAbox(raw: unknown, tbox: TBoxModel, opts: { knownIds?: Se
     const ind: ABoxIndividual = { id, classUri };
     if (isStr(item.label) && item.label.trim()) ind.label = item.label.trim();
     if (isStr(item.sourceEvidence) && item.sourceEvidence.trim()) ind.sourceEvidence = item.sourceEvidence.trim().slice(0, 2000);
-    const indEv = rawEvidence(item.sourceEvidence);
+    const indEv = rawEvidence(item.sourceEvidence,item.moreSourceEvidence);
     if (indEv) ind.evidence = indEv;
     const extraTypes = Array.isArray(item.additionalTypes) ? item.additionalTypes.filter((t): t is string => isStr(t) && classSet.has(t) && t !== classUri) : [];
     if (extraTypes.length) ind.additionalTypes = [...new Set(extraTypes)];

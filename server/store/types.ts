@@ -96,6 +96,8 @@ export interface DocumentRepo {
 }
 
 export interface RevisionRepo {
+  /** Optional owner-bound batch for graph cards. Never fetch revision content. */
+  graphResults?(projectIds: string[], currentIds: string[]): Promise<OntologyRevision[]>;
   list(projectId: string): Promise<OntologyRevision[]>;
   get(projectId: string, id: string): Promise<RevisionWithContent | null>;
   create(rev: OntologyRevision, content: RevisionContent): Promise<OntologyRevision>;

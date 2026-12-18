@@ -7,7 +7,7 @@
 // `maxGraphNodes` nodes and always says how many of how many are shown.
 
 import { useEffect, useMemo, useState } from "react";
-import { Link, useSearchParams } from "react-router";
+import { Link, useLocation, useSearchParams } from "react-router";
 import { useProject } from "../../app/project";
 import { useAuth } from "../../app/auth";
 import { useTheme } from "../../app/theme";
@@ -17,16 +17,18 @@ import { findPossibleDuplicates, carryEvidence } from "../../lib/ontology/aboxMe
 import { serializeABox } from "../../lib/ontology/aboxSerializer";
 import { parseABoxTurtle } from "../../lib/ontology/aboxFromTurtle";
 import { localName } from "../../lib/ontology/iri";
-import { effectiveAbox, listFacts } from "../../lib/ontology/factReview";
+import { effectiveAbox, factKey, listFacts } from "../../lib/ontology/factReview";
 import { stampManual } from "../../lib/ontology/editProvenance";
 import { AboxEditor } from "../../components/review/AboxEditor";
 import { EmptyState, Inspector, LoadingState } from "../../components/ui/ui";
 import { IconSearch } from "../../components/icons";
+import { graphReviewHref } from "../../lib/runNavigation";
 import { RevisionBar } from "../revisions/RevisionBar";
 import { useEvidenceViewer } from "../evidence/useEvidence";
 import { IndividualInspector } from "./IndividualInspector";
 import { MergePanel } from "./MergePanel";
 import { ReviewQueue } from "./ReviewQueue";
+import { assessChanges } from "../../lib/knowledge/assessment";
 import { ChangeCheckPanel } from "./ChangeCheckPanel";
 import { ImportAboxButton } from "./ImportAbox";
 import { ForceGraph, type GraphEdge, type GraphNode } from "./ForceGraph";
@@ -124,6 +126,7 @@ function TurtleView({ abox, onApply }: { abox: ABoxResult; onApply: (next: ABoxR
 }
 
 export default function ExplorePage() {
+  const location = useLocation();
   const { pid, project, working, current, revisions } = useProject();
   const { config } = useAuth();
   const { theme } = useTheme();
@@ -164,10 +167,11 @@ export default function ExplorePage() {
   const displayed = useMemo(() => (publishedOnly ? effectiveAbox(abox, "accepted-only") : abox), [abox, publishedOnly]);
   const tbox = working.tbox;
   const issues = useMemo(() => (tbox ? validateABox(abox, tbox, working.baseIri) : []), [abox, tbox, working.baseIri]);
-  const dupGroups = useMemo(() => findPossibleDuplicates(abox), [abox]);
+  const assessment = useMemo(() => (tbox ? assessChanges(abox, tbox) : null), [abox, tbox]);
+  const dupGroups = useMemo(() => findPossibleDuplicates(abox).filter((g) => !assessment?.mergeConflict(g.ids)), [abox, assessment]);
   const candidates = useMemo(
-    () => (working.content?.resolution?.candidates ?? []).filter((c) => c.decision !== "distinct"),
-    [working.content],
+    () => (working.content?.resolution?.candidates ?? []).filter((c) => c.decision !== "distinct" && !assessment?.mergeConflict(c.ids)),
+    [working.content, assessment],
   );
   const dupOf = useMemo(() => {
     const m = new Map<string, string[]>();
@@ -271,7 +275,7 @@ export default function ExplorePage() {
     manualAbox({ individuals: abox.individuals.map((i) => (i.id === next.id ? next : i)) }, label);
 
   return (
-    <div className="explore graph-workspace">
+    <div className="explore graph-workspace" data-view={view}>
       <header className="explore-head">
         <div>
           <span className="graph-workspace-name">{project?.name}</span>
@@ -310,6 +314,26 @@ export default function ExplorePage() {
         </div>
       </header>
       <RevisionBar editable />
+      {location.state?.sampleDraft &&
+        working.revision?.id === current.id &&
+        revisions.some((r) => r.id === location.state.sampleDraft && r.status === "draft" && r.parentId === current.id) && (
+          <div className="banner sample-actions">
+            <span>Sample graph · Decisions are preassigned.</span>
+            {selected?.evidence?.length ? (
+              <button className="btn ghost sm" onClick={() => void evidenceViewer.openFact(factKey(selected.id, "type"))}>
+                Inspect evidence
+              </button>
+            ) : null}
+            <Link to={graphReviewHref(pid, location.state.sampleDraft)}>Review the menu update →</Link>
+          </div>
+        )}
+      {location.state?.upToDate && <div role="status">Graph is up to date. No extraction was needed.</div>}
+      {project?.settings.corpus && working.revision?.status === "draft" && (
+        <div className="banner">
+          {working.revision.parentId !== current.id && "An older draft is open. "}
+          Queries and RDF exports use accepted facts only. <Link to={graphReviewHref(pid, working.revision.id)}>Review changes</Link>
+        </div>
+      )}
       <div className="graph-review-summary" aria-label="Graph review">
         <div>
           <strong>{abox.individuals.length.toLocaleString()}</strong>
@@ -317,6 +341,8 @@ export default function ExplorePage() {
           <span className="graph-summary-separator">·</span>
           <strong>{factCounts.accepted.toLocaleString()}</strong>
           <span>{factCounts.accepted === 1 ? "accepted fact" : "accepted facts"}</span>
+          {factCounts.candidate > 0 && <span>· {factCounts.candidate} proposed</span>}
+          {factCounts.rejected > 0 && <span>· {factCounts.rejected} rejected</span>}
         </div>
         <div>
           {(factCounts.candidate > 0 || factCounts.rejected > 0) && (
@@ -354,7 +380,7 @@ export default function ExplorePage() {
             for review
           </label>
         )}
-        {view !== "graph" && (
+        {view === "turtle" && (
           <label className="search">
             <IconSearch />
             <span className="sr-only">Search individuals</span>
@@ -422,7 +448,7 @@ export default function ExplorePage() {
           <button className="btn ghost sm graph-review-close" onClick={() => setShowMerges(false)}>
             Close duplicate review ×
           </button>
-          <MergePanel content={working.content} onChange={(next, label) => working.setContent(next, label)} onSelect={select} />
+          <MergePanel tbox={tbox} content={working.content} onChange={(next, label) => working.setContent(next, label)} onSelect={select} />
         </div>
       )}
       <ChangeCheckPanel tbox={tbox} abox={abox} onSelect={select} />
@@ -448,7 +474,7 @@ export default function ExplorePage() {
               action={
                 <>
                   <ImportAboxButton abox={abox} tbox={tbox} onImport={manualAbox} />{" "}
-                  <Link className="btn ghost" to={`/p/${pid}/runs`}>
+                  <Link className="btn ghost" to={project?.settings.corpus ? `/p/${pid}/graph?tab=updates` : `/p/${pid}/graphs`}>
                     Run an extraction
                   </Link>
                 </>

@@ -2203,3 +2203,25 @@ section + .card {
 .workflow-section-title p {
   overflow-wrap: anywhere;
 }
+
+.projects-page .reviewed-sample {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin-block: 20px;
+}
+.reviewed-sample > div {
+  flex: 1 1 340px;
+}
+.reviewed-sample h2 {
+  margin: 10px 0 4px;
+  font-size: 18px;
+}
+.reviewed-sample p {
+  max-width: 68ch;
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}

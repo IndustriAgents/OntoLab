@@ -84,7 +84,7 @@ export async function listCorpora(ctx: ServiceCtx, parentId: string) {
       (p) =>
         (p.settings.corpus?.parentProjectId === parentId && p.currentRevisionId) || p.settings.externalGraph?.parentProjectId === parentId,
     )
-    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt) || a.id.localeCompare(b.id));
 }
 export async function createCorpus(
   ctx: ServiceCtx,
@@ -187,24 +187,34 @@ export async function corpusDetail(ctx: ServiceCtx, id: string) {
   const documents = await ctx.store.documents.list(id);
   return { corpus: p, graph, documents, revisions: await listRevisions(ctx, id) };
 }
+export function matchingVersion(meta: CorpusMetadata, checksum: string) {
+  for (const member of meta.members) {
+    const version = member.versions.find((v) => v.checksum === checksum);
+    if (version) {
+      const state = member.removed ? "removed" : member.headDocumentId === version.documentId ? "current" : "historical";
+      return { member, version, state } as const;
+    }
+  }
+}
+
 export async function addCorpusDocument(ctx: ServiceCtx, id: string, name: string, bytes: Buffer, memberId?: string) {
   let p = await requireCorpus(ctx, id);
   const checksum = createHash("sha256").update(bytes).digest("hex");
-  const c = p.settings.corpus!,
-    duplicate = c.members.find((m) => m.versions.some((v) => v.checksum === checksum));
-  if (duplicate) {
-    const version = duplicate.versions.find((v) => v.checksum === checksum)!;
-    return {
-      duplicate: true,
-      member: duplicate,
-      document: await ctx.store.documents.get(id, version.documentId),
-      message: duplicate.removed
+  const c = p.settings.corpus!;
+  const duplicateResult = async ({ member, version, state }: NonNullable<ReturnType<typeof matchingVersion>>) => ({
+    duplicate: true,
+    member,
+    state,
+    document: await ctx.store.documents.get(id, version.documentId),
+    message:
+      state === "removed"
         ? "Already retained in this corpus. Restore the source to include it again."
-        : version.documentId === duplicate.headDocumentId
+        : state === "current"
           ? "Already in this corpus."
           : "This file is already retained as an earlier source version. The current version was kept.",
-    };
-  }
+  });
+  const duplicate = matchingVersion(c, checksum);
+  if (duplicate) return duplicateResult(duplicate);
   if (memberId && !c.members.some((m) => m.id === memberId && !m.removed)) throw new HttpError(404, "Source not found.");
   if (!memberId && c.members.length >= MAX_SOURCES_PER_CORPUS)
     throw new HttpError(
@@ -212,49 +222,52 @@ export async function addCorpusDocument(ctx: ServiceCtx, id: string, name: strin
       `This corpus has reached its limit of ${MAX_SOURCES_PER_CORPUS} source documents. Replacements and existing versions remain available.`,
     );
   const doc = await uploadDocument(ctx, id, name, bytes, { deferParsing: true, allowDuplicate: true, chunking: c.chunking });
-  let attached = false;
-  p = await mutate(ctx, id, (meta) => {
-    const dup = meta.members.find((m) => m.versions.some((v) => v.checksum === checksum));
-    if (dup) return meta;
-    if (!memberId && meta.members.length >= MAX_SOURCES_PER_CORPUS)
-      throw new HttpError(409, `This corpus has reached its limit of ${MAX_SOURCES_PER_CORPUS} source documents.`);
-    if (memberId) {
-      const member = meta.members.find((m) => m.id === memberId && !m.removed);
-      if (!member) throw new HttpError(409, "Source was removed while uploading. Add it as a new source instead.");
-      if (member.headDocumentId !== c.members.find((m) => m.id === memberId)!.headDocumentId)
-        throw new HttpError(409, "A newer source version was uploaded first. Refresh before replacing it.");
-      member.headDocumentId = doc.id;
-      member.name = doc.name;
-      member.versions.push({
-        documentId: doc.id,
-        checksum,
-        number: Math.max(...member.versions.map((v) => v.number)) + 1,
-        createdAt: doc.createdAt,
-      });
-    } else
-      meta.members.push({
-        id: newId("src"),
-        name: doc.name,
-        headDocumentId: doc.id,
-        removed: false,
-        versions: [{ documentId: doc.id, checksum, number: 1, createdAt: doc.createdAt }],
-      });
-    attached = true;
-    return meta;
-  });
-  const member = p.settings.corpus!.members.find((m) => m.versions.some((v) => v.checksum === checksum))!;
-  if (!member.versions.some((v) => v.documentId === doc.id)) {
+  const cleanup = async () => {
     await ctx.store.documents.delete(id, doc.id);
     await ctx.store.blobs.delete(doc.storagePath);
-    return {
-      duplicate: true,
-      member,
-      document: await ctx.store.documents.get(id, member.headDocumentId),
-      message: "Already in this corpus.",
-    };
+  };
+  try {
+    p = await mutate(ctx, id, (meta) => {
+      const dup = meta.members.find((m) => m.versions.some((v) => v.checksum === checksum));
+      if (dup) return meta;
+      if (!memberId && meta.members.length >= MAX_SOURCES_PER_CORPUS)
+        throw new HttpError(409, `This corpus has reached its limit of ${MAX_SOURCES_PER_CORPUS} source documents.`);
+      if (memberId) {
+        const member = meta.members.find((m) => m.id === memberId && !m.removed);
+        if (!member) throw new HttpError(409, "Source was removed while uploading. Add it as a new source instead.");
+        if (member.headDocumentId !== c.members.find((m) => m.id === memberId)!.headDocumentId)
+          throw new HttpError(409, "A newer source version was uploaded first. Refresh before replacing it.");
+        member.headDocumentId = doc.id;
+        member.name = doc.name;
+        member.versions.push({
+          documentId: doc.id,
+          checksum,
+          number: Math.max(...member.versions.map((v) => v.number)) + 1,
+          createdAt: doc.createdAt,
+        });
+      } else
+        meta.members.push({
+          id: newId("src"),
+          name: doc.name,
+          headDocumentId: doc.id,
+          removed: false,
+          versions: [{ documentId: doc.id, checksum, number: 1, createdAt: doc.createdAt }],
+        });
+
+      return meta;
+    });
+  } catch (error) {
+    // A write can succeed before its acknowledgement fails. Never delete a referenced version.
+    const latest = await ctx.store.projects.get(id);
+    if (!latest?.settings.corpus?.members.some((m) => m.versions.some((v) => v.documentId === doc.id))) await cleanup();
+    throw error;
   }
-  void attached;
-  return { duplicate: false, member, document: doc };
+  const match = matchingVersion(p.settings.corpus!, checksum)!;
+  if (match.version.documentId !== doc.id) {
+    await cleanup();
+    return duplicateResult(match);
+  }
+  return { duplicate: false, member: match.member, document: doc };
 }
 export async function setSourceState(ctx: ServiceCtx, id: string, memberId: string, input: { removed?: boolean; documentId?: string }) {
   return mutate(ctx, id, (c) => {
@@ -411,6 +424,8 @@ export function corpusSourceFingerprint(doc: ProjectDocument, p: Project, pin: O
     ...(decision ? [decision] : []),
   ]);
 }
+const managedOptions = { incremental: true, resolveEntities: true, verifyEvidence: true, evidenceGate: "flag" } as const;
+
 export async function planUpdate(
   ctx: ServiceCtx,
   id: string,
@@ -509,15 +524,21 @@ export async function planUpdate(
     calls = 0,
     inputTokens = 0,
     outputTokens = 0;
-  if (!options.external && process.length && !errors.length && (decision || (p.settings.provider && p.settings.model))) {
+  const provider = decision?.bank.provider ?? p.settings.provider;
+  const model = decision?.bank.model ?? p.settings.model;
+  const execution =
+    !options.external && provider && model
+      ? { provider, model, evidenceGate: managedOptions.evidenceGate, reviewPolicy: "accepted-only" as const }
+      : undefined;
+  if (execution && process.length && !errors.length) {
     try {
       const estimate = await estimateRun(ctx, id, {
         kind: "extraction",
         documentIds: processDocumentIds,
         mode: "automatic",
-        provider: decision?.bank.provider ?? p.settings.provider!,
-        model: decision?.bank.model ?? p.settings.model!,
-        options: { incremental: true },
+        provider: execution.provider,
+        model: execution.model,
+        options: managedOptions,
         corpus: {
           corpusId: id,
           mode,
@@ -539,6 +560,8 @@ export async function planUpdate(
   if (!options.external && !decision && process.length && (!p.settings.provider || !p.settings.model))
     errors.push("Choose an extraction model in corpus settings.");
   const plan: CorpusPlan = {
+    membersVersion: c.version,
+    ...(execution ? { execution } : {}),
     ...(decision ? { decision } : {}),
     corpusId: id,
     hash: hash([
@@ -578,20 +601,28 @@ export async function startUpdate(
   });
   if (plan.hash !== input.hash)
     throw new HttpError(409, "Sources, ontology or extraction settings changed. Review the refreshed extraction plan.");
-  if (plan.errors.length) throw new HttpError(409, plan.errors.join("\n"));
-  if (!plan.processDocumentIds.length && !plan.removeDocumentIds.length && plan.ontology.hash === plan.currentOntology.hash)
+
+  if (
+    !plan.errors.length &&
+    !plan.processDocumentIds.length &&
+    !plan.removeDocumentIds.length &&
+    plan.ontology.hash === plan.currentOntology.hash
+  )
     return { upToDate: true };
   const existingRuns = await ctx.store.runs.list(id);
   const same = existingRuns
     .filter((r) => r.corpus?.planHash === plan.hash && r.status !== "cancelled")
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0];
   if (same?.resultRevisionId) {
-    const existing = await requireRevision(ctx, id, same.resultRevisionId);
-    if (existing.status === "draft") return { revision: existing };
+    const existing = await ctx.store.revisions.get(id, same.resultRevisionId);
+    if (existing?.status === "draft") return { revision: await requireRevision(ctx, id, existing.id) };
   }
-  if (same && ["queued", "running", "awaiting_answers"].includes(same.status)) return { run: same };
-  const runId = same?.status === "failed" ? same.id : newId("run");
+  if (same && ["queued", "running", "awaiting_answers", "paused"].includes(same.status)) return { run: same };
+  if (plan.errors.length) throw new HttpError(409, plan.errors.join("\n"));
+  if (same?.status === "failed") return { run: await retryRun(ctx, id, same.id) };
+  const runId = newId("run");
   await mutate(ctx, id, async (meta) => {
+    if (meta.version !== plan.membersVersion) throw new HttpError(409, "The graph changed. Refresh the extraction plan.");
     if (meta.updateLease && meta.updateLease.id !== runId) {
       const prior = await ctx.store.runs.get(id, meta.updateLease.id);
       if (
@@ -602,67 +633,85 @@ export async function startUpdate(
     }
     return { ...meta, updateLease: { id: runId, expiresAt: iso(new Date(ctx.now().getTime() + 300000)) } };
   });
-  if (same?.status === "failed") return { run: await retryRun(ctx, id, same.id) };
-  const p = await requireCorpus(ctx, id),
-    base = await requireRevision(ctx, id, plan.baseRevisionId),
-    schema = await requireRevision(ctx, plan.ontology.projectId, plan.ontology.revisionId),
-    pruned = withoutSources(base.content.abox ?? { individuals: [] }, new Set(plan.removeDocumentIds)),
-    state = base.content.corpus!;
-  const keepSources = state.sources.filter((s) => !plan.removeDocumentIds.includes(s.documentId)),
-    nextSources = [
-      ...keepSources,
-      ...plan.sources
-        .filter((s) => s.document && plan.processDocumentIds.includes(s.document.id))
-        .map((s) => ({
-          memberId: s.member.id,
-          documentId: s.document!.id,
-          fingerprint: s.fingerprint,
-          checksum: s.document!.checksum,
-          runId: "",
-          chunks: s.document!.chunkCount,
-          cached: 0,
-          screened: 0,
-        })),
-    ];
-  const baseContent: RevisionContent = {
-    ...base.content,
-    modules: schema.content.modules,
-    abox: pruned.abox,
-    corpus: { ...state, planHash: plan.hash, ontology: plan.ontology, sources: nextSources, losses: pruned.losses, mode: plan.mode },
-  };
-  if (!plan.processDocumentIds.length) {
-    const draft = await createRevision(ctx, id, {
-      content: baseContent,
-      source: "extraction",
-      summary: "Review source removal and ontology changes",
-      corpusInternal: true,
+  try {
+    const p = await requireCorpus(ctx, id);
+    if (p.currentRevisionId !== plan.baseRevisionId || p.settings.corpus!.version !== plan.membersVersion! + 1)
+      throw new HttpError(409, "The graph changed. Refresh the extraction plan.");
+    const base = await requireRevision(ctx, id, plan.baseRevisionId),
+      schema = await requireRevision(ctx, plan.ontology.projectId, plan.ontology.revisionId),
+      pruned = withoutSources(base.content.abox ?? { individuals: [] }, new Set(plan.removeDocumentIds)),
+      state = base.content.corpus!;
+    const keepSources = state.sources.filter((s) => !plan.removeDocumentIds.includes(s.documentId)),
+      nextSources = [
+        ...keepSources,
+        ...plan.sources
+          .filter((s) => s.document && plan.processDocumentIds.includes(s.document.id))
+          .map((s) => ({
+            memberId: s.member.id,
+            documentId: s.document!.id,
+            fingerprint: s.fingerprint,
+            checksum: s.document!.checksum,
+            runId: "",
+            chunks: s.document!.chunkCount,
+            cached: 0,
+            screened: 0,
+          })),
+      ];
+    const baseContent: RevisionContent = {
+      ...base.content,
+      modules: schema.content.modules,
+      abox: pruned.abox,
+      corpus: { ...state, planHash: plan.hash, ontology: plan.ontology, sources: nextSources, losses: pruned.losses, mode: plan.mode },
+    };
+    if (!plan.processDocumentIds.length) {
+      const draft = await createRevision(ctx, id, {
+        content: baseContent,
+        source: "extraction",
+        summary: "Review source removal and ontology changes",
+        corpusInternal: true,
+      });
+      await mutate(ctx, id, (m) => ({ ...m, updateLease: undefined }));
+      return { revision: draft };
+    }
+    const corpus: CorpusRunContext = {
+      identityIndex: corpusIdentityIndex(base.content.abox ?? { individuals: [] }),
+      planHash: plan.hash,
+      ...(plan.decision ? { decision: plan.decision } : {}),
+      corpusId: id,
+      mode: plan.mode,
+      baseGraphRevisionId: base.id,
+      baseContent,
+      nextSources,
+      membersVersion: p.settings.corpus!.version,
+    };
+    const run = await createRun(ctx, id, {
+      id: runId,
+      kind: "extraction",
+      baseRevisionId: base.id,
+      documentIds: plan.processDocumentIds,
+      mode: input.interactive ? "interactive" : "automatic",
+      provider: plan.execution!.provider,
+      model: plan.execution!.model,
+      options: managedOptions,
+      corpus,
     });
-    await mutate(ctx, id, (m) => ({ ...m, updateLease: undefined }));
-    return { revision: draft };
+    return { run };
+  } catch (error) {
+    // A provider or budget check can fail after reservation but before a run exists.
+    await releaseUnusedReservation(ctx, id, runId).catch(() => ctx.log.warn("corpus.reservation_cleanup_failed", { runId }));
+    throw error;
   }
-  const corpus: CorpusRunContext = {
-    identityIndex: corpusIdentityIndex(base.content.abox ?? { individuals: [] }),
-    planHash: plan.hash,
-    ...(plan.decision ? { decision: plan.decision } : {}),
-    corpusId: id,
-    mode: plan.mode,
-    baseGraphRevisionId: base.id,
-    baseContent,
-    nextSources,
-    membersVersion: p.settings.corpus!.version,
-  };
-  const run = await createRun(ctx, id, {
-    id: runId,
-    kind: "extraction",
-    baseRevisionId: base.id,
-    documentIds: plan.processDocumentIds,
-    mode: input.interactive ? "interactive" : "automatic",
-    provider: plan.decision?.bank.provider ?? p.settings.provider!,
-    model: plan.decision?.bank.model ?? p.settings.model!,
-    options: { incremental: true, resolveEntities: true, verifyEvidence: true, evidenceGate: "flag" },
-    corpus,
-  });
-  return { run };
+}
+async function releaseUnusedReservation(ctx: ServiceCtx, id: string, runId: string) {
+  const p = await requireCorpus(ctx, id);
+  const meta = p.settings.corpus!;
+  if (meta.updateLease?.id !== runId || (await ctx.store.runs.get(id, runId))) return;
+  await ctx.store.projects.compareAndSwapSettings(
+    id,
+    p.settings,
+    { ...p.settings, corpus: { ...meta, version: meta.version + 1, updateLease: undefined } },
+    iso(ctx.now()),
+  );
 }
 export async function updateChanges(ctx: ServiceCtx, id: string, revisionId: string) {
   await requireCorpus(ctx, id);

@@ -1,3 +1,5 @@
+import { assessChanges, previewSplit, explicitTypeSupport } from "../../lib/knowledge/assessment";
+import { displayName } from "../../lib/ontology/resolution";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -21,7 +23,7 @@ import type { UnresolvedRelationship } from "../../types/abox";
 import "../explore/graph.css";
 const describe = (f: FactRow) =>
   f.kind === "type"
-    ? `is a ${localName(f.classUri ?? "")}`
+    ? `is ${/^[aeiou]/i.test(localName(f.classUri ?? "")) ? "an" : "a"} ${localName(f.classUri ?? "")}`
     : f.kind === "data"
       ? `${localName(f.propUri ?? "")} = ${f.value}`
       : `${localName(f.propUri ?? "")} → ${f.targetId}`;
@@ -164,6 +166,10 @@ export function CorpusReview({ pid, revisionId, refresh }: { pid: string; revisi
         : (report.data?.findings ?? []),
     [content, working.revision?.id, working.tbox, revisionId, report.data?.findings],
   );
+  const assessment = useMemo(
+    () => (working.revision?.id === revisionId && working.tbox && content?.abox ? assessChanges(content.abox, working.tbox) : null),
+    [content?.abox, working.tbox, working.revision?.id, revisionId],
+  );
   if (!report.data || !content || !changes)
     return (
       <>
@@ -235,6 +241,8 @@ export function CorpusReview({ pid, revisionId, refresh }: { pid: string; revisi
   const supported = rows.filter(
     (f) =>
       f.status === "candidate" &&
+      !assessment?.affected.has(f.individualId) &&
+      (f.kind !== "type" || explicitTypeSupport(f)) &&
       afterKeys.has(corpusFactKey(f)) &&
       changedKeys.has(corpusFactKey(f)) &&
       !changes.updated.some((c) => corpusFactKey(c.after) === corpusFactKey(f)) &&
@@ -380,6 +388,28 @@ export function CorpusReview({ pid, revisionId, refresh }: { pid: string; revisi
           </div>
         </div>
       )}
+      {editable &&
+        assessment &&
+        content.abox &&
+        assessment.shared.map((issue) => {
+          const { target, owners, property } = issue;
+          return (
+            <section className="card" key={JSON.stringify([target.id, property])}>
+              <h3>Review shared instance · {displayName(target)}</h3>
+              <p>
+                {owners.map(displayName).join(", ")} share one {localName(property)} value. Under the current distinct-name rule, each needs
+                its own instance.
+              </p>
+
+              <SplitPreview
+                abox={content.abox!}
+                assessment={assessment}
+                issue={issue}
+                onApply={(abox) => update({ ...content, abox }, "Separate " + displayName(target))}
+              />
+            </section>
+          );
+        })}
       <section className="card">
         <div className="card-head">
           <h3>Graph changes and evidence</h3>
@@ -546,12 +576,17 @@ export function CorpusReview({ pid, revisionId, refresh }: { pid: string; revisi
                       : " · assigned automatically"
                     : ""}
               </StatusBadge>
+              {fact.kind === "type" && fact.evidence.length > 0 && !explicitTypeSupport(fact) && (
+                <p className="field-hint">
+                  The quote does not name this class directly. Check the classification against the source context.
+                </p>
+              )}
               {fact.evidence.map((ev, i) => (
                 <EvidenceItem
                   key={i}
                   ev={ev}
                   docName={ev.documentId ? viewer.names.get(ev.documentId) : undefined}
-                  onOpen={(ref) => void viewer.openFact(fact.key, ref)}
+                  onOpen={(ref) => (afterKeys.has(corpusFactKey(fact)) ? void viewer.openFact(fact.key, ref) : viewer.open(ref))}
                 />
               ))}
               {!fact.evidence.length && (
@@ -609,7 +644,7 @@ export function CorpusReview({ pid, revisionId, refresh }: { pid: string; revisi
               <ReviewQueue content={content} onChange={update} onSelect={selectEntity} onInspect={(key) => void viewer.openFact(key)} />
             </div>
           </details>
-          <MergePanel content={content} onChange={update} onSelect={selectEntity} />
+          <MergePanel tbox={working.tbox} content={content} onChange={update} onSelect={selectEntity} />
         </>
       )}
       {!!unresolved.length && (
@@ -672,5 +707,52 @@ export function CorpusReview({ pid, revisionId, refresh }: { pid: string; revisi
         />
       )}
     </div>
+  );
+}
+
+function SplitPreview({
+  abox,
+  assessment,
+  issue,
+  onApply,
+}: {
+  abox: Parameters<typeof previewSplit>[0];
+  assessment: ReturnType<typeof assessChanges>;
+  issue: Parameters<typeof previewSplit>[2];
+  onApply: (next: Parameters<typeof previewSplit>[0]) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const next = useMemo(() => (open ? previewSplit(abox, assessment, issue) : undefined), [abox, assessment, issue, open]);
+  if (!open)
+    return (
+      <button className="btn ghost sm" onClick={() => setOpen(true)}>
+        Preview correction
+      </button>
+    );
+  if (!next)
+    return <p>Source ownership is ambiguous or this record has other references. Inspect the links in the table before editing.</p>;
+  return (
+    <>
+      <p>
+        Create {issue.owners.length - 1} additional {issue.owners.length === 2 ? "instance" : "instances"}. Each link keeps its original
+        quote. Check the source text before confirming.
+      </p>
+      {next.individuals
+        .filter((i) => i.splitFrom?.id === issue.target.id)
+        .map((i) => (
+          <p key={i.id}>
+            <strong>{i.label}</strong> · {i.evidence?.map((e) => e.quote).join(" ")}
+            {[...(i.dataProperties ?? []), ...(i.objectProperties ?? [])].map((fact, n) => (
+              <span key={n}>
+                <br />
+                {fact.propUri} → {"value" in fact ? fact.value : fact.targetId} · {fact.evidence?.map((e) => e.quote).join(" ")}
+              </span>
+            ))}
+          </p>
+        ))}
+      <button className="btn sm" onClick={() => onApply(next)}>
+        Confirm separate instances
+      </button>
+    </>
   );
 }

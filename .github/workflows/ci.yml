@@ -49,6 +49,10 @@ jobs:
       # and offline generation. No provider credentials or user data are needed.
       - name: Run evidence browser journeys
         run: npm run test:evidence:e2e
+      - name: Run Pizza lifecycle and scale checks
+        run: |
+          npx tsx scripts/pizza-e2e.ts
+          npx tsx scripts/pizza-scale.ts
       - name: Run Excel import browser journeys
         run: npm run test:excel:e2e
       - name: Upload browser report and screenshots

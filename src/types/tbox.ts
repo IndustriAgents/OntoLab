@@ -16,6 +16,9 @@ export interface TBoxClass {
 export type PropertyCharacteristic = "transitive" | "symmetric" | "asymmetric" | "reflexive" | "irreflexive" | "inverseFunctional";
 
 export interface TBoxProperty {
+  /** schema.org advisory types, never treated as OWL constraints. */
+  domainHints?: string[];
+  rangeHints?: string[];
   uri: string;
   label?: string;
   comment?: string;

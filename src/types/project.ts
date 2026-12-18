@@ -167,6 +167,7 @@ export interface Project {
 /** Dashboard row: a project plus the counters the list needs. */
 export interface ProjectSummary extends Project {
   documentCount: number;
+  graphDocumentCount?: number;
   revisionNumber: number | null;
   activeRun: { id: string; status: RunStatus } | null;
 }
@@ -590,6 +591,12 @@ export interface RunOptions {
   verifyEvidence: boolean;
   /** Additional source-grounded model pass for missing relation pairs (default true). */
   reviewRelationPairs?: boolean;
+  /** Use the saved vocabulary and review uncertain relationships for eligible passages. */
+  adaptive?: boolean;
+  directRecord?: boolean;
+  hybridBytes?: number;
+  windowedRecord?: boolean;
+  expandEvidence?: boolean;
   /** grounding sources consulted for this run */
   grounding: string[];
   /* ── ablation switches (research testbed); absent = the deployment default ── */
@@ -620,6 +627,12 @@ export interface RunOptions {
 export interface RunConfig {
   decision?: DecisionRunConfig;
   reviewRelationPairs?: boolean;
+  /** Use the saved vocabulary and review uncertain relationships for eligible passages. */
+  adaptive?: boolean;
+  directRecord?: boolean;
+  hybridBytes?: number;
+  windowedRecord?: boolean;
+  expandEvidence?: boolean;
   promptVersion: string;
   promptStyle: "code" | "tree";
   schemaRetrieval: "auto" | "off" | "force";
@@ -886,6 +899,9 @@ export interface ClientConfig {
   limits: Limits;
   /** what this server can do beyond the basics */
   features?: {
+    reviewedSample?: boolean;
+    documentReuse?: boolean;
+    objectNavigation?: boolean;
     /** runs advance on the server; the browser need not stay open */
     worker: boolean;
     /** the Docling parser is configured (PPTX, XLSX, images, OCR) */
