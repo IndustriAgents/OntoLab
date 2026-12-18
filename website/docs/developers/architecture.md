@@ -5,6 +5,14 @@ description: "Understand the application and documentation deployment boundaries
 
 OntoLab is a React/Vite application with a Node HTTP backend. A production container serves the built SPA and API under a common mount prefix.
 
+## Reviewed sample preview
+
+Set `REVIEWED_SAMPLE=1` on the server to expose the Pizza example on Projects. The browser checks `features.reviewedSample` in the workspace configuration. The server independently checks the flag on creation. Unset it and restart to remove the entry and creation endpoint. Existing copies remain ordinary editable projects.
+
+The server imports the bundled `samples/pizza-v1.json.gz` through the versioned archive importer. It allocates project, graph, revision, document, member and run identifiers in the current owner's store. Saved passages and completed extraction history travel with the graph. The example uses synthetic review decisions. Opening it does not start inference. A new extraction requires the user's choice of provider and model.
+
+The dashboard retains the original project-only `documentCount`. A separate `graphDocumentCount` counts active source memberships across managed graphs, so a file used in two graphs counts once in each.
+
 ## Application layers
 
 - **UI:** project workflows, specialist editors, evidence inspection and revision selection.

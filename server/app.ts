@@ -1,3 +1,4 @@
+import { createReviewedSample, reviewedSampleEnabled } from "./services/reviewedSample.ts";
 import { executionSettings, saveExecutionSettings } from "./executionSettings.ts";
 import { searchSavedEvidence, savedPassageContext } from "./services/sourceRetrieval.ts";
 import { workspaceEvents, readState } from "./actions/state.ts";
@@ -346,6 +347,7 @@ function buildRouter(): Router<RouteCtx> {
     "/api/projects",
     async ({ svc, json: body }) => new StatusResponse(201, { project: await projects.createProject(svc, await body()) }),
   );
+  r.post("/api/projects/sample/reviewed", async ({ svc }) => new StatusResponse(201, await createReviewedSample(svc)));
   r.post("/api/projects/sample", async ({ svc }) => new StatusResponse(201, { project: await projects.createSampleProject(svc) }));
   r.get("/api/templates", async () => ({ templates: await templates.listTemplates() }));
   r.post("/api/projects/template", async ({ svc, json: body }) => {
@@ -947,6 +949,9 @@ function clientConfig(workerEnabled: boolean): ClientConfig {
       maxGraphNodes: MAX_GRAPH_NODES,
     },
     features: {
+      reviewedSample: reviewedSampleEnabled(),
+      documentReuse: process.env.DOCUMENT_REUSE !== "0",
+      objectNavigation: process.env.OBJECT_NAVIGATION !== "0",
       worker: workerEnabled,
       docling: !!PARSER_URL,
       embeddings: EMBEDDINGS_BACKEND,

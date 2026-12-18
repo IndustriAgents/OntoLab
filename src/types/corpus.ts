@@ -81,6 +81,12 @@ export interface CorpusSourceView {
   previous?: CorpusSourceRecord;
 }
 export interface CorpusPlan {
+  /** Undefined when the selective review option is unavailable. */
+  adaptive?: boolean;
+  /** Present only when this ontology supports single-subject records. */
+  directRecord?: boolean;
+  execution?: { provider: string; model: string; evidenceGate: "flag"; reviewPolicy: "accepted-only" };
+  membersVersion?: number;
   decision?: DecisionRunConfig;
   corpusId: string;
   hash: string;

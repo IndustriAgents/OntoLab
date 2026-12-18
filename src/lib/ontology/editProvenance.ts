@@ -2,7 +2,7 @@
 // marked accepted-by-user, and each change is appended to the draft's audit
 // trail so reviewers can see who changed what before it is committed.
 
-import type { ABoxDataProp, ABoxIndividual, ABoxObjectProp, ABoxResult, FactReview, ManualEdit } from "../../types/abox";
+import type { EvidenceRef, ABoxDataProp, ABoxIndividual, ABoxObjectProp, ABoxResult, FactReview, ManualEdit } from "../../types/abox";
 import type { RevisionContent } from "../../types/project";
 import { dataKey, factKey, linkKey } from "./factReview";
 import { localName } from "./iri";
@@ -19,7 +19,8 @@ export interface StampOptions {
 const userReview = (o: StampOptions): FactReview => ({ status: "accepted", by: "user", at: o.at, editedBy: o.by });
 
 const sameTypes = (a: ABoxIndividual, b: ABoxIndividual) =>
-  a.classUri === b.classUri && JSON.stringify([...(a.additionalTypes ?? [])].sort()) === JSON.stringify([...(b.additionalTypes ?? [])].sort());
+  a.classUri === b.classUri &&
+  JSON.stringify([...(a.additionalTypes ?? [])].sort()) === JSON.stringify([...(b.additionalTypes ?? [])].sort());
 
 const show = (v: string) => (v.length > 60 ? v.slice(0, 57) + "…" : v);
 
@@ -55,8 +56,16 @@ export function stampManual(prev: RevisionContent, nextAbox: ABoxResult, opts: S
   const before = new Map((prev.abox?.individuals ?? []).map((i) => [i.id, i]));
   const after = new Set(nextAbox.individuals.map((i) => i.id));
   const log: ManualEdit[] = [];
-  const entry = (kind: ManualEdit["kind"], target: string, summary: string) =>
-    log.push({ at: opts.at, by: opts.by, ...(opts.label ? { label: opts.label } : {}), kind, target, summary });
+  const entry = (kind: ManualEdit["kind"], target: string, summary: string, previousEvidence?: EvidenceRef[]) =>
+    log.push({
+      at: opts.at,
+      by: opts.by,
+      ...(opts.label ? { label: opts.label } : {}),
+      kind,
+      target,
+      summary,
+      ...(previousEvidence?.length ? { previousEvidence } : {}),
+    });
 
   const stampData = (d: ABoxDataProp): ABoxDataProp => ({ ...d, review: userReview(opts) });
   const stampLink = (o: ABoxObjectProp): ABoxObjectProp => ({ ...o, review: userReview(opts) });
@@ -78,7 +87,12 @@ export function stampManual(prev: RevisionContent, nextAbox: ABoxResult, opts: S
     const out: ABoxIndividual = { ...ind };
     if (!sameTypes(old, ind)) {
       out.review = userReview(opts);
-      entry("change", factKey(ind.id, "type"), `${name}: class ${localName(old.classUri)} → ${localName(ind.classUri)}`);
+      if (old.classUri !== ind.classUri) {
+        delete out.evidence;
+        delete out.sourceEvidence;
+        out.origins = [{ kind: "manual", types: [ind.classUri, ...(ind.additionalTypes ?? [])] }];
+      }
+      entry("change", factKey(ind.id, "type"), `${name}: class ${localName(old.classUri)} → ${localName(ind.classUri)}`, old.evidence);
     }
     if ((old.label ?? "") !== (ind.label ?? "")) {
       entry("change", `${ind.id}#label`, `${old.label || old.id}: renamed to "${show(ind.label ?? "")}"`);
@@ -87,18 +101,22 @@ export function stampManual(prev: RevisionContent, nextAbox: ABoxResult, opts: S
     const data = diffBy(old.dataProperties ?? [], ind.dataProperties ?? [], dataKey);
     if (data.added.length) {
       const fresh = new Set(data.added);
-      out.dataProperties = ind.dataProperties?.map((d) => (fresh.has(d) ? stampData(d) : d));
+      out.dataProperties = ind.dataProperties?.map((d) =>
+        fresh.has(d) ? stampData({ propUri: d.propUri, value: d.value, datatype: d.datatype, lang: d.lang }) : d,
+      );
     }
     for (const d of data.added) entry("add", factKey(ind.id, "data", d), `${name} ${localName(d.propUri)} = "${show(d.value)}"`);
-    for (const d of data.removed) entry("remove", factKey(ind.id, "data", d), `${name} ${localName(d.propUri)} = "${show(d.value)}" removed`);
+    for (const d of data.removed)
+      entry("remove", factKey(ind.id, "data", d), `${name} ${localName(d.propUri)} = "${show(d.value)}" removed`, d.evidence);
 
     const links = diffBy(old.objectProperties ?? [], ind.objectProperties ?? [], linkKey);
     if (links.added.length) {
       const fresh = new Set(links.added);
-      out.objectProperties = ind.objectProperties?.map((o) => (fresh.has(o) ? stampLink(o) : o));
+      out.objectProperties = ind.objectProperties?.map((o) => (fresh.has(o) ? stampLink({ propUri: o.propUri, targetId: o.targetId }) : o));
     }
     for (const o of links.added) entry("add", factKey(ind.id, "link", o), `${name} ${localName(o.propUri)} → ${o.targetId}`);
-    for (const o of links.removed) entry("remove", factKey(ind.id, "link", o), `${name} ${localName(o.propUri)} → ${o.targetId} removed`);
+    for (const o of links.removed)
+      entry("remove", factKey(ind.id, "link", o), `${name} ${localName(o.propUri)} → ${o.targetId} removed`, o.evidence);
     return out;
   });
 

@@ -6,7 +6,8 @@ import { corpusApi, type CorpusDetail } from "../../lib/corpusApi";
 import type { ChunkSettings } from "../../types/research";
 import { TokenChunkControls } from "../research/TokenChunkControls";
 import { InlineError, StatusBadge } from "../../components/ui/ui";
-import { useModelChoice, selectProps } from "../../app/providers";
+import type { ProviderId } from "../../lib/api";
+import { useModelChoice } from "../../app/providers";
 import { ProviderModelSelect } from "../../components/common/ProviderModelSelect";
 export function CorpusSettings({ pid, detail, refresh }: { pid: string; detail: CorpusDetail; refresh: () => void }) {
   const location = useLocation();
@@ -45,14 +46,21 @@ export function CorpusSettings({ pid, detail, refresh }: { pid: string; detail: 
         : undefined;
   const connection = decision.data?.connection;
   const versions = useQuery({ queryKey: qk.revisions(meta.parentProjectId), queryFn: () => api.listRevisions(meta.parentProjectId) });
+  const [manual, setManual] = useState<{ provider: ProviderId; model: string } | null>(null);
+  const nonToken =
+    manual ?? (p.settings.provider && p.settings.model ? { provider: p.settings.provider as ProviderId, model: p.settings.model } : choice);
+  const target = chunking.unit === "tokens" ? chunking.tokens?.generation : nonToken;
+  const available = choice.providers.find((p) => p.enabled && p.id === target?.provider);
+  const missing =
+    choice.status === "ready" && (!target || !available?.models.includes(target.model) || available.chatOnlyModels?.includes(target.model));
   const save = useMutation({
     mutationFn: () =>
       corpusApi.settings(pid, {
         name,
         ontologyRevisionId: ontology,
         chunking,
-        provider: chunking.unit === "tokens" ? chunking.tokens!.generation.provider : choice.provider,
-        model: chunking.unit === "tokens" ? chunking.tokens!.generation.model : choice.model,
+        provider: chunking.unit === "tokens" ? chunking.tokens!.generation.provider : nonToken.provider,
+        model: chunking.unit === "tokens" ? chunking.tokens!.generation.model : nonToken.model,
         ...(pilot && bank ? { decisionBankId: bank.id } : !pilot && meta.decisionEnabled ? { decisionBankId: null } : {}),
       }),
     onSuccess: () => {
@@ -106,8 +114,38 @@ export function CorpusSettings({ pid, detail, refresh }: { pid: string; detail: 
           Choose models and separate token budgets before preparing source documents. A change marks affected sources for reprocessing;
           previously published versions remain intact.
         </p>
+        <p>
+          Saved model · {p.settings.provider} / {p.settings.model}{" "}
+          <button type="button" className="btn ghost sm" onClick={choice.reload} disabled={choice.status === "loading"}>
+            Refresh models
+          </button>
+        </p>
+        {missing && (
+          <p role="alert">
+            Model {target?.model} unavailable for extraction. Check your provider sign-in and refresh models, or select a replacement
+            explicitly.
+          </p>
+        )}
+        {target && (target.provider !== p.settings.provider || target.model !== p.settings.model) && (
+          <p className="banner warn">
+            Saving switches extraction to {target.provider} / {target.model}. Review the new plan before processing documents.
+          </p>
+        )}
         <TokenChunkControls pid={pid} settings={chunking} onChange={setChunking} />
-        {chunking.unit !== "tokens" && <ProviderModelSelect {...selectProps(choice)} structuredOnly />}
+        {chunking.unit !== "tokens" && (
+          <ProviderModelSelect
+            providers={choice.providers}
+            provider={nonToken.provider}
+            model={nonToken.model}
+            models={available?.models ?? []}
+            onProvider={(provider) => {
+              const group = choice.providers.find((p) => p.id === provider);
+              setManual({ provider, model: group?.models.find((m) => !group.chatOnlyModels?.includes(m)) ?? "" });
+            }}
+            onModel={(model) => setManual({ provider: nonToken.provider, model })}
+            structuredOnly
+          />
+        )}
         <label className="field">
           <span>Chunk boundaries</span>
           <select value={chunking.method} onChange={(e) => setChunking({ ...chunking, method: e.target.value as ChunkSettings["method"] })}>
@@ -228,12 +266,16 @@ export function CorpusSettings({ pid, detail, refresh }: { pid: string; detail: 
       <div className="row-actions">
         <button
           className="btn"
-          disabled={save.isPending || generate.isPending || !name.trim() || (pilot && !bank)}
+          disabled={!!missing || choice.status !== "ready" || save.isPending || generate.isPending || !name.trim() || (pilot && !bank)}
           onClick={() => save.mutate()}
         >
           {save.isPending ? "Saving…" : "Save graph settings"}
         </button>
-        {save.isSuccess && <span role="status">Settings saved. Review the updated extraction plan.</span>}
+        {save.isSuccess && (
+          <span role="status">
+            Settings saved. <Link to={`/p/${pid}/graph?tab=updates`}>Review the updated extraction plan</Link>.
+          </span>
+        )}
       </div>
       <InlineError error={save.error ?? versions.error} />
     </div>

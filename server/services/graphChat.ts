@@ -27,7 +27,8 @@ import { runTurn, type Passage } from "../graphchat/turn.ts";
 import { iso, newId, type ServiceCtx } from "./context.ts";
 import { requireProject } from "./projects.ts";
 import { currentRevision, requireRevision } from "./revisions.ts";
-import { reviewPolicyOf, tboxOf } from "./ontology.ts";
+import { planLookup, lookupAnswer } from "./queryPlanning.ts";
+import { graphAbox, reviewPolicyOf, tboxOf } from "./ontology.ts";
 import { chunkHeader, hybridPassages, loadConversation } from "./assistant.ts";
 import { embedderFor } from "./runs.ts";
 import { exportTurtle } from "./archive.ts";
@@ -260,6 +261,30 @@ export async function executeGraphAnswer(
     completion = signal.aborted ? "interrupted" : "failed";
     failure = completion === "failed" ? (error instanceof Error ? error.message : "The answer could not finish.") : undefined;
     result = { ...partial, durationMs: Date.now() - started };
+    if (failure && backend.source === "project" && graphRevision?.status === "committed" && !passageKey && !partial.text) {
+      const content = graphRevision.content;
+      const plan = planLookup(question, graphAbox(content, reviewPolicyOf(project)), tboxOf(content), content.baseIri);
+      const lookup =
+        plan && (await lookupAnswer(plan, backend, saved?.passages ?? [], "Q" + (partial.runs.length + 1)).catch(() => undefined));
+      if (lookup && !signal.aborted) {
+        capture({ type: "sparql", run: lookup.run });
+        const refs = lookup.sources.map((source) => {
+          let n = capturedPassages.size + 1;
+          while (capturedPassages.has("C" + n)) n++;
+          const ref = "C" + n;
+          capture({ type: "passage", passage: passageCitation(source, ref) });
+          return "[" + ref + "]";
+        });
+        result.text =
+          "The model did not finish. Direct graph results [" +
+          lookup.run.id +
+          "]" +
+          "\n" +
+          lookup.values.map((v) => "- " + v.replace(/[[\]\r\n]/g, " ")).join("\n") +
+          (refs.length ? "\n" + "Related source passages " + refs.join(" ") : "");
+        emit({ type: "text", text: result.text });
+      }
+    }
     if (failure) emit({ type: "error", message: failure });
   }
 

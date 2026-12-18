@@ -41,6 +41,8 @@ export function navigationSelection(pathname: string, search: string, isGraph: b
     return { area: "graphs" as const, id, label: graphNavigation.find((item) => item.id === id)!.label };
   }
   if (!path) return { area: null, id: "overview", label: "Overview" };
+  if (path === "library" || path === "review") return { area: null, id: path, label: path === "library" ? "Documents" : "Review" };
+  if (path === "explore") return { area: "graphs" as const, id: "graphs", label: "Project graph" };
   if (path === "graphs" || path === "workflows/abox") return { area: "graphs" as const, id: "graphs", label: "Knowledge graphs" };
   if (path === "activity" || path.startsWith("runs")) return { area: null, id: "activity", label: "Activity" };
   if (path === "project-settings") return { area: null, id: "overview", label: "Overview" };

@@ -111,11 +111,29 @@ export function withoutSources(abox: ABoxResult, removed: Set<string>): { abox: 
 export function canonicalizeIncoming(incoming: ABoxResult, base: ABoxResult): ABoxResult {
   const aliases = new Map<string, string>(),
     iris = new Map<string, string>();
+  const splits = new Map<string, string>();
+  const key = (owner: string, property: string, id: string) => JSON.stringify([owner, property, id]);
   for (const i of base.individuals) {
+    if (i.splitFrom) splits.set(key(i.splitFrom.owner, i.splitFrom.property, i.splitFrom.id), i.id);
     for (const id of i.mergedFrom ?? []) aliases.set(id, i.id);
     if (i.iri) iris.set(i.iri, i.id);
   }
   for (const i of incoming.individuals) if (i.iri && iris.has(i.iri)) aliases.set(i.id, iris.get(i.iri)!);
+  // Reuse a reviewed partition only when every incoming reference selects
+  // the same instance. Ambiguous batches must remain visible for review.
+  if (splits.size) {
+    const choices = new Map<string, Set<string>>();
+    for (const owner of incoming.individuals)
+      for (const edge of owner.objectProperties ?? []) {
+        const id = edge.targetId;
+        if (!choices.has(id)) choices.set(id, new Set());
+        choices.get(id)!.add(splits.get(key(owner.id, edge.propUri, id)) ?? id);
+      }
+    for (const i of incoming.individuals) {
+      const ids = choices.get(i.id);
+      if (!i.iri && !i.sameAs?.length && ids?.size === 1 && !aliases.has(i.id)) aliases.set(i.id, [...ids][0]);
+    }
+  }
   return {
     ...incoming,
     individuals: incoming.individuals.map((i) => ({
@@ -134,13 +152,15 @@ export function canonicalizeIncoming(incoming: ABoxResult, base: ABoxResult): AB
 /** Keep identities available during replacement without carrying old assertions or evidence into the draft. */
 export function corpusIdentityIndex(abox: ABoxResult): ABoxResult {
   return {
-    individuals: abox.individuals.map(({ id, classUri, label, iri, mergedFrom, differentFrom, sameAs }) => ({
+    individuals: abox.individuals.map(({ id, classUri, label, iri, mergedFrom, differentFrom, keepSeparate, splitFrom, sameAs }) => ({
       id,
       classUri,
       label,
       iri,
       mergedFrom,
       differentFrom,
+      keepSeparate,
+      splitFrom,
       sameAs,
     })),
   };
@@ -161,6 +181,8 @@ export function preserveCorpusDecisions(incoming: ABoxResult, previous: ABoxResu
       const old = known.get(i.id);
       return {
         ...i,
+        ...(old?.keepSeparate ? { keepSeparate: old.keepSeparate } : {}),
+        ...(old?.splitFrom ? { splitFrom: old.splitFrom } : {}),
         ...(old?.iri ? { iri: old.iri } : {}),
         ...(old?.mergedFrom?.length ? { mergedFrom: [...new Set([...old.mergedFrom, ...(i.mergedFrom ?? [])])] } : {}),
         ...(old?.differentFrom?.length ? { differentFrom: [...new Set([...old.differentFrom, ...(i.differentFrom ?? [])])] } : {}),
@@ -266,8 +288,10 @@ export function corpusUserEdit(before: RevisionContent, after: RevisionContent, 
   for (const f of listFacts(canonical))
     if (!nextKeys.has(corpusFactKey(f)) && old.get(corpusFactKey(f))?.origins?.some((o) => o.kind === "document"))
       suppressed.add(corpusFactKey(f));
+  const priorById = new Map(prev.individuals.map((i) => [i.id, i]));
+  const originalById = new Map(original?.individuals.map((i) => [i.id, i]));
   for (const i of next.individuals) {
-    const oldInd = prev.individuals.find((n) => n.id === i.id),
+    const oldInd = priorById.get(i.id),
       key = `${i.id}#type|${i.classUri}`,
       picked = pick(key, i),
       p = picked.claim;
@@ -275,8 +299,14 @@ export function corpusUserEdit(before: RevisionContent, after: RevisionContent, 
     i.evidence = p?.evidence;
     if (picked.recovered) i.sourceEvidence = (p as typeof i).sourceEvidence ?? p?.evidence?.[0]?.quote;
     else if (!p) i.sourceEvidence = undefined;
-    const originalInd = original?.individuals.find((n) => n.id === i.id),
+    const originalInd = originalById.get(i.id),
       comparison = picked.recovered ? originalInd : oldInd;
+    if (i.splitFrom) {
+      if (oldInd?.splitFrom) i.splitFrom = oldInd.splitFrom;
+      else delete i.splitFrom;
+    }
+    if (i.keepSeparate)
+      i.keepSeparate = Array.isArray(i.keepSeparate) ? i.keepSeparate.filter((id) => typeof id === "string" && id !== i.id) : [];
     let changed =
       !comparison ||
       comparison.label !== i.label ||

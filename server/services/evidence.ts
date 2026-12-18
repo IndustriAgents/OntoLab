@@ -7,7 +7,7 @@
 import type { ABoxIndividual, ABoxResult, EvidenceRef } from "../../src/types/abox.ts";
 import type { DocumentChunk } from "../../src/types/project.ts";
 
-import { locateQuote } from "../../src/lib/sourceQuote.ts";
+import { locateQuoteDetailed } from "../../src/lib/sourceQuote.ts";
 export { locateQuote } from "../../src/lib/sourceQuote.ts";
 
 export interface EvidenceSource {
@@ -28,7 +28,7 @@ function resolveOne(ref: EvidenceRef, src: EvidenceSource): EvidenceRef {
       ? { ...ref, page: pageAt(ref.start) }
       : ref;
   if (src.chunk) {
-    const hit = locateQuote(ref.quote, src.chunk.text);
+    const hit = locateQuoteDetailed(ref.quote, src.chunk.text);
     if (hit) {
       const start = src.chunk.start + hit.start;
       return {
@@ -37,7 +37,9 @@ function resolveOne(ref: EvidenceRef, src: EvidenceSource): EvidenceRef {
         page: src.pages ? pageAt(start) : src.chunk.page === src.chunk.pageEnd || !src.chunk.pageEnd ? src.chunk.page : undefined,
         start,
         end: src.chunk.start + hit.end,
-        quote: ref.quote,
+        // Preserve the actual source spelling. An ellipsis must never be expanded
+        // into one long quotation containing unrelated intervening material.
+        quote: hit.kind === "partial" ? ref.quote : src.chunk.text.slice(hit.start, hit.end),
         status: "verified",
       };
     }
@@ -46,15 +48,26 @@ function resolveOne(ref: EvidenceRef, src: EvidenceSource): EvidenceRef {
   // Vision step: check against the extracted text if there is any, otherwise
   // it is a vision-only reference that cannot be checked.
   if (src.documentText) {
-    const hit = locateQuote(ref.quote, src.documentText);
+    const hit = locateQuoteDetailed(ref.quote, src.documentText);
     if (hit)
-      return { documentId: src.documentId, page: pageAt(hit.start), start: hit.start, end: hit.end, quote: ref.quote, status: "verified" };
+      return {
+        documentId: src.documentId,
+        page: pageAt(hit.start),
+        start: hit.start,
+        end: hit.end,
+        quote: hit.kind === "partial" ? ref.quote : src.documentText.slice(hit.start, hit.end),
+        status: "verified",
+      };
   }
   return { documentId: src.documentId, quote: ref.quote, status: "vision" };
 }
 
 const resolveList = (list: EvidenceRef[] | undefined, src: EvidenceSource) =>
-  list?.map((r) => ({ ...resolveOne(r, src), ...(r.mentions ? { mentions: r.mentions } : {}), ...(src.runId ? { runId: r.runId ?? src.runId } : {}) }));
+  list?.map((r) => ({
+    ...resolveOne(r, src),
+    ...(r.mentions ? { mentions: r.mentions } : {}),
+    ...(src.runId ? { runId: r.runId ?? src.runId } : {}),
+  }));
 
 /** Resolve every quote in one step's output against the text that step read. */
 export function resolveEvidence(abox: ABoxResult, src: EvidenceSource): ABoxResult {

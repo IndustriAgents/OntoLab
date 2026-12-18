@@ -3,6 +3,12 @@ title: "Release notes"
 description: "OntoLab release notes and compatibility information."
 ---
 
+## Unreleased · Reviewed sample preview
+
+The optional [Pizza sample](../start/quickstart.md#explore-a-reviewed-graph-without-a-model) opens directly on a saved graph with evidence and a separate menu update. The original technical manual sample, blank projects and existing project links remain available. Projects lists graph sources separately from project documents. The preview is off by default.
+
+Knowledge graphs now loads saved and draft summaries in batches. The table editor pages large graphs and keeps links across pages available. Existing full revision, evidence and export APIs remain available.
+
 ## November 2026 — Desktop Preview 3
 
 Version `0.1.0-desktop.3` adds scoped connections to GraphDB, Fuseki, RDF4J, generic SPARQL and Neo4j databases. Browse connected graphs and ask read-only questions, or publish a saved RDF version into a fresh named graph. Connection credentials are encrypted and scoped to their owner.

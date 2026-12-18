@@ -4,15 +4,31 @@ title: Extract ABox
 
 A corpus is a separate collection of documents and a knowledge graph that uses a saved version of your ontology. Its files are separate from the sources used to build the ontology and from other corpora.
 
+For a ready-made result, try the [reviewed Pizza preview](../start/quickstart.md#explore-a-reviewed-graph-without-a-model). Its saved graph and pending menu update work offline. Finish reviewing the draft before starting another extraction. Selecting a different extraction model may require preparing and processing unchanged sources again.
+
 ## Create a knowledge graph
 
 Save an ontology and open **Knowledge graphs** in the project sidebar. Choose **New knowledge graph**, enter a name, select a saved ontology version and an enabled extraction model, then choose **Create knowledge graph**. A new graph workspace starts with no documents or facts.
 
 Use **Knowledge graphs** or the **Selected graph** picker in the sidebar to switch workspaces. The graph navigation includes **Documents**, **Extract & review**, **Explore**, **Validation**, **Versions** and **Graph settings**. The selected ontology is pinned until you explicitly upgrade it.
 
+When starting from a saved ontology, choose an existing graph configured for that version or name a new graph. The destination shows its own documents and review history. Check the ontology version and model before starting. An existing graph can have a pending ontology upgrade.
+
+### Recover from a model change
+
+If a model disappears, open **Graph settings → Refresh models**. Check your CLI sign-in if needed. Retry the original run with the same model to retain completed steps. An interrupted provider call may have incurred a charge.
+
+To switch models, select a replacement, save the settings and open **Review the updated extraction plan**. If the document chunks were prepared for another model, use **Retry document preparation**. Check the affected documents and start a new extraction. OntoLab keeps the old run in history.
+
 ## Add and prepare sources
 
-Upload corpus files. Parsing and token-aware chunk preparation start automatically. Inspect the original file, extracted text and chunks before extraction. The corpus settings contain the embedding model, generation model and separate token budgets.
+The project sidebar’s **Documents** page lists project files and the current sources of each managed graph. Use **Workspace** to distinguish files with the same name. Choose **Inspect** to open that specific source. **Graph documents** opens the selected graph’s upload and source history tools.
+
+To reuse a project file, open **Documents → Add to graph** beside the file. Choose a destination and select **Add document**. You can also start from **Graph documents → Use project document** to preselect that graph.
+
+Each graph stores and prepares an independent copy. This uses additional storage. Editing or deleting the project file leaves the graph’s evidence intact. Reusing an identical file shows its existing version. Use **Graph documents** to restore a removed source or replace a file explicitly. Files with matching names and different contents are separate sources. Reuse requires the original bytes and is available only from a project to its own managed graphs.
+
+You can also upload corpus files directly. Parsing and token-aware chunk preparation start automatically. Inspect the original file, extracted text and chunks before extraction. The corpus settings contain the embedding model, generation model and separate token budgets.
 
 Click a document’s filename to inspect it. Each row shows its status, version and chunk count; expand **Details** for preparation settings and source history. The **•••** document actions menu contains **Replace document** and **Remove document**.
 
@@ -54,6 +70,8 @@ sources that need processing. An in-progress decision run records its selected m
 After preparation, the Documents page summarizes new files, replacements, removals and unchanged documents to reuse, with the estimated cost when available. Choose **Create knowledge graph** for the first extraction, or **Update knowledge graph** for later changes. Normal updates process only new or changed sources and preserve existing entity identities and human decisions for identical facts. Explicit reprocessing and full rebuilds remain under **Advanced processing**.
 
 Starting extraction creates a draft. The published graph remains available while it runs. You can pause, resume or retry an interrupted run and reopen its saved stages through extraction history.
+
+If you stay on the progress screen, **Explore** opens the resulting draft. To return later, choose **Knowledge graphs → Explore draft** or **Activity → Open graph result**. Use **Review changes** to check the source passages. Queries and RDF exports for managed graphs use accepted facts only, even when the draft shows proposals. Older extractions made directly in a project appear under **Project graph results**.
 
 ## Review and save the graph
 

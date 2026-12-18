@@ -1,5 +1,8 @@
+import { IconArrowRight } from "../../components/icons";
+import { RunStatusBadge } from "../runs/RunStatusBadge";
+import { graphResultHref } from "../../lib/runNavigation";
 import { useEffect, useState } from "react";
-import { Link, useSearchParams } from "react-router";
+import { Link, useNavigate, useSearchParams } from "react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useProject } from "../../app/project";
 import { useAuth } from "../../app/auth";
@@ -21,9 +24,11 @@ export function CorpusUpdates({
   planLoading,
   mode,
   onMode,
+  onStrategy,
   selected,
   refresh,
   onStart,
+  launch,
   startPending,
 }: {
   pid: string;
@@ -31,16 +36,19 @@ export function CorpusUpdates({
   plan?: CorpusPlan;
   planLoading: boolean;
   mode: CorpusUpdateMode;
+  onStrategy: (strategy: "fixed" | "discover" | "record") => void;
   onMode: (m: CorpusUpdateMode) => void;
   selected: string[];
   refresh: () => void;
   onStart: () => void;
+  launch?: { current: string | null };
   startPending: boolean;
 }) {
   const { driver, activeRun, select } = useProject(),
     { config } = useAuth(),
     qc = useQueryClient(),
     [params, setParams] = useSearchParams();
+  const navigate = useNavigate();
   const history = useQuery({ queryKey: qk.runs(pid), queryFn: () => api.listRuns(pid), refetchInterval: 5000 });
   const runId = params.get("run") ?? activeRun?.id ?? null,
     rid = params.get("rev");
@@ -52,10 +60,13 @@ export function CorpusUpdates({
   });
   useEffect(() => {
     if (run.data?.status === "ready_for_review" && run.data.resultRevisionId && !rid) {
-      select(run.data.resultRevisionId);
+      if (launch?.current === run.data.id) {
+        launch.current = null;
+        navigate(graphResultHref(pid, run.data.resultRevisionId), { replace: true });
+      } else select(run.data.resultRevisionId);
       refresh();
     }
-  }, [run.data?.status, run.data?.resultRevisionId, rid, select, refresh]);
+  }, [run.data?.status, run.data?.resultRevisionId, rid, select, refresh, launch, navigate, run.data?.id, pid]);
   const control = useMutation({
     mutationFn: async (action: "retry" | "cancel" | "pause") => {
       if (action === "cancel") {
@@ -104,25 +115,57 @@ export function CorpusUpdates({
     completed = extractionSteps.filter((s) => done.has(s.key)).length,
     currentStage = r?.steps.find((s) => s.kind !== "finalize" && !done.has(s.key));
   const upToDate =
-    plan && !plan.processDocumentIds.length && !plan.removeDocumentIds.length && plan.ontology.hash === plan.currentOntology.hash;
+    plan &&
+    !plan.errors.length &&
+    !plan.processDocumentIds.length &&
+    !plan.removeDocumentIds.length &&
+    plan.ontology.hash === plan.currentOntology.hash;
+  const evidenceNotes =
+    (rid && r?.resultRevisionId === rid ? r : history.data?.find((item) => item.resultRevisionId === rid))?.notes?.filter((n) =>
+      /^(Excluded or conditional mention|Check type evidence)/.test(n),
+    ) ?? [];
   const otherDrafts = graphDrafts.filter((d) => d.id !== rid && d.id !== r?.resultRevisionId);
   return (
     <div className="corpus-stack">
+      {rid && !!evidenceNotes.length && (
+        <details className="card method-details">
+          <summary>Evidence checks · {evidenceNotes.length}</summary>
+          <ul>
+            {evidenceNotes.map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
+        </details>
+      )}
       {rid && <CorpusReview key={rid} pid={pid} revisionId={rid} refresh={refresh} />}
       {!!history.data?.length && (
         <details className="card corpus-run-history">
           <summary>
-            Extraction history · {history.data.length} update{history.data.length === 1 ? "" : "s"}
+            <span>Extraction history</span>
+            <span className="muted">
+              {history.data.length} update{history.data.length === 1 ? "" : "s"}
+            </span>
           </summary>
           <div className="corpus-version-list">
             {history.data.map((r) => (
-              <Link key={r.id} className="corpus-version" to={`/p/${pid}/graph?tab=updates&run=${r.id}`}>
-                <span>
-                  {new Date(r.createdAt).toLocaleString()} · {r.documentIds.length} sources
+              <Link
+                key={r.id}
+                className="corpus-version"
+                aria-current={r.id === runId ? "true" : undefined}
+                to={`/p/${pid}/graph?tab=updates&run=${r.id}`}
+              >
+                <time dateTime={r.createdAt}>
+                  {new Date(r.createdAt).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}
+                </time>
+                <span className="muted">
+                  {r.documentIds.length} source{r.documentIds.length === 1 ? "" : "s"}
                 </span>
-                <StatusBadge tone={active(r.status) ? "info" : r.status === "failed" ? "warn" : "muted"}>
-                  {r.status.replaceAll("_", " ")}
-                </StatusBadge>
+                {r.status === "ready_for_review" ? (
+                  <StatusBadge tone="info">Ready for review</StatusBadge>
+                ) : (
+                  <RunStatusBadge status={r.status} resumable={r.resumable} />
+                )}
+                <IconArrowRight />
               </Link>
             ))}
           </div>
@@ -189,6 +232,11 @@ export function CorpusUpdates({
               </button>
             )}
             {r.resultRevisionId && (
+              <Link className="btn ghost" to={graphResultHref(pid, r.resultRevisionId)}>
+                Explore result
+              </Link>
+            )}
+            {r.resultRevisionId && (
               <Link className="btn" to={`/p/${pid}/graph?tab=updates&rev=${r.resultRevisionId}`}>
                 Review graph changes →
               </Link>
@@ -196,7 +244,9 @@ export function CorpusUpdates({
           </div>
           {r.error && (
             <div className="banner error" role="alert">
-              {r.error}
+              {r.provider} / {r.model} · {r.error}
+              <p>Retry keeps the original model and completed steps. An interrupted request may already have incurred a charge.</p>
+              <Link to={`/p/${pid}/graph?tab=settings`}>Check model or configure a new plan</Link>
             </div>
           )}
           <BudgetRecovery error={r.error ?? control.error} />
@@ -224,15 +274,42 @@ export function CorpusUpdates({
       {!rid && !r && (
         <section className="card corpus-update-plan">
           <h2>{upToDate ? "Knowledge graph is up to date" : "Update knowledge graph"}</h2>
-          <p>{plan ? corpusPlanSummary(plan) : "Checking document changes…"}</p>
           {plan && (
-            <p>
-              {plan.decision
-                ? `Decision model first · ${plan.decision.model} · CLI fallback ${plan.decision.bank.provider} / ${plan.decision.bank.model}`
-                : "Standard extraction"}
-            </p>
+            <>
+              <p>{corpusPlanSummary(plan)}</p>
+              <dl className="update-settings">
+                <div>
+                  <dt>Extraction</dt>
+                  <dd>
+                    {plan.decision
+                      ? "Decision model first"
+                      : plan.directRecord
+                        ? "Direct record extraction"
+                        : plan.adaptive
+                          ? "Selective review"
+                          : "Standard extraction"}
+                  </dd>
+                </div>
+                {(plan.decision || plan.execution) && (
+                  <div>
+                    <dt>Model</dt>
+                    <dd>
+                      {plan.decision
+                        ? `${plan.decision.model} · CLI fallback ${plan.decision.bank.provider} / ${plan.decision.bank.model}`
+                        : `${plan.execution!.provider} / ${plan.execution!.model}`}
+                    </dd>
+                  </div>
+                )}
+                <div>
+                  <dt>Ontology</dt>
+                  <dd>Version {plan.ontology.number}</dd>
+                </div>
+              </dl>
+            </>
           )}
-          <p className="field-hint">Existing entities and review decisions are kept. Your saved graph changes after review and saving.</p>
+          <p className="field-hint">
+            New facts require review. Existing entities and review decisions are preserved. Your graph changes only when you save.
+          </p>
           {!plan && <LoadingState label="Checking documents…" />}
           {plan?.estimatedUsd != null && <p>Estimated processing cost: ${plan.estimatedUsd.toFixed(2)}</p>}
           {plan?.warnings.map((w) => (
@@ -248,32 +325,71 @@ export function CorpusUpdates({
           {!!plan?.errors.length && (
             <div className="row-actions">
               <Link className="btn ghost" to={`/p/${pid}/graph?tab=settings`}>
-                Check preparation settings
+                Check model and preparation settings
               </Link>
-              <button className="btn ghost" disabled={prepare.isPending} onClick={() => prepare.mutate()}>
-                {prepare.isPending ? "Preparing documents…" : "Retry document preparation"}
+              <button className="btn ghost" onClick={refresh}>
+                Refresh plan
               </button>
+              {plan.sources.some((s) => s.status !== "included" && !s.member.removed && s.document?.parseState === "parsed") && (
+                <button className="btn ghost" disabled={prepare.isPending} onClick={() => prepare.mutate()}>
+                  {prepare.isPending ? "Preparing documents…" : "Retry document preparation"}
+                </button>
+              )}
             </div>
           )}
           <div className="row-actions">
-            <button
-              className="btn"
-              disabled={!plan || upToDate || planLoading || startPending || !!plan.errors.length || !!graphDrafts.length}
-              onClick={onStart}
-            >
-              {startPending
-                ? "Starting update…"
-                : upToDate
-                  ? "Everything is up to date"
-                  : (detail.graph.number ?? 0) > 0
-                    ? "Update knowledge graph"
-                    : "Create knowledge graph"}
-            </button>
-            <Link to={`/p/${pid}/graph`}>Back to documents</Link>
+            {graphDrafts.length ? (
+              <>
+                {graphDrafts.length === 1 ? (
+                  <Link className="btn" to={`/p/${pid}/graph?tab=updates&rev=${graphDrafts[0].id}`}>
+                    Review existing draft
+                  </Link>
+                ) : (
+                  <a className="btn" href="#draft-updates">
+                    View drafts
+                  </a>
+                )}
+                <span>Resolve pending drafts before starting another update.</span>
+              </>
+            ) : (
+              <button className="btn" disabled={!plan || upToDate || planLoading || startPending || !!plan.errors.length} onClick={onStart}>
+                {startPending
+                  ? "Starting update…"
+                  : upToDate
+                    ? "Everything is up to date"
+                    : (detail.graph.number ?? 0) > 0
+                      ? "Update knowledge graph"
+                      : "Create knowledge graph"}
+              </button>
+            )}
+            <Link className="btn ghost" to={`/p/${pid}/graph`}>
+              Back to documents
+            </Link>
           </div>
           <details className="method-details">
             <summary>Advanced update options and processing details</summary>
             <div className="method-details-body">
+              {plan?.adaptive !== undefined && (
+                <label className="field">
+                  <span>Extraction for short documents</span>
+                  <select
+                    value={plan.directRecord ? "record" : plan.adaptive ? "fixed" : "discover"}
+                    onChange={(e) =>
+                      onStrategy(e.target.value === "record" ? "record" : e.target.value === "discover" ? "discover" : "fixed")
+                    }
+                  >
+                    <option value="fixed">Use saved vocabulary · check uncertain relations</option>
+                    {plan.directRecord !== undefined && <option value="record">Direct extraction · one subject per document</option>}
+                    <option value="discover">Suggest new terms · check all relations</option>
+                  </select>
+                  <span className="muted">
+                    {plan.directRecord
+                      ? "Use only for documents about one subject. OntoLab checks source lines and retries flagged fields. Longer documents and records with known entities use standard extraction."
+                      : "Applies to documents processed in this update. Longer passages keep full review and term suggestions."}{" "}
+                    Call estimates include full review.
+                  </span>
+                </label>
+              )}
               <label className="field">
                 <span>Update mode</span>
                 <select value={mode} onChange={(e) => onMode(e.target.value as CorpusUpdateMode)}>
@@ -316,7 +432,7 @@ export function CorpusUpdates({
         </section>
       )}
       {!!otherDrafts.length && (
-        <section className="card">
+        <section className="card" id="draft-updates">
           <h3>Draft updates</h3>
           {otherDrafts.map((d) => (
             <div className="corpus-history-row" key={d.id}>

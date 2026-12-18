@@ -84,6 +84,34 @@ async function upload(id: string, name: string, text: string, member?: string) {
 }
 
 describe("isolated, repeat-safe corpus workflow", () => {
+  it("matches full revision metadata for only the requested active graphs", async () => {
+    const a = await corpus(),
+      b = await corpus("Empty");
+    await upload(a.id, "manual.txt", "Pump connects Sensor.");
+    const saved = await publish(a.id, await extract(a.id));
+    await upload(a.id, "second.txt", "A Valve.");
+    const draft = await extract(a.id);
+    const base = `/api/projects/${pid}/graph-results`;
+    const path = base + "?id=" + b.id + "&id=" + a.id;
+    const result = await c.json("GET", path);
+    expect(result.status).toBe(200);
+    const project = ({ id, parentId, number, status, summary, stats }: RevisionWithContent) => ({
+      id,
+      parentId,
+      number,
+      status,
+      summary,
+      stats: { individuals: stats.individuals },
+    });
+    expect(result.body).toEqual([
+      { id: b.id, current: b.currentRevisionId, results: [] },
+      { id: a.id, current: saved.id, results: expect.arrayContaining([project(saved), project(draft)]) },
+    ]);
+    expect((await app.as("bob").json("GET", path)).status).toBe(404);
+    expect((await c.json("GET", base + "?id=" + pid)).status).toBe(404);
+    expect((await c.json("GET", path + "&id=" + a.id)).status).toBe(400);
+    expect((await c.json("GET", base + "?" + Array.from({ length: 21 }, (_, i) => "id=" + i).join("&"))).status).toBe(400);
+  });
   it("starts empty, pins a saved ontology, and keeps ontology sources and project facts separate", async () => {
     await c.upload(`/api/projects/${pid}/documents`, "ontology.txt", "Sensor ontology definitions.");
     const a = await corpus(),
@@ -237,6 +265,59 @@ describe("portable corpus history", () => {
     expect(result.status, JSON.stringify(result.body)).toBe(201);
     return { archive, root: result.body.project as Project };
   }
+  it("isolates reused snapshots through replacement review, deletion and graph-only restore", async () => {
+    const a = await corpus(),
+      b = await corpus("Sibling");
+    const parent = (await c.upload(`/api/projects/${pid}/documents`, "same.txt", "Pump connects Sensor.")).body.document as ProjectDocument;
+    const reuse = async (id: string) => {
+      const result = await c.json<{ document: ProjectDocument; member: { id: string } }>("POST", cp(id) + "/documents/from-project", {
+        documentId: parent.id,
+        expectedChecksum: parent.checksum,
+      });
+      expect(result.status).toBe(201);
+      return result.body;
+    };
+    const first = await reuse(a.id),
+      second = await reuse(b.id);
+    expect(new Set([parent.id, first.document.id, second.document.id]).size).toBe(3);
+    await app.processDocuments();
+    const saved = await publish(a.id, await extract(a.id));
+    const sibling = await publish(b.id, await extract(b.id));
+    const ev = saved.content.abox!.individuals[0].evidence![0];
+    await upload(a.id, "same.txt", "Pump connects Valve.", first.member.id);
+    expect((await plan(a.id)).affected.lost).toBeGreaterThan(0);
+    const draft = await extract(a.id);
+    const path = cp(a.id) + "/updates/" + draft.id;
+    const { changes } = (await c.json<{ changes: { updated: { before: { key: string }; after: { key: string } }[] } }>("GET", path)).body;
+    expect(changes.updated).toHaveLength(1);
+    const [change] = changes.updated;
+    expect(
+      (await c.json("POST", path + "/replacement", { beforeKey: change.before.key, afterKey: change.after.key, decision: "proposed" }))
+        .status,
+    ).toBe(200);
+    const pending = (await graph(a.id, draft.id)).content.corpus!.losses.filter((l) => l.decision === "pending");
+    if (pending.length)
+      expect((await c.json("POST", path + "/losses", { keys: pending.map((l) => l.key), decision: "remove" })).status).toBe(200);
+    await publish(a.id, await graph(a.id, draft.id));
+    expect((await graph(b.id)).contentHash).toBe(sibling.contentHash);
+    expect((await plan(b.id)).reused).toBe(1);
+    const parentFile = `/api/projects/${pid}/documents/${parent.id}`;
+    expect(await (await c.get(parentFile + "/file")).text()).toBe("Pump connects Sensor.");
+    await c.json("DELETE", parentFile);
+    await c.json("PUT", cp(a.id) + "/members/" + first.member.id, { removed: true });
+    const snapshot = await c.json("GET", cp(a.id) + `/evidence?run=${ev.runId}&document=${ev.documentId}`);
+    expect(JSON.stringify(snapshot.body)).toContain("Pump connects Sensor.");
+    await upload(b.id, "private-sibling.txt", "Private document.");
+    await c.upload(`/api/projects/${pid}/documents`, "private-parent.txt", "Private project.");
+    const { archive, root } = await roundTrip(a.id);
+    expect(JSON.stringify(archive)).not.toMatch(/private-sibling|private-parent/);
+    const [restored] = (await c.json<{ corpora: Project[] }>("GET", `/api/projects/${root.id}/corpora`)).body.corpora;
+    const revisions = (await c.json<{ revisions: RevisionWithContent[] }>("GET", cp(restored.id))).body.revisions;
+    const previous = await graph(restored.id, revisions.find((r) => r.number === saved.number)!.id);
+    const evidence = previous.content.abox!.individuals[0].evidence![0];
+    const restoredSnapshot = await c.json("GET", cp(restored.id) + `/evidence?run=${evidence.runId}&document=${evidence.documentId}`);
+    expect(JSON.stringify(restoredSnapshot.body)).toContain("Pump connects Sensor.");
+  });
   it("round-trips isolated corpora, pinned ontologies, source history and immutable evidence snapshots", async () => {
     const a = await corpus();
     const original = await upload(a.id, "paper.txt", "Pump connects Sensor.");

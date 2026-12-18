@@ -28,3 +28,11 @@ export function isOntologyRevision(revision: Pick<OntologyRevision, "scope" | "s
         (revision.stats.modules > 0 && revision.stats.individuals === 0)))
   );
 }
+
+export function graphResultHref(scopeId: string, revisionId: string) {
+  return `/p/${encodeURIComponent(scopeId)}/explore?rev=${encodeURIComponent(revisionId)}`;
+}
+
+export function graphReviewHref(graphId: string, revisionId: string) {
+  return `/p/${encodeURIComponent(graphId)}/graph?tab=updates&rev=${encodeURIComponent(revisionId)}`;
+}

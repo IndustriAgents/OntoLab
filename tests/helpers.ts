@@ -36,7 +36,7 @@ export interface Client {
   ): Promise<{ status: number; body: Record<string, unknown> }>;
 }
 
-export async function startApp(opts: { store?: Store; distDir?: string } = {}): Promise<TestApp> {
+export async function startApp(opts: { store?: Store; distDir?: string; basePath?: string } = {}): Promise<TestApp> {
   const dataDir = await mkdtemp(join(tmpdir(), "ontolab-test-"));
   const clock = { now: new Date("2026-10-01T10:00:00Z") };
   const auth: Authenticator = {
@@ -49,9 +49,11 @@ export async function startApp(opts: { store?: Store; distDir?: string } = {}): 
   resetStepLimiter();
   const store = opts.store ?? createLocalStore(dataDir);
   const documentWorker = startDocumentWorker(store, silentLogger, { autoStart: false, now: () => clock.now });
-  const server = http.createServer(createApp({ store, auth, log: silentLogger, now: () => clock.now, distDir: opts.distDir ?? dataDir }));
+  const server = http.createServer(
+    createApp({ store, basePath: opts.basePath, auth, log: silentLogger, now: () => clock.now, distDir: opts.distDir ?? dataDir }),
+  );
   await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
-  const url = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+  const url = `http://127.0.0.1:${(server.address() as AddressInfo).port}${opts.basePath ?? ""}`;
 
   const as = (user: string | null): Client => {
     const headers = (extra: Record<string, string> = {}) => ({ ...(user ? { "x-test-user": user } : {}), ...extra });

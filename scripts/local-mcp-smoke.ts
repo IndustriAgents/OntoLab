@@ -64,7 +64,11 @@ try {
   const json = await page.locator("details").filter({ hasText: "Configuration for another MCP client" }).locator("pre").textContent();
   const config = JSON.parse(json!).mcpServers.ontolab as { command: string; args: string[] };
   await page.screenshot({ path: join(artifactDir, "connection-setup.png") });
-  await client.connect(new StdioClientTransport({ ...config, stderr: "pipe" }));
+  // The SDK's default environment omits X11. The Electron bridge needs its display even in stdio mode.
+  const display = process.platform === "linux" && process.env.DISPLAY
+    ? { DISPLAY: process.env.DISPLAY, ...(process.env.XAUTHORITY ? { XAUTHORITY: process.env.XAUTHORITY } : {}) }
+    : undefined;
+  await client.connect(new StdioClientTransport({ ...config, env: display, stderr: "pipe" }));
   assert.ok((await client.listTools()).tools.some((t) => t.name === "submit_fact_batch"));
   const turtle =
     '@prefix : <https://example.com/equipment#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n<https://example.com/equipment> a owl:Ontology .\n:Pump a owl:Class ; rdfs:label "Pump" ; rdfs:comment "Equipment that pumps water." .';

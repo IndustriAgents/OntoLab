@@ -1967,9 +1967,12 @@ export async function retryRun(ctx: ServiceCtx, projectId: string, id: string): 
   if (!["failed", "cancelled", "paused"].includes(run.status))
     throw new HttpError(409, "Only paused, failed or cancelled runs can be resumed.");
   if (run.corpus) {
+    resolveModel(run.provider, run.model, { structured: true });
     for (let attempt = 0; attempt < 8; attempt++) {
       const project = await requireProject(ctx, projectId),
         meta = project.settings.corpus!;
+      if (!run.corpus.decision && (project.settings.provider !== run.provider || project.settings.model !== run.model))
+        throw new HttpError(409, "The graph model changed. Review a new extraction plan instead of resuming this run.");
       if (meta.updateLease && meta.updateLease.id !== id) {
         const reserved = await ctx.store.runs.get(projectId, meta.updateLease.id);
         if ((reserved && ACTIVE.has(reserved.status)) || (!reserved && new Date(meta.updateLease.expiresAt) > ctx.now()))

@@ -1,3 +1,4 @@
+import { isOntologyRevision } from "../lib/runNavigation";
 import { watchWorkspace } from "../lib/workspaceUpdates";
 // Project workspace state shared by every page of a project:
 //
@@ -58,6 +59,8 @@ interface ProjectState {
   pid: string;
   project: Project | undefined;
   projectError: unknown;
+  resultError?: unknown;
+  resultPending?: boolean;
   revisions: OntologyRevision[];
   current: OntologyRevision | null;
   drafts: OntologyRevision[];
@@ -176,20 +179,24 @@ export function ProjectProvider({ pid, children }: { pid: string; children: Reac
   const drafts = revisions.filter((r) => r.status === "draft");
   const requested = params.get("rev");
   const [rememberedRevision, setRememberedRevision] = useState(() => rememberedOntology(pid));
-  const selectedId = project?.settings.corpus
-    ? requested && revisions.some((r) => r.id === requested)
-      ? requested
-      : project.currentRevisionId
-    : selectedOntology(revisions, project?.currentRevisionId, requested, rememberedRevision);
+  const resultRoute = /\/(explore|assistant|sparql|export)$/.test(location.pathname) && !project?.settings.externalGraph;
+  const selectedId =
+    resultRoute && requested
+      ? (revisions.find((r) => r.id === requested)?.id ?? null)
+      : project?.settings.corpus
+        ? requested && revisions.some((r) => r.id === requested)
+          ? requested
+          : project.currentRevisionId
+        : selectedOntology(revisions, project?.currentRevisionId, requested, rememberedRevision);
   useEffect(() => {
-    if (project?.settings.corpus || !requested || !revisions.some((r) => r.id === requested)) return;
+    if (project?.settings.corpus || !requested || !revisions.some((r) => r.id === requested && isOntologyRevision(r))) return;
     rememberOntology(pid, requested);
     setRememberedRevision(requested);
   }, [pid, requested, revisions, project?.settings.corpus]);
 
   const select = useCallback(
     (id: string | null) => {
-      if (!project?.settings.corpus) {
+      if (!project?.settings.corpus && !resultRoute) {
         rememberOntology(pid, id);
         setRememberedRevision(id);
       }
@@ -203,13 +210,14 @@ export function ProjectProvider({ pid, children }: { pid: string; children: Reac
         { replace: true, state: location.state },
       );
     },
-    [pid, setParams, project?.currentRevisionId, project?.settings.corpus, location.state],
+    [pid, setParams, project?.currentRevisionId, project?.settings.corpus, location.state, resultRoute],
   );
 
+  const indexRoute = /\/(library|review|graphs)\/?$/.test(location.pathname);
   const revisionQ = useQuery({
     queryKey: qk.revision(pid, selectedId ?? "none"),
     queryFn: () => api.getRevision(pid, selectedId!),
-    enabled: !!selectedId,
+    enabled: !!selectedId && !indexRoute,
   });
   const revision = revisionQ.data ?? null;
 
@@ -278,16 +286,12 @@ export function ProjectProvider({ pid, children }: { pid: string; children: Reac
           draftId.current = created.id;
           owner.current = created.id;
           qc.setQueryData(qk.revision(pid, created.id), { ...created, content: snapshot });
+          // Select the new draft immediately, before the background list refresh finishes.
+          qc.setQueryData<OntologyRevision[]>(qk.revisions(pid), (rows = []) => [created, ...rows.filter((row) => row.id !== created.id)]);
           void qc.invalidateQueries({ queryKey: qk.revisions(pid) });
           select(created.id);
         } else {
-          const updated = await api.saveDraft(
-            pid,
-            draftId.current,
-            snapshot,
-            undefined,
-            serverHash.current,
-          );
+          const updated = await api.saveDraft(pid, draftId.current, snapshot, undefined, serverHash.current);
           serverHash.current = updated.contentHash;
           qc.setQueryData(qk.revision(pid, updated.id), { ...updated, content: snapshot });
           void qc.invalidateQueries({ queryKey: qk.revisions(pid) });
@@ -408,6 +412,15 @@ export function ProjectProvider({ pid, children }: { pid: string; children: Reac
     pid,
     project,
     projectError: projectQ.error,
+    resultError:
+      resultRoute && requested
+        ? (revisionQ.error ??
+          revisionsQ.error ??
+          (!selectedId && !revisionsQ.isFetching && revisionsQ.isSuccess
+            ? new Error("This revision is unavailable in this project.")
+            : null))
+        : null,
+    resultPending: !!(resultRoute && requested && (revisionQ.isPending || revisionsQ.isPending || owner.current !== requested)),
     revisions,
     current,
     drafts,

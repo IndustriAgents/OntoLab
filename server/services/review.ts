@@ -23,10 +23,11 @@ import type { AlignmentReviewInput, AlignmentDecision } from "../../src/types/al
 import { alignmentKey, mappingIsCurrent, comparisonIsCurrent } from "../../src/lib/alignment.ts";
 import { alignedContent, alignmentBridge, parseAlignmentSetup } from "./alignmentState.ts";
 import type { OntoModule } from "../../src/types/validation.ts";
+import { assessIdentityChanges, type IdentityOperation } from "../../src/lib/knowledge/changeSet.ts";
 import { parseTBox, mergeTBox } from "../../src/lib/ontology/tboxParser.ts";
 import { scanPitfalls, type Pitfall } from "../../src/lib/ontology/pitfalls.ts";
 import { validateOntology } from "../../src/lib/ontology/validate.ts";
-import { applyMerge } from "../../src/lib/ontology/resolution.ts";
+
 import { applyDecisions, listFacts, type FactDecision, type FactRow } from "../../src/lib/ontology/factReview.ts";
 import type { EvidenceRef, FactStatus, PendingFact } from "../../src/types/abox.ts";
 import type { TermProposal } from "../../src/types/project.ts";
@@ -615,41 +616,29 @@ export async function decideMerges(
 ): Promise<OntologyRevision> {
   const rev = await requireRevision(ctx, projectId, revisionId);
   if (rev.status !== "draft") throw new HttpError(409, "Merges are decided on a draft. Start a new draft to change a committed revision.");
+  const schema = tboxOf(rev.content);
   const candidates: MergeCandidate[] = rev.content.resolution?.candidates ?? [];
-  let abox = rev.content.abox ?? { individuals: [] };
-  const live = new Set(abox.individuals.map((i) => i.id));
+  const operations: IdentityOperation[] = [];
   const decisions = new Map((input.decisions ?? []).map((d) => [d.id, d]));
   const out: MergeCandidate[] = [];
-  let merged = 0;
   for (const c of candidates) {
     const d = decisions.get(c.id);
     const wantMerge = d ? d.decision === "merge" : input.applyRecommended && c.decision === "merge";
     if (d?.decision === "distinct") {
       out.push({ ...c, decision: "distinct", explanation: `${c.explanation}; kept separate by a reviewer` });
-      // record it as owl:differentFrom, so a later owl:sameAs between them is a contradiction the reasoner reports
-      const ids = c.ids.filter((id) => live.has(id));
-      abox = {
-        ...abox,
-        individuals: abox.individuals.map((i) =>
-          ids.includes(i.id) ? { ...i, differentFrom: [...new Set([...(i.differentFrom ?? []), ...ids.filter((x) => x !== i.id)])] } : i,
-        ),
-      };
+      operations.push({ kind: "distinct", ids: c.ids });
       continue;
     }
     if (!wantMerge) {
       out.push(c);
       continue;
     }
-    const ids = c.ids.filter((id) => live.has(id));
-    const keep = d?.keep && ids.includes(d.keep) ? d.keep : ids[0];
-    const order = [keep, ...ids.filter((id) => id !== keep)];
-    if (order.length >= 2) {
-      abox = applyMerge(abox, order).abox;
-      for (const id of order.slice(1)) live.delete(id);
-      merged++;
-    }
-    // A decided merge leaves the review list.
+    const keep = d?.keep && c.ids.includes(d.keep) ? d.keep : c.ids[0];
+    operations.push({ kind: "merge", ids: [keep, ...c.ids.filter((id) => id !== keep)] });
   }
+  const result = assessIdentityChanges(rev.content.abox ?? { individuals: [] }, schema, operations);
+  if (result.status === "blocked") throw new HttpError(409, result.reason);
+  const { abox, merged } = result;
   if (!merged && !input.decisions?.length) return rev;
   return updateDraft(
     ctx,

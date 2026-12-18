@@ -423,7 +423,7 @@ export function OntologyReview({ revisionId }: { revisionId: string | null }) {
             {report?.cqPassRate != null
               ? ` Competency-question check pass rate: ${Math.round(report.cqPassRate * 100)}%. Review the query results to assess the answers.`
               : " Translate competency questions to SPARQL on the Overview page to check them."}{" "}
-            <Link to={`/p/${pid}/runs`}>Extract the knowledge graph next</Link>.
+            <Link to={`/p/${pid}/graphs?ontology=${commit.data.revision.id}`}>Extract the knowledge graph next</Link>.
           </div>
         )}
         <InlineError error={commit.error ?? discard.error} />

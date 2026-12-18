@@ -85,7 +85,12 @@ export async function callCli(call: CliCall): Promise<Parsed> {
   if (!localCliEnabled()) throw new ProviderError("Local CLI execution is disabled on this server.", 503, false);
   const binary = cliBinary(call.provider);
   if (!binary) throw new ProviderError(`${label} is not installed on the server.`, 503, false);
-  if (!cliModels(call.provider).includes(call.model)) throw new ProviderError(`The model is not configured for ${label}.`, 400, false);
+  if (!cliModels(call.provider).includes(call.model))
+    throw new ProviderError(
+      `${label} no longer lists model "${call.model}". Refresh available models and check your CLI sign-in before retrying.`,
+      400,
+      false,
+    );
   try {
     validateCliReasoning(call.provider, call.model, call.reasoningEffort);
   } catch (error) {

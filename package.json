@@ -29,6 +29,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:pizza:scale": "vite build && tsx scripts/pizza-scale.ts",
+    "test:pizza:e2e": "vite build && tsx scripts/pizza-e2e.ts",
     "test:excel:e2e": "vite build && tsx scripts/excel-e2e.ts",
     "test:evidence:e2e": "vite build && tsx scripts/evidence-e2e.ts && MOCK_LLM=1 tsx scripts/evidence-smoke.ts",
     "lint": "eslint . --max-warnings 0",

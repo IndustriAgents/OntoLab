@@ -58,6 +58,9 @@ export function mergeInto(target: ABoxIndividual, src: ABoxIndividual, notes: st
   target.sourceEvidence ??= src.sourceEvidence;
   target.evidence = mergeEvidence(target.evidence, src.evidence);
   target.origins = mergeOrigins(target.origins, src.origins);
+  for (const key of ["differentFrom", "keepSeparate"] as const)
+    if (src[key]?.length) target[key] = [...new Set([...(target[key] ?? []), ...src[key]])];
+  target.splitFrom ??= src.splitFrom;
   if (src.sameAs?.length) target.sameAs = [...new Set([...(target.sameAs ?? []), ...src.sameAs])];
 
   if (src.dataProperties?.length) {

@@ -7,7 +7,7 @@ import { api, qk } from "./lib/projectApi";
 import { ExploreNavigation } from "./features/explore/ExploreNavigation";
 import { CorpusScopeBar } from "./features/corpora/CorpusScopeBar";
 import { Suspense, lazy, type ReactNode } from "react";
-import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation, useParams } from "react-router";
+import { BrowserRouter, Link, Navigate, Outlet, Route, Routes, useLocation, useParams } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AuthProvider, useAuth } from "./app/auth";
 import { ThemeProvider } from "./app/theme";
@@ -18,6 +18,7 @@ import { AppShell, type ProjectNavInfo } from "./app/AppShell";
 import { ErrorState, LoadingState, PageErrorBoundary } from "./components/ui/ui";
 
 const OntologyOverview = lazy(() => import("./features/ontology/OntologyOverview"));
+const ProjectObjects = lazy(() => import("./features/objects/ProjectObjects"));
 const ActivityPage = lazy(() => import("./features/runs/ActivityPage"));
 const EvaluatePage = lazy(() => import("./features/evaluate/EvaluatePage"));
 const SparqlPage = lazy(() => import("./features/explore/SparqlPage"));
@@ -81,6 +82,7 @@ function activityOf(state: ReturnType<typeof useProject>): Pick<ProjectNavInfo, 
 
 function ProjectLayout() {
   const state = useProject();
+  const { config } = useAuth();
   const location = useLocation();
   const exploreTools = /\/(explore|assistant|sparql)$/.test(location.pathname);
   const corpus = state.project?.settings.corpus;
@@ -110,13 +112,21 @@ function ProjectLayout() {
           ? { corpus: { parentId: graphParent.parentProjectId, parentName: parent.data?.name ?? graphParent.parentName } }
           : {}),
         external: !!state.project.settings.externalGraph,
+        objectNavigation: config?.features?.objectNavigation,
         ...activityOf(state),
       }
     : undefined;
   return (
     <AppShell project={nav}>
       <EvidenceProvider pid={state.pid} working={state.working}>
-        {state.project ? (
+        {state.resultError ? (
+          <div className="page">
+            <ErrorState title="Revision unavailable" error={state.resultError} />
+            <Link to={corpus ? `/p/${state.pid}/graph?tab=history` : `/p/${state.pid}/graphs`}>Return to graphs or history</Link>
+          </div>
+        ) : state.resultPending ? (
+          <LoadingState label="Opening revision…" />
+        ) : state.project ? (
           corpus ? (
             <div className="corpus-shell">
               {!/\/(assistant|sparql|explore)$/.test(location.pathname) && <CorpusScopeBar />}
@@ -172,11 +182,8 @@ function ScopedExternal({ children }: { children: ReactNode }) {
 function ParentPage({ children, path }: { children: ReactNode; path: string }) {
   const { project } = useProject();
   const { search } = useLocation();
-  return project?.settings.corpus ? (
-    <Navigate to={`/p/${project.settings.corpus.parentProjectId}/${path}${search}`} replace />
-  ) : (
-    <>{children}</>
-  );
+  const parent = project?.settings.corpus ?? project?.settings.externalGraph;
+  return parent ? <Navigate to={`/p/${parent.parentProjectId}/${path}${search}`} replace /> : <>{children}</>;
 }
 function ScopedDocuments() {
   const { pid, project } = useProject(),
@@ -269,6 +276,22 @@ export function App() {
                       element={
                         <ParentPage path="graphs">
                           <CorporaPage />
+                        </ParentPage>
+                      }
+                    />
+                    <Route
+                      path="library"
+                      element={
+                        <ParentPage path="library">
+                          <ProjectObjects view="library" />
+                        </ParentPage>
+                      }
+                    />
+                    <Route
+                      path="review"
+                      element={
+                        <ParentPage path="review">
+                          <ProjectObjects view="review" />
                         </ParentPage>
                       }
                     />

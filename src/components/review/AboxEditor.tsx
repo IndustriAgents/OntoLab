@@ -1,4 +1,4 @@
-import { memo, useEffect, useMemo, useState } from "react";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { IconUpload, IconSearch } from "../icons";
 import { localName } from "../../lib/ontology/iri";
 import { CommitInput, ClassPicker, DataFacts, LinkFacts, MissingSlots } from "./FactEditors";
@@ -12,12 +12,13 @@ interface RowProps {
   issues: ValidationIssue[];
   selected: boolean;
   showAll: boolean;
+  showData: boolean;
   onSelect: (id: string) => void;
   onPatch: (id: string, patch: Partial<ABoxIndividual>, label?: string) => void;
   onRemove: (id: string) => void;
 }
 
-const Row = memo(function Row({ ind, tbox, abox, issues, selected, showAll, onSelect, onPatch, onRemove }: RowProps) {
+const Row = memo(function Row({ ind, tbox, abox, issues, selected, showAll, showData, onSelect, onPatch, onRemove }: RowProps) {
   const errors = issues.filter((i) => i.severity === "error").length;
   const warns = issues.length - errors;
   const patch = (p: Partial<ABoxIndividual>, label: string) => onPatch(ind.id, p, label);
@@ -47,9 +48,9 @@ const Row = memo(function Row({ ind, tbox, abox, issues, selected, showAll, onSe
         <MissingSlots ind={ind} tbox={tbox} abox={abox} onPatch={patch} />
       </td>
 
-      <td data-label="Data properties">
+      {showData && <td data-label="Data properties">
         <DataFacts ind={ind} tbox={tbox} showAll={showAll} onPatch={patch} />
-      </td>
+      </td>}
 
       <td data-label="Relations">
         <LinkFacts ind={ind} tbox={tbox} abox={abox} showAll={showAll} onPatch={patch} />
@@ -75,8 +76,12 @@ interface Props {
   restrictTo?: Set<string> | null;
 }
 
+const pageSize = 25;
+
 export function AboxEditor({ abox, tbox, issues, selectedId, onSelect, onChange, restrictTo }: Props) {
   const inds = abox.individuals;
+  const showData = tbox.dataProps.length > 0 || inds.some((i) => i.dataProperties?.length);
+  const [page, setPage] = useState(0);
   const [filter, setFilter] = useState("");
   const [showAll, setShowAll] = useState(false);
 
@@ -85,6 +90,8 @@ export function AboxEditor({ abox, tbox, issues, selectedId, onSelect, onChange,
   const remove = (id: string) => set(inds.filter((i) => i.id !== id), "Remove individual");
 
   const add = () => {
+    setFilter("");
+    setPage(0);
     const ids = new Set(inds.map((i) => i.id));
     let n = inds.length + 1;
     let id = `individual-${n}`;
@@ -116,11 +123,25 @@ export function AboxEditor({ abox, tbox, issues, selectedId, onSelect, onChange,
     );
   }, [inds, filter, restrictTo]);
 
-  // Bring a selection made elsewhere (graph, issue list) into view.
+  // Page only the mounted rows. Links, validation, edits and exports use the full revision.
+  const pageCount = Math.ceil(visible.length / pageSize);
+  const currentPage = Math.min(page, Math.max(0, pageCount - 1));
+  const start = currentPage * pageSize;
+  const previousSelection = useRef<string | null>(null);
   useEffect(() => {
-    if (!selectedId) return;
-    document.getElementById(`row-${selectedId}`)?.scrollIntoView({ block: "nearest" });
-  }, [selectedId]);
+    if (previousSelection.current === selectedId) return;
+    if (selectedId) {
+      const index = visible.findIndex(i => i.id === selectedId);
+      if (index < 0) return;
+      const target = Math.floor(index / pageSize);
+      if (target !== currentPage) {
+        setPage(target);
+        return;
+      }
+      document.getElementById(`row-${selectedId}`)?.scrollIntoView({ block: "nearest" });
+    }
+    previousSelection.current = selectedId;
+  }, [selectedId, currentPage, visible]);
 
   return (
     <div className="abox-editor">
@@ -130,7 +151,7 @@ export function AboxEditor({ abox, tbox, issues, selectedId, onSelect, onChange,
         </button>
         <label className="ed-filter">
           <IconSearch className="ed-filter-icon" />
-          <input value={filter} placeholder="Filter individuals…" aria-label="Filter individuals" onChange={(e) => setFilter(e.target.value)} />
+          <input value={filter} placeholder="Filter individuals…" aria-label="Filter individuals" onChange={(e) => { setFilter(e.target.value); setPage(0); }} />
         </label>
         <label className="check" title="Offer every property and target, not only those the ontology's domains and ranges allow">
           <input type="checkbox" checked={showAll} onChange={(e) => setShowAll(e.target.checked)} /> All properties
@@ -140,6 +161,13 @@ export function AboxEditor({ abox, tbox, issues, selectedId, onSelect, onChange,
         </span>
       </div>
 
+      {pageCount > 1 && (
+        <nav className="row-actions" aria-label="Individual pages">
+          <button className="btn ghost sm" disabled={!currentPage} onClick={() => setPage(currentPage - 1)}>Previous</button>
+          <span aria-live="polite">{start + 1}–{Math.min(start + pageSize, visible.length)} of {visible.length}</span>
+          <button className="btn ghost sm" disabled={currentPage + 1 === pageCount} onClick={() => setPage(currentPage + 1)}>Next</button>
+        </nav>
+      )}
       {inds.length === 0 && <div className="empty-note">No individuals. Use “Add individual”, run an extraction, or ask the assistant to propose some.</div>}
       {inds.length > 0 && visible.length === 0 && <div className="empty-note">No individuals match the current filters.</div>}
 
@@ -149,16 +177,16 @@ export function AboxEditor({ abox, tbox, issues, selectedId, onSelect, onChange,
           <thead>
             <tr>
               <th style={{ width: "22%" }}>Individual</th>
-              <th style={{ width: "16%" }}>Class</th>
-              <th style={{ width: "30%" }}>Data properties</th>
-              <th style={{ width: "26%" }}>Relations</th>
+              <th style={{ width: showData ? "16%" : "25%" }}>Class</th>
+              {showData && <th style={{ width: "30%" }}>Data properties</th>}
+              <th>Relations</th>
               <th style={{ width: 30 }}>
                 <span className="sr-only">Actions</span>
               </th>
             </tr>
           </thead>
           <tbody>
-            {visible.map((ind) => (
+            {visible.slice(start, start + pageSize).map((ind) => (
               <Row
                 key={ind.id}
                 ind={ind}
@@ -166,6 +194,7 @@ export function AboxEditor({ abox, tbox, issues, selectedId, onSelect, onChange,
                 abox={abox}
                 issues={issuesById.get(ind.id) ?? []}
                 selected={selectedId === ind.id}
+                showData={showData}
                 showAll={showAll}
                 onSelect={onSelect}
                 onPatch={patch}

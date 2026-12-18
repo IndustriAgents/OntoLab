@@ -1,3 +1,4 @@
+import { evidenceContext } from "../../src/lib/evidenceContext.ts";
 import { createHash } from "node:crypto";
 import { DOMParser, XMLSerializer } from "@xmldom/xmldom";
 import type { EvidenceRef, FactReview } from "../../src/types/abox.ts";
@@ -362,6 +363,7 @@ function projectSource(s: LoadedSource): EvidenceSource {
       : undefined,
     snapshot: !!s.run,
     unavailable: s.missing,
+    relatedLines: s.text && start !== undefined && end !== undefined ? evidenceContext(s.text.text, start, end) : undefined,
     excerpt: s.text
       ? {
           text: s.text.text.slice(from, to),

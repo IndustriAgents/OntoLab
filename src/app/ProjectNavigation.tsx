@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation, useNavigate } from "react-router";
-import { useQueries, useQuery } from "@tanstack/react-query";
+import { activitySummary } from "../lib/projectObjects";
+import { useQuery, useQueries } from "@tanstack/react-query";
 import { api, qk } from "../lib/projectApi";
 import { corpusApi, corpusKeys } from "../lib/corpusApi";
-import { runKindLabel, runWorkspaceHref } from "../lib/runNavigation";
-import { IconChevronsUpDown, IconGraph, IconHome, IconOntology, IconPlay } from "../components/icons";
+import { isOntologyRevision, runKindLabel, runWorkspaceHref } from "../lib/runNavigation";
+import { IconCheck, IconFile, IconChevronsUpDown, IconGraph, IconHome, IconOntology, IconPlay } from "../components/icons";
 import { InlineError, LoadingState, Modal } from "../components/ui/ui";
 import type { ProjectNavInfo } from "./AppShell";
 import { rememberedOntology, rememberOntology, selectedOntology, switchOntologyHref } from "../lib/ontologySelection";
@@ -79,7 +80,7 @@ export function ProjectNavigation({ project }: { project: ProjectNavInfo }) {
   const selectedRevisionId = selectedOntology(
     ontologyRevisions.data ?? [],
     parent.data?.currentRevisionId,
-    requestedRevision,
+    ontologyRevisions.data?.some((r) => r.id === requestedRevision && !isOntologyRevision(r)) ? null : requestedRevision,
     rememberedOntology(parentId),
   );
   const selectedRevision = ontologyRevisions.data?.find((r) => r.id === selectedRevisionId);
@@ -104,32 +105,38 @@ export function ProjectNavigation({ project }: { project: ProjectNavInfo }) {
     }
   };
   const graphs = useQuery({ queryKey: corpusKeys.list(parentId), queryFn: () => corpusApi.list(parentId) });
-  const activityScopes = [
-    { id: parentId, name: project.corpus?.parentName ?? project.name },
-    ...(graphs.data ?? []).filter((g) => !g.archived),
-  ];
-  const activity = useQueries({
-    queries: activityScopes.map((scope) => ({
+  const activity = useQuery({ ...activitySummary(parentId), enabled: !!project.objectNavigation });
+  // During startup use the current scope's cached runs. Older servers and the
+  // rollback shell still need the original per-workspace activity queries.
+  const legacy = !project.objectNavigation || activity.isError;
+  const scopes = legacy
+    ? [{ id: parentId, name: project.corpus?.parentName ?? project.name }, ...(graphs.data ?? []).filter((g) => !g.archived)]
+    : [project];
+  const cached = useQueries({
+    queries: scopes.map((scope) => ({
       queryKey: qk.runs(scope.id),
       queryFn: () => api.listRuns(scope.id),
-      refetchInterval: 15_000,
+      enabled: legacy,
+      refetchInterval: 15000,
     })),
   });
-  const active = activity
-    .flatMap((query, index) =>
-      (query.data ?? [])
-        .filter((run) => ["queued", "running", "awaiting_answers", "paused"].includes(run.status))
-        .map((run) => ({ run, scope: activityScopes[index] })),
-    )
-    .sort(
-      (a, b) => Number(a.run.status === "paused") - Number(b.run.status === "paused") || b.run.updatedAt.localeCompare(a.run.updatedAt),
-    );
+  const active =
+    (!legacy ? activity.data : undefined) ??
+    cached
+      .flatMap((query, index) =>
+        (query.data ?? [])
+          .filter((run) => ["queued", "running", "awaiting_answers", "paused"].includes(run.status))
+          .map((run) => ({ scope: scopes[index], run: { ...run, stepCount: run.steps.length } })),
+      )
+      .sort(
+        (a, b) => Number(a.run.status === "paused") - Number(b.run.status === "paused") || b.run.updatedAt.localeCompare(a.run.updatedAt),
+      );
   const latest = active.find((entry) => entry.scope.id === project.id) ?? active[0];
   const activeHref = latest ? runWorkspaceHref(latest.scope.id, latest.run, latest.scope.id !== parentId) : null;
   const activeLabel = latest
     ? latest.run.status === "awaiting_answers"
       ? "Extraction needs your answers"
-      : `${runKindLabel(latest.run.kind)}${latest.run.status === "paused" || (latest.run.kind !== "alignment" && latest.run.resumable) ? " paused" : " in progress"} · ${latest.run.completedSteps}/${latest.run.steps.length}`
+      : `${runKindLabel(latest.run.kind)}${latest.run.status === "paused" || (latest.run.kind !== "alignment" && latest.run.resumable) ? " paused" : " in progress"} · ${latest.run.completedSteps}/${latest.run.stepCount}`
     : project.activity;
   useEffect(() => {
     setLastGraph(remembered(graphKey));
@@ -163,6 +170,7 @@ export function ProjectNavigation({ project }: { project: ProjectNavInfo }) {
     if (selectedRevision) params.set("rev", selectedRevision.id);
     return `${base}/${item.path.split("?")[0]}${params.size ? `?${params}` : ""}`;
   };
+  const graphRevision = project.corpus && !selectedExternal ? new URLSearchParams(location.search).get("rev") : null;
   const itemClass = (id: string) => `nav-item${selection.id === id ? " is-active" : ""}`;
   const common = (id: string) => ({ className: itemClass(id), "aria-current": selection.id === id ? ("page" as const) : undefined });
   return (
@@ -172,6 +180,12 @@ export function ProjectNavigation({ project }: { project: ProjectNavInfo }) {
           <IconHome />
           <span>Overview</span>
         </Link>
+        {project.objectNavigation && (
+          <Link to={`${base}/library`} {...common("library")}>
+            <IconFile />
+            <span>Documents</span>
+          </Link>
+        )}
         <div className="nav-parent-row">
           <Link
             to={ontologyOverviewHref}
@@ -282,10 +296,10 @@ export function ProjectNavigation({ project }: { project: ProjectNavInfo }) {
                 {(selectedExternal ? externalNavigation : graphNavigation).map((item) => (
                   <Link
                     key={item.id}
-                    to={`/p/${selected.id}/${item.path}`}
+                    to={`/p/${selected.id}/${item.path}${graphRevision && ["explore", "updates"].includes(item.id) ? (item.path.includes("?") ? "&" : "?") + "rev=" + encodeURIComponent(graphRevision) : ""}`}
                     {...(project.corpus ? common(item.id) : { className: "nav-item" })}
                   >
-                    <span>{item.label}</span>
+                    <span>{project.objectNavigation && item.id === "documents" ? "Graph documents" : item.label}</span>
                     {item.id === "updates" && project.corpus && project.activity && (
                       <span className={`nav-state-dot ${project.activityTone ?? "busy"}`} aria-label={project.activity} />
                     )}
@@ -298,6 +312,12 @@ export function ProjectNavigation({ project }: { project: ProjectNavInfo }) {
               </Link>
             )}
           </div>
+        )}
+        {project.objectNavigation && (
+          <Link to={`${base}/review`} {...common("review")}>
+            <IconCheck />
+            <span>Review</span>
+          </Link>
         )}
         <Link to={`${base}/activity`} {...common("activity")}>
           <IconPlay />

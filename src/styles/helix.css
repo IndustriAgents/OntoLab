@@ -753,6 +753,10 @@ input[type="radio"],
   padding: 8px 24px 0;
   border-bottom: 1px solid var(--hf-border);
 }
+.tabbar > a.tab {
+  display: inline-flex;
+  align-items: center;
+}
 .tab {
   position: relative;
   height: 38px;

@@ -1,4 +1,5 @@
 .graph-workspace {
+  overflow-y: auto;
   position: relative;
   background: var(--hf-bg);
 }
@@ -49,6 +50,7 @@
   font-size: 11px;
 }
 .graph-workspace .revision-bar {
+  flex-shrink: 0;
   padding: 10px 28px;
   min-height: 50px;
   background: var(--hf-raised);
@@ -108,6 +110,9 @@
   overflow: hidden;
   min-height: 230px;
   background: var(--hf-surface);
+}
+.graph-workspace[data-view="graph"] .explore-body {
+  min-height: max(360px, 60dvh);
 }
 .graph-workspace .explore-main {
   min-height: 230px;
@@ -205,4 +210,43 @@
     padding-top: 8px;
     padding-bottom: 11px;
   }
+}
+
+.graph-workspace[data-view="table"] .explore-body {
+  flex: 1 0 auto;
+  min-height: max(410px, 70dvh);
+}
+.graph-workspace[data-view="table"] .change-check {
+  order: 1;
+  flex: none;
+}
+.graph-workspace[data-view="table"] .explore-scroll {
+  flex: 1 0 auto;
+  padding: 12px;
+}
+.graph-workspace[data-view="table"] .atable th {
+  z-index: 1;
+  background: var(--hf-surface);
+  color: var(--hf-text);
+  font-size: 13px;
+}
+.graph-workspace[data-view="table"] .ed-prop .ed-select.sm {
+  font-size: 13px;
+  padding-block: 6px;
+}
+@media (min-width: 801px) {
+  .graph-workspace[data-view="table"] .atable {
+    min-width: 900px;
+  }
+  .graph-workspace[data-view="table"] .atable:has([data-label="Data properties"]) {
+    min-width: 1180px;
+  }
+  .graph-workspace[data-view="table"] [data-label="Relations"] .ed-select.sm + .ed-select.sm {
+    flex-grow: 1.7;
+  }
+}
+.graph-workspace .sample-actions {
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 8px 14px;
 }

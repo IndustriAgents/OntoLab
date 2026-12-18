@@ -6,7 +6,7 @@ import { api, qk } from "../../lib/projectApi";
 import { corpusApi, corpusKeys } from "../../lib/corpusApi";
 import { EmptyState, InlineError, LoadingState, PageHead, StatusBadge, fmtDate } from "../../components/ui/ui";
 import { RunStatusBadge } from "./RunStatusBadge";
-import { runWorkspaceHref } from "../../lib/runNavigation";
+import { graphResultHref, runWorkspaceHref } from "../../lib/runNavigation";
 import { evaluationApi, evaluationKeys } from "../../lib/evaluationApi";
 
 export default function ActivityPage() {
@@ -183,6 +183,15 @@ export default function ActivityPage() {
                 </Link>
                 <small>
                   {fmtDate(e.at)} · {e.detail}
+                  {e.kind === "extraction" && e.run?.resultRevisionId && (
+                    <>
+                      {" "}
+                      ·{" "}
+                      <Link to={graphResultHref(e.scope, e.run.resultRevisionId)}>
+                        Open {e.scope === pid ? "project graph" : "graph result"}
+                      </Link>
+                    </>
+                  )}
                 </small>
               </div>
               {e.evaluationState ? (

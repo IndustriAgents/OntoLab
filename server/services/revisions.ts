@@ -1,3 +1,4 @@
+import { replaySplits } from "../../src/lib/knowledge/assessment.ts";
 import { tboxHash } from "./ontology.ts";
 import { mappingIsCurrent } from "../../src/lib/alignment.ts";
 import { corpusUserEdit, normalizeCorpusLiterals } from "../../src/lib/corpusGraph.ts";
@@ -249,7 +250,11 @@ export async function updateDraft(
   if (rev.content.corpus && content.abox) content = { ...content, abox: normalizeCorpusLiterals(content.abox, tboxOf(content)) };
   if (rev.content.corpus && !corpusInternal) {
     if (tboxHash(rev.content) !== tboxHash(content)) throw new HttpError(409, "Choose an ontology upgrade through corpus settings.");
-    content = corpusUserEdit(rev.content, content, await originalCorpusFacts(ctx, projectId, rev));
+    const before =
+      rev.content.abox && content.abox
+        ? { ...rev.content, abox: replaySplits(rev.content.abox, content.abox, tboxOf(rev.content)) }
+        : rev.content;
+    content = corpusUserEdit(before, content, await originalCorpusFacts(ctx, projectId, rev));
   }
 
   content = await withoutInheritedEdits(ctx, projectId, rev.parentId, content);

@@ -4,6 +4,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useAuth } from "../../app/auth";
+import { graphResultHref } from "../../lib/runNavigation";
 import { api, qk } from "../../lib/projectApi";
 import type { ProjectSummary } from "../../types/project";
 import {
@@ -132,7 +134,15 @@ function ProjectRow({ p }: { p: ProjectSummary }) {
         {p.purpose && <div className="row-sub">{p.purpose}</div>}
       </td>
       <td data-label="Ontology">{p.revisionNumber ? `Revision ${p.revisionNumber}` : <span className="muted">No ontology yet</span>}</td>
-      <td data-label="Documents">{p.documentCount}</td>
+      <td data-label="Documents">
+        {p.graphDocumentCount ? (
+          <>
+            {p.documentCount} project<div className="row-sub">{p.graphDocumentCount} in graphs</div>
+          </>
+        ) : (
+          p.documentCount
+        )}
+      </td>
       <td data-label="Status">
         {p.activeRun ? (
           <RunStatusBadge status={p.activeRun.status} />
@@ -166,6 +176,14 @@ export default function ProjectsPage({ embedded = false }: { embedded?: boolean 
   const [showArchived, setShowArchived] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const projects = useQuery({ queryKey: qk.projects, queryFn: api.listProjects });
+  const { config } = useAuth();
+  const reviewed = useMutation({
+    mutationFn: api.createReviewedSample,
+    onSuccess: ({ graphId, revisionId, draftId, individualId }) => {
+      void qc.invalidateQueries({ queryKey: qk.projects });
+      navigate(graphResultHref(graphId, revisionId) + "&sel=" + encodeURIComponent(individualId), { state: { sampleDraft: draftId } });
+    },
+  });
   const sample = useMutation({
     mutationFn: api.createSample,
     onSuccess: (p) => {
@@ -196,7 +214,11 @@ export default function ProjectsPage({ embedded = false }: { embedded?: boolean 
               </button>
               {!!projects.data?.length && (
                 <button className="btn ghost" onClick={() => sample.mutate()} disabled={sample.isPending}>
-                  {sample.isPending ? "Creating sample…" : "Open the sample project"}
+                  {sample.isPending
+                    ? "Creating sample…"
+                    : config?.features?.reviewedSample
+                      ? "Open manual sample"
+                      : "Open the sample project"}
                 </button>
               )}
               <button className="btn" onClick={() => setCreating(true)}>
@@ -219,7 +241,22 @@ export default function ProjectsPage({ embedded = false }: { embedded?: boolean 
             e.target.value = "";
           }}
         />
-        <InlineError error={importer.error ?? sample.error} />
+        {config?.features?.reviewedSample && (
+          <section className="card reviewed-sample" aria-label="Reviewed Pizza example">
+            <div>
+              <StatusBadge tone="ok">Reviewed example</StatusBadge>
+              <h2>Pizza menus</h2>
+              <p>
+                Explore your own copy of two synthetic menus. Inspect 14 preassigned facts and review a new pizza without a model or API
+                key.
+              </p>
+            </div>
+            <button className="btn ghost" onClick={() => reviewed.mutate()} disabled={reviewed.isPending}>
+              {reviewed.isPending ? "Creating your copy…" : "Open Pizza sample"}
+            </button>
+          </section>
+        )}
+        <InlineError error={importer.error ?? sample.error ?? reviewed.error} />
 
         {projects.isLoading ? (
           <LoadingState label="Loading projects…" />
@@ -234,13 +271,17 @@ export default function ProjectsPage({ embedded = false }: { embedded?: boolean 
                   New project
                 </button>
                 <button className="btn ghost" onClick={() => sample.mutate()} disabled={sample.isPending}>
-                  {sample.isPending ? "Creating sample…" : "Open the sample project"}
+                  {sample.isPending
+                    ? "Creating sample…"
+                    : config?.features?.reviewedSample
+                      ? "Open manual sample"
+                      : "Open the sample project"}
                 </button>
               </>
             }
           >
-            Create a project, then choose its ontology starting point: documents, a template, or an existing ontology. The sample includes a
-            technical manual and its ontology.
+            Create a project, then choose its ontology starting point: documents, a template, or an existing ontology. The manual sample
+            includes a technical manual and its ontology.
           </EmptyState>
         ) : (
           <>

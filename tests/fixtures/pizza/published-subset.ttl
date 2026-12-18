@@ -1,0 +1,82 @@
+# Teaching subset of https://protege.stanford.edu/ontologies/pizza/pizza.owl
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pizza: <http://www.co-ode.org/ontologies/pizza/pizza.owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+pizza:American a owl:Class ;
+    rdfs:label "American"@en ;
+    rdfs:subClassOf pizza:NamedPizza .
+
+pizza:DeepPanBase a owl:Class ;
+    rdfs:label "DeepPanBase"@en ;
+    rdfs:subClassOf pizza:PizzaBase ;
+    owl:disjointWith pizza:ThinAndCrispyBase .
+
+pizza:Margherita a owl:Class ;
+    rdfs:label "Margherita"@en ;
+    rdfs:subClassOf pizza:NamedPizza .
+
+pizza:MozzarellaTopping a owl:Class ;
+    rdfs:label "MozzarellaTopping"@en ;
+    rdfs:subClassOf pizza:CheeseTopping .
+
+pizza:PeperoniSausageTopping a owl:Class ;
+    rdfs:label "PeperoniSausageTopping"@en ;
+    rdfs:subClassOf pizza:MeatTopping .
+
+pizza:TomatoTopping a owl:Class ;
+    rdfs:label "TomatoTopping"@en ;
+    rdfs:subClassOf pizza:VegetableTopping .
+
+pizza:hasBase a owl:FunctionalProperty,
+        owl:InverseFunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain pizza:Pizza ;
+    rdfs:range pizza:PizzaBase ;
+    rdfs:subPropertyOf pizza:hasIngredient .
+
+pizza:hasTopping a owl:InverseFunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain pizza:Pizza ;
+    rdfs:range pizza:PizzaTopping ;
+    rdfs:subPropertyOf pizza:hasIngredient .
+
+pizza:CheeseTopping a owl:Class ;
+    rdfs:label "CheeseTopping"@en ;
+    rdfs:subClassOf pizza:PizzaTopping .
+
+pizza:MeatTopping a owl:Class ;
+    rdfs:label "MeatTopping"@en ;
+    rdfs:subClassOf pizza:PizzaTopping .
+
+pizza:ThinAndCrispyBase a owl:Class ;
+    rdfs:label "ThinAndCrispyBase"@en ;
+    rdfs:subClassOf pizza:PizzaBase .
+
+pizza:VegetableTopping a owl:Class ;
+    rdfs:label "VegetableTopping"@en ;
+    rdfs:subClassOf pizza:PizzaTopping .
+
+pizza:NamedPizza a owl:Class ;
+    rdfs:subClassOf pizza:Pizza .
+
+pizza:hasIngredient a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:domain pizza:Food ;
+    rdfs:range pizza:Food .
+
+pizza:Pizza a owl:Class ;
+    rdfs:label "Pizza"@en ;
+    rdfs:seeAlso <https://en.wikipedia.org/wiki/Pizza> ;
+    rdfs:subClassOf pizza:Food .
+
+pizza:PizzaBase a owl:Class ;
+    rdfs:label "PizzaBase"@en ;
+    rdfs:subClassOf pizza:Food .
+
+pizza:PizzaTopping a owl:Class ;
+    rdfs:label "PizzaTopping"@en ;
+    rdfs:subClassOf pizza:Food .
+
+pizza:Food a owl:Class ;
+    rdfs:label "Food"@en .

@@ -34,10 +34,16 @@ Paths are relative to the application mount prefix if you set `BASE_PATH`. `:pid
 | --- | --- | --- |
 | GET | `/api/projects` | List the user’s project summaries |
 | POST | `/api/projects` | Create a project from JSON name/purpose/scope |
+| POST | `/api/projects/sample/reviewed` | Preview only. Creates a fresh, user-owned Pizza example. Returns 201 with `project`, `graphId`, `revisionId`, `individualId` and `draftId`. Returns 404 when disabled. |
 | POST | `/api/projects/sample` | Create the bundled sample project |
 | GET | `/api/projects/:pid` | Read an accessible project |
+| GET | `/api/projects/:pid/objects` | List 25 summaries per page. Choose `view=library` or `view=review`. Optional filters are `q`, `scope` and `page`. |
+| GET | `/api/projects/:pid/active-work` | List queued, running, paused and waiting runs for the project and its active managed graphs. |
+| GET | `/api/projects/:pid/graph-results` | Repeat `id` for up to 20 distinct active managed graphs in this project. Returns the current saved version above zero and draft summaries. |
 | PATCH | `/api/projects/:pid` | Update supported project fields |
 | GET / POST | `/api/projects/:pid/documents` | List documents / upload raw bytes |
+| GET | `/api/projects/:pid/documents/:did/reuse` | Verify the original and list eligible managed graphs with matching version states |
+| POST | `/api/projects/:graphId/corpus/documents/from-project` | Send `documentId` and `expectedChecksum` (SHA-256 hex) to add an independent source. Returns 201 for a new snapshot or 200 for a current, historical or removed match. Set `DOCUMENT_REUSE=0` to disable both routes without affecting stored copies. |
 | GET | `/api/projects/:pid/documents/:did/text` | Read parsed document text |
 | GET | `/api/projects/:pid/revisions` | List revisions |
 | POST | `/api/projects/:pid/revisions` | Create a draft from revision content |

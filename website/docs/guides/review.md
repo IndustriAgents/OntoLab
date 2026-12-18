@@ -5,6 +5,14 @@ description: "Decide which assertions to keep and which individuals refer to the
 
 Review is the step where model output becomes a domain decision. A graph can be syntactically valid and still contain incorrect assertions.
 
+Open **Review** in the project sidebar to find drafts across the project and its graphs. Filter by workspace or search the summary. **Review changes** opens the selected graph draft. **Explore** shows its entities, including proposals. The older draft label means another version was saved since that draft began.
+
+In the [Pizza example](../start/quickstart.md#explore-a-reviewed-graph-without-a-model), version 1 has 14 accepted facts with preassigned decisions. The new Garden pizza and its three relationships are proposals in a separate draft. Open the saved version to compare it with your changes.
+
+## Browse a large graph
+
+Knowledge graphs lists 20 workspaces per page. The search and page are kept in the URL. In **Explore → Table**, use **Previous** and **Next** to browse 25 individuals at a time. Filtering searches all matching individuals. Links can still target individuals on other pages. An individual selected from the graph opens on its own table page.
+
 ## Inspect a claim
 
 Open **Knowledge graphs → Explore**. The graph canvas is the main view; **Review facts** and **Review duplicates** open their respective review panels. Select an individual to inspect its facts. For each important assertion, check:

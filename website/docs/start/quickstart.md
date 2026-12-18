@@ -3,6 +3,24 @@ title: "Your first knowledge graph"
 description: "Explore the bundled sample, extract individuals, review their evidence and export a revision."
 ---
 
+## Explore a reviewed graph without a model
+
+If the [reviewed sample preview](../developers/architecture.md#reviewed-sample-preview) is enabled, choose **Projects → Open Pizza sample**. Each click creates an editable copy. The two menus and the initial review decisions are synthetic.
+
+1. The graph opens on Roma in saved version 1. Choose **Inspect evidence** to read the lunch menu. Close the inspector to return to the graph.
+2. Choose **Review the menu update** or open the draft from **Review**. Compare Garden and its three relationships with the revised dinner menu. Decide which facts to accept and save a version.
+3. Open **SPARQL** on the saved graph and run this query. The original version returns Roma. The update also returns Garden if you accepted its type.
+
+```sparql
+SELECT ?pizza WHERE {
+  ?pizza a <http://example.org/pizza#Margherita> .
+}
+```
+
+Return to **Projects** to reopen your copy. To run a new extraction, choose a model in **Graph settings** and follow [the source preparation guide](../guides/extract-abox.md).
+
+## Start from a technical manual
+
 Use the bundled distributing-station manual to learn the full workflow. The sample starts with an ontology committed as revision 1 and a parsed text document. **It does not start with extracted individuals.**
 
 ## Before you begin

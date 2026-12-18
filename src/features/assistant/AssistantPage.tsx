@@ -241,7 +241,36 @@ export default function AssistantPage() {
   const { theme } = useTheme();
   const navigate = useNavigate();
   const qc = useQueryClient();
-  const choice = useModelChoice();
+  const globalChoice = useModelChoice();
+  const [override, setOverride] = useState<string>();
+  const savedProvider = globalChoice.providers.find((p) => p.id === project?.settings.provider && p.enabled);
+  const savedModel = project?.settings.model;
+  const useSaved =
+    project?.settings.corpus &&
+    override !== pid &&
+    savedProvider &&
+    savedModel &&
+    savedProvider.models.includes(savedModel) &&
+    !savedProvider.chatOnlyModels?.includes(savedModel);
+  const choice =
+    useSaved && savedProvider && savedModel
+      ? {
+          ...globalChoice,
+          provider: savedProvider.id,
+          model: savedModel,
+          models: savedProvider.models,
+          providerEnabled: true,
+          setProvider: (provider: typeof globalChoice.provider) => {
+            setOverride(pid);
+            globalChoice.setProvider(provider);
+          },
+          setModel: (model: string) => {
+            setOverride(pid);
+            globalChoice.setProvider(savedProvider.id);
+            globalChoice.setModel(model);
+          },
+        }
+      : globalChoice;
   const ev = useEvidenceViewer(pid);
   const [mode, setMode] = useState<AssistantMode>("ask");
   const [text, setText] = useState("");
@@ -276,12 +305,11 @@ export default function AssistantPage() {
         // A citation can remount while its source opens. A connected body (or
         // another control) is not the origin; resolve the saved citation instead.
         const target =
-          returnFocus.current?.isConnected &&
-          (!returnSelector.current || returnFocus.current.matches(returnSelector.current))
-          ? returnFocus.current
-          : returnSelector.current
-            ? document.querySelector<HTMLElement>(returnSelector.current)
-            : composer.current;
+          returnFocus.current?.isConnected && (!returnSelector.current || returnFocus.current.matches(returnSelector.current))
+            ? returnFocus.current
+            : returnSelector.current
+              ? document.querySelector<HTMLElement>(returnSelector.current)
+              : composer.current;
         target?.focus();
       }),
     [],
@@ -914,6 +942,10 @@ export default function AssistantPage() {
                         </select>
                       </label>
                     )}
+                    <button className="btn ghost sm" type="button" disabled={busy} onClick={choice.reload}>
+                      Refresh available models
+                    </button>
+                    {useSaved && <span className="field-hint">Using this graph’s extraction model</span>}
                     <ProviderModelSelect {...selectProps(choice)} structuredOnly compact disabled={busy} />
                   </div>
                 )}
