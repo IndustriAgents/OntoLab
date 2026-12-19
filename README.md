@@ -134,7 +134,7 @@ For **Ollama**, start Ollama and pull a model such as `llama3.1`. Set `OLLAMA_BA
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Clients**    | React/Vite web app, Electron desktop app, and AI clients through the [local MCP bridge](website/docs/developers/local-mcp.md). Docs are bundled at `/docs/`. |
 | **HTTP API**   | Node server with loopback Host and Origin checks. Provider credentials stay on the server.                                                                   |
-| **Services**   | Documents, requirements, induction, alignment, extraction, review, revisions, graph chat, and validation (`server/services/`).                               |
+| **Services**   | Documents, requirements, induction, alignment, extraction, review, revisions, graph chat, and validation (`server/modules/`).                               |
 | **RDF engine** | N3.js for Turtle, `rdf-validate-shacl` for shapes, Oxigraph (WASM) for SPARQL, and built-in OWL RL checks.                                                   |
 | **Models**     | Codex or Claude Code CLIs, Claude, OpenAI, Gemini, DeepSeek, or Ollama.                                                                                      |
 | **Storage**    | Local filesystem or Postgres/Neon. Optional connections to GraphDB, Fuseki, RDF4J, generic SPARQL, or Neo4j.                                                 |

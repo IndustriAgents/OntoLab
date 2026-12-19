@@ -1,5 +1,5 @@
 // Shared shapes for the reasoning tiers. The in-process OWL 2 RL engine (rl.ts)
-// and the optional DL sidecar (server/services/reasoner.ts) both report in these
+// and the optional DL sidecar (server/modules/ontology/reasoner.ts) both report in these
 // terms, so validation, alignment and impact analysis never care which ran.
 
 export type AxiomKind =

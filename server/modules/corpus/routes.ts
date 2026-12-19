@@ -1,7 +1,7 @@
 import { previewReuse, reuseDocument } from "../documents/documentReuse.ts";
 import { activeWork, graphResults, projectObjects } from "../projects/projectObjects.ts";
 import { extractionEngine, rejectArchivedExtraction } from "../extraction/autore.ts";
-import type { RouteCtx } from "../../app.ts";
+import type { RouteCtx } from "../../api/context.ts";
 import type { Router } from "../../router.ts";
 import { StatusResponse, headerString } from "../../router.ts";
 import { HttpError } from "../../http.ts";

@@ -1,4 +1,4 @@
-import type { RouteCtx } from "../app.ts";
+import type { RouteCtx } from "./context.ts";
 import type { Router } from "../router.ts";
 import { HttpError } from "../http.ts";
 import { requireString } from "../modules/extraction/validation.ts";

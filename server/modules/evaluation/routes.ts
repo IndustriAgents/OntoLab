@@ -1,4 +1,4 @@
-import type { RouteCtx } from "../../app.ts";
+import type { RouteCtx } from "../../api/context.ts";
 import type { Router } from "../../router.ts";
 import { FileResponse, StatusResponse } from "../../router.ts";
 import { requireProject } from "../projects/projects.ts";

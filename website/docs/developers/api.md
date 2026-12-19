@@ -51,7 +51,7 @@ Paths are relative to the application mount prefix if you set `BASE_PATH`. `:pid
 | GET | `/api/projects/:pid/archive` | Download a project archive |
 | POST | `/api/projects/import` | Import archive bytes |
 
-Document uploads use `application/octet-stream` with an encoded `x-file-name` header. They are not multipart form uploads. Consult `server/app.ts`, `src/lib/projectApi.ts` and `src/types/project.ts` in your checkout for full request/response contracts before writing a client.
+Document uploads use `application/octet-stream` with an encoded `x-file-name` header. They are not multipart form uploads. Consult `server/app.ts`, `src/lib/projectApi.ts` and `shared/contracts/project.ts` in your checkout for full request/response contracts before writing a client.
 
 ## Evidence inspection
 
@@ -62,7 +62,7 @@ Document uploads use `application/octet-stream` with an encoded `x-file-name` he
 | POST | `/api/projects/:pid/evidence/structure` | Read an original XML element selected from recorded structural locations |
 | GET | `/api/projects/:pid/runs/:runId/documents/:did/evidence` | Read the retained document text associated with a run |
 
-The POST routes read data through the same local request checks. Targets are defined in `src/types/evidence.ts`; browser-supplied quotations are locators, not authoritative support scores. Run, revision, document, and answer associations are validated before source access. Missing historical text is not replaced with current text. Existing corpus evidence reads remain compatible.
+The POST routes read data through the same local request checks. Targets are defined in `shared/contracts/evidence.ts`; browser-supplied quotations are locators, not authoritative support scores. Run, revision, document, and answer associations are validated before source access. Missing historical text is not replaced with current text. Existing corpus evidence reads remain compatible.
 
 ## Errors and concurrency
 
