@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router";
-import type { ProjectDocument } from "../../types/project";
+import type { ProjectDocument } from "../../../shared/contracts/project";
 import { api, qk } from "../../lib/projectApi";
 import { ErrorState, InlineError, LoadingState } from "../../components/ui/ui";
 import { DocumentViewer } from "./DocumentViewer";

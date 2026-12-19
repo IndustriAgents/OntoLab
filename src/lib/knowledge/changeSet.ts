@@ -1,7 +1,7 @@
 import { introducedConflict } from "./preflight";
-import type { ABoxResult } from "../../types/abox";
-import type { TBoxModel } from "../../types/tbox";
-import { applyMerge } from "../ontology/resolution";
+import type { ABoxResult } from "../../../shared/contracts/abox";
+import type { TBoxModel } from "../../../shared/contracts/tbox";
+import { applyMerge } from "../../../shared/ontology/resolution";
 import { assessChanges, keepSeparate } from "./assessment";
 
 /** Transient identity operations on a single draft snapshot. The first id

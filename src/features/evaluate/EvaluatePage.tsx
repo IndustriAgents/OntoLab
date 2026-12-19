@@ -6,7 +6,7 @@ import { EmptyState, ErrorState, InlineError, LoadingState, PageHead, StatusBadg
 import { api } from "../../lib/projectApi";
 import { evaluationApi, evaluationKeys } from "../../lib/evaluationApi";
 import { scoreEvaluation } from "../../lib/evaluation";
-import { activeEvaluationStates, type Evaluation } from "../../types/evaluation";
+import { activeEvaluationStates, type Evaluation } from "../../../shared/contracts/evaluation";
 import { ComparisonSetup } from "./ComparisonSetup";
 import { CapturedAnswer } from "./AnswerEvidence";
 import { ReviewWorkspace } from "./ReviewWorkspace";

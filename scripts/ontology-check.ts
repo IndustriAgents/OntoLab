@@ -3,11 +3,11 @@
 // validate, and convert to a graph. Run: npx tsx scripts/ontology-check.ts
 import { readFileSync } from "node:fs";
 import { Parser } from "n3";
-import { parseTBox } from "../src/lib/ontology/tboxParser.ts";
-import { serializeABox } from "../src/lib/ontology/aboxSerializer.ts";
-import { validateABox } from "../src/lib/ontology/aboxValidator.ts";
-import { aboxToGraph } from "../src/lib/ontology/aboxToGraph.ts";
-import type { ABoxResult } from "../src/types/abox.ts";
+import { parseTBox } from "../shared/ontology/tboxParser.ts";
+import { serializeABox } from "../shared/ontology/aboxSerializer.ts";
+import { validateABox } from "../shared/ontology/aboxValidator.ts";
+import { aboxToGraph } from "../shared/ontology/aboxToGraph.ts";
+import type { ABoxResult } from "../shared/contracts/abox.ts";
 
 const C = "http://ontolab.example/mechatronic#";
 const XSD = "http://www.w3.org/2001/XMLSchema#";

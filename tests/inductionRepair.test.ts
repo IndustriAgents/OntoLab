@@ -4,7 +4,7 @@ import { repairModule } from "../server/services/inductionRepair.ts";
 import { runStep } from "../server/services/induction.ts";
 import { TruncatedOutputError } from "../server/providers.ts";
 import type { ServiceCtx } from "../server/services/context.ts";
-import type { ExtractionRun, JobCheckpoint, Project } from "../src/types/project.ts";
+import type { ExtractionRun, JobCheckpoint, Project } from "../shared/contracts/project.ts";
 import { HttpError } from "../server/http.ts";
 import { checkGenerationRequest, withGenerationBudget } from "../server/ml/generationBudget.ts";
 import type { StructuredCall } from "../server/structured.ts";

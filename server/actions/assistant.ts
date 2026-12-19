@@ -1,7 +1,7 @@
 import { validateCliReasoning } from "../cli/catalog.ts";
 import type { JsonSchema } from "../graphchat/backend.ts";
 import { randomUUID } from "node:crypto";
-import type { ActionResult } from "../../src/types/actions.ts";
+import type { ActionResult } from "../../shared/contracts/actions.ts";
 import type { ServiceCtx } from "../services/context.ts";
 import { requireProject } from "../services/projects.ts";
 import { requireRevision } from "../services/revisions.ts";

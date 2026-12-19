@@ -1,4 +1,4 @@
-import type { ProjectDocument } from "../types/project";
+import type { ProjectDocument } from "../../shared/contracts/project";
 import { CHUNK_METHODS } from "./research";
 import type { api } from "./projectApi";
 

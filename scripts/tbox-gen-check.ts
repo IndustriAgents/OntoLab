@@ -1,7 +1,7 @@
 // Verify the T-Box generation round-trip: structured schema -> Turtle ->
 // parseTBox -> TBoxModel. Run: npx tsx scripts/tbox-gen-check.ts
-import { serializeTBoxStructured, type RawTBox } from "../src/lib/ontology/tboxSerializer.ts";
-import { parseTBox } from "../src/lib/ontology/tboxParser.ts";
+import { serializeTBoxStructured, type RawTBox } from "../shared/ontology/tboxSerializer.ts";
+import { parseTBox } from "../shared/ontology/tboxParser.ts";
 
 const BASE = "http://ex/plant#";
 

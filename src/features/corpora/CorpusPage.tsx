@@ -7,7 +7,7 @@ import { useProject } from "../../app/project";
 import { useAuth } from "../../app/auth";
 import { corpusApi, corpusKeys, updateOutcome } from "../../lib/corpusApi";
 import { qk } from "../../lib/projectApi";
-import type { CorpusUpdateMode } from "../../types/corpus";
+import type { CorpusUpdateMode } from "../../../shared/contracts/corpus";
 import { PageHead, LoadingState, InlineError, ErrorState } from "../../components/ui/ui";
 import { CorpusDocuments } from "./CorpusDocuments";
 import { CorpusSettings } from "./CorpusSettings";

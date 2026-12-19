@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { startApp, driveRun, type TestApp, type Client } from "./helpers";
-import type { Project, Requirements, RunView } from "../src/types/project";
-import type { RunResearch } from "../src/types/research";
+import type { Project, Requirements, RunView } from "../shared/contracts/project";
+import type { RunResearch } from "../shared/contracts/research";
 
 let app: TestApp;
 let client: Client;

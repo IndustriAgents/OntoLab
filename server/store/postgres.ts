@@ -13,11 +13,11 @@ import type {
   RevisionContent,
   StoredValidationReport,
   User,
-} from "../../src/types/project.ts";
+} from "../../shared/contracts/project.ts";
 import { ConflictError, NotFoundError, type Store, type UserStore } from "./types.ts";
 import { tokenize } from "./search.ts";
 import type { StoredConnection } from "../connections/types.ts";
-import type { Evaluation, EvaluationSummary } from "../../src/types/evaluation.ts";
+import type { Evaluation, EvaluationSummary } from "../../shared/contracts/evaluation.ts";
 import { assertEvaluationVersion } from "./evaluation.ts";
 
 const json = (value: unknown) => JSON.stringify(value);

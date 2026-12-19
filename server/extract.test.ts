@@ -1,8 +1,8 @@
 import { describe, it, expect } from "vitest";
 import { Parser } from "n3";
 import { applyEditOps, groupSuggestion, mergedGraphTurtle } from "./extract.ts";
-import { parseTBox } from "../src/lib/ontology/tboxParser.ts";
-import type { ABoxResult } from "../src/types/abox.ts";
+import { parseTBox } from "../shared/ontology/tboxParser.ts";
+import type { ABoxResult } from "../shared/contracts/abox.ts";
 
 const NS = "http://ex/onto#";
 const TTL = `

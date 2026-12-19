@@ -1,8 +1,8 @@
 import { afterEach, expect, it } from "vitest";
 import { startApp, type TestApp } from "./helpers";
 import { createLocalStore } from "../server/store/local";
-import type { CorpusMember, CorpusPlan } from "../src/types/corpus";
-import type { Project, ProjectDocument, RunView } from "../src/types/project";
+import type { CorpusMember, CorpusPlan } from "../shared/contracts/corpus";
+import type { Project, ProjectDocument, RunView } from "../shared/contracts/project";
 
 let app: TestApp | undefined;
 afterEach(async () => {

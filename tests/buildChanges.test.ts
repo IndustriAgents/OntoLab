@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { buildSourceRelation, isUnchangedInductionBuild, summarizeBuildSources } from "../src/lib/buildChanges";
-import type { ProjectDocument } from "../src/types/project";
-import type { OntologyRevision, Project, RunView } from "../src/types/project";
-import type { RunResearch } from "../src/types/research";
+import type { ProjectDocument } from "../shared/contracts/project";
+import type { OntologyRevision, Project, RunView } from "../shared/contracts/project";
+import type { RunResearch } from "../shared/contracts/research";
 import { findOntologyBuild, ontologyBuildParams } from "../src/lib/ontologyBuild";
 
 const source = (id: string, variantOf?: string) => ({ id, variantOf }) as ProjectDocument;

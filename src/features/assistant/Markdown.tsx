@@ -1,5 +1,5 @@
-import { linkAnswerCitations } from "../../lib/answerCitations";
-import type { AnswerPassage } from "../../types/sourceEvidence";
+import { linkAnswerCitations } from "../../../shared/domain/answerCitations";
+import type { AnswerPassage } from "../../../shared/contracts/sourceEvidence";
 // Renders an answer as Markdown. Citations become chips: [Q3] opens that query
 // in the evidence window, [C2] opens the source passage, [[id]] shows the
 // individual in Explore.

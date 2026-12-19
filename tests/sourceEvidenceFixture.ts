@@ -1,7 +1,7 @@
 import type { Client } from "./helpers.ts";
-import type { Project, RevisionWithContent, RunView } from "../src/types/project.ts";
-import type { CorpusPlan } from "../src/types/corpus.ts";
-import { listFacts } from "../src/lib/ontology/factReview.ts";
+import type { Project, RevisionWithContent, RunView } from "../shared/contracts/project.ts";
+import type { CorpusPlan } from "../shared/contracts/corpus.ts";
+import { listFacts } from "../shared/ontology/factReview.ts";
 
 /** Real corpus workflow, shared by HTTP and browser smoke tests. */
 export async function seedEvidenceCorpus(c: Client, processDocuments: () => Promise<number>) {

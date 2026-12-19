@@ -4,7 +4,7 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import type { Tool } from "@modelcontextprotocol/sdk/types.js";
-import type { GraphDbStatus, QueryKind } from "../../src/types/graphChat.ts";
+import type { GraphDbStatus, QueryKind } from "../../shared/contracts/graphChat.ts";
 import { GRAPHDB_AUTH, GRAPHDB_MCP_URL, GRAPHDB_URL, GRAPHDB_WORKBENCH_URL } from "../config.ts";
 import { localConnectionInstall } from "../connections/policy.ts";
 import { HttpError } from "../http.ts";

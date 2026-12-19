@@ -8,9 +8,9 @@ import { localScorer } from "../../../server/ml/nli.ts";
 import { callStructured } from "../../../server/structured.ts";
 import { contextAround, verifyAbox } from "../../../server/services/verification.ts";
 import { resolveEvidence } from "../../../server/services/evidence.ts";
-import { locateQuoteDetailed } from "../../../src/lib/sourceQuote.ts";
-import type { ABoxResult } from "../../../src/types/abox.ts";
-import type { TBoxModel } from "../../../src/types/tbox.ts";
+import { locateQuoteDetailed } from "../../../shared/domain/sourceQuote.ts";
+import type { ABoxResult } from "../../../shared/contracts/abox.ts";
+import type { TBoxModel } from "../../../shared/contracts/tbox.ts";
 
 const [action, root = "research/eval/results/redocred-top20-v1", judgeModel = "gpt-6.1-sol"] = process.argv.slice(2);
 const read = async (path: string) => JSON.parse(await readFile(join(root, path), "utf8"));

@@ -10,13 +10,13 @@
 // coherence check (LogMap / ALCOMO style): a mapping that would make a class
 // unsatisfiable is held back with the axioms that explain why.
 
-import type { AlignmentMapping } from "../../src/types/project.ts";
-import type { AlignmentDiagnostics } from "../../src/types/transparency.ts";
-import type { TBoxModel } from "../../src/types/tbox.ts";
-import { localName, OWL, RDFS, SKOS } from "../../src/lib/ontology/iri.ts";
-import { nameSimilarity } from "../../src/lib/ontology/resolution.ts";
-import { reasonModules, explanationLines } from "../../src/lib/ontology/reasoner/index.ts";
-import type { OntoModule } from "../../src/types/validation.ts";
+import type { AlignmentMapping } from "../../shared/contracts/project.ts";
+import type { AlignmentDiagnostics } from "../../shared/contracts/transparency.ts";
+import type { TBoxModel } from "../../shared/contracts/tbox.ts";
+import { localName, OWL, RDFS, SKOS } from "../../shared/ontology/iri.ts";
+import { nameSimilarity } from "../../shared/ontology/resolution.ts";
+import { reasonModules, explanationLines } from "../../shared/ontology/reasoner/index.ts";
+import type { OntoModule } from "../../shared/contracts/validation.ts";
 import { cosine, type Embedder } from "../ml/embeddings.ts";
 import { callStructured } from "../structured.ts";
 import type { CallContext } from "../extract.ts";

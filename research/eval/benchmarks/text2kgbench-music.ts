@@ -4,7 +4,7 @@ import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { execFileSync } from "node:child_process";
-import { parseTBox } from "../../../src/lib/ontology/tboxParser.ts";
+import { parseTBox } from "../../../shared/ontology/tboxParser.ts";
 import { extractABox } from "../../../server/extract.ts";
 import { resolveModel } from "../../../server/providers.ts";
 import { callStructured, type Usage } from "../../../server/structured.ts";

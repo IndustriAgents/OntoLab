@@ -1,7 +1,7 @@
-import type { ABoxResult } from "../../types/abox";
-import type { TBoxModel } from "../../types/tbox";
-import { effectiveAbox } from "../ontology/factReview";
-import { AxiomSet, addABoxAxioms, addTBoxAxioms, runRL } from "../ontology/reasoner";
+import type { ABoxResult } from "../../../shared/contracts/abox";
+import type { TBoxModel } from "../../../shared/contracts/tbox";
+import { effectiveAbox } from "../../../shared/ontology/factReview";
+import { AxiomSet, addABoxAxioms, addTBoxAxioms, runRL } from "../../../shared/ontology/reasoner";
 
 // Run once per proposed batch, never inside candidate enumeration.
 export function introducedConflict(before: ABoxResult, after: ABoxResult, schema: TBoxModel) {

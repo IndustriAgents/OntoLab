@@ -1,9 +1,9 @@
-import type { CompetencyQuestion, DocumentChunk, RunStep, TermEvidence, RevisionWithContent } from "../types/project";
-import type { RunResearch } from "../types/research";
-import { parseTBox, mergeTBox } from "./ontology/tboxParser";
-import { localName } from "./ontology/iri";
-import { locateQuote } from "./sourceQuote";
-import { toTermLocalName } from "./ontology/tboxSerializer";
+import type { CompetencyQuestion, DocumentChunk, RunStep, TermEvidence, RevisionWithContent } from "../../shared/contracts/project";
+import type { RunResearch } from "../../shared/contracts/research";
+import { parseTBox, mergeTBox } from "../../shared/ontology/tboxParser";
+import { localName } from "../../shared/ontology/iri";
+import { locateQuote } from "../../shared/domain/sourceQuote";
+import { toTermLocalName } from "../../shared/ontology/tboxSerializer";
 
 export type EvidenceKind = "class" | "object" | "data";
 export interface RecordedPassage {

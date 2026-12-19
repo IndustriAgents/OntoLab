@@ -4,12 +4,12 @@
 // retrieval, the SPARQL worker, grounding and RDF conversion.
 
 import { afterAll, describe, expect, it } from "vitest";
-import type { ABoxResult } from "../src/types/abox.ts";
-import { parseTBox } from "../src/lib/ontology/tboxParser.ts";
-import { scanPitfalls, pitfallCounts, repairInstruction } from "../src/lib/ontology/pitfalls.ts";
-import { applyMerge, applyMergeDecisions, classesCompatible, nameSimilarity, normalizeEntityName } from "../src/lib/ontology/resolution.ts";
-import { serializeABox } from "../src/lib/ontology/aboxSerializer.ts";
-import { parseABoxTurtle } from "../src/lib/ontology/aboxFromTurtle.ts";
+import type { ABoxResult } from "../shared/contracts/abox.ts";
+import { parseTBox } from "../shared/ontology/tboxParser.ts";
+import { scanPitfalls, pitfallCounts, repairInstruction } from "../shared/ontology/pitfalls.ts";
+import { applyMerge, applyMergeDecisions, classesCompatible, nameSimilarity, normalizeEntityName } from "../shared/ontology/resolution.ts";
+import { serializeABox } from "../shared/ontology/aboxSerializer.ts";
+import { parseABoxTurtle } from "../shared/ontology/aboxFromTurtle.ts";
 import { htmlToBlocks, markdownStructure, serializeBlocks } from "../server/services/structuredText.ts";
 import { chunkText, sectionPathAt } from "../server/services/chunking.ts";
 import { describeTBoxCode } from "../server/prompts.ts";
@@ -29,7 +29,7 @@ import { withVersions } from "../server/services/revisions.ts";
 import { readProposedTerms } from "../server/extract.ts";
 import { conformAbox } from "../server/validation.ts";
 import { clusterChunks } from "../server/services/induction.ts";
-import type { DocumentChunk, OntologyRevision } from "../src/types/project.ts";
+import type { DocumentChunk, OntologyRevision } from "../shared/contracts/project.ts";
 
 afterAll(async () => stopSparqlPool());
 

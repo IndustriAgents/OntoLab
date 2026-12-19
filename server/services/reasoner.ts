@@ -5,11 +5,11 @@
 // breaks because a sidecar is asleep. Results are cached per content hash.
 
 import { createHash } from "node:crypto";
-import type { ABoxResult } from "../../src/types/abox.ts";
-import type { RevisionContent } from "../../src/types/project.ts";
-import type { OntoModule } from "../../src/types/validation.ts";
-import { reasonModules, type Axiom, type ReasonerReport } from "../../src/lib/ontology/reasoner/index.ts";
-import { serializeABox } from "../../src/lib/ontology/aboxSerializer.ts";
+import type { ABoxResult } from "../../shared/contracts/abox.ts";
+import type { RevisionContent } from "../../shared/contracts/project.ts";
+import type { OntoModule } from "../../shared/contracts/validation.ts";
+import { reasonModules, type Axiom, type ReasonerReport } from "../../shared/ontology/reasoner/index.ts";
+import { serializeABox } from "../../shared/ontology/aboxSerializer.ts";
 import { REASONER_TIER, REASONER_TIMEOUT_MS, REASONER_TOKEN, REASONER_URL } from "../config.ts";
 import { tboxOf } from "./ontology.ts";
 import type { ServiceCtx } from "./context.ts";
@@ -145,4 +145,4 @@ export async function reasonContent(ctx: ServiceCtx | null, projectId: string, c
   return report;
 }
 
-export { explanationLines } from "../../src/lib/ontology/reasoner/index.ts";
+export { explanationLines } from "../../shared/ontology/reasoner/index.ts";

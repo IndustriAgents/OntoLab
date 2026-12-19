@@ -1,5 +1,5 @@
-import type { ABoxIndividual, ExtractDoc } from "../src/types/abox.ts";
-import type { TBoxModel } from "../src/types/tbox.ts";
+import type { ABoxIndividual, ExtractDoc } from "../shared/contracts/abox.ts";
+import type { TBoxModel } from "../shared/contracts/tbox.ts";
 
 type Raw = Record<string, unknown>;
 const isRecord = (x: unknown): x is Raw => !!x && typeof x === "object" && !Array.isArray(x);

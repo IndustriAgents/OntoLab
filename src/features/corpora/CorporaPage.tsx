@@ -1,4 +1,4 @@
-import { graphPageSize, type GraphResult, type GraphCard } from "../../types/projectObjects";
+import { graphPageSize, type GraphResult, type GraphCard } from "../../../shared/contracts/projectObjects";
 import { useAuth } from "../../app/auth";
 import { api, qk } from "../../lib/projectApi";
 import { graphResultHref, graphReviewHref } from "../../lib/runNavigation";

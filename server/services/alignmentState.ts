@@ -1,6 +1,6 @@
 import { Parser, Store, Writer } from "n3";
-import type { AlignmentMapping, RevisionContent } from "../../src/types/project.ts";
-import type { AlignmentSetup, AlignmentDecision } from "../../src/types/alignment.ts";
+import type { AlignmentMapping, RevisionContent } from "../../shared/contracts/project.ts";
+import type { AlignmentSetup, AlignmentDecision } from "../../shared/contracts/alignment.ts";
 import { ALIGNMENT_MODULE, alignmentKey, mappingIsCurrent } from "../../src/lib/alignment.ts";
 import { HttpError } from "../http.ts";
 import { mappingTurtle, type AlignmentResult } from "./alignment.ts";

@@ -6,10 +6,10 @@
 // plausible-but-unsupported facts). The score is stored on the evidence as its
 // confidence; low scores are marked for review in the inspector.
 
-import type { ABoxIndividual, ABoxResult, EvidenceRef } from "../../src/types/abox.ts";
-import type { TBoxModel } from "../../src/types/tbox.ts";
-import { localName } from "../../src/lib/ontology/iri.ts";
-import { displayName } from "../../src/lib/ontology/resolution.ts";
+import type { ABoxIndividual, ABoxResult, EvidenceRef } from "../../shared/contracts/abox.ts";
+import type { TBoxModel } from "../../shared/contracts/tbox.ts";
+import { localName } from "../../shared/ontology/iri.ts";
+import { displayName } from "../../shared/ontology/resolution.ts";
 import { nliReviewThreshold } from "../config.ts";
 import type { NliScorer } from "../ml/nli.ts";
 

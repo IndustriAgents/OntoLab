@@ -5,7 +5,7 @@
 // Brute-force cosine is fine at this scale (thousands of chunks).
 
 import { createHash } from "node:crypto";
-import type { DocumentChunk } from "../../src/types/project.ts";
+import type { DocumentChunk } from "../../shared/contracts/project.ts";
 import type { UserStore } from "../store/types.ts";
 import { fromBase64, toBase64, type Embedder } from "../ml/embeddings.ts";
 

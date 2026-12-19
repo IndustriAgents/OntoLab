@@ -13,7 +13,7 @@
 
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { parseTBox } from "../../src/lib/ontology/tboxParser.ts";
+import { parseTBox } from "../../shared/ontology/tboxParser.ts";
 import { toTurtle } from "../../server/services/rdfConvert.ts";
 import { alignOntologies, coherentSubset, mappingTurtle, type AlignOptions } from "../../server/services/alignment.ts";
 import { alignmentMetrics, coherence, type ReferenceCell } from "./research.ts";

@@ -1,5 +1,5 @@
-import type { GenerationTokenBudget } from "../../src/types/research.ts";
-import type { ExtractDoc } from "../../src/types/abox.ts";
+import type { GenerationTokenBudget } from "../../shared/contracts/research.ts";
+import type { ExtractDoc } from "../../shared/contracts/abox.ts";
 import { callStructured, type StructuredCall, type Usage } from "../structured.ts";
 import { TruncatedOutputError } from "../providers.ts";
 import { HttpError } from "../http.ts";

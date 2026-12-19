@@ -1,4 +1,4 @@
-import type { OntologyRevision, RunView } from "../types/project";
+import type { OntologyRevision, RunView } from "../../shared/contracts/project";
 export type RunOutcome =
   "processing" | "answers" | "failed" | "paused" | "cancelled" | "checking" | "draft" | "saved" | "missing" | "unavailable";
 export function runOutcome(

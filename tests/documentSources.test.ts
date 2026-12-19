@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import type { ProjectDocument, RunView } from "../src/types/project";
+import type { ProjectDocument, RunView } from "../shared/contracts/project";
 import {
   chunkConfigurationLabel,
   groupSourceDocuments,

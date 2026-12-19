@@ -7,8 +7,8 @@
 // uploads, and the original stays so the parse can be retried.
 
 import { randomUUID, createHash } from "node:crypto";
-import type { DocumentChunk, DocumentText, ProjectDocument } from "../../src/types/project.ts";
-import type { ChunkSettings } from "../../src/types/research.ts";
+import type { DocumentChunk, DocumentText, ProjectDocument } from "../../shared/contracts/project.ts";
+import type { ChunkSettings } from "../../shared/contracts/research.ts";
 import { HttpError } from "../http.ts";
 import {
   CHUNK_CHARS,

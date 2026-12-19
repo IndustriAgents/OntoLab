@@ -1,5 +1,5 @@
-import { localName } from "../../src/lib/ontology/iri.ts";
-import type { TBoxModel } from "../../src/types/tbox.ts";
+import { localName } from "../../shared/ontology/iri.ts";
+import type { TBoxModel } from "../../shared/contracts/tbox.ts";
 
 /** Short IDs are confined to the structured calls. Downstream graph logic always sees canonical IRIs. */
 export function compactRelationSchema(tbox: TBoxModel, hierarchy = false, literals = false) {

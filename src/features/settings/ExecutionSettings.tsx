@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { request } from "../../lib/http";
-import type { ExecutionSettings as Settings } from "../../types/execution";
+import type { ExecutionSettings as Settings } from "../../../shared/contracts/execution";
 import { InlineError } from "../../components/ui/ui";
 
 const key = ["execution-settings"];

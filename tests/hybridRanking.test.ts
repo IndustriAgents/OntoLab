@@ -5,7 +5,7 @@ import { documentContinuity, reconciliationNotes, endpointContext } from "../ser
 import { fuseTerms } from "../server/services/hybridRanking.ts";
 import { retrieveSchema } from "../server/services/schemaRetrieval.ts";
 import { hashEmbedder } from "../server/ml/embeddings.ts";
-import { parseTBox } from "../src/lib/ontology/tboxParser.ts";
+import { parseTBox } from "../shared/ontology/tboxParser.ts";
 afterEach(() => {
   vi.unstubAllEnvs();
 });

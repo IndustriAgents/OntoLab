@@ -10,9 +10,9 @@
 
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { join } from "node:path";
-import type { ReuseSuggestion } from "../../src/types/project.ts";
-import type { TBoxModel } from "../../src/types/tbox.ts";
-import { localName, OWL } from "../../src/lib/ontology/iri.ts";
+import type { ReuseSuggestion } from "../../shared/contracts/project.ts";
+import type { TBoxModel } from "../../shared/contracts/tbox.ts";
+import { localName, OWL } from "../../shared/ontology/iri.ts";
 import { BIOPORTAL_API_KEY, DATA_DIR, EXTERNAL_TIMEOUT_MS, REUSE_SOURCES } from "../config.ts";
 
 type Source = "lov" | "schemaorg" | "bioportal";

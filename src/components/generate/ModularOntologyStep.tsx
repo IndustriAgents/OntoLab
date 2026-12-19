@@ -1,14 +1,14 @@
 import { useMemo, useState } from "react";
 import { Dropzone } from "../Dropzone";
 import { IconDownload, IconSpark, IconCheck } from "../icons";
-import { parseTBox } from "../../lib/ontology/tboxParser";
-import { localName } from "../../lib/ontology/iri";
+import { parseTBox } from "../../../shared/ontology/tboxParser";
+import { localName } from "../../../shared/ontology/iri";
 import { ProviderModelSelect } from "../common/ProviderModelSelect";
 import { fmtSize, downloadText } from "../../lib/format";
 import type { DocEntry } from "../../lib/docs";
 import type { ProviderId, ProviderInfo } from "../../lib/api";
-import type { TBoxModel } from "../../types/tbox";
-import type { OntoModule, ValidationReport, ValidationIssue } from "../../types/validation";
+import type { TBoxModel } from "../../../shared/contracts/tbox";
+import type { OntoModule, ValidationReport, ValidationIssue } from "../../../shared/contracts/validation";
 
 /** Parse a module's Turtle to its model (for per-module class/property detail). */
 function moduleModel(turtle: string): TBoxModel | null {

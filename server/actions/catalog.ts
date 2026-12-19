@@ -1,10 +1,10 @@
 import { exportTurtle } from "../services/archive.ts";
 import * as alignment from "../services/alignmentRuns.ts";
 import { externalQuery } from "../connections/service.ts";
-import type { Capability } from "../../src/types/actions.ts";
-import type { ABoxResult } from "../../src/types/abox.ts";
-import type { RevisionContent } from "../../src/types/project.ts";
-import { parseTBox } from "../../src/lib/ontology/tboxParser.ts";
+import type { Capability } from "../../shared/contracts/actions.ts";
+import type { ABoxResult } from "../../shared/contracts/abox.ts";
+import type { RevisionContent } from "../../shared/contracts/project.ts";
+import { parseTBox } from "../../shared/ontology/tboxParser.ts";
 import type { ServiceCtx } from "../services/context.ts";
 import * as projects from "../services/projects.ts";
 import * as documents from "../services/documents.ts";

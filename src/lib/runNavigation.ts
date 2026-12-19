@@ -1,4 +1,4 @@
-import type { OntologyRevision, RunView } from "../types/project";
+import type { OntologyRevision, RunView } from "../../shared/contracts/project";
 
 type RunDestination = Pick<RunView, "id" | "kind" | "status" | "resultRevisionId" | "baseRevisionId">;
 

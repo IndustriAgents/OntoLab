@@ -8,8 +8,8 @@ import { silentLogger } from "../server/services/context.ts";
 import * as graphChat from "../server/services/graphChat.ts";
 import * as http from "../server/http.ts";
 import { scoreEvaluation } from "../src/lib/evaluation.ts";
-import type { Evaluation } from "../src/types/evaluation.ts";
-import type { Project, RevisionWithContent } from "../src/types/project.ts";
+import type { Evaluation } from "../shared/contracts/evaluation.ts";
+import type { Project, RevisionWithContent } from "../shared/contracts/project.ts";
 
 let app: TestApp, client: Client, pid: string, baseline: string, candidate: string;
 let testStore: Store;

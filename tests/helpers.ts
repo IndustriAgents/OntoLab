@@ -13,7 +13,7 @@ import { createLocalStore } from "../server/store/local.ts";
 import { silentLogger } from "../server/services/context.ts";
 import { resetStepLimiter } from "../server/services/runs.ts";
 import type { Authenticator } from "../server/auth.ts";
-import type { ProjectDocument } from "../src/types/project.ts";
+import type { ProjectDocument } from "../shared/contracts/project.ts";
 import type { Store } from "../server/store/types.ts";
 
 export interface TestApp {

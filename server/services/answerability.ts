@@ -8,9 +8,9 @@
 // next extension.
 
 import SparqlJs from "sparqljs";
-import type { CompetencyQuestion, CqAnswerability, CqTermMention, Project, StoredValidationReport } from "../../src/types/project.ts";
-import type { TBoxModel } from "../../src/types/tbox.ts";
-import { localName, OWL, RDF, RDFS, XSD, STD_NAMESPACES, namespaceOf } from "../../src/lib/ontology/iri.ts";
+import type { CompetencyQuestion, CqAnswerability, CqTermMention, Project, StoredValidationReport } from "../../shared/contracts/project.ts";
+import type { TBoxModel } from "../../shared/contracts/tbox.ts";
+import { localName, OWL, RDF, RDFS, XSD, STD_NAMESPACES, namespaceOf } from "../../shared/ontology/iri.ts";
 import { renderTBox } from "../prompts.ts";
 import { callStructured } from "../structured.ts";
 import type { CallContext } from "../extract.ts";

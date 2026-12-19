@@ -1,5 +1,5 @@
 import { download, request } from "./http";
-import type { Evaluation, EvaluationSetup, EvaluationSummary } from "../types/evaluation";
+import type { Evaluation, EvaluationSetup, EvaluationSummary } from "../../shared/contracts/evaluation";
 const base = (pid: string) => `api/projects/${encodeURIComponent(pid)}/evaluations`;
 const path = (pid: string, id: string) => `${base(pid)}/${encodeURIComponent(id)}`;
 export const evaluationKeys = {

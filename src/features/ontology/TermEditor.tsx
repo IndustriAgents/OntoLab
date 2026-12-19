@@ -4,14 +4,14 @@
 // Applying commits a new revision; the server re-validates it.
 
 import { useMemo, useState } from "react";
-import type { RevisionContent } from "../../types/project";
-import type { TBoxModel, TBoxProperty } from "../../types/tbox";
-import type { ABoxResult } from "../../types/abox";
-import type { OntoModule } from "../../types/validation";
-import { parseTBox, mergeTBox } from "../../lib/ontology/tboxParser";
-import { COMMON_DATATYPES, localName, namespaceOf } from "../../lib/ontology/iri";
-import { sanitizeLocal } from "../../lib/ontology/tboxEdit";
-import { applyTermEdit, moduleOfTerm, tboxImpact, termUsage, type TBoxImpact, type TermSpec } from "../../lib/ontology/tboxForm";
+import type { RevisionContent } from "../../../shared/contracts/project";
+import type { TBoxModel, TBoxProperty } from "../../../shared/contracts/tbox";
+import type { ABoxResult } from "../../../shared/contracts/abox";
+import type { OntoModule } from "../../../shared/contracts/validation";
+import { parseTBox, mergeTBox } from "../../../shared/ontology/tboxParser";
+import { COMMON_DATATYPES, localName, namespaceOf } from "../../../shared/ontology/iri";
+import { sanitizeLocal } from "../../../shared/ontology/tboxEdit";
+import { applyTermEdit, moduleOfTerm, tboxImpact, termUsage, type TBoxImpact, type TermSpec } from "../../../shared/ontology/tboxForm";
 import { InlineError, StatusBadge } from "../../components/ui/ui";
 import { IconOntology, IconPlus, IconSearch } from "../../components/icons";
 import "./termEditor.css";

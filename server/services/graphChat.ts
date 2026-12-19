@@ -1,5 +1,5 @@
-import { hasCitation } from "../../src/lib/answerCitations.ts";
-import type { AnswerPassage } from "../../src/types/sourceEvidence.ts";
+import { hasCitation } from "../../shared/domain/answerCitations.ts";
+import type { AnswerPassage } from "../../shared/contracts/sourceEvidence.ts";
 import { savedSources, rankSaved, passageCitation } from "./sourceRetrieval.ts";
 import { GRAPHDB_AUTH, GRAPHDB_URL } from "../config.ts";
 import { externalBackend } from "../connections/backend.ts";
@@ -10,7 +10,7 @@ import { requireConnection } from "../connections/service.ts";
 // evidence graph with the answer. Also publishing a revision to GraphDB.
 
 import { Parser } from "n3";
-import type { ChatEvent, GraphSource, SparqlRun } from "../../src/types/graphChat.ts";
+import type { ChatEvent, GraphSource, SparqlRun } from "../../shared/contracts/graphChat.ts";
 import type {
   Citation,
   Conversation,
@@ -18,7 +18,7 @@ import type {
   GraphDbSettings,
   Project,
   RevisionWithContent,
-} from "../../src/types/project.ts";
+} from "../../shared/contracts/project.ts";
 import { HttpError } from "../http.ts";
 import { resolveModel, type ChatMessage, type ProviderId } from "../providers.ts";
 import { projectBackend, type GraphBackend } from "../graphchat/backend.ts";

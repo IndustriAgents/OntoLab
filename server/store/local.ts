@@ -22,12 +22,12 @@ import type {
   RevisionWithContent,
   StoredValidationReport,
   User,
-} from "../../src/types/project.ts";
+} from "../../shared/contracts/project.ts";
 import { ConflictError, NotFoundError, type ChunkHit, type Store, type StoredDocumentText, type UserStore } from "./types.ts";
 import { scoreChunks } from "./search.ts";
 import type { StoredConnection } from "../connections/types.ts";
-import type { Evaluation } from "../../src/types/evaluation.ts";
-import { activeEvaluationStates } from "../../src/types/evaluation.ts";
+import type { Evaluation } from "../../shared/contracts/evaluation.ts";
+import { activeEvaluationStates } from "../../shared/contracts/evaluation.ts";
 import { assertEvaluationVersion, evaluationSummary } from "./evaluation.ts";
 
 const ID_RE = /^[A-Za-z0-9_-]{1,80}$/;

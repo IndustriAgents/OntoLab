@@ -3,7 +3,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { Link, useLocation } from "react-router";
 import { api, qk } from "../../lib/projectApi";
 import { corpusApi, type CorpusDetail } from "../../lib/corpusApi";
-import type { ChunkSettings } from "../../types/research";
+import type { ChunkSettings } from "../../../shared/contracts/research";
 import { TokenChunkControls } from "../research/TokenChunkControls";
 import { InlineError, StatusBadge } from "../../components/ui/ui";
 import type { ProviderId } from "../../lib/api";

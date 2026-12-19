@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import type { ActionResult } from "../../types/actions";
+import type { ActionResult } from "../../../shared/contracts/actions";
 
 /** Render application-owned destinations; model text cannot introduce executable controls. */
 export function ActionCard({ result }: { result: ActionResult }) {

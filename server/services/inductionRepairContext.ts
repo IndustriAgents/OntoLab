@@ -4,7 +4,7 @@ import { HttpError } from "../http.ts";
 import { generationContextTokens, generationOutputTokens } from "../ml/generationBudget.ts";
 import { generationCounter } from "../ml/tokenization.ts";
 import { isCliProvider } from "../cli/catalog.ts";
-import { localName, OWL, RDF, RDFS, XSD } from "../../src/lib/ontology/iri.ts";
+import { localName, OWL, RDF, RDFS, XSD } from "../../shared/ontology/iri.ts";
 
 /** Keep full, original statement IDs while showing only a bounded repair neighborhood. */
 export function buildRepairContext(turtle: string, instruction: string, call: CallContext, subjects: string[] = []) {

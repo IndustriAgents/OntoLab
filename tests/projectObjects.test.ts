@@ -1,8 +1,8 @@
 import { expect, it } from "vitest";
 import { seedPizza } from "./pizzaFixture";
 import { startApp, driveRun } from "./helpers";
-import type { ObjectPage, ActivitySummary } from "../src/types/projectObjects";
-import type { RunView } from "../src/types/project";
+import type { ObjectPage, ActivitySummary } from "../shared/contracts/projectObjects";
+import type { RunView } from "../shared/contracts/project";
 import { objectActions } from "../src/lib/projectObjects";
 
 it("lists only authorized project metadata and opens the correct Pizza objects", async () => {

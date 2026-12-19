@@ -1,12 +1,12 @@
 import { createHash } from "node:crypto";
-import type { ABoxIndividual, ABoxResult, EvidenceRef } from "../../../../src/types/abox.ts";
-import type { DecisionBank, DecisionRunConfig, DecisionTemplate } from "../../../../src/types/decision.ts";
-import type { TBoxModel } from "../../../../src/types/tbox.ts";
-import type { DocumentChunk } from "../../../../src/types/project.ts";
-import { satisfies } from "../../../../src/lib/ontology/hierarchy.ts";
-import { checkLexicalForm, localName, XSD } from "../../../../src/lib/ontology/iri.ts";
-import { effectiveDomain, effectiveRange } from "../../../../src/lib/ontology/schemaGuide.ts";
-import { validateABox } from "../../../../src/lib/ontology/aboxValidator.ts";
+import type { ABoxIndividual, ABoxResult, EvidenceRef } from "../../../../shared/contracts/abox.ts";
+import type { DecisionBank, DecisionRunConfig, DecisionTemplate } from "../../../../shared/contracts/decision.ts";
+import type { TBoxModel } from "../../../../shared/contracts/tbox.ts";
+import type { DocumentChunk } from "../../../../shared/contracts/project.ts";
+import { satisfies } from "../../../../shared/ontology/hierarchy.ts";
+import { checkLexicalForm, localName, XSD } from "../../../../shared/ontology/iri.ts";
+import { effectiveDomain, effectiveRange } from "../../../../shared/ontology/schemaGuide.ts";
+import { validateABox } from "../../../../shared/ontology/aboxValidator.ts";
 import { executionSettings } from "../../../../server/executionSettings.ts";
 import { decide, decideInBatches, type Answer, type DecisionBatchTrace, type Question } from "../../../../server/decisions/client.ts";
 

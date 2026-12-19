@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useProject } from "../../app/project";
 import { useModelChoice } from "../../app/providers";
 import { api, qk } from "../../lib/projectApi";
-import type { ProjectDocument, RunView } from "../../types/project";
+import type { ProjectDocument, RunView } from "../../../shared/contracts/project";
 import { InlineError, LoadingState, StatusBadge } from "../../components/ui/ui";
 import { InducePanel, BuildModelSeed } from "../ontology/InducePanel";
 import { NewRun, Questions } from "../runs/RunsPage";

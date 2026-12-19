@@ -6,9 +6,9 @@ import {
   type ProjectArchive,
   type RevisionContent,
   type DocumentChunk,
-} from "../../src/types/project.ts";
+} from "../../shared/contracts/project.ts";
 import { graphChunkSettings } from "./tokenChunking.ts";
-import type { CorpusMetadata } from "../../src/types/corpus.ts";
+import type { CorpusMetadata } from "../../shared/contracts/corpus.ts";
 import { STORAGE_QUOTA_BYTES } from "../config.ts";
 import { HttpError } from "../http.ts";
 import { iso, newId, type ServiceCtx } from "./context.ts";

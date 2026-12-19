@@ -1,9 +1,9 @@
-import type { ABoxIndividual, ABoxResult, EvidenceRef } from "../../../../src/types/abox.ts";
-import type { DocumentChunk } from "../../../../src/types/project.ts";
-import type { TBoxModel } from "../../../../src/types/tbox.ts";
+import type { ABoxIndividual, ABoxResult, EvidenceRef } from "../../../../shared/contracts/abox.ts";
+import type { DocumentChunk } from "../../../../shared/contracts/project.ts";
+import type { TBoxModel } from "../../../../shared/contracts/tbox.ts";
 import { normalizeCorpusLiterals } from "../../../../src/lib/corpusGraph.ts";
-import { dataKey, linkKey } from "../../../../src/lib/ontology/factReview.ts";
-import { validateABox } from "../../../../src/lib/ontology/aboxValidator.ts";
+import { dataKey, linkKey } from "../../../../shared/ontology/factReview.ts";
+import { validateABox } from "../../../../shared/ontology/aboxValidator.ts";
 import { isCliProvider } from "../../../../server/cli/catalog.ts";
 import { readProposedTerms, type CallContext } from "../../../../server/extract.ts";
 import { HttpError } from "../../../../server/http.ts";

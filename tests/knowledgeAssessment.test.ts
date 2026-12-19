@@ -1,9 +1,9 @@
 import { assessIdentityChanges } from "../src/lib/knowledge/changeSet";
-import { reasonModules } from "../src/lib/ontology/reasoner";
+import { reasonModules } from "../shared/ontology/reasoner";
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { parseTBox } from "../src/lib/ontology/tboxParser";
-import type { ABoxResult } from "../src/types/abox";
+import { parseTBox } from "../shared/ontology/tboxParser";
+import type { ABoxResult } from "../shared/contracts/abox";
 import { assessChanges, keepSeparate, previewSplit, replaySplits, explicitTypeSupport } from "../src/lib/knowledge/assessment";
 import { corpusUserEdit, corpusIdentityIndex, preserveCorpusDecisions, withoutSources } from "../src/lib/corpusGraph";
 import { findMergeCandidates } from "../server/services/resolution";

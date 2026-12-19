@@ -3,10 +3,10 @@ import { autoREPlan, AUTORE_MODEL, extractAutoRE, extractionEngine } from "./aut
 import { compactExtraction } from "../cli/extractionContext.ts";
 import { executionSettings, withExecutionSettings } from "../executionSettings.ts";
 import { isCliProvider } from "../cli/catalog.ts";
-import { projectForBuild, requirementsHistory, projectRequirements } from "../../src/lib/requirementsVersions.ts";
+import { projectForBuild, requirementsHistory, projectRequirements } from "../../shared/domain/requirementsVersions.ts";
 import { saveRequirements } from "./requirements.ts";
 import { ConflictError } from "../store/types.ts";
-import type { CorpusRunContext } from "../../src/types/corpus.ts";
+import type { CorpusRunContext } from "../../shared/contracts/corpus.ts";
 import {
   documentOrigins,
   normalizeCorpusLiterals,
@@ -17,7 +17,7 @@ import {
 } from "../../src/lib/corpusGraph.ts";
 import { withGenerationBudget } from "../ml/generationBudget.ts";
 import { validateCliReasoning } from "../cli/catalog.ts";
-import { defaultOutputTokens } from "../../src/lib/generationLimits.ts";
+import { defaultOutputTokens } from "../../shared/domain/generationLimits.ts";
 import { NO_EMBEDDING, validateTokenSettings } from "./tokenChunking.ts";
 // Runs: a persisted state machine advanced in bounded steps — by the open
 // browser tab (one request per advance) or by the background worker.
@@ -40,7 +40,7 @@ import { NO_EMBEDDING, validateTokenSettings } from "./tokenChunking.ts";
 // cost tokens twice but commits once.
 
 import { createHash } from "node:crypto";
-import type { ABoxResult, PendingFact } from "../../src/types/abox.ts";
+import type { ABoxResult, PendingFact } from "../../shared/contracts/abox.ts";
 import type {
   DocumentChunk,
   ExtractionRun,
@@ -57,11 +57,11 @@ import type {
   RunStepKind,
   RunView,
   UnmatchedTerm,
-} from "../../src/types/project.ts";
-import type { TBoxModel } from "../../src/types/tbox.ts";
-import { mergeAboxes, findPossibleDuplicates } from "../../src/lib/ontology/aboxMerge.ts";
-import { autoReview, listFacts } from "../../src/lib/ontology/factReview.ts";
-import { validateABox } from "../../src/lib/ontology/aboxValidator.ts";
+} from "../../shared/contracts/project.ts";
+import type { TBoxModel } from "../../shared/contracts/tbox.ts";
+import { mergeAboxes, findPossibleDuplicates } from "../../shared/ontology/aboxMerge.ts";
+import { autoReview, listFacts } from "../../shared/ontology/factReview.ts";
+import { validateABox } from "../../shared/ontology/aboxValidator.ts";
 import { HttpError } from "../http.ts";
 import { ProviderError, TruncatedOutputError, resolveModel } from "../providers.ts";
 import { extractABox, refineABox, type CallContext } from "../extract.ts";

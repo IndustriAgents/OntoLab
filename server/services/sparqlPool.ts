@@ -10,7 +10,7 @@ import { createRequire } from "node:module";
 import { MAX_SPARQL_ROWS, SPARQL_TIMEOUT_MS } from "../config.ts";
 import { assertReadOnlyQuery } from "./sparqlGuard.ts";
 import type { SparqlResult } from "../extract.ts";
-import type { Binding } from "../../src/types/graphChat.ts";
+import type { Binding } from "../../shared/contracts/graphChat.ts";
 
 const LRU_SIZE = Number(process.env.SPARQL_STORES) || 8;
 

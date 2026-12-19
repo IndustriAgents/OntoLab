@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
-import type { DecisionBank, DecisionTemplate, DecisionTemplateKind } from "../../../../src/types/decision.ts";
-import type { TBoxModel } from "../../../../src/types/tbox.ts";
-import { localName } from "../../../../src/lib/ontology/iri.ts";
+import type { DecisionBank, DecisionTemplate, DecisionTemplateKind } from "../../../../shared/contracts/decision.ts";
+import type { TBoxModel } from "../../../../shared/contracts/tbox.ts";
+import { localName } from "../../../../shared/ontology/iri.ts";
 import { isCliProvider } from "../../../../server/cli/catalog.ts";
 import { HttpError } from "../../../../server/http.ts";
 import { resolveModel } from "../../../../server/providers.ts";

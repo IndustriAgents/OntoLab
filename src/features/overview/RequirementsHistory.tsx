@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Requirements, RequirementsVersion } from "../../types/project";
+import type { Requirements, RequirementsVersion } from "../../../shared/contracts/project";
 
 export function RequirementsHistory({
   versions,

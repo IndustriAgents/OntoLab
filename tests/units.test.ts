@@ -8,8 +8,8 @@ import { assertReadOnlyQuery } from "../server/services/sparqlGuard.ts";
 import { parseDocument } from "../server/services/parsing.ts";
 import { createLocalStore } from "../server/store/local.ts";
 import { scoreChunks } from "../server/store/search.ts";
-import { mergeAboxes, findPossibleDuplicates, diffContents } from "../src/lib/ontology/aboxMerge.ts";
-import type { DocumentChunk, ExtractionRun, Project } from "../src/types/project.ts";
+import { mergeAboxes, findPossibleDuplicates, diffContents } from "../shared/ontology/aboxMerge.ts";
+import type { DocumentChunk, ExtractionRun, Project } from "../shared/contracts/project.ts";
 
 /** A minimal, valid two-page PDF with one line of text per page. */
 function makePdf(pages: string[]): Buffer {

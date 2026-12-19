@@ -1,9 +1,9 @@
-import type { GraphCard, ReusePreview } from "../types/projectObjects";
+import type { GraphCard, ReusePreview } from "../../shared/contracts/projectObjects";
 
-import type { Project, ProjectDocument, OntologyRevision, RevisionWithContent, RunView, DocumentText } from "../types/project";
-import type { CorpusPlan, ExtractionChoices, CorpusUpdateMode, CorpusMember, CorpusChangeSummary } from "../types/corpus";
-import type { ChunkSettings } from "../types/research";
-import type { ValidationIssue } from "../types/abox";
+import type { Project, ProjectDocument, OntologyRevision, RevisionWithContent, RunView, DocumentText } from "../../shared/contracts/project";
+import type { CorpusPlan, ExtractionChoices, CorpusUpdateMode, CorpusMember, CorpusChangeSummary } from "../../shared/contracts/corpus";
+import type { ChunkSettings } from "../../shared/contracts/research";
+import type { ValidationIssue } from "../../shared/contracts/abox";
 import { request } from "./http";
 const root = (id: string) => `api/projects/${encodeURIComponent(id)}`;
 const path = (id: string) => `${root(id)}/corpus`;

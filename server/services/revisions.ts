@@ -7,10 +7,10 @@ import { corpusUserEdit, normalizeCorpusLiterals } from "../../src/lib/corpusGra
 // fails with 409 when someone else committed in between (stale parent).
 // Restoring an old revision commits a NEW revision with its content.
 
-import type { OntologyRevision, RevisionContent, RevisionDiff, RevisionSource, RevisionWithContent } from "../../src/types/project.ts";
-import type { ABoxIndividual, ABoxResult, ManualEdit } from "../../src/types/abox.ts";
-import type { OntoModule } from "../../src/types/validation.ts";
-import { diffContents } from "../../src/lib/ontology/aboxMerge.ts";
+import type { OntologyRevision, RevisionContent, RevisionDiff, RevisionSource, RevisionWithContent } from "../../shared/contracts/project.ts";
+import type { ABoxIndividual, ABoxResult, ManualEdit } from "../../shared/contracts/abox.ts";
+import type { OntoModule } from "../../shared/contracts/validation.ts";
+import { diffContents } from "../../shared/ontology/aboxMerge.ts";
 import { HttpError } from "../http.ts";
 import { ConflictError } from "../store/types.ts";
 import { iso, newId, type ServiceCtx } from "./context.ts";

@@ -1,7 +1,7 @@
-import { factKey } from "../../src/lib/ontology/factReview.ts";
-import type { ABoxResult, ABoxIndividual, EvidenceRef } from "../../src/types/abox.ts";
-import type { TBoxModel } from "../../src/types/tbox.ts";
-import { mergeEvidence, mergeOrigins } from "../../src/lib/ontology/aboxMerge.ts";
+import { factKey } from "../../shared/ontology/factReview.ts";
+import type { ABoxResult, ABoxIndividual, EvidenceRef } from "../../shared/contracts/abox.ts";
+import type { TBoxModel } from "../../shared/contracts/tbox.ts";
+import { mergeEvidence, mergeOrigins } from "../../shared/ontology/aboxMerge.ts";
 
 // Reconcile after all windows are present. Only repair references, never
 // identify two people from their names or rewrite an accepted assertion.

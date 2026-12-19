@@ -7,7 +7,7 @@
 // class names mentioned in the text and quotes the sentence it found them in,
 // so evidence verification has real work to do.
 
-import type { ExtractDoc } from "../src/types/abox.ts";
+import type { ExtractDoc } from "../shared/contracts/abox.ts";
 
 interface MockCall {
   schema: Record<string, unknown>;

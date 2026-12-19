@@ -1,5 +1,5 @@
-import { graphPageSize, type GraphCard } from "../../src/types/projectObjects.ts";
-import type { ActivitySummary, ObjectPage, ProjectItem, SourceItem } from "../../src/types/projectObjects.ts";
+import { graphPageSize, type GraphCard } from "../../shared/contracts/projectObjects.ts";
+import type { ActivitySummary, ObjectPage, ProjectItem, SourceItem } from "../../shared/contracts/projectObjects.ts";
 import { isOntologyRevision } from "../../src/lib/runNavigation.ts";
 import { HttpError } from "../http.ts";
 import type { ServiceCtx } from "./context.ts";

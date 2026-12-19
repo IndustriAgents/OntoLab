@@ -1,8 +1,8 @@
-import type { ABoxResult } from "../src/types/abox";
+import type { ABoxResult } from "../shared/contracts/abox";
 import { reconcileCandidates } from "../research/eval/archived/adaptiveReview";
 import { it, expect, vi } from "vitest";
 import { readFileSync } from "node:fs";
-import { parseTBox } from "../src/lib/ontology/tboxParser";
+import { parseTBox } from "../shared/ontology/tboxParser";
 import { compactRelationSchema } from "../server/services/compactRelationSchema";
 import { evidenceContext } from "../src/lib/evidenceContext";
 import { existingPropertyFor } from "../server/proposedFacts";

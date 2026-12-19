@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
-import { parseTBox } from "../src/lib/ontology/tboxParser";
+import { parseTBox } from "../shared/ontology/tboxParser";
 import { expect, it } from "vitest";
 import { compactRelationSchema } from "../server/services/compactRelationSchema.ts";
-import type { TBoxModel } from "../src/types/tbox.ts";
+import type { TBoxModel } from "../shared/contracts/tbox.ts";
 
 const person = "urn:sample:class:Person";
 const parent = "https://example.test/prop/parent";

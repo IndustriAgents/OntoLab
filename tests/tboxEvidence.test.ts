@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { RunResearch } from "../src/types/research";
-import type { JobCheckpoint, ResearchInputs, RevisionWithContent, RunView } from "../src/types/project";
+import type { RunResearch } from "../shared/contracts/research";
+import type { JobCheckpoint, ResearchInputs, RevisionWithContent, RunView } from "../shared/contracts/project";
 import { buildTboxEvidence, passageStatus, questionMatches } from "../src/lib/tboxEvidence";
 import { groundTerms } from "../server/services/inductionAxioms.ts";
 import { topicChunkEvidence, readableChunkPreview } from "../src/lib/tboxEvidence";

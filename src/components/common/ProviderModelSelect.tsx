@@ -1,6 +1,6 @@
 import { useId } from "react";
 import type { ProviderId, ProviderInfo } from "../../lib/api";
-import { providerGroups } from "../../lib/providerGroups";
+import { providerGroups } from "../../../shared/domain/providerGroups";
 
 interface Props {
   providers: ProviderInfo[];

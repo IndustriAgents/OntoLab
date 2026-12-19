@@ -1,4 +1,4 @@
-import type { ABoxIndividual } from "../../src/types/abox.ts";
+import type { ABoxIndividual } from "../../shared/contracts/abox.ts";
 
 // Never attach prior passages as evidence for a new assertion. Give one
 // disambiguation hint per repeated name, leaving the decision to review.

@@ -14,8 +14,8 @@ import * as runs from "../../../server/services/runs.ts";
 import { stopSparqlPool } from "../../../server/services/sparqlPool.ts";
 import { resolveModel } from "../../../server/providers.ts";
 import { callStructured } from "../../../server/structured.ts";
-import { parseTBox } from "../../../src/lib/ontology/tboxParser.ts";
-import type { ABoxResult } from "../../../src/types/abox.ts";
+import { parseTBox } from "../../../shared/ontology/tboxParser.ts";
+import type { ABoxResult } from "../../../shared/contracts/abox.ts";
 
 const { values } = parseArgs({
   options: {

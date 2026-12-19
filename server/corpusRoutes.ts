@@ -7,9 +7,9 @@ import { StatusResponse, headerString } from "./router.ts";
 import { HttpError } from "./http.ts";
 import { MAX_UPLOAD_BYTES } from "./config.ts";
 import { requireString, optionalString } from "./validation.ts";
-import type { CorpusUpdateMode } from "../src/types/corpus.ts";
+import type { CorpusUpdateMode } from "../shared/contracts/corpus.ts";
 import * as corpora from "./services/corpora.ts";
-import type { ChunkSettings } from "../src/types/research.ts";
+import type { ChunkSettings } from "../shared/contracts/research.ts";
 
 const ids = (value: unknown) => {
   if (!Array.isArray(value) || value.length > 10000 || value.some((v) => typeof v !== "string" || v.length > 10000))

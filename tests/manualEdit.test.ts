@@ -1,7 +1,7 @@
 // Manual knowledge editing: every change is validated against the ontology before it is committed.
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { startApp, type TestApp, type Client } from "./helpers.ts";
-import { TTL, C } from "../src/lib/ontology/manualEditing.fixture.ts";
+import { TTL, C } from "../shared/ontology/manualEditing.fixture.ts";
 
 let app: TestApp;
 let alice: Client;

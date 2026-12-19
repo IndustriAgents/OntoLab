@@ -1,5 +1,5 @@
-import type { RunStepKind } from "../types/project";
-import type { ChunkMetrics, ChunkSettings } from "../types/research";
+import type { RunStepKind } from "../../shared/contracts/project";
+import type { ChunkMetrics, ChunkSettings } from "../../shared/contracts/research";
 
 /** Compare configuration values independently of JSON/Postgres object key order. */
 export function chunkSettingsKey(s: ChunkSettings): string {

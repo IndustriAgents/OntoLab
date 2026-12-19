@@ -8,7 +8,7 @@ import { corpusKeys } from "../../lib/corpusApi";
 import { qk } from "../../lib/projectApi";
 import { InlineError, LoadingState, PageHead, StatusBadge } from "../../components/ui/ui";
 import { ForceGraph, type GraphNode, type GraphEdge } from "../explore/ForceGraph";
-import type { Binding } from "../../types/graphChat";
+import type { Binding } from "../../../shared/contracts/graphChat";
 import "./connections.css";
 
 export default function ExternalGraphPage() {

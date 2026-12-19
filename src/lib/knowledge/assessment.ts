@@ -1,9 +1,9 @@
 import { introducedConflict } from "./preflight";
-import type { ABoxIndividual, ABoxObjectProp, ABoxResult } from "../../types/abox";
-import type { TBoxModel } from "../../types/tbox";
-import { typeClosure } from "../ontology/hierarchy";
-import { localName } from "../ontology/iri";
-import { displayName } from "../ontology/resolution";
+import type { ABoxIndividual, ABoxObjectProp, ABoxResult } from "../../../shared/contracts/abox";
+import type { TBoxModel } from "../../../shared/contracts/tbox";
+import { typeClosure } from "../../../shared/ontology/hierarchy";
+import { localName } from "../../../shared/ontology/iri";
+import { displayName } from "../../../shared/ontology/resolution";
 
 export interface SharedTarget {
   property: string;

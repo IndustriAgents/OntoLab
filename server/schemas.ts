@@ -4,8 +4,8 @@
 // "decimal", which serialised to the invalid IRI <decimal> and broke both the
 // Turtle export and every SPARQL competency question.
 
-import type { TBoxModel } from "../src/types/tbox.ts";
-import { COMMON_DATATYPES, normalizeDatatype, localName, RDFS_LITERAL, XSD } from "../src/lib/ontology/iri.ts";
+import type { TBoxModel } from "../shared/contracts/tbox.ts";
+import { COMMON_DATATYPES, normalizeDatatype, localName, RDFS_LITERAL, XSD } from "../shared/ontology/iri.ts";
 
 export type JsonSchema = Record<string, unknown>;
 

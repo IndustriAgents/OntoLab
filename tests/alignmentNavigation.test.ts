@@ -8,7 +8,7 @@ import ActivityPage from "../src/features/runs/ActivityPage";
 import { ProjectNavigation } from "../src/app/ProjectNavigation";
 import { qk } from "../src/lib/projectApi";
 import { corpusKeys } from "../src/lib/corpusApi";
-import type { RunView } from "../src/types/project";
+import type { RunView } from "../shared/contracts/project";
 
 vi.mock("../src/app/project", () => ({ useProject: () => ({ pid: "p", project: { name: "Lab" }, revisions: [] }) }));
 const run = (patch: Partial<RunView> = {}) =>

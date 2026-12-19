@@ -1,4 +1,4 @@
-import type { Evaluation, EvaluationAttempt, EvaluationReport } from "../types/evaluation";
+import type { Evaluation, EvaluationAttempt, EvaluationReport } from "../../shared/contracts/evaluation";
 
 export function scoreEvaluation(
   item: Evaluation,

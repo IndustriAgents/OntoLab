@@ -7,7 +7,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useProject } from "../../app/project";
 import { useAuth } from "../../app/auth";
 import { api, qk } from "../../lib/projectApi";
-import type { RunView } from "../../types/project";
+import type { RunView } from "../../../shared/contracts/project";
 import { fmtSize } from "../../lib/format";
 import { Dropzone } from "../../components/Dropzone";
 import { ConfirmButton, EmptyState, ErrorState, Inspector, InlineError, LoadingState, PageHead, fmtDate } from "../../components/ui/ui";

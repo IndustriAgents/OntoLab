@@ -1,5 +1,5 @@
-import type { DocumentChunk, DocumentText } from "../../src/types/project.ts";
-import type { ChunkSettings, TokenChunkSettings } from "../../src/types/research.ts";
+import type { DocumentChunk, DocumentText } from "../../shared/contracts/project.ts";
+import type { ChunkSettings, TokenChunkSettings } from "../../shared/contracts/research.ts";
 import { generationCounter, embeddingCounter, embeddingProfile } from "../ml/tokenization.ts";
 import { tokenSpans } from "../ml/tokenSplitting.ts";
 import { chunkEmbeddingText } from "./vectorIndex.ts";

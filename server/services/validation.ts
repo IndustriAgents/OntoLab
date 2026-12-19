@@ -2,14 +2,14 @@
 // stored as a report tied to the revision AND its content hash — so a report
 // produced before a draft was edited is recognisably stale.
 
-import type { CqResult, ReasonerSummary, RevisionContent, StoredValidationReport } from "../../src/types/project.ts";
-import type { ReasonerReport } from "../../src/lib/ontology/reasoner/index.ts";
-import type { ABoxResult, ValidationIssue } from "../../src/types/abox.ts";
-import { validateABox } from "../../src/lib/ontology/aboxValidator.ts";
-import { diffIssues, touchedIds, type ChangeCheck, type DraftCheck } from "../../src/lib/ontology/changeCheck.ts";
-import { validateShaclDetailed } from "../../src/lib/ontology/shaclValidator.ts";
-import { validateOntology } from "../../src/lib/ontology/validate.ts";
-import type { ShaclExecution } from "../../src/types/transparency.ts";
+import type { CqResult, ReasonerSummary, RevisionContent, StoredValidationReport } from "../../shared/contracts/project.ts";
+import type { ReasonerReport } from "../../shared/ontology/reasoner/index.ts";
+import type { ABoxResult, ValidationIssue } from "../../shared/contracts/abox.ts";
+import { validateABox } from "../../shared/ontology/aboxValidator.ts";
+import { diffIssues, touchedIds, type ChangeCheck, type DraftCheck } from "../../shared/ontology/changeCheck.ts";
+import { validateShaclDetailed } from "../../shared/ontology/shaclValidator.ts";
+import { validateOntology } from "../../shared/ontology/validate.ts";
+import type { ShaclExecution } from "../../shared/contracts/transparency.ts";
 import { HttpError } from "../http.ts";
 import { competencyQuestion, mergedGraphTurtle, type CallContext } from "../extract.ts";
 import { querySparql } from "./sparqlPool.ts";

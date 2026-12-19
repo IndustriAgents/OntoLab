@@ -1,9 +1,9 @@
-import { mintUri } from "../../src/lib/ontology/uri.ts";
-import type { ABoxResult } from "../../src/types/abox.ts";
-import type { TBoxModel } from "../../src/types/tbox.ts";
-import { localName } from "../../src/lib/ontology/iri.ts";
+import { mintUri } from "../../shared/ontology/uri.ts";
+import type { ABoxResult } from "../../shared/contracts/abox.ts";
+import type { TBoxModel } from "../../shared/contracts/tbox.ts";
+import { localName } from "../../shared/ontology/iri.ts";
 import type { GraphBackend } from "../graphchat/backend.ts";
-import type { SparqlRun } from "../../src/types/graphChat.ts";
+import type { SparqlRun } from "../../shared/contracts/graphChat.ts";
 import type { Passage } from "../graphchat/turn.ts";
 
 const normalize = (s: string) => s.toLowerCase().trim().replace(/\s+/g, " ");

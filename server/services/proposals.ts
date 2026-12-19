@@ -5,13 +5,13 @@
 // shown with example quotes; accepting a proposal turns it into T-Box
 // additions in a new revision.
 
-import type { RevisionContent, TermProposal, UnmatchedTerm } from "../../src/types/project.ts";
-import type { ABoxIndividual, ABoxResult, EvidenceRef, FactReview, PendingFact } from "../../src/types/abox.ts";
-import type { TBoxModel } from "../../src/types/tbox.ts";
-import type { OntoModule } from "../../src/types/validation.ts";
+import type { RevisionContent, TermProposal, UnmatchedTerm } from "../../shared/contracts/project.ts";
+import type { ABoxIndividual, ABoxResult, EvidenceRef, FactReview, PendingFact } from "../../shared/contracts/abox.ts";
+import type { TBoxModel } from "../../shared/contracts/tbox.ts";
+import type { OntoModule } from "../../shared/contracts/validation.ts";
 import { DataFactory, Writer, type Quad } from "n3";
-import { localName, namespaceOf, SKOS } from "../../src/lib/ontology/iri.ts";
-import { serializeTBoxStructured, toTermLocalName, type RawTBox } from "../../src/lib/ontology/tboxSerializer.ts";
+import { localName, namespaceOf, SKOS } from "../../shared/ontology/iri.ts";
+import { serializeTBoxStructured, toTermLocalName, type RawTBox } from "../../shared/ontology/tboxSerializer.ts";
 import { cosine, type Embedder } from "../ml/embeddings.ts";
 import { newId } from "./context.ts";
 

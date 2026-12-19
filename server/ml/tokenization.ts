@@ -1,9 +1,9 @@
 import { HttpError } from "../http.ts";
 import { getEncoding } from "js-tiktoken";
 import { EMBEDDINGS_LOCAL_MODEL, EMBEDDINGS_PROVIDER_MODEL, MODEL_CACHE_DIR } from "../config.ts";
-import type { EmbeddingProfile } from "../../src/types/research.ts";
+import type { EmbeddingProfile } from "../../shared/contracts/research.ts";
 import type { TokenCounter } from "./tokenSplitting.ts";
-export { defaultGenerationBudget } from "../../src/lib/generationLimits.ts";
+export { defaultGenerationBudget } from "../../shared/domain/generationLimits.ts";
 
 export const byteCounter: TokenCounter = {
   id: "utf8-byte-upper-estimate-v1",

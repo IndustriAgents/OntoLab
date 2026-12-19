@@ -1,6 +1,6 @@
 import { it, expect, afterAll } from "vitest";
-import { parseTBox } from "../src/lib/ontology/tboxParser";
-import type { RevisionWithContent } from "../src/types/project";
+import { parseTBox } from "../shared/ontology/tboxParser";
+import type { RevisionWithContent } from "../shared/contracts/project";
 import { projectBackend } from "../server/graphchat/backend";
 import { stopSparqlPool } from "../server/services/sparqlPool";
 import { planLookup, lookupAnswer } from "../server/services/queryPlanning";

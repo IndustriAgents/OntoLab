@@ -1,9 +1,9 @@
-import type { ABoxResult, ExtractDoc } from "../../src/types/abox.ts";
-import type { DocumentChunk, DocumentText, SectionSpan } from "../../src/types/project.ts";
-import type { TBoxModel } from "../../src/types/tbox.ts";
-import { localName, XSD } from "../../src/lib/ontology/iri.ts";
-import { ancestorsOf } from "../../src/lib/ontology/hierarchy.ts";
-import { locateQuote } from "../../src/lib/sourceQuote.ts";
+import type { ABoxResult, ExtractDoc } from "../../shared/contracts/abox.ts";
+import type { DocumentChunk, DocumentText, SectionSpan } from "../../shared/contracts/project.ts";
+import type { TBoxModel } from "../../shared/contracts/tbox.ts";
+import { localName, XSD } from "../../shared/ontology/iri.ts";
+import { ancestorsOf } from "../../shared/ontology/hierarchy.ts";
+import { locateQuote } from "../../shared/domain/sourceQuote.ts";
 
 const titleKey = (value: string) =>
   value

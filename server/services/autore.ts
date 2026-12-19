@@ -1,9 +1,9 @@
 import { readFile } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { createHash } from "node:crypto";
-import type { TBoxModel, TBoxProperty } from "../../src/types/tbox.ts";
-import type { ExtractDoc } from "../../src/types/abox.ts";
-import { localName } from "../../src/lib/ontology/iri.ts";
+import type { TBoxModel, TBoxProperty } from "../../shared/contracts/tbox.ts";
+import type { ExtractDoc } from "../../shared/contracts/abox.ts";
+import { localName } from "../../shared/ontology/iri.ts";
 import { executionSettings } from "../executionSettings.ts";
 import { HttpError } from "../http.ts";
 import { conformAbox } from "../validation.ts";

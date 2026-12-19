@@ -3,8 +3,8 @@ const { call } = vi.hoisted(() => ({ call: vi.fn() }));
 vi.mock("../server/structured.ts", () => ({ callStructured: call }));
 import { reviewExtractionAssertions } from "../research/eval/archived/assertionReview.ts";
 import { extractABox } from "../research/eval/archived/extract.ts";
-import { parseTBox } from "../src/lib/ontology/tboxParser.ts";
-import type { ABoxResult } from "../src/types/abox.ts";
+import { parseTBox } from "../shared/ontology/tboxParser.ts";
+import type { ABoxResult } from "../shared/contracts/abox.ts";
 const tbox =
   parseTBox(`@prefix :<urn:review:>. @prefix owl:<http://www.w3.org/2002/07/owl#>. @prefix rdfs:<http://www.w3.org/2000/01/rdf-schema#>. @prefix xsd:<http://www.w3.org/2001/XMLSchema#>.
 :Study a owl:Class. :Tool a owl:Class. :description a owl:DatatypeProperty; rdfs:range xsd:string. :limitation a owl:DatatypeProperty; rdfs:domain :Study; rdfs:range xsd:string. :version a owl:DatatypeProperty; rdfs:domain :Tool; rdfs:range xsd:string.`);

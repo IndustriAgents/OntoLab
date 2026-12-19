@@ -1,4 +1,4 @@
-import type { TBoxModel } from "../../src/types/tbox.ts";
+import type { TBoxModel } from "../../shared/contracts/tbox.ts";
 import { createHash } from "node:crypto";
 
 export interface MentionGroup {

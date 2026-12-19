@@ -1,6 +1,6 @@
 import { randomUUID, createHash } from "node:crypto";
-import type { ChunkExperiment, ChunkSettings, ResearchInputs, RunResearch } from "../../src/types/research.ts";
-import type { ExtractionRun, ProjectDocument, DocumentChunk } from "../../src/types/project.ts";
+import type { ChunkExperiment, ChunkSettings, ResearchInputs, RunResearch } from "../../shared/contracts/research.ts";
+import type { ExtractionRun, ProjectDocument, DocumentChunk } from "../../shared/contracts/project.ts";
 import { chunkMetrics, chunkSettingsKey } from "../../src/lib/research.ts";
 import { CHUNK_CHARS, CHUNK_OVERLAP, MAX_DOCUMENTS_PER_PROJECT, STORAGE_QUOTA_BYTES } from "../config.ts";
 import { HttpError } from "../http.ts";
@@ -11,7 +11,7 @@ import { buildTokenChunks, validateTokenSettings } from "./tokenChunking.ts";
 import { embeddingProfiles } from "../ml/tokenization.ts";
 import { chunkText, sectionPathAt } from "./chunking.ts";
 import type { StoredDocumentText } from "../store/types.ts";
-import { chunkCoverage } from "../../src/lib/chunkCoverage.ts";
+import { chunkCoverage } from "../../shared/domain/chunkCoverage.ts";
 
 const preprocessingVersion = (settings: ChunkSettings) => (settings.unit === "tokens" ? "chunking-tokens-v1" : "chunking-v1");
 

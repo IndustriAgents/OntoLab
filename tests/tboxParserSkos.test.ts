@@ -2,7 +2,7 @@
 // readable labels: otherwise matching, retrieval and prompts see only UUIDs.
 
 import { describe, expect, it } from "vitest";
-import { parseTBox } from "../src/lib/ontology/tboxParser.ts";
+import { parseTBox } from "../shared/ontology/tboxParser.ts";
 
 const TTL = `@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .

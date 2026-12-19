@@ -7,7 +7,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "../../app/auth";
 import { graphResultHref } from "../../lib/runNavigation";
 import { api, qk } from "../../lib/projectApi";
-import type { ProjectSummary } from "../../types/project";
+import type { ProjectSummary } from "../../../shared/contracts/project";
 import {
   ConfirmButton,
   EmptyState,

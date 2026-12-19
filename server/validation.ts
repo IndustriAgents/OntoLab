@@ -3,13 +3,13 @@
 // them, so a malformed payload is a 400 with a useful message rather than a
 // "Cannot read properties of undefined" surfacing as a 502.
 
-import type { TBoxModel } from "../src/types/tbox.ts";
-import type { ABoxResult, ABoxIndividual, EvidenceRef, ExtractDoc } from "../src/types/abox.ts";
-import type { UnmatchedTerm } from "../src/types/project.ts";
-import { localName } from "../src/lib/ontology/iri.ts";
+import type { TBoxModel } from "../shared/contracts/tbox.ts";
+import type { ABoxResult, ABoxIndividual, EvidenceRef, ExtractDoc } from "../shared/contracts/abox.ts";
+import type { UnmatchedTerm } from "../shared/contracts/project.ts";
+import { localName } from "../shared/ontology/iri.ts";
 import { badRequest } from "./http.ts";
 import { MAX_DOC_CHARS, MAX_FILE_BASE64 } from "./config.ts";
-import { normalizeDatatype } from "../src/lib/ontology/iri.ts";
+import { normalizeDatatype } from "../shared/ontology/iri.ts";
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 const isStr = (v: unknown): v is string => typeof v === "string";

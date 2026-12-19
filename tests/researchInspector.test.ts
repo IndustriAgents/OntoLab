@@ -2,8 +2,8 @@ import { gzipSync, gunzipSync } from "node:zlib";
 import { readFile } from "node:fs/promises";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { startApp, driveRun, type TestApp, type Client } from "./helpers.ts";
-import type { ProjectDocument, DocumentText, RunView, RevisionWithContent } from "../src/types/project.ts";
-import type { RunResearch, ChunkExperiment } from "../src/types/research.ts";
+import type { ProjectDocument, DocumentText, RunView, RevisionWithContent } from "../shared/contracts/project.ts";
+import type { RunResearch, ChunkExperiment } from "../shared/contracts/research.ts";
 import { chunkText } from "../server/services/chunking.ts";
 
 const TBOX = await readFile(new URL("../samples/mechatronic-tbox.ttl", import.meta.url), "utf8");

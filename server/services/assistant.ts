@@ -16,7 +16,7 @@ import { scoreChunks } from "../store/search.ts";
 //   propose  — produces a DRAFT revision plus its diff and validation impact.
 //              Nothing changes until the user commits that draft.
 
-import type { ABoxIndividual, ABoxResult } from "../../src/types/abox.ts";
+import type { ABoxIndividual, ABoxResult } from "../../shared/contracts/abox.ts";
 import type {
   AnswerRoute,
   Citation,
@@ -25,12 +25,12 @@ import type {
   DocumentChunk,
   ProposalSummary,
   RevisionWithContent,
-} from "../../src/types/project.ts";
-import type { TBoxModel } from "../../src/types/tbox.ts";
-import { diffContents } from "../../src/lib/ontology/aboxMerge.ts";
-import { validateABox } from "../../src/lib/ontology/aboxValidator.ts";
-import { localName } from "../../src/lib/ontology/iri.ts";
-import { displayName } from "../../src/lib/ontology/resolution.ts";
+} from "../../shared/contracts/project.ts";
+import type { TBoxModel } from "../../shared/contracts/tbox.ts";
+import { diffContents } from "../../shared/ontology/aboxMerge.ts";
+import { validateABox } from "../../shared/ontology/aboxValidator.ts";
+import { localName } from "../../shared/ontology/iri.ts";
+import { displayName } from "../../shared/ontology/resolution.ts";
 import { HttpError } from "../http.ts";
 import { callStructured } from "../structured.ts";
 import { buildCQSchema } from "../schemas.ts";

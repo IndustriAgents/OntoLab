@@ -4,10 +4,10 @@
 // under a new IRI) is rewritten everywhere it is used; individuals still using
 // a removed term are flagged for review instead of silently left invalid.
 
-import type { ABoxIndividual, ABoxResult } from "../../src/types/abox.ts";
-import type { MigrationReport } from "../../src/types/project.ts";
-import type { TBoxModel } from "../../src/types/tbox.ts";
-import { localName } from "../../src/lib/ontology/iri.ts";
+import type { ABoxIndividual, ABoxResult } from "../../shared/contracts/abox.ts";
+import type { MigrationReport } from "../../shared/contracts/project.ts";
+import type { TBoxModel } from "../../shared/contracts/tbox.ts";
+import { localName } from "../../shared/ontology/iri.ts";
 
 type Kind = "class" | "object" | "data";
 interface Term {

@@ -13,8 +13,8 @@ import { gunzip } from "node:zlib";
 import { promisify } from "node:util";
 import { MAX_ARCHIVE_BYTES, MAX_ARCHIVE_EXPANDED_BYTES } from "../config.ts";
 
-import { ARCHIVE_FORMAT, ARCHIVE_VERSION, type Project, type ProjectArchive, type RevisionContent } from "../../src/types/project.ts";
-import { serializeABox } from "../../src/lib/ontology/aboxSerializer.ts";
+import { ARCHIVE_FORMAT, ARCHIVE_VERSION, type Project, type ProjectArchive, type RevisionContent } from "../../shared/contracts/project.ts";
+import { serializeABox } from "../../shared/ontology/aboxSerializer.ts";
 import { HttpError } from "../http.ts";
 import { iso, newId, type ServiceCtx } from "./context.ts";
 import { createProject, requireProject } from "./projects.ts";

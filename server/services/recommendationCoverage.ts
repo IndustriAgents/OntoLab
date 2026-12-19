@@ -1,4 +1,4 @@
-import type { ABoxResult, ExtractDoc } from "../../src/types/abox.ts";
+import type { ABoxResult, ExtractDoc } from "../../shared/contracts/abox.ts";
 
 /** Explicit source cues only. This requests model review; it never invents a
  * subject/property or accepts a fact. Lexical coverage is not entailment. */

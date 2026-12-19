@@ -1,6 +1,6 @@
-import type { AlignmentMapping, RevisionContent } from "../types/project";
-import type { AlignmentSetup } from "../types/alignment";
-import type { AlignmentRecord } from "../types/transparency";
+import type { AlignmentMapping, RevisionContent } from "../../shared/contracts/project";
+import type { AlignmentSetup } from "../../shared/contracts/alignment";
+import type { AlignmentRecord } from "../../shared/contracts/transparency";
 
 export const ALIGNMENT_MODULE = "alignment.ttl";
 export const alignmentKey = (mapping: Pick<AlignmentMapping, "source" | "target" | "kind">) =>

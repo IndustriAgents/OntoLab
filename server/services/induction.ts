@@ -1,5 +1,5 @@
-import { projectForBuild } from "../../src/lib/requirementsVersions.ts";
-import type { TechnicalResult } from "../../src/types/research.ts";
+import { projectForBuild } from "../../shared/domain/requirementsVersions.ts";
+import type { TechnicalResult } from "../../shared/contracts/research.ts";
 // Ontology induction from the project's own documents (A2). Replaces the old
 // browser-side "generate a T-Box from pasted documents" path with a server run
 // over the stored chunks, decomposed the way LLMs4OL (ISWC 2023–2025) frames the
@@ -30,9 +30,9 @@ import type {
   RunOptions,
   RunStep,
   TermEvidence,
-} from "../../src/types/project.ts";
-import type { TBoxModel } from "../../src/types/tbox.ts";
-import { parseTBox, mergeTBox } from "../../src/lib/ontology/tboxParser.ts";
+} from "../../shared/contracts/project.ts";
+import type { TBoxModel } from "../../shared/contracts/tbox.ts";
+import { parseTBox, mergeTBox } from "../../shared/ontology/tboxParser.ts";
 import {
   serializeTBoxStructured,
   toTermLocalName,
@@ -40,10 +40,10 @@ import {
   type RawTBoxClass,
   type RawTBoxDataProp,
   type RawTBoxObjectProp,
-} from "../../src/lib/ontology/tboxSerializer.ts";
+} from "../../shared/ontology/tboxSerializer.ts";
 import { Parser, Writer } from "n3";
-import { localName, OWL, RDFS, XSD } from "../../src/lib/ontology/iri.ts";
-import { pitfallCounts, repairInstruction, scanPitfalls } from "../../src/lib/ontology/pitfalls.ts";
+import { localName, OWL, RDFS, XSD } from "../../shared/ontology/iri.ts";
+import { pitfallCounts, repairInstruction, scanPitfalls } from "../../shared/ontology/pitfalls.ts";
 import { HttpError } from "../http.ts";
 import { callStructured } from "../structured.ts";
 import type { CallContext } from "../extract.ts";
@@ -69,7 +69,7 @@ import {
   knownNames,
   type AxiomUnit,
 } from "./inductionAxioms.ts";
-import { reasonModules, explanationLines } from "../../src/lib/ontology/reasoner/index.ts";
+import { reasonModules, explanationLines } from "../../shared/ontology/reasoner/index.ts";
 import { iso, type ServiceCtx } from "./context.ts";
 import type { StepOutput } from "./runs.ts";
 

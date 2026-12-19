@@ -1,4 +1,4 @@
-import type { ABoxResult, ExtractDoc } from "../../src/types/abox.ts";
+import type { ABoxResult, ExtractDoc } from "../../shared/contracts/abox.ts";
 
 /** Keep a source-present acronym when a generated label invents its full form.
  * Does not guess names, merge entities, or change assertion values/identities. */

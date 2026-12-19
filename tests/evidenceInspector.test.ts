@@ -1,12 +1,12 @@
 import { readFile } from "node:fs/promises";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { createLocalStore } from "../server/store/local.ts";
-import { listFacts } from "../src/lib/ontology/factReview.ts";
+import { listFacts } from "../shared/ontology/factReview.ts";
 import { buildTboxEvidence } from "../src/lib/tboxEvidence.ts";
-import type { EvidenceRef } from "../src/types/abox.ts";
-import type { EvidenceInspection, EvidenceStructure, EvidenceTarget } from "../src/types/evidence.ts";
-import type { DocumentText, ProjectDocument, RevisionWithContent, RunView } from "../src/types/project.ts";
-import type { RunResearch } from "../src/types/research.ts";
+import type { EvidenceRef } from "../shared/contracts/abox.ts";
+import type { EvidenceInspection, EvidenceStructure, EvidenceTarget } from "../shared/contracts/evidence.ts";
+import type { DocumentText, ProjectDocument, RevisionWithContent, RunView } from "../shared/contracts/project.ts";
+import type { RunResearch } from "../shared/contracts/research.ts";
 import { startApp, driveRun, type Client, type TestApp } from "./helpers.ts";
 
 const TBOX = await readFile(new URL("../samples/mechatronic-tbox.ttl", import.meta.url), "utf8");

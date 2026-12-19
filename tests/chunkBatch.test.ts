@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { startApp, type Client, type TestApp } from "./helpers.ts";
-import type { ProjectDocument } from "../src/types/project.ts";
-import type { ChunkExperiment, ChunkSettings } from "../src/types/research.ts";
+import type { ProjectDocument } from "../shared/contracts/project.ts";
+import type { ChunkExperiment, ChunkSettings } from "../shared/contracts/research.ts";
 import { hasMatchingChunks, previewChunkBatch, saveChunkBatch, type ChunkBatchItem } from "../src/lib/chunkBatch.ts";
 
 let app: TestApp, client: Client, pid: string;

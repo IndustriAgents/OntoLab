@@ -1,4 +1,4 @@
-import type { ActivitySummary, ObjectPage, ObjectView, ProjectItem } from "../types/projectObjects";
+import type { ActivitySummary, ObjectPage, ObjectView, ProjectItem } from "../../shared/contracts/projectObjects";
 import { graphResultHref, graphReviewHref } from "./runNavigation";
 import { request } from "./http";
 

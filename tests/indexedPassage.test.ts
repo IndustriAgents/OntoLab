@@ -2,7 +2,7 @@ import { flagTypeMismatches } from "../server/services/indexedPassage";
 import { expandEndpoints } from "../server/services/indexedPassage";
 import { it, expect } from "vitest";
 import { indexPassage, prepareRows, missingEvents, needsValueReview } from "../server/services/indexedPassage";
-import { parseTBox } from "../src/lib/ontology/tboxParser";
+import { parseTBox } from "../shared/ontology/tboxParser";
 import { compactRelationSchema } from "../server/services/compactRelationSchema";
 import { assembleSourceRelations } from "../server/sourceRelations";
 

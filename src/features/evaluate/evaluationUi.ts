@@ -1,4 +1,4 @@
-import type { Evaluation, EvaluationCapture, EvaluationQuestion } from "../../types/evaluation";
+import type { Evaluation, EvaluationCapture, EvaluationQuestion } from "../../../shared/contracts/evaluation";
 export const label = (value: string) => value.replaceAll("_", " ");
 export const gradeLabel = (value: string) =>
   ({ correct: "Correct", partial: "Partially correct", incorrect: "Incorrect", unassessable: "Not assessable" })[value] ?? "Unreviewed";

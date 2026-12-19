@@ -1,4 +1,4 @@
-import type { Project } from "../../../src/types/project.ts";
+import type { Project } from "../../../shared/contracts/project.ts";
 import { HttpError } from "../../http.ts";
 import { NotFoundError } from "../../store/types.ts";
 import { iso, type ServiceCtx } from "../../services/context.ts";

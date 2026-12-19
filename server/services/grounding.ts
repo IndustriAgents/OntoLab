@@ -7,10 +7,10 @@
 // Precision over recall: a link is made only for an exact (normalised) name
 // match with a single plausible hit. Anything else is left ungrounded.
 
-import type { ABoxResult } from "../../src/types/abox.ts";
-import type { TBoxModel } from "../../src/types/tbox.ts";
-import { localName } from "../../src/lib/ontology/iri.ts";
-import { displayName, normalizeEntityName } from "../../src/lib/ontology/resolution.ts";
+import type { ABoxResult } from "../../shared/contracts/abox.ts";
+import type { TBoxModel } from "../../shared/contracts/tbox.ts";
+import { localName } from "../../shared/ontology/iri.ts";
+import { displayName, normalizeEntityName } from "../../shared/ontology/resolution.ts";
 import { EXTERNAL_TIMEOUT_MS, GEONAMES_USERNAME, UMLS_API_KEY } from "../config.ts";
 
 export type GroundingSource = "wikidata" | "geonames" | "umls";

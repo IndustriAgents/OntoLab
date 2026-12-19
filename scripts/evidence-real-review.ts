@@ -7,8 +7,8 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import type { AddressInfo } from "node:net";
 import type { Client } from "../tests/helpers.ts";
-import type { ChatEvent } from "../src/types/graphChat.ts";
-import type { Conversation, DocumentText } from "../src/types/project.ts";
+import type { ChatEvent } from "../shared/contracts/graphChat.ts";
+import type { Conversation, DocumentText } from "../shared/contracts/project.ts";
 config({ path: process.env.EVIDENCE_ENV_FILE || ".env", quiet: true });
 process.env.MOCK_LLM = "1"; // enables deterministic fixture extraction; answers explicitly select Gemini
 process.env.EMBEDDINGS_BACKEND = "hash";

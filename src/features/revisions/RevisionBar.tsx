@@ -2,13 +2,13 @@
 // undo/redo edits to the working copy, and the draft → validate → commit flow.
 
 import { Link } from "react-router";
-import { listFacts } from "../../lib/ontology/factReview";
+import { listFacts } from "../../../shared/ontology/factReview";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useProject } from "../../app/project";
 import { api, qk } from "../../lib/projectApi";
-import type { OntologyRevision } from "../../types/project";
-import type { ValidationIssue } from "../../types/abox";
+import type { OntologyRevision } from "../../../shared/contracts/project";
+import type { ValidationIssue } from "../../../shared/contracts/abox";
 import { ConfirmButton, InlineError, LoadingState, Modal, StatusBadge, errorMessage, fmtDate } from "../../components/ui/ui";
 import { IconRedo, IconUndo } from "../../components/icons";
 import { ApiError } from "../../lib/http";

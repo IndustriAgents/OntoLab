@@ -1,7 +1,7 @@
-import type { ABoxIndividual, ABoxResult, EvidenceRef } from "../../../src/types/abox.ts";
-import type { TBoxModel } from "../../../src/types/tbox.ts";
-import { satisfies } from "../../../src/lib/ontology/hierarchy.ts";
-import { XSD } from "../../../src/lib/ontology/iri.ts";
+import type { ABoxIndividual, ABoxResult, EvidenceRef } from "../../../shared/contracts/abox.ts";
+import type { TBoxModel } from "../../../shared/contracts/tbox.ts";
+import { satisfies } from "../../../shared/ontology/hierarchy.ts";
+import { XSD } from "../../../shared/ontology/iri.ts";
 
 const months = "January February March April May June July August September October November December".split(" ");
 const month = "(?:" + months.join("|") + ")";

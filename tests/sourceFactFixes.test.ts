@@ -1,8 +1,8 @@
 import { correctRelationDirection } from "../server/services/relationDirection.ts";
 import { describe, expect, it } from "vitest";
 import { addBiographyDates } from "../research/eval/archived/biographyDates.ts";
-import type { ABoxIndividual, ABoxResult } from "../src/types/abox.ts";
-import type { TBoxModel, TBoxProperty } from "../src/types/tbox.ts";
+import type { ABoxIndividual, ABoxResult } from "../shared/contracts/abox.ts";
+import type { TBoxModel, TBoxProperty } from "../shared/contracts/tbox.ts";
 
 const person = "urn:kind:person",
   time = "urn:kind:time",

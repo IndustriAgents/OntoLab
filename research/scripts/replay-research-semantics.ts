@@ -1,7 +1,7 @@
 import { config } from "dotenv";
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve, join } from "node:path";
-import type { ConversationMessage } from "../../src/types/project.ts";
+import type { ConversationMessage } from "../../shared/contracts/project.ts";
 config({ path: process.env.EVIDENCE_ENV_FILE || ".env", quiet: true });
 process.env.MOCK_LLM = "0";
 const { checkAnswerSemantics } = await import("../../server/graphchat/semanticCheck.ts");

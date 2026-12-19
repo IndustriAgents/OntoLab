@@ -8,9 +8,9 @@ import * as revisions from "../server/services/revisions.ts";
 import { mockStructured } from "../server/mockLlm.ts";
 import { alignmentWorkEstimate } from "../server/services/alignment.ts";
 import { costUsd } from "../server/services/pricing.ts";
-import { parseTBox } from "../src/lib/ontology/tboxParser.ts";
-import type { AlignmentEstimate, AlignmentSetup } from "../src/types/alignment.ts";
-import type { JobCheckpoint, OntologyRevision, RevisionWithContent, RunView } from "../src/types/project.ts";
+import { parseTBox } from "../shared/ontology/tboxParser.ts";
+import type { AlignmentEstimate, AlignmentSetup } from "../shared/contracts/alignment.ts";
+import type { JobCheckpoint, OntologyRevision, RevisionWithContent, RunView } from "../shared/contracts/project.ts";
 
 const ontology = (namespace: string) => `@prefix : <${namespace}> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .

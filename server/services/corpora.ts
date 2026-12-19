@@ -1,8 +1,8 @@
 import { RHF_VERSION } from "./rhf.ts";
 import { AUTORE_MODEL, extractionEngine } from "./autore.ts";
-import { validateABox } from "../../src/lib/ontology/aboxValidator.ts";
+import { validateABox } from "../../shared/ontology/aboxValidator.ts";
 import { createHash } from "node:crypto";
-import type { Project, ProjectDocument, RevisionContent } from "../../src/types/project.ts";
+import type { Project, ProjectDocument, RevisionContent } from "../../shared/contracts/project.ts";
 import type {
   CorpusMetadata,
   ExtractionChoices,
@@ -11,8 +11,8 @@ import type {
   CorpusSourceView,
   CorpusUpdateMode,
   OntologyPin,
-} from "../../src/types/corpus.ts";
-import type { ResearchInputs, ChunkSettings } from "../../src/types/research.ts";
+} from "../../shared/contracts/corpus.ts";
+import type { ResearchInputs, ChunkSettings } from "../../shared/contracts/research.ts";
 import { corpusChanges, withoutSources, retainLostFact, corpusIdentityIndex, decideCorpusReplacement } from "../../src/lib/corpusGraph.ts";
 import { chunkSettingsKey } from "../../src/lib/research.ts";
 import { ConflictError } from "../store/types.ts";

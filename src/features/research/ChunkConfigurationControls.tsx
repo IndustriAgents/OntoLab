@@ -1,4 +1,4 @@
-import type { ChunkSettings } from "../../types/research";
+import type { ChunkSettings } from "../../../shared/contracts/research";
 import type { GenerationModelChoice } from "../../lib/buildPreparation";
 import { CHUNK_METHODS } from "../../lib/research";
 import { TokenChunkControls } from "./TokenChunkControls";

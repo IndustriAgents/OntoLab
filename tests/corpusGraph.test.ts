@@ -1,4 +1,4 @@
-import { applyMerge } from "../src/lib/ontology/resolution";
+import { applyMerge } from "../shared/ontology/resolution";
 import { describe, it, expect } from "vitest";
 import {
   documentOrigins,
@@ -15,11 +15,11 @@ import {
   corpusFactKey,
   decideCorpusReplacement,
 } from "../src/lib/corpusGraph";
-import { mergeAboxes } from "../src/lib/ontology/aboxMerge";
-import { parseTBox } from "../src/lib/ontology/tboxParser";
-import type { ABoxResult } from "../src/types/abox";
-import type { RevisionContent } from "../src/types/project";
-import { listFacts } from "../src/lib/ontology/factReview";
+import { mergeAboxes } from "../shared/ontology/aboxMerge";
+import { parseTBox } from "../shared/ontology/tboxParser";
+import type { ABoxResult } from "../shared/contracts/abox";
+import type { RevisionContent } from "../shared/contracts/project";
+import { listFacts } from "../shared/ontology/factReview";
 const cls = "http://ex/#Pump",
   prop = "http://ex/#name";
 const source = (id: string): ABoxResult =>

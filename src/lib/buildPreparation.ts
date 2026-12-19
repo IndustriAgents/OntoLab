@@ -1,5 +1,5 @@
-import type { ProjectDocument } from "../types/project";
-import type { GenerationTokenBudget } from "../types/research";
+import type { ProjectDocument } from "../../shared/contracts/project";
+import type { GenerationTokenBudget } from "../../shared/contracts/research";
 import type { api } from "./projectApi";
 
 export type GenerationModelChoice = Pick<GenerationTokenBudget, "provider" | "model"> & { reasoningEffort?: string };

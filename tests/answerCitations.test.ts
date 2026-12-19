@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Markdown } from "../src/features/assistant/Markdown";
-import { citedReferences, hasCitation } from "../src/lib/answerCitations";
+import { citedReferences, hasCitation } from "../shared/domain/answerCitations";
 import { citedQueryIds } from "../server/graphchat/turn";
 
 describe("answer citation groups", () => {

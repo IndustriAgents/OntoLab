@@ -9,10 +9,10 @@ import type {
   EvaluationSetup,
   EvaluationSource,
   AnswerGrade,
-} from "../../src/types/evaluation.ts";
-import { activeEvaluationStates } from "../../src/types/evaluation.ts";
-import type { EvidenceRef, Project, RevisionWithContent } from "../../src/types/project.ts";
-import type { ResearchInputs } from "../../src/types/research.ts";
+} from "../../shared/contracts/evaluation.ts";
+import { activeEvaluationStates } from "../../shared/contracts/evaluation.ts";
+import type { EvidenceRef, Project, RevisionWithContent } from "../../shared/contracts/project.ts";
+import type { ResearchInputs } from "../../shared/contracts/research.ts";
 import type { StoredDocumentText } from "../store/types.ts";
 import { ConflictError } from "../store/types.ts";
 import { HttpError } from "../http.ts";

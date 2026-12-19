@@ -5,8 +5,8 @@ vi.mock("../server/services/sourceRetrieval.ts", async (original) => ({ ...(awai
 import { executeGraphAnswer } from "../server/services/graphChat.ts";
 import { silentLogger, type ServiceCtx } from "../server/services/context.ts";
 import type { GraphBackend } from "../server/graphchat/backend.ts";
-import type { Project, RevisionWithContent } from "../src/types/project.ts";
-import type { ChatEvent } from "../src/types/graphChat.ts";
+import type { Project, RevisionWithContent } from "../shared/contracts/project.ts";
+import type { ChatEvent } from "../shared/contracts/graphChat.ts";
 
 const ctx = {
   store: { documents: { list: listDocuments } },

@@ -1,6 +1,6 @@
-import type { AlignmentEstimate, AlignmentRunContext } from "../../src/types/alignment.ts";
-import type { ExtractionRun, JobCheckpoint, RunStep } from "../../src/types/project.ts";
-import { mergeTBox, parseTBox } from "../../src/lib/ontology/tboxParser.ts";
+import type { AlignmentEstimate, AlignmentRunContext } from "../../shared/contracts/alignment.ts";
+import type { ExtractionRun, JobCheckpoint, RunStep } from "../../shared/contracts/project.ts";
+import { mergeTBox, parseTBox } from "../../shared/ontology/tboxParser.ts";
 import { HttpError } from "../http.ts";
 import { getEmbedder } from "../ml/embeddings.ts";
 import { resolveModel } from "../providers.ts";

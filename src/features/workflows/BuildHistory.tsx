@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { api, qk } from "../../lib/projectApi";
-import type { RunView } from "../../types/project";
+import type { RunView } from "../../../shared/contracts/project";
 import { Modal, LoadingState, InlineError, StatusBadge, fmtDate } from "../../components/ui/ui";
 import { buildTboxEvidence } from "../../lib/tboxEvidence";
 

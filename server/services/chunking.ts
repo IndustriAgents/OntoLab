@@ -2,8 +2,8 @@
 // chunk records exact character offsets (chunk.text === text.slice(start, end))
 // and the page(s) it spans, which is what lets evidence resolve to a location.
 
-import type { PageSpan, SectionSpan } from "../../src/types/project.ts";
-import type { ChunkMethod } from "../../src/types/research.ts";
+import type { PageSpan, SectionSpan } from "../../shared/contracts/project.ts";
+import type { ChunkMethod } from "../../shared/contracts/research.ts";
 
 export interface TextChunk {
   ordinal: number;

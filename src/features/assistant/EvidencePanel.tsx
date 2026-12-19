@@ -1,11 +1,11 @@
 import { SourceInspector } from "./SourceInspector";
-import type { AnswerPassage } from "../../types/sourceEvidence";
+import type { AnswerPassage } from "../../../shared/contracts/sourceEvidence";
 // The evidence window beside the chat (from kg_chatbot): for the selected
 // answer, the evidence graph, every SPARQL query, the raw results, the answer
 // with its citations, and the trace of reasoning and tool calls.
 
 import { useEffect, useMemo, useState } from "react";
-import type { SparqlRun, Term } from "../../types/graphChat";
+import type { SparqlRun, Term } from "../../../shared/contracts/graphChat";
 import { IconClose } from "../../components/icons";
 import { EvidenceGraphView } from "./EvidenceGraphView";
 import { Markdown } from "./Markdown";

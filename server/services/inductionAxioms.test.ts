@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { parseTBox } from "../../src/lib/ontology/tboxParser.ts";
-import { serializeTBoxStructured } from "../../src/lib/ontology/tboxSerializer.ts";
+import { parseTBox } from "../../shared/ontology/tboxParser.ts";
+import { serializeTBoxStructured } from "../../shared/ontology/tboxSerializer.ts";
 import { admitAxioms, axiomUnits, groundTerms, keepGrounded, knownNames } from "./inductionAxioms.ts";
 
 const NS = "http://ex/i#";

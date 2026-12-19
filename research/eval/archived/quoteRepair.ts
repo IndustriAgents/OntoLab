@@ -1,7 +1,7 @@
 import type { CallContext } from "./extract.ts";
-import type { ABoxResult, EvidenceRef, ExtractDoc } from "../../../src/types/abox.ts";
-import { localName } from "../../../src/lib/ontology/iri.ts";
-import { locateQuote } from "../../../src/lib/sourceQuote.ts";
+import type { ABoxResult, EvidenceRef, ExtractDoc } from "../../../shared/contracts/abox.ts";
+import { localName } from "../../../shared/ontology/iri.ts";
+import { locateQuote } from "../../../shared/domain/sourceQuote.ts";
 import { callStructured, type StructuredCall, type Usage } from "../../../server/structured.ts";
 
 /** Restore a unique spacing-only match locally, then ask for coordinates for unresolved references. */

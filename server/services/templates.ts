@@ -6,8 +6,8 @@
 
 import { readFile, readdir } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import type { Project, OntologyRevision } from "../../src/types/project.ts";
-import { parseTBox } from "../../src/lib/ontology/tboxParser.ts";
+import type { Project, OntologyRevision } from "../../shared/contracts/project.ts";
+import { parseTBox } from "../../shared/ontology/tboxParser.ts";
 import { HttpError } from "../http.ts";
 import { newId, type ServiceCtx } from "./context.ts";
 import { createProject, requireProject, updateProject } from "./projects.ts";

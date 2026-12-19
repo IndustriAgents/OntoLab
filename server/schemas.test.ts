@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { datatypeEnum, buildExtractSchema, buildEditSchema, toStrictSchema, toGeminiSchema } from "./schemas.ts";
-import { parseTBox } from "../src/lib/ontology/tboxParser.ts";
-import { normalizeDatatype } from "../src/lib/ontology/iri.ts";
+import { parseTBox } from "../shared/ontology/tboxParser.ts";
+import { normalizeDatatype } from "../shared/ontology/iri.ts";
 
 const NS = "http://ex/onto#";
 const tbox = parseTBox(`

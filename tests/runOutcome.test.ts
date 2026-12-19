@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { runOutcome } from "../src/lib/runOutcome";
-import type { RunView } from "../src/types/project";
+import type { RunView } from "../shared/contracts/project";
 const run = (status: RunView["status"], resultRevisionId: string | undefined = "result") => ({ status, resultRevisionId }) as RunView;
 describe("activity result state", () => {
   it.each(["queued", "running"] as const)("shows progress for %s", (status) => expect(runOutcome(run(status))).toBe("processing"));

@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { getEncoding } from "js-tiktoken";
-import type { DecisionConnection, DecisionRunConfig } from "../../src/types/decision.ts";
+import type { DecisionConnection, DecisionRunConfig } from "../../shared/contracts/decision.ts";
 import { executionSettings } from "../executionSettings.ts";
 
 export type Question =

@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { parseTBox } from "../../src/lib/ontology/tboxParser.ts";
-import type { RevisionContent, TermProposal } from "../../src/types/project.ts";
+import { parseTBox } from "../../shared/ontology/tboxParser.ts";
+import type { RevisionContent, TermProposal } from "../../shared/contracts/project.ts";
 import type { Embedder } from "../ml/embeddings.ts";
 import { classifyProposals, proposalsToContent } from "./proposals.ts";
 

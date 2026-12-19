@@ -8,7 +8,7 @@ import { Link, useLocation } from "react-router";
 import { useAuth } from "../../app/auth";
 import { useModelChoice, selectProps } from "../../app/providers";
 import { accountInitials, getSettingsSection } from "../../app/settingsNavigation";
-import { providerGroups } from "../../lib/providerGroups";
+import { providerGroups } from "../../../shared/domain/providerGroups";
 import { useTheme } from "../../app/theme";
 import { api, qk } from "../../lib/projectApi";
 import { fmtSize } from "../../lib/format";

@@ -13,9 +13,9 @@ import { qk } from "../src/lib/projectApi";
 import { corpusChanges, documentOrigins, withoutSources } from "../src/lib/corpusGraph";
 import { corpusPlanSummary } from "../src/lib/corpusWorkflow";
 import type { WorkingCopy } from "../src/app/project";
-import type { CorpusPlan } from "../src/types/corpus";
-import type { Project, RevisionContent, RevisionWithContent } from "../src/types/project";
-import { parseTBox } from "../src/lib/ontology/tboxParser";
+import type { CorpusPlan } from "../shared/contracts/corpus";
+import type { Project, RevisionContent, RevisionWithContent } from "../shared/contracts/project";
+import { parseTBox } from "../shared/ontology/tboxParser";
 
 const state = vi.hoisted(() => ({ project: {} as Project, working: {} as WorkingCopy }));
 vi.mock("../src/app/project", () => ({

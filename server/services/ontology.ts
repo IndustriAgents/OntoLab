@@ -2,13 +2,13 @@
 // large modular ontology is not free), content hashing and statistics.
 
 import { createHash } from "node:crypto";
-import type { TBoxModel } from "../../src/types/tbox.ts";
-import type { OntologyRevision, RevisionContent } from "../../src/types/project.ts";
-import { parseTBox, mergeTBox } from "../../src/lib/ontology/tboxParser.ts";
-import { assertionCount } from "../../src/lib/ontology/aboxMerge.ts";
-import { effectiveAbox, withoutReviews, listFacts, type ReviewPolicy } from "../../src/lib/ontology/factReview.ts";
-import type { ABoxResult } from "../../src/types/abox.ts";
-import type { Project } from "../../src/types/project.ts";
+import type { TBoxModel } from "../../shared/contracts/tbox.ts";
+import type { OntologyRevision, RevisionContent } from "../../shared/contracts/project.ts";
+import { parseTBox, mergeTBox } from "../../shared/ontology/tboxParser.ts";
+import { assertionCount } from "../../shared/ontology/aboxMerge.ts";
+import { effectiveAbox, withoutReviews, listFacts, type ReviewPolicy } from "../../shared/ontology/factReview.ts";
+import type { ABoxResult } from "../../shared/contracts/abox.ts";
+import type { Project } from "../../shared/contracts/project.ts";
 import { HttpError } from "../http.ts";
 
 export function contentHash(content: RevisionContent): string {

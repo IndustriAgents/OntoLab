@@ -6,7 +6,7 @@
 // same whichever parser ran.
 
 import { parse, defaultTreeAdapter, type DefaultTreeAdapterTypes } from "parse5";
-import type { PageSpan, SectionSpan, TableSpan } from "../../src/types/project.ts";
+import type { PageSpan, SectionSpan, TableSpan } from "../../shared/contracts/project.ts";
 
 export interface Block {
   kind: "heading" | "paragraph" | "list_item" | "table";

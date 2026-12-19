@@ -1,4 +1,4 @@
-import type { EvidenceInspection, EvidenceRequest, EvidenceStructure, SavedEvidenceText } from "../types/evidence";
+import type { EvidenceInspection, EvidenceRequest, EvidenceStructure, SavedEvidenceText } from "../../shared/contracts/evidence";
 import { rawRequest, request } from "./http";
 
 const root = (pid: string) => `api/projects/${encodeURIComponent(pid)}`;

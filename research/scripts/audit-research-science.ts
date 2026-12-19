@@ -2,7 +2,7 @@
 // of named facets, not exhaustive recall, general entailment, or human acceptance.
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve, join } from "node:path";
-import type { FactRow } from "../../src/lib/ontology/factReview.ts";
+import type { FactRow } from "../../shared/ontology/factReview.ts";
 const out = resolve(process.env.EVIDENCE_OUTPUT || "output/research-e2e-scientific-review");
 const facts = JSON.parse(await readFile(join(out, "facts.json"), "utf8")) as FactRow[];
 const state = JSON.parse(await readFile(join(out, "state.json"), "utf8")) as { documents: { id: string; name: string }[] };

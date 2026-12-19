@@ -8,7 +8,7 @@ import { useProject } from "../../app/project";
 import { useAuth } from "../../app/auth";
 import { api, qk } from "../../lib/projectApi";
 import { corpusApi, type CorpusDetail } from "../../lib/corpusApi";
-import type { CorpusPlan, CorpusUpdateMode } from "../../types/corpus";
+import type { CorpusPlan, CorpusUpdateMode } from "../../../shared/contracts/corpus";
 import { corpusChanges } from "../../lib/corpusGraph";
 import { InlineError, LoadingState, Modal, StatusBadge } from "../../components/ui/ui";
 import { RunInspector } from "../research/RunInspector";

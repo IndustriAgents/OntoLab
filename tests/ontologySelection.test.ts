@@ -1,7 +1,7 @@
 import { isOntologyRevision } from "../src/lib/runNavigation";
 import { describe, expect, it } from "vitest";
 import { selectedOntology, switchOntologyHref } from "../src/lib/ontologySelection";
-import type { OntologyRevision } from "../src/types/project";
+import type { OntologyRevision } from "../shared/contracts/project";
 const revisions = [
   { id: "draft", status: "draft", stats: { modules: 1 } },
   { id: "v2", status: "committed", stats: { modules: 1 } },

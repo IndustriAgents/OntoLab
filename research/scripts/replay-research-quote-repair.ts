@@ -2,12 +2,12 @@
 import { config } from "dotenv";
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve, join } from "node:path";
-import type { RevisionWithContent, DocumentText } from "../../src/types/project.ts";
+import type { RevisionWithContent, DocumentText } from "../../shared/contracts/project.ts";
 config({ path: process.env.EVIDENCE_ENV_FILE || ".env", quiet: true });
 process.env.MOCK_LLM = "0";
 const { repairSourceQuotes } = await import("../eval/archived/quoteRepair.ts");
 const { resolveEvidence } = await import("../../server/services/evidence.ts");
-const { listFacts } = await import("../../src/lib/ontology/factReview.ts");
+const { listFacts } = await import("../../shared/ontology/factReview.ts");
 const baseline = resolve("output/research-e2e-final");
 const out = resolve(process.env.EVIDENCE_OUTPUT || "output/research-e2e-identity-fixed");
 const revision = JSON.parse(await readFile(join(baseline, "extraction.json"), "utf8")) as RevisionWithContent;

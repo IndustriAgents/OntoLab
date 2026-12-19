@@ -1,7 +1,7 @@
-import type { ABoxResult, EvidenceRef } from "../../src/types/abox.ts";
-import type { TBoxModel } from "../../src/types/tbox.ts";
-import { satisfies } from "../../src/lib/ontology/hierarchy.ts";
-import { mergeEvidence } from "../../src/lib/ontology/aboxMerge.ts";
+import type { ABoxResult, EvidenceRef } from "../../shared/contracts/abox.ts";
+import type { TBoxModel } from "../../shared/contracts/tbox.ts";
+import { satisfies } from "../../shared/ontology/hierarchy.ts";
+import { mergeEvidence } from "../../shared/ontology/aboxMerge.ts";
 
 const wdt = "http://www.wikidata.org/prop/direct/";
 const roles = new Map([

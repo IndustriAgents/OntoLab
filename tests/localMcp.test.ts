@@ -5,8 +5,8 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { startDesktopServer } from "../server/desktop/server.ts";
-import type { ActionResult } from "../src/types/actions.ts";
-import type { OntologyRevision, Project, ProjectDocument, RevisionWithContent } from "../src/types/project.ts";
+import type { ActionResult } from "../shared/contracts/actions.ts";
+import type { OntologyRevision, Project, ProjectDocument, RevisionWithContent } from "../shared/contracts/project.ts";
 
 let root: string;
 let app: Awaited<ReturnType<typeof startDesktopServer>>;

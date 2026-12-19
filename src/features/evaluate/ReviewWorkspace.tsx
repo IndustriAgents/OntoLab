@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { EmptyState } from "../../components/ui/ui";
-import type { Evaluation, EvaluationAttempt, EvaluationCapture, EvaluationJudgment, EvaluationQuestion } from "../../types/evaluation";
+import type { Evaluation, EvaluationAttempt, EvaluationCapture, EvaluationJudgment, EvaluationQuestion } from "../../../shared/contracts/evaluation";
 import { AnswerContent, SourceReader } from "./AnswerEvidence";
 import { reviewFor, gradeLabel, label } from "./evaluationUi";
 import { reviewDraftKey, useReviewDraft } from "./reviewDraft";

@@ -7,10 +7,10 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useProject } from "../../app/project";
 import { api, qk } from "../../lib/projectApi";
-import { checkChange } from "../../lib/ontology/changeCheck";
+import { checkChange } from "../../../shared/ontology/changeCheck";
 import { StatusBadge, fmtDate } from "../../components/ui/ui";
-import type { ABoxResult, ValidationIssue } from "../../types/abox";
-import type { TBoxModel } from "../../types/tbox";
+import type { ABoxResult, ValidationIssue } from "../../../shared/contracts/abox";
+import type { TBoxModel } from "../../../shared/contracts/tbox";
 
 interface Props {
   tbox: TBoxModel;

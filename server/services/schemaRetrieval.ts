@@ -7,9 +7,9 @@
 // consistent (every property's subject and object types are present).
 
 import { fuseTerms } from "./hybridRanking.ts";
-import type { TechnicalResult } from "../../src/types/research.ts";
-import type { TBoxModel, TBoxProperty } from "../../src/types/tbox.ts";
-import { localName } from "../../src/lib/ontology/iri.ts";
+import type { TechnicalResult } from "../../shared/contracts/research.ts";
+import type { TBoxModel, TBoxProperty } from "../../shared/contracts/tbox.ts";
+import { localName } from "../../shared/ontology/iri.ts";
 import { SCHEMA_RETRIEVAL_MIN_TERMS, SCHEMA_TOP_K } from "../config.ts";
 import { cosine, type Embedder } from "../ml/embeddings.ts";
 

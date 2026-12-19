@@ -1,9 +1,9 @@
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { IconUpload, IconSearch } from "../icons";
-import { localName } from "../../lib/ontology/iri";
+import { localName } from "../../../shared/ontology/iri";
 import { CommitInput, ClassPicker, DataFacts, LinkFacts, MissingSlots } from "./FactEditors";
-import type { ABoxResult, ABoxIndividual, ValidationIssue } from "../../types/abox";
-import type { TBoxModel } from "../../types/tbox";
+import type { ABoxResult, ABoxIndividual, ValidationIssue } from "../../../shared/contracts/abox";
+import type { TBoxModel } from "../../../shared/contracts/tbox";
 
 interface RowProps {
   ind: ABoxIndividual;

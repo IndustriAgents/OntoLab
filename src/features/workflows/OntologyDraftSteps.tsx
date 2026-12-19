@@ -2,7 +2,7 @@ import { Link, useSearchParams } from "react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useProject } from "../../app/project";
 import { api, qk } from "../../lib/projectApi";
-import type { RevisionContent } from "../../types/project";
+import type { RevisionContent } from "../../../shared/contracts/project";
 import { ErrorState, LoadingState, StatusBadge } from "../../components/ui/ui";
 import { TermEditor } from "../ontology/TermEditor";
 import { ValidationView } from "../validate/ValidationView";

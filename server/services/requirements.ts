@@ -8,10 +8,10 @@
 // The approved questions are mirrored into project.competencyQuestions and
 // settings.savedQueries, which induction, generation and validation read.
 
-import type { CompetencyQuestion, CqAnswerability, CqTerms, Project, Requirements } from "../../src/types/project.ts";
-import type { TBoxModel } from "../../src/types/tbox.ts";
-import { localName } from "../../src/lib/ontology/iri.ts";
-import { requirementsHistory, requirementsIdentity, projectRequirements } from "../../src/lib/requirementsVersions.ts";
+import type { CompetencyQuestion, CqAnswerability, CqTerms, Project, Requirements } from "../../shared/contracts/project.ts";
+import type { TBoxModel } from "../../shared/contracts/tbox.ts";
+import { localName } from "../../shared/ontology/iri.ts";
+import { requirementsHistory, requirementsIdentity, projectRequirements } from "../../shared/domain/requirementsVersions.ts";
 import { ConflictError } from "../store/types.ts";
 import { HttpError } from "../http.ts";
 import { callStructured } from "../structured.ts";

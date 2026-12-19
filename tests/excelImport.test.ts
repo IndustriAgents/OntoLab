@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { utils, write, type BookType } from "xlsx";
 import { parseDocument } from "../server/services/parsing.ts";
 import { startApp, type TestApp } from "./helpers.ts";
-import type { DocumentText, ProjectDocument } from "../src/types/project.ts";
+import type { DocumentText, ProjectDocument } from "../shared/contracts/project.ts";
 
 // Excel must remain usable even when a configured sidecar is unavailable.
 vi.mock("../server/config.ts", async (original) => ({

@@ -3,7 +3,7 @@ import { startApp, type TestApp } from "./helpers.ts";
 import { createLocalStore } from "../server/store/local.ts";
 import { advanceRun, retryRun } from "../server/services/runs.ts";
 import { silentLogger, type ServiceCtx } from "../server/services/context.ts";
-import type { ProjectDocument, RunView } from "../src/types/project.ts";
+import type { ProjectDocument, RunView } from "../shared/contracts/project.ts";
 
 let app: TestApp | undefined;
 afterEach(async () => {

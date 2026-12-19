@@ -5,7 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { describe, expect, it } from "vitest";
 import { DocumentInspection } from "../src/features/documents/DocumentInspection";
 import { qk } from "../src/lib/projectApi";
-import type { ProjectDocument } from "../src/types/project";
+import type { ProjectDocument } from "../shared/contracts/project";
 
 const document = { id: "doc", name: "article.xml", parseState: "parsed", kind: "text", mediaType: "application/xml" } as ProjectDocument;
 function render(initialView: "text" | "original", readOnly = false) {

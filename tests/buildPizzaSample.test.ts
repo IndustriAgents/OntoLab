@@ -1,12 +1,12 @@
 // Offline fixture builder. The application only imports the frozen bundle.
 import assert from "node:assert/strict";
 import { gzipSync, gunzipSync } from "node:zlib";
-import type { CorpusPlan } from "../src/types/corpus";
+import type { CorpusPlan } from "../shared/contracts/corpus";
 import { writeFile } from "node:fs/promises";
-import type { ProjectArchive, RevisionWithContent, RunView } from "../src/types/project";
-import { listFacts } from "../src/lib/ontology/factReview";
+import type { ProjectArchive, RevisionWithContent, RunView } from "../shared/contracts/project";
+import { listFacts } from "../shared/ontology/factReview";
 
-import { parseABoxTurtle } from "../src/lib/ontology/aboxFromTurtle";
+import { parseABoxTurtle } from "../shared/ontology/aboxFromTurtle";
 import { startWorker } from "../server/worker";
 import { createLocalStore } from "../server/store/local";
 import { silentLogger } from "../server/services/context";

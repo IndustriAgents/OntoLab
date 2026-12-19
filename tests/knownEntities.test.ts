@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { selectKnownEntities } from "../src/lib/ontology/knownEntities";
+import { selectKnownEntities } from "../shared/ontology/knownEntities";
 it("finds explicitly named entities beyond the former 300-entity window", () => {
   const individuals = Array.from({ length: 1000 }, (_, n) => ({ id: `pump-${n}`, classUri: "Pump", label: `Factory pump ${n}` }));
   const selected = selectKnownEntities([{ individuals }], "Factory pump 998 reports damage", 500, new Set(["Pump"]));

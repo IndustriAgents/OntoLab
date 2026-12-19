@@ -1,4 +1,4 @@
-import type { ValidationIssue } from "../../types/abox";
+import type { ValidationIssue } from "../../../shared/contracts/abox";
 
 interface Props {
   issues: ValidationIssue[];

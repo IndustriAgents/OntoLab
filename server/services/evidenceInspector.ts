@@ -1,9 +1,9 @@
 import { evidenceContext } from "../../src/lib/evidenceContext.ts";
 import { createHash } from "node:crypto";
 import { DOMParser, XMLSerializer } from "@xmldom/xmldom";
-import type { EvidenceRef, FactReview } from "../../src/types/abox.ts";
-import type { DocumentChunk, DocumentText, ExtractionRun, ProjectDocument, RevisionWithContent } from "../../src/types/project.ts";
-import type { ResearchInputs } from "../../src/types/research.ts";
+import type { EvidenceRef, FactReview } from "../../shared/contracts/abox.ts";
+import type { DocumentChunk, DocumentText, ExtractionRun, ProjectDocument, RevisionWithContent } from "../../shared/contracts/project.ts";
+import type { ResearchInputs } from "../../shared/contracts/research.ts";
 import type {
   EvidenceInspection,
   EvidenceInputBlock,
@@ -12,9 +12,9 @@ import type {
   EvidenceStructure,
   EvidenceTarget,
   SavedEvidenceText,
-} from "../../src/types/evidence.ts";
-import { listFacts, factKey } from "../../src/lib/ontology/factReview.ts";
-import { localName } from "../../src/lib/ontology/iri.ts";
+} from "../../shared/contracts/evidence.ts";
+import { listFacts, factKey } from "../../shared/ontology/factReview.ts";
+import { localName } from "../../shared/ontology/iri.ts";
 import { buildTboxEvidence } from "../../src/lib/tboxEvidence.ts";
 import { parsedEvidenceTable, quoteMatch, reviewLabel } from "../../src/lib/evidence.ts";
 import { HttpError } from "../http.ts";

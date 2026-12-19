@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import type { ConnectionInput, GraphConnection, GraphPublication } from "../../src/types/connections.ts";
-import type { Project } from "../../src/types/project.ts";
+import type { ConnectionInput, GraphConnection, GraphPublication } from "../../shared/contracts/connections.ts";
+import type { Project } from "../../shared/contracts/project.ts";
 import { HttpError } from "../http.ts";
 import { ConflictError, NotFoundError } from "../store/types.ts";
 import { iso, newId, type ServiceCtx } from "../services/context.ts";

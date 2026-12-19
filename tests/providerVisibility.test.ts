@@ -1,5 +1,5 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import { isLocalHostname, providerGroups } from "../src/lib/providerGroups.ts";
+import { isLocalHostname, providerGroups } from "../shared/domain/providerGroups.ts";
 import { isLocalCliConnection } from "../server/cli/localAccess.ts";
 import { startApp, type TestApp } from "./helpers.ts";
 import type { ProviderInfo } from "../src/lib/api.ts";

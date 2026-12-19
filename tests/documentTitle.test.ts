@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
 import { preserveDocumentTitle, omitUnlocatedTitleDuplicates, omitSectionHeadingTitles } from "../server/services/documentTitle.ts";
-import { parseTBox } from "../src/lib/ontology/tboxParser.ts";
-import type { ABoxResult } from "../src/types/abox.ts";
+import { parseTBox } from "../shared/ontology/tboxParser.ts";
+import type { ABoxResult } from "../shared/contracts/abox.ts";
 const tbox = parseTBox(
   "@prefix :<https://test.example/#>. @prefix owl:<http://www.w3.org/2002/07/owl#>. @prefix rdfs:<http://www.w3.org/2000/01/rdf-schema#>. @prefix xsd:<http://www.w3.org/2001/XMLSchema#>. :Study a owl:Class. :Tool a owl:Class. :title a owl:DatatypeProperty; rdfs:domain :Study; rdfs:range xsd:string.",
 );

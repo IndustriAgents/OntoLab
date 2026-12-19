@@ -1,8 +1,8 @@
 import { describe, it, expect } from "vitest";
-import { parseTBox } from "../../src/lib/ontology/tboxParser.ts";
+import { parseTBox } from "../../shared/ontology/tboxParser.ts";
 import { applyRenames, assessSchema, lexicalMentions, schemaPath, sparqlIris, staleIris } from "./answerability.ts";
 import { markDuplicates, samplePaths } from "./requirements.ts";
-import type { CompetencyQuestion } from "../../src/types/project.ts";
+import type { CompetencyQuestion } from "../../shared/contracts/project.ts";
 
 const NS = "http://ex/u#";
 const U = (n: string) => NS + n;

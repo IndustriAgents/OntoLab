@@ -6,9 +6,9 @@
 // as current.
 
 import { createHash } from "node:crypto";
-import type { SemanticFinding } from "../../src/types/project.ts";
-import type { TBoxModel } from "../../src/types/tbox.ts";
-import { localName } from "../../src/lib/ontology/iri.ts";
+import type { SemanticFinding } from "../../shared/contracts/project.ts";
+import type { TBoxModel } from "../../shared/contracts/tbox.ts";
+import { localName } from "../../shared/ontology/iri.ts";
 import { callStructured } from "../structured.ts";
 import { resolveModel } from "../providers.ts";
 import { newId, type ServiceCtx } from "./context.ts";

@@ -18,21 +18,21 @@ import type {
   RevisionSource,
   RevisionWithContent,
   AlignmentMapping,
-} from "../../src/types/project.ts";
-import type { AlignmentReviewInput, AlignmentDecision } from "../../src/types/alignment.ts";
+} from "../../shared/contracts/project.ts";
+import type { AlignmentReviewInput, AlignmentDecision } from "../../shared/contracts/alignment.ts";
 import { alignmentKey, mappingIsCurrent, comparisonIsCurrent } from "../../src/lib/alignment.ts";
 import { alignedContent, alignmentBridge, parseAlignmentSetup } from "./alignmentState.ts";
-import type { OntoModule } from "../../src/types/validation.ts";
+import type { OntoModule } from "../../shared/contracts/validation.ts";
 import { assessIdentityChanges, type IdentityOperation } from "../../src/lib/knowledge/changeSet.ts";
-import { parseTBox, mergeTBox } from "../../src/lib/ontology/tboxParser.ts";
-import { scanPitfalls, type Pitfall } from "../../src/lib/ontology/pitfalls.ts";
-import { validateOntology } from "../../src/lib/ontology/validate.ts";
+import { parseTBox, mergeTBox } from "../../shared/ontology/tboxParser.ts";
+import { scanPitfalls, type Pitfall } from "../../shared/ontology/pitfalls.ts";
+import { validateOntology } from "../../shared/ontology/validate.ts";
 
-import { applyDecisions, listFacts, type FactDecision, type FactRow } from "../../src/lib/ontology/factReview.ts";
-import type { EvidenceRef, FactStatus, PendingFact } from "../../src/types/abox.ts";
-import type { TermProposal } from "../../src/types/project.ts";
+import { applyDecisions, listFacts, type FactDecision, type FactRow } from "../../shared/ontology/factReview.ts";
+import type { EvidenceRef, FactStatus, PendingFact } from "../../shared/contracts/abox.ts";
+import type { TermProposal } from "../../shared/contracts/project.ts";
 import { locateQuote } from "./evidence.ts";
-import { localName } from "../../src/lib/ontology/iri.ts";
+import { localName } from "../../shared/ontology/iri.ts";
 import { mergedGraphTurtle } from "../extract.ts";
 import { querySparql } from "./sparqlPool.ts";
 import { HttpError } from "../http.ts";

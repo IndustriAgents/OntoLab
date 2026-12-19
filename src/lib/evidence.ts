@@ -1,6 +1,6 @@
-import type { EvidenceRef, FactReview } from "../types/abox";
-import type { EvidenceTable, QuoteMatch } from "../types/evidence";
-import { locateQuoteDetailed } from "./sourceQuote";
+import type { EvidenceRef, FactReview } from "../../shared/contracts/abox";
+import type { EvidenceTable, QuoteMatch } from "../../shared/contracts/evidence";
+import { locateQuoteDetailed } from "../../shared/domain/sourceQuote";
 
 export function quoteMatch(ref: EvidenceRef, text: string | undefined, chunk?: { text: string; start: number; end: number }) {
   if (text === undefined) return { kind: (ref.status === "vision" ? "vision" : "unrecorded") as QuoteMatch };

@@ -5,7 +5,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { api, qk } from "../../lib/projectApi";
-import type { EvidenceRef, DocumentText } from "../../types/project";
+import type { EvidenceRef, DocumentText } from "../../../shared/contracts/project";
 import { ErrorState, LoadingState, StatusBadge } from "../../components/ui/ui";
 
 const WINDOW = 6000;

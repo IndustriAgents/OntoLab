@@ -8,7 +8,7 @@ import { LOCAL_USER } from "../auth.ts";
 import type { Store } from "../store/types.ts";
 import { consoleLogger } from "../services/context.ts";
 import { actionDefinitions, executeAction, actionFailure, type ActionAccess } from "../actions/index.ts";
-import type { ActionDefinition } from "../../src/types/actions.ts";
+import type { ActionDefinition } from "../../shared/contracts/actions.ts";
 import { json, readJsonBody, HttpError } from "../http.ts";
 import { MAX_UPLOAD_BYTES } from "../config.ts";
 import { newId } from "../services/context.ts";

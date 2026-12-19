@@ -2,8 +2,8 @@
 import assert from "node:assert/strict";
 import { resolve } from "node:path";
 import { chromium } from "playwright";
-import type { CorpusPlan } from "../src/types/corpus";
-import type { Project, RunView } from "../src/types/project";
+import type { CorpusPlan } from "../shared/contracts/corpus";
+import type { Project, RunView } from "../shared/contracts/project";
 process.env.REVIEWED_SAMPLE = "1";
 process.env.MOCK_LLM = "1";
 process.env.EMBEDDINGS_BACKEND = "hash";

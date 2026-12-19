@@ -2,9 +2,9 @@ import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { afterEach, expect, it, vi } from "vitest";
 import { startApp, type TestApp } from "./helpers";
-import { defaultGenerationBudget as uiBudget } from "../src/lib/generationLimits";
+import { defaultGenerationBudget as uiBudget } from "../shared/domain/generationLimits";
 import { defaultGenerationBudget as serverBudget } from "../server/ml/tokenization";
-import type { Project } from "../src/types/project";
+import type { Project } from "../shared/contracts/project";
 import type { ProviderInfo } from "../src/lib/api";
 
 let app: TestApp | undefined;

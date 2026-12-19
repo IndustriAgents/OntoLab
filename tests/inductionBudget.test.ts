@@ -3,8 +3,8 @@ import { generateTopic, topicBatches, topicSourceBudget } from "../server/servic
 import { planSteps } from "../server/services/induction.ts";
 import { TruncatedOutputError } from "../server/providers.ts";
 import type { StructuredCall } from "../server/structured.ts";
-import type { GenerationTokenBudget } from "../src/types/research.ts";
-import type { DocumentChunk } from "../src/types/project.ts";
+import type { GenerationTokenBudget } from "../shared/contracts/research.ts";
+import type { DocumentChunk } from "../shared/contracts/project.ts";
 import type { ServiceCtx } from "../server/services/context.ts";
 
 const structured = vi.hoisted(() => vi.fn());

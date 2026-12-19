@@ -2,12 +2,12 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { checkGenerationRequest, withGenerationBudget } from "../server/ml/generationBudget";
 import * as catalog from "../server/cli/catalog";
 import * as induction from "../server/services/induction";
-import { defaultGenerationBudget } from "../src/lib/generationLimits";
+import { defaultGenerationBudget } from "../shared/domain/generationLimits";
 import { startApp, type TestApp } from "./helpers";
 import { createLocalStore } from "../server/store/local";
 import { advanceRun, retryRun } from "../server/services/runs";
 import { silentLogger, type ServiceCtx } from "../server/services/context";
-import type { ProjectDocument, RunView } from "../src/types/project";
+import type { ProjectDocument, RunView } from "../shared/contracts/project";
 
 let app: TestApp | undefined;
 afterEach(async () => {

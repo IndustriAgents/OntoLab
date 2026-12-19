@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { parseTBox, mergeTBox } from "../lib/ontology/tboxParser";
-import { validateOntology } from "../lib/ontology/validate";
+import { parseTBox, mergeTBox } from "../../shared/ontology/tboxParser";
+import { validateOntology } from "../../shared/ontology/validate";
 import { fileToDocEntry, toExtractDoc, type DocEntry } from "../lib/docs";
 import { generateTbox, type ProviderId } from "../lib/api";
 import { downloadText, uid } from "../lib/format";
 import { api as projectApi } from "../lib/projectApi";
 import { useCancellableRun } from "./useCancellableRun";
-import type { TBoxModel } from "../types/tbox";
-import type { OntoModule, ValidationReport } from "../types/validation";
+import type { TBoxModel } from "../../shared/contracts/tbox";
+import type { OntoModule, ValidationReport } from "../../shared/contracts/validation";
 import type { StandardsOnto } from "../components/generate/BuildWithAiPage";
 
 const ONTO_RE = /\.(ttl|owl|rdf|xml|n3|nt|turtle|jsonld)$/i;

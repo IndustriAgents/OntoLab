@@ -12,7 +12,7 @@
 
 import { xmlText } from "./xmlText.ts";
 import mammoth from "mammoth";
-import type { DocumentKind, PageSpan, SectionSpan, TableSpan } from "../../src/types/project.ts";
+import type { DocumentKind, PageSpan, SectionSpan, TableSpan } from "../../shared/contracts/project.ts";
 import { HttpError } from "../http.ts";
 import { PARSER_TIMEOUT_MS, PARSER_TOKEN, PARSER_URL } from "../config.ts";
 import { htmlToBlocks, markdownStructure, serializeBlocks } from "./structuredText.ts";

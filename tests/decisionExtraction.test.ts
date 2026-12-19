@@ -8,11 +8,11 @@ import {
 import { decideInBatches, decisionConnection, type Question } from "../server/decisions/client.ts";
 import { coverageCandidates } from "../research/eval/archived/decisions/coverage.ts";
 import { joinAdjacentCoverage, type DecisionFallbackScope } from "../research/eval/archived/decisions/fallback.ts";
-import { parseTBox } from "../src/lib/ontology/tboxParser.ts";
+import { parseTBox } from "../shared/ontology/tboxParser.ts";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterEach, expect, it, vi } from "vitest";
-import type { DecisionBank } from "../src/types/decision.ts";
+import type { DecisionBank } from "../shared/contracts/decision.ts";
 
 const ns = "http://example.org/pilot#";
 const ttl = `

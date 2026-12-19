@@ -76,8 +76,8 @@ import * as templates from "./services/templates.ts";
 import * as review from "./services/review.ts";
 import { toTurtle } from "./services/rdfConvert.ts";
 import { availableSources } from "./services/grounding.ts";
-import type { AnswerRoute, ClientConfig, RunOptions } from "../src/types/project.ts";
-import type { AlignmentReviewInput } from "../src/types/alignment.ts";
+import type { AnswerRoute, ClientConfig, RunOptions } from "../shared/contracts/project.ts";
+import type { AlignmentReviewInput } from "../shared/contracts/alignment.ts";
 
 const MIME: Record<string, string> = {
   ".html": "text/html; charset=utf-8",

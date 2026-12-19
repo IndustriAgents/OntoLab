@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { randomUUID } from "node:crypto";
 import { LLM_TIMEOUT_MS, MAX_STEP_ATTEMPTS } from "./config.ts";
 import { HttpError } from "./http.ts";
-import type { ExecutionSettings } from "../src/types/execution.ts";
+import type { ExecutionSettings } from "../shared/contracts/execution.ts";
 
 const defaults = (): ExecutionSettings => ({ cliConcurrency: 1, timeoutMs: LLM_TIMEOUT_MS, maxStepAttempts: MAX_STEP_ATTEMPTS });
 let settings = defaults();

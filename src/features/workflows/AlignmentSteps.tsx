@@ -7,7 +7,7 @@ import { useAuth } from "../../app/auth";
 import { AlignmentRunPanel } from "./AlignmentRunPanel";
 import { useModelChoice } from "../../app/providers";
 import { api, qk } from "../../lib/projectApi";
-import { parseTBox } from "../../lib/ontology/tboxParser";
+import { parseTBox } from "../../../shared/ontology/tboxParser";
 import { Dropzone } from "../../components/Dropzone";
 import { ProviderModelSelect } from "../../components/common/ProviderModelSelect";
 import { InlineError, LoadingState } from "../../components/ui/ui";
@@ -20,7 +20,7 @@ import { AlignmentReviewWorkspace } from "./AlignmentReviewWorkspace";
 import { AlignmentCoverage } from "./AlignmentCoverage";
 import { alignmentTerms } from "./alignmentTerms";
 import { alignmentSetup, comparisonIsCurrent, mappingIsCurrent, ALIGNMENT_MODULE } from "../../lib/alignment";
-import type { AlignmentSetup } from "../../types/alignment";
+import type { AlignmentSetup } from "../../../shared/contracts/alignment";
 import "./alignment.css";
 
 export function AlignmentSteps({ step, onRevision }: { step: string; onRevision: (id: string) => void }) {

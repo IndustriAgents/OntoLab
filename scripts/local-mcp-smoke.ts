@@ -6,8 +6,8 @@ import { join, resolve } from "node:path";
 import { _electron, type ElectronApplication } from "playwright";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
-import type { ActionResult } from "../src/types/actions.ts";
-import type { OntologyRevision, Project, ProjectDocument } from "../src/types/project.ts";
+import type { ActionResult } from "../shared/contracts/actions.ts";
+import type { OntologyRevision, Project, ProjectDocument } from "../shared/contracts/project.ts";
 
 const root = await mkdtemp(join(tmpdir(), "ontolab native mcp "));
 const artifactDir = resolve("output/local-mcp-smoke");

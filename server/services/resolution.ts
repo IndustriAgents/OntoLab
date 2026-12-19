@@ -14,12 +14,12 @@ import { assessChanges } from "../../src/lib/knowledge/assessment.ts";
 // The result is a list of MergeCandidates with their explanation. Nothing is
 // merged here: the draft carries the candidates and a person applies them.
 
-import type { TechnicalResult } from "../../src/types/research.ts";
-import type { ABoxIndividual, ABoxResult } from "../../src/types/abox.ts";
-import type { MergeCandidate } from "../../src/types/project.ts";
-import type { TBoxModel } from "../../src/types/tbox.ts";
-import { localName } from "../../src/lib/ontology/iri.ts";
-import { classesCompatible, displayName, nameSimilarity, normalizeEntityName } from "../../src/lib/ontology/resolution.ts";
+import type { TechnicalResult } from "../../shared/contracts/research.ts";
+import type { ABoxIndividual, ABoxResult } from "../../shared/contracts/abox.ts";
+import type { MergeCandidate } from "../../shared/contracts/project.ts";
+import type { TBoxModel } from "../../shared/contracts/tbox.ts";
+import { localName } from "../../shared/ontology/iri.ts";
+import { classesCompatible, displayName, nameSimilarity, normalizeEntityName } from "../../shared/ontology/resolution.ts";
 import { cosine, type Embedder } from "../ml/embeddings.ts";
 import { callStructured } from "../structured.ts";
 import type { CallContext } from "../extract.ts";

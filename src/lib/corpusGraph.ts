@@ -1,9 +1,9 @@
-import type { TBoxModel } from "../types/tbox";
-import type { ABoxResult, ABoxDataProp, ABoxObjectProp, EvidenceRef, FactOrigin, FactReview } from "../types/abox";
-import type { CorpusChangeSummary, LostSourceFact } from "../types/corpus";
-import type { RevisionContent } from "../types/project";
-import { applyDecisions, factKey, listFacts, type FactRow } from "./ontology/factReview";
-import { mergeAboxes, mergeOrigins } from "./ontology/aboxMerge";
+import type { TBoxModel } from "../../shared/contracts/tbox";
+import type { ABoxResult, ABoxDataProp, ABoxObjectProp, EvidenceRef, FactOrigin, FactReview } from "../../shared/contracts/abox";
+import type { CorpusChangeSummary, LostSourceFact } from "../../shared/contracts/corpus";
+import type { RevisionContent } from "../../shared/contracts/project";
+import { applyDecisions, factKey, listFacts, type FactRow } from "../../shared/ontology/factReview";
+import { mergeAboxes, mergeOrigins } from "../../shared/ontology/aboxMerge";
 
 export const corpusFactKey = (f: FactRow) => (f.kind === "type" ? `${f.key}|${f.classUri}` : f.key);
 type Claim = { origins?: FactOrigin[]; evidence?: EvidenceRef[]; review?: FactReview };

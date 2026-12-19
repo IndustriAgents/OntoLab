@@ -7,8 +7,8 @@ import { repairSourceQuotes } from "../archived/quoteRepair.ts";
 import { resolveEvidence } from "../../../server/services/evidence.ts";
 import { contextAround, verifyAbox } from "../../../server/services/verification.ts";
 import { localScorer, premiseWindows } from "../../../server/ml/nli.ts";
-import type { ABoxResult } from "../../../src/types/abox.ts";
-import type { TBoxModel } from "../../../src/types/tbox.ts";
+import type { ABoxResult } from "../../../shared/contracts/abox.ts";
+import type { TBoxModel } from "../../../shared/contracts/tbox.ts";
 import { usageTrace } from "./luna-usage.ts";
 
 type Triple = [string, string, string];

@@ -1,10 +1,10 @@
-import type { AnswerPassage, SourceCoverage } from "../../types/sourceEvidence";
+import type { AnswerPassage, SourceCoverage } from "../../../shared/contracts/sourceEvidence";
 // Client side of graph chat (from kg_chatbot's web/lib): the streamed turn,
 // the reducer that folds server events into it, and display helpers.
 
 import { rawRequest } from "../../lib/http";
-import type { AgentUsage, ChatEvent, EvidenceGraph, GraphSource, SparqlRun, ToolCall, TraceItem } from "../../types/graphChat";
-import type { ConversationMessage } from "../../types/project";
+import type { AgentUsage, ChatEvent, EvidenceGraph, GraphSource, SparqlRun, ToolCall, TraceItem } from "../../../shared/contracts/graphChat";
+import type { ConversationMessage } from "../../../shared/contracts/project";
 
 export interface Turn {
   passages?: AnswerPassage[];

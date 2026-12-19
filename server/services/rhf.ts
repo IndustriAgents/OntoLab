@@ -4,9 +4,9 @@ import { callStructured, type Usage } from "../structured.ts";
 import { conformAbox } from "../validation.ts";
 import { sourceMention } from "../sourceRelations.ts";
 import { HttpError } from "../http.ts";
-import { XSD, localName } from "../../src/lib/ontology/iri.ts";
+import { XSD, localName } from "../../shared/ontology/iri.ts";
 
-import { satisfies } from "../../src/lib/ontology/hierarchy.ts";
+import { satisfies } from "../../shared/ontology/hierarchy.ts";
 import { indexPassage } from "./indexedPassage.ts";
 
 export const RHF_VERSION = "rhf-v2";

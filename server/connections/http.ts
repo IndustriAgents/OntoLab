@@ -4,7 +4,7 @@ import { lookup } from "node:dns/promises";
 import { BlockList, isIP, type TcpSocketConnectOpts } from "node:net";
 import { localConnectionInstall } from "./policy.ts";
 import { HttpError } from "../http.ts";
-import type { ConnectionAuth } from "../../src/types/connections.ts";
+import type { ConnectionAuth } from "../../shared/contracts/connections.ts";
 
 const blocked = new BlockList();
 for (const [ip, prefix] of [

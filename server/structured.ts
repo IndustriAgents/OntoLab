@@ -7,14 +7,14 @@ import { executionSettings } from "./executionSettings.ts";
 
 import { checkGenerationRequest, generationOutputTokens, generationContextTokens } from "./ml/generationBudget.ts";
 import Anthropic from "@anthropic-ai/sdk";
-import type { ExtractDoc } from "../src/types/abox.ts";
+import type { ExtractDoc } from "../shared/contracts/abox.ts";
 import type { ProviderId } from "./providers.ts";
 import { postJson, parseModelJson, ProviderError, TruncatedOutputError } from "./providers.ts";
 import { toGeminiSchema, toStrictSchema, type JsonSchema } from "./schemas.ts";
 import { docsToText } from "./prompts.ts";
 import { mockStructured } from "./mockLlm.ts";
 import { MAX_OUTPUT_TOKENS } from "./config.ts";
-import { geminiThinkingConfig } from "../src/lib/generationLimits.ts";
+import { geminiThinkingConfig } from "../shared/domain/generationLimits.ts";
 import { isCliProvider } from "./cli/catalog.ts";
 import { callCli } from "./cli/invoke.ts";
 import { customEndpoint, isCustomProvider } from "./customProviders.ts";

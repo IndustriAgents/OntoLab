@@ -6,9 +6,9 @@
 // to a passage — the guard against hallucinated concepts).
 
 import { Parser, Writer } from "n3";
-import type { TermEvidence } from "../../src/types/project.ts";
-import type { PropertyCharacteristic } from "../../src/types/tbox.ts";
-import type { OntoModule } from "../../src/types/validation.ts";
+import type { TermEvidence } from "../../shared/contracts/project.ts";
+import type { PropertyCharacteristic } from "../../shared/contracts/tbox.ts";
+import type { OntoModule } from "../../shared/contracts/validation.ts";
 import {
   serializeTBoxStructured,
   toTermLocalName,
@@ -17,9 +17,9 @@ import {
   type RawTBoxClass,
   type RawTBoxDataProp,
   type RawTBoxObjectProp,
-} from "../../src/lib/ontology/tboxSerializer.ts";
-import { reasonModules } from "../../src/lib/ontology/reasoner/index.ts";
-import { OWL, RDF, RDFS, XSD } from "../../src/lib/ontology/iri.ts";
+} from "../../shared/ontology/tboxSerializer.ts";
+import { reasonModules } from "../../shared/ontology/reasoner/index.ts";
+import { OWL, RDF, RDFS, XSD } from "../../shared/ontology/iri.ts";
 import { locateQuote } from "./evidence.ts";
 
 /* ───────────────────────── grounding ───────────────────────── */

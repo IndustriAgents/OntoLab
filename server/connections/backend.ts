@@ -1,4 +1,4 @@
-import type { GraphBinding, ConnectionAuth } from "../../src/types/connections.ts";
+import type { GraphBinding, ConnectionAuth } from "../../shared/contracts/connections.ts";
 import type { GraphBackend, Described } from "../graphchat/backend.ts";
 import { COMMON_PREFIXES } from "../graphchat/rdf.ts";
 import type { ServiceCtx } from "../services/context.ts";

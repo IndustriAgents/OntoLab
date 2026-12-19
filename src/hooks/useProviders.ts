@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { fetchProviders, CancelledError, NetworkError, type ProviderInfo, type ProviderId } from "../lib/api";
-import { providerGroups } from "../lib/providerGroups";
+import { providerGroups } from "../../shared/domain/providerGroups";
 
 export type ProvidersStatus = "loading" | "ready" | "error";
 

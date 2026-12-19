@@ -8,15 +8,15 @@
 // and dangling links can never escape into the graph or the export.
 
 import { assembleSourceRelations } from "./sourceRelations.ts";
-import type { TBoxModel } from "../src/types/tbox.ts";
-import type { ABoxResult, ABoxIndividual, ExtractDoc, ClarifyQuestion, Clarification } from "../src/types/abox.ts";
-import type { UnmatchedTerm } from "../src/types/project.ts";
+import type { TBoxModel } from "../shared/contracts/tbox.ts";
+import type { ABoxResult, ABoxIndividual, ExtractDoc, ClarifyQuestion, Clarification } from "../shared/contracts/abox.ts";
+import type { UnmatchedTerm } from "../shared/contracts/project.ts";
 import type { ProviderId } from "./providers.ts";
-import { serializeTBoxStructured, type RawTBox, type RawTBoxObjectProp, type RawTBoxDataProp } from "../src/lib/ontology/tboxSerializer.ts";
-import { parseTBox } from "../src/lib/ontology/tboxParser.ts";
-import { serializeABox } from "../src/lib/ontology/aboxSerializer.ts";
-import { buildUpdatedModule, localNameToUri, renameTargetUri } from "../src/lib/ontology/tboxEdit.ts";
-import { localName, RDFS, RDFS_LABEL, RDF_TYPE } from "../src/lib/ontology/iri.ts";
+import { serializeTBoxStructured, type RawTBox, type RawTBoxObjectProp, type RawTBoxDataProp } from "../shared/ontology/tboxSerializer.ts";
+import { parseTBox } from "../shared/ontology/tboxParser.ts";
+import { serializeABox } from "../shared/ontology/aboxSerializer.ts";
+import { buildUpdatedModule, localNameToUri, renameTargetUri } from "../shared/ontology/tboxEdit.ts";
+import { localName, RDFS, RDFS_LABEL, RDF_TYPE } from "../shared/ontology/iri.ts";
 import { callStructured, type StructuredCall, type Usage } from "./structured.ts";
 import { buildExtractSchema, buildEditSchema, buildTBoxSchema, buildSuggestSchema, buildCQSchema } from "./schemas.ts";
 import { systemPrompt, describeTBox, describeStandardsVocab, clarificationsText, ABOX_LEAD } from "./prompts.ts";

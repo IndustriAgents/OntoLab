@@ -1,5 +1,5 @@
 import type { GraphSource, Link } from "./linkedClaims.ts";
-import type { TBoxModel } from "../../src/types/tbox.ts";
+import type { TBoxModel } from "../../shared/contracts/tbox.ts";
 
 export type Signature = { frequency?: number; head: string; property: string; tail: string };
 export type Candidate = { link: Link; score: number; anchors: number[] };

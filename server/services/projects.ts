@@ -1,11 +1,11 @@
 import { requireProject } from "../modules/projects/access.ts";
 export { requireProject, touchProject } from "../modules/projects/access.ts";
-import { requirementsHistory, requirementsIdentity } from "../../src/lib/requirementsVersions.ts";
+import { requirementsHistory, requirementsIdentity } from "../../shared/domain/requirementsVersions.ts";
 // Projects: create, list (with dashboard counters), update, delete, sample.
 
 import { readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import type { Project, ProjectSummary, ProjectSettings } from "../../src/types/project.ts";
+import type { Project, ProjectSummary, ProjectSettings } from "../../shared/contracts/project.ts";
 import { CHUNK_CHARS, CHUNK_OVERLAP } from "../config.ts";
 import { HttpError } from "../http.ts";
 import { ConflictError } from "../store/types.ts";

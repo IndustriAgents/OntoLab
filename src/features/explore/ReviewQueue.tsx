@@ -5,10 +5,10 @@
 // change in Explore; rejected facts leave the graph, export and answers.
 
 import { useMemo, useState, type KeyboardEvent } from "react";
-import type { RevisionContent } from "../../types/project";
-import type { FactStatus } from "../../types/abox";
-import { applyDecisions, listFacts, type FactRow } from "../../lib/ontology/factReview";
-import { localName } from "../../lib/ontology/iri";
+import type { RevisionContent } from "../../../shared/contracts/project";
+import type { FactStatus } from "../../../shared/contracts/abox";
+import { applyDecisions, listFacts, type FactRow } from "../../../shared/ontology/factReview";
+import { localName } from "../../../shared/ontology/iri";
 import { StatusBadge } from "../../components/ui/ui";
 
 interface Props {

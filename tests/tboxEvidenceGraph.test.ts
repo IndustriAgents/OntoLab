@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { buildTboxEvidence } from "../src/lib/tboxEvidence";
 import { buildEvidenceGraph, evidenceNodeId, layoutEvidenceGraph, traceEvidenceGraph } from "../src/lib/tboxEvidenceGraph";
-import type { RunResearch } from "../src/types/research";
-import type { RevisionWithContent } from "../src/types/project";
+import type { RunResearch } from "../shared/contracts/research";
+import type { RevisionWithContent } from "../shared/contracts/project";
 
 function fixture() {
   const chunks = [

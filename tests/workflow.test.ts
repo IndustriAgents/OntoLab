@@ -4,8 +4,8 @@
 
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { startApp, driveRun, type TestApp } from "./helpers.ts";
-import { parseABoxTurtle } from "../src/lib/ontology/aboxFromTurtle.ts";
-import { parseTBox } from "../src/lib/ontology/tboxParser.ts";
+import { parseABoxTurtle } from "../shared/ontology/aboxFromTurtle.ts";
+import { parseTBox } from "../shared/ontology/tboxParser.ts";
 
 type J = Record<string, any>;
 

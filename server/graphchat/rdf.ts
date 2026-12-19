@@ -1,7 +1,7 @@
 // RDF terms, result parsing and prefixes for graph chat (from kg_chatbot).
 
 import { Parser as TurtleParser } from "n3";
-import type { Binding, Term } from "../../src/types/graphChat.ts";
+import type { Binding, Term } from "../../shared/contracts/graphChat.ts";
 
 export type { Binding, Term };
 

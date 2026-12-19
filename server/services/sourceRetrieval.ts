@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
-import type { DocumentChunk, DocumentText } from "../../src/types/project.ts";
-import type { ResearchInputs } from "../../src/types/research.ts";
-import type { AnswerPassage, SourceCoverage } from "../../src/types/sourceEvidence.ts";
+import type { DocumentChunk, DocumentText } from "../../shared/contracts/project.ts";
+import type { ResearchInputs } from "../../shared/contracts/research.ts";
+import type { AnswerPassage, SourceCoverage } from "../../shared/contracts/sourceEvidence.ts";
 import type { Passage } from "../graphchat/turn.ts";
 import { HttpError } from "../http.ts";
 import { scoreChunks } from "../store/search.ts";

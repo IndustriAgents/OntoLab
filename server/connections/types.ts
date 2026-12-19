@@ -1,4 +1,4 @@
-import type { GraphConnection } from "../../src/types/connections.ts";
+import type { GraphConnection } from "../../shared/contracts/connections.ts";
 /** Only repositories and server services can see encrypted credentials. */
 export interface StoredConnection extends GraphConnection {
   encryptedAuth?: string;

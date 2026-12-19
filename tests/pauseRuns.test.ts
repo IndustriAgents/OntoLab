@@ -4,7 +4,7 @@ import { createLocalStore } from "../server/store/local";
 import { startWorker, type WorkerHandle } from "../server/worker";
 import { silentLogger } from "../server/services/context";
 import * as induction from "../server/services/induction";
-import type { Project, RunView, RevisionWithContent } from "../src/types/project";
+import type { Project, RunView, RevisionWithContent } from "../shared/contracts/project";
 let app: TestApp, client: Client, pid: string, doc: string, worker: WorkerHandle;
 beforeEach(async () => {
   // Share the HTTP app's temporary store with its worker.

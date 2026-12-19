@@ -1,8 +1,8 @@
 // Verify the modular-ontology validator: a clean extending module passes, and
 // each breaking case yields the right error code + diff.
 // Run: npx tsx scripts/validate-check.ts
-import { validateOntology } from "../src/lib/ontology/validate.ts";
-import type { OntoModule, ValidationReport } from "../src/types/validation.ts";
+import { validateOntology } from "../shared/ontology/validate.ts";
+import type { OntoModule, ValidationReport } from "../shared/contracts/validation.ts";
 
 const PREF = [
   "@prefix : <http://ex/plant#> .",

@@ -1,11 +1,11 @@
 import { useEffect, useId, useState } from "react";
 import { Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
-import type { FactReview } from "../../types/abox";
-import type { EvidenceInspection, EvidenceTab } from "../../types/evidence";
+import type { FactReview } from "../../../shared/contracts/abox";
+import type { EvidenceInspection, EvidenceTab } from "../../../shared/contracts/evidence";
 import { evidenceApi } from "../../lib/evidenceApi";
 import { quoteMatchLabel, reviewLabel } from "../../lib/evidence";
-import { locateQuoteDetailed } from "../../lib/sourceQuote";
+import { locateQuoteDetailed } from "../../../shared/domain/sourceQuote";
 import { ErrorState, InlineError, LoadingState, StatusBadge, fmtDate } from "../../components/ui/ui";
 
 function OriginalSource({ pid, data }: { pid: string; data: EvidenceInspection }) {

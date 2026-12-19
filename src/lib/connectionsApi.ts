@@ -1,7 +1,7 @@
 import { request } from "./http";
-import type { ConnectionInput, GraphConnection, GraphPublication, GraphReadContext } from "../types/connections";
-import type { Binding } from "../types/graphChat";
-import type { Project } from "../types/project";
+import type { ConnectionInput, GraphConnection, GraphPublication, GraphReadContext } from "../../shared/contracts/connections";
+import type { Binding } from "../../shared/contracts/graphChat";
+import type { Project } from "../../shared/contracts/project";
 export interface ExternalResult {
   result: { ok: true; vars: string[]; rows: Binding[]; total: number };
   context: GraphReadContext;

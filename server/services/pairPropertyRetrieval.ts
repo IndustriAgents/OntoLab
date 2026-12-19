@@ -1,6 +1,6 @@
-import { satisfies } from "../../src/lib/ontology/hierarchy.ts";
-import type { ABoxResult, ExtractDoc } from "../../src/types/abox.ts";
-import type { TBoxModel } from "../../src/types/tbox.ts";
+import { satisfies } from "../../shared/ontology/hierarchy.ts";
+import type { ABoxResult, ExtractDoc } from "../../shared/contracts/abox.ts";
+import type { TBoxModel } from "../../shared/contracts/tbox.ts";
 import { cosine, type Embedder } from "../ml/embeddings.ts";
 import { sourceMention } from "../sourceRelations.ts";
 import { vectorsFor } from "./schemaRetrieval.ts";

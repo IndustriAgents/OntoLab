@@ -1,4 +1,4 @@
-import { locateQuoteDetailed } from "../../src/lib/sourceQuote.ts";
+import { locateQuoteDetailed } from "../../shared/domain/sourceQuote.ts";
 import { HttpError } from "../http.ts";
 import { TruncatedOutputError } from "../providerErrors.ts";
 import { callStructured, type StructuredCall, type Parsed, type Usage } from "../structured.ts";

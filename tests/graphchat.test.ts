@@ -5,7 +5,7 @@
 
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { startApp, driveRun, type TestApp } from "./helpers.ts";
-import type { ChatEvent } from "../src/types/graphChat.ts";
+import type { ChatEvent } from "../shared/contracts/graphChat.ts";
 import { analyzeQuery, sparqlResultForLlm, type RunRecord } from "../server/graphchat/sparql.ts";
 import { citedQueryIds } from "../server/graphchat/turn.ts";
 import { parseTsv } from "../server/graphchat/rdf.ts";

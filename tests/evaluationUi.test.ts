@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { CapturedAnswer } from "../src/features/evaluate/AnswerEvidence";
 import { questionRow } from "../src/features/evaluate/evaluationUi";
 import { scoreEvaluation } from "../src/lib/evaluation";
-import type { Evaluation, EvaluationAttempt, EvaluationCapture, EvaluationJudgment } from "../src/types/evaluation";
+import type { Evaluation, EvaluationAttempt, EvaluationCapture, EvaluationJudgment } from "../shared/contracts/evaluation";
 
 const capture = (id: string, arm: "baseline" | "candidate"): EvaluationCapture => ({
   id,

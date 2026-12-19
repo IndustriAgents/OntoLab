@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
-import type { ABoxIndividual, ABoxResult, ExtractDoc } from "../../../src/types/abox.ts";
-import type { TBoxModel } from "../../../src/types/tbox.ts";
-import { satisfies } from "../../../src/lib/ontology/hierarchy.ts";
+import type { ABoxIndividual, ABoxResult, ExtractDoc } from "../../../shared/contracts/abox.ts";
+import type { TBoxModel } from "../../../shared/contracts/tbox.ts";
+import { satisfies } from "../../../shared/ontology/hierarchy.ts";
 import type { CallContext } from "./extract.ts";
 import type { Embedder } from "../../../server/ml/embeddings.ts";
 import { sourceMention } from "../../../server/sourceRelations.ts";

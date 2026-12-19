@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { conformAbox, requireTBox, requireDocs, requireAbox, requireString, optionalString } from "./validation.ts";
 import { HttpError } from "./http.ts";
-import { parseTBox } from "../src/lib/ontology/tboxParser.ts";
+import { parseTBox } from "../shared/ontology/tboxParser.ts";
 
 const NS = "http://ex/onto#";
 const TTL = `

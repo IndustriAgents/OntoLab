@@ -1,8 +1,8 @@
 import { expect, it, vi } from "vitest";
 import { hashEmbedder } from "../server/ml/embeddings.ts";
 import { targetedRelationReview } from "../research/eval/archived/targetedRelationReview.ts";
-import { parseTBox } from "../src/lib/ontology/tboxParser.ts";
-import type { ABoxResult } from "../src/types/abox.ts";
+import { parseTBox } from "../shared/ontology/tboxParser.ts";
+import type { ABoxResult } from "../shared/contracts/abox.ts";
 
 const model = vi.hoisted(() => vi.fn());
 vi.mock("../server/structured.ts", () => ({ callStructured: model }));

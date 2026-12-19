@@ -1,4 +1,4 @@
-import type { Evaluation, EvaluationSummary } from "../../src/types/evaluation.ts";
+import type { Evaluation, EvaluationSummary } from "../../shared/contracts/evaluation.ts";
 import { ConflictError } from "./types.ts";
 
 export function evaluationSummary(value: Evaluation): EvaluationSummary {

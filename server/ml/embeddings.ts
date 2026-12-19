@@ -11,7 +11,7 @@
 
 import { tokenSpans } from "./tokenSplitting.ts";
 import { embeddingCounter, embeddingProfile, embeddingProfiles } from "./tokenization.ts";
-import type { EmbeddingProfile } from "../../src/types/research.ts";
+import type { EmbeddingProfile } from "../../shared/contracts/research.ts";
 import { createHash } from "node:crypto";
 import {
   EMBEDDINGS_BACKEND,

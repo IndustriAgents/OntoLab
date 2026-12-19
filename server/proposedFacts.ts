@@ -9,9 +9,9 @@
 // fact. Require a declared domain prefix for compounds. A suffix alone
 // can reverse the meaning, e.g. excludesIngredient versus hasIngredient.
 
-import type { TBoxModel, TBoxProperty } from "../src/types/tbox.ts";
-import { localName } from "../src/lib/ontology/iri.ts";
-import { toTermLocalName } from "../src/lib/ontology/tboxSerializer.ts";
+import type { TBoxModel, TBoxProperty } from "../shared/contracts/tbox.ts";
+import { localName } from "../shared/ontology/iri.ts";
+import { toTermLocalName } from "../shared/ontology/tboxSerializer.ts";
 
 type Raw = Record<string, unknown>;
 const isObj = (v: unknown): v is Raw => !!v && typeof v === "object" && !Array.isArray(v);

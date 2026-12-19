@@ -1,5 +1,5 @@
 import { assessChanges, previewSplit, explicitTypeSupport } from "../../lib/knowledge/assessment";
-import { displayName } from "../../lib/ontology/resolution";
+import { displayName } from "../../../shared/ontology/resolution";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -7,9 +7,9 @@ import { useProject } from "../../app/project";
 import { qk } from "../../lib/projectApi";
 import { corpusApi, corpusKeys } from "../../lib/corpusApi";
 import { corpusChanges, corpusFactKey } from "../../lib/corpusGraph";
-import { listFacts, applyDecisions, type FactRow } from "../../lib/ontology/factReview";
-import { localName } from "../../lib/ontology/iri";
-import { validateABox } from "../../lib/ontology/aboxValidator";
+import { listFacts, applyDecisions, type FactRow } from "../../../shared/ontology/factReview";
+import { localName } from "../../../shared/ontology/iri";
+import { validateABox } from "../../../shared/ontology/aboxValidator";
 import { InlineError, LoadingState, StatusBadge } from "../../components/ui/ui";
 import { EvidenceItem } from "../documents/DocumentViewer";
 import { useEvidenceViewer } from "../evidence/useEvidence";
@@ -18,8 +18,8 @@ import { MergePanel } from "../explore/MergePanel";
 import { IndividualInspector } from "../explore/IndividualInspector";
 import { ValidationView } from "../validate/ValidationView";
 import { CommitDialog } from "../revisions/RevisionBar";
-import type { RevisionContent } from "../../types/project";
-import type { UnresolvedRelationship } from "../../types/abox";
+import type { RevisionContent } from "../../../shared/contracts/project";
+import type { UnresolvedRelationship } from "../../../shared/contracts/abox";
 import "../explore/graph.css";
 const describe = (f: FactRow) =>
   f.kind === "type"

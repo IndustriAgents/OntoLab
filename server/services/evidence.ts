@@ -4,11 +4,11 @@
 // case) but nothing more — an unfound quote stays "unverified" rather than
 // being attached to the nearest-looking passage. We never invent a location.
 
-import type { ABoxIndividual, ABoxResult, EvidenceRef } from "../../src/types/abox.ts";
-import type { DocumentChunk } from "../../src/types/project.ts";
+import type { ABoxIndividual, ABoxResult, EvidenceRef } from "../../shared/contracts/abox.ts";
+import type { DocumentChunk } from "../../shared/contracts/project.ts";
 
-import { locateQuoteDetailed } from "../../src/lib/sourceQuote.ts";
-export { locateQuote } from "../../src/lib/sourceQuote.ts";
+import { locateQuoteDetailed } from "../../shared/domain/sourceQuote.ts";
+export { locateQuote } from "../../shared/domain/sourceQuote.ts";
 
 export interface EvidenceSource {
   runId?: string;

@@ -7,7 +7,7 @@
 // Calls go through postJson like every other provider call in OntoLab, so
 // timeouts, retries and error messages behave the same.
 
-import type { AgentUsage, ChatEvent } from "../../src/types/graphChat.ts";
+import type { AgentUsage, ChatEvent } from "../../shared/contracts/graphChat.ts";
 import { HttpError } from "../http.ts";
 import { postJson, type ChatMessage, type ProviderId } from "../providers.ts";
 import type { LlmTool } from "./backend.ts";

@@ -5,7 +5,7 @@ import type { ServiceCtx } from "./context.ts";
 import { requireProject } from "./projects.ts";
 import { requireDocument } from "./documents.ts";
 import { addCorpusDocument, listCorpora, requireCorpus, matchingVersion } from "./corpora.ts";
-import type { ReusePreview } from "../../src/types/projectObjects.ts";
+import type { ReusePreview } from "../../shared/contracts/projectObjects.ts";
 
 async function original(ctx: ServiceCtx, parentId: string, documentId: string, expected?: string) {
   if (process.env.DOCUMENT_REUSE === "0") throw new HttpError(404, "Document reuse is disabled.");
