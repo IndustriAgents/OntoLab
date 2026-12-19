@@ -34,7 +34,9 @@ The API uses `API_PORT`, then `PORT`, then port 3000. Vite normally serves port 
 
 ## Durable development storage
 
-The server selects Postgres when `DATABASE_URL` is configured unless you explicitly select another store. Use the pooled URL for runtime and direct URL for migrations. Configure an isolated database/branch for development and follow the migration instructions in the repository’s `docs/NEON.md`.
+The server selects Postgres when `DATABASE_URL` is configured unless you explicitly select another store. Use the pooled URL for runtime and direct URL for migrations. Configure an isolated database/branch for development and follow the migration instructions in [Neon setup](neon.md).
+
+See [Docker Postgres](docker-postgres.md) for local database commands and [CLI providers](cli-providers.md) for model setup.
 
 ## Documentation development
 

@@ -5,7 +5,7 @@ Modified Helix Foundry code retains Apache-2.0 terms. See NOTICE and
 LICENSES/Apache-2.0.txt. These terms also apply to the compiled graph and theme.
 
 Third-party dependencies retain their own licenses. During desktop builds,
-scripts/build-notices.ts inventories installed runtime and documentation
+scripts/release/build-notices.ts inventories installed runtime and documentation
 packages from the lockfiles, preserving their license/notice files (or their
 README when a package omits separate license files). The generated inventory
 and texts are packaged in .desktop/third-party/, including exact versions,

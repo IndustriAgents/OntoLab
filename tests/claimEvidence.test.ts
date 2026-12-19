@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
-import { auditSelected, groundClaims, reviewReasons, excludedStatement } from "../eval/archived/claimEvidence";
+import { auditSelected, groundClaims, reviewReasons, excludedStatement } from "../research/eval/archived/claimEvidence";
 import { assembleSourceRelations } from "../server/sourceRelations";
 import { conformAbox } from "../server/validation";
 import { parseTBox } from "../src/lib/ontology/tboxParser";

@@ -37,5 +37,16 @@ export default {
     "reference/releases",
   ],
   research: ["research/methods", "research/experiments", "research/evaluation"],
-  developers: ["developers/local-setup", "developers/architecture", "developers/api", "developers/deployment", "developers/contributing"],
+  developers: [
+    "developers/local-setup",
+    "developers/desktop",
+    "developers/docker-postgres",
+    "developers/neon",
+    "developers/cli-providers",
+    "developers/local-mcp",
+    "developers/architecture",
+    "developers/api",
+    "developers/deployment",
+    "developers/contributing",
+  ],
 };

@@ -1,6 +1,6 @@
 import { correctRelationDirection } from "../server/services/relationDirection.ts";
 import { describe, expect, it } from "vitest";
-import { addBiographyDates } from "../eval/archived/biographyDates.ts";
+import { addBiographyDates } from "../research/eval/archived/biographyDates.ts";
 import type { ABoxIndividual, ABoxResult } from "../src/types/abox.ts";
 import type { TBoxModel, TBoxProperty } from "../src/types/tbox.ts";
 

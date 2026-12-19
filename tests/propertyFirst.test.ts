@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { extractABox } from "../eval/archived/extract.ts";
+import { extractABox } from "../research/eval/archived/extract.ts";
 import { parseTBox } from "../src/lib/ontology/tboxParser.ts";
 import type { StructuredCall } from "../server/structured.ts";
 

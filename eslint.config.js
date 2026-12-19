@@ -11,7 +11,7 @@ export default tseslint.config(
       ".data/**",
       "node_modules/**",
       "coverage/**",
-      "eval/results/**",
+      "research/eval/results/**",
       "scripts/_*.ts",
       ".worktrees/**",
       ".playwright-cli/**",
@@ -51,7 +51,7 @@ export default tseslint.config(
   },
   {
     // The server logs deliberately, and Node globals are expected there.
-    files: ["server/**/*.ts", "scripts/**/*.ts", "eval/**/*.ts", "*.config.{ts,js}"],
+    files: ["server/**/*.ts", "scripts/**/*.ts", "research/**/*.ts", "*.config.{ts,js}"],
     rules: { "no-console": "off" },
   },
   {
