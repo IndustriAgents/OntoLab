@@ -7,7 +7,7 @@
 
 OntoLab is an open-source workspace for defining a domain’s vocabulary and turning documents into facts you can trace to their sources. Build and align ontologies on their own, or use a saved ontology to guide knowledge graph extraction.
 
-[Desktop preview](https://github.com/IndustriAgents/OntoLab-Desktop/releases) · [How it works](#how-it-works) · [Two workflows](#two-workflows) · [Quick start](#quick-start) · [Architecture](#architecture) · [Documentation](#documentation) · [Contributing](#contributing)
+[Desktop preview](https://github.com/IndustriAgents/OntoLab-Desktop/releases) · [How it works](#how-it-works) · [Two workflows](#two-workflows) · [Related projects](#related-projects) · [Quick start](#quick-start) · [Architecture](#architecture) · [Documentation](#documentation) · [Contributing](#contributing)
 
 <p align="center">
   <img alt="A 40-second tour of OntoLab: upload source documents, build an ontology from them, align it with an industry standard and accept, reject, or correct each mapping, extract a knowledge graph in which every fact links to its exact source passage, then ask questions and get answers with cited queries." src="media/ontolab-overview-preview.gif" width="100%">
@@ -51,6 +51,18 @@ A knowledge graph records the specific entities and facts found in your sources.
 - **Extract from documents.** Direct LLM uses your saved ontology by default. Three-step LLM selects properties, identifies subjects and extracts facts for custom ontologies. Choose local AutoRE for text with compatible Re-DocRED relations. All three create drafts for review. [Build a knowledge graph](website/docs/guides/extract-abox.md)
 - **Review and edit facts.** Inspect source passages, resolve duplicates, and accept, reject, or edit proposed facts. You can also edit graph entities and relationships directly. [Review evidence](website/docs/guides/review.md) · [Edit graph facts](website/docs/guides/manual-editing.md#edit-assertions)
 - **Validate and use the graph.** Save a reviewed version, ask questions with citations, or export RDF as Turtle. [Ask questions](website/docs/guides/ask.md) · [Export a graph](website/docs/guides/export.md)
+
+## Related projects
+
+OntoLab is the application for building ontologies, reviewing facts and exploring graphs. You can use it without installing either companion repository.
+
+| If you want to… | Start here |
+| --- | --- |
+| Try an ontology in the app | Download the [motor ontology from OntoLab-Data](https://github.com/IndustriAgents/OntoLab-Data/blob/main/ontologies/industrial/motor.ttl) and import the Turtle file into OntoLab. Inspect the properties for manufacturers, failure modes, temperature and operating status. |
+| See how a question bank represents those properties | Compare the imported properties with the [example question bank](https://github.com/IndustriAgents/OntoLab-Data/blob/main/datasets/question-bank/bank.json) in [OntoLab-Data](https://github.com/IndustriAgents/OntoLab-Data). |
+| Experiment with extraction and routing | Run the offline demos in [OntoLab-AI](https://github.com/IndustriAgents/OntoLab-AI). They prepare annotated examples and replay decisions such as what to do when the correct manufacturer is missing from a candidate list. |
+
+The AI demos use bundled examples and write local files. They do not run inside OntoLab or update your projects.
 
 ## Quick start
 
