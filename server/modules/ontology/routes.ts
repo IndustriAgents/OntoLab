@@ -1,6 +1,6 @@
 import type { RouteCtx } from "../../api/context.ts";
 import { optionalString, optionalStringArray } from "../extraction/validation.ts";
-import { Router } from "../../router.ts";
+import { type Router } from "../../router.ts";
 import * as requirements from "./requirements.ts";
 import { str } from "../../api/strings.ts";
 

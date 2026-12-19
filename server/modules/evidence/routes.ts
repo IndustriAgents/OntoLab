@@ -1,7 +1,7 @@
 import type { RouteCtx } from "../../api/context.ts";
 import { inspectEvidence, parseEvidenceRequest, savedEvidenceText, evidenceOriginal, evidenceStructure } from "./evidenceInspector.ts";
 import { HttpError } from "../../http.ts";
-import { Router, FileResponse } from "../../router.ts";
+import { type Router, FileResponse } from "../../router.ts";
 
 export function registerEvidenceRoutes(r: Router<RouteCtx>) {
   r.post("/api/projects/:pid/evidence/inspect", async ({ svc, params, json: body }) =>

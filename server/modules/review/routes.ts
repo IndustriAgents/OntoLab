@@ -1,6 +1,6 @@
 import type { RouteCtx } from "../../api/context.ts";
 import { requireString, optionalStringArray } from "../extraction/validation.ts";
-import { Router, StatusResponse } from "../../router.ts";
+import { type Router, StatusResponse } from "../../router.ts";
 import * as alignmentRuns from "../alignment/alignmentRuns.ts";
 import * as runs from "../runs/runs.ts";
 import * as semantic from "./semanticReview.ts";

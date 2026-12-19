@@ -1,5 +1,5 @@
 import type { RouteCtx } from "../../api/context.ts";
-import { Router, FileResponse } from "../../router.ts";
+import { type Router, FileResponse } from "../../router.ts";
 import * as archive from "./archive.ts";
 
 export function registerArchivesRoutes(r: Router<RouteCtx>) {

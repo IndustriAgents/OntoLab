@@ -1,7 +1,7 @@
 import type { RouteCtx } from "../../api/context.ts";
 import { HttpError } from "../../http.ts";
 import { MAX_UPLOAD_BYTES } from "../../config.ts";
-import { Router, FileResponse, StatusResponse, headerString } from "../../router.ts";
+import { type Router, FileResponse, StatusResponse, headerString } from "../../router.ts";
 import * as projects from "../projects/projects.ts";
 import * as documents from "./documents.ts";
 import * as research from "../answers/research.ts";

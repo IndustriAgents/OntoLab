@@ -3,7 +3,7 @@ import { workspaceEvents, readState } from "./state.ts";
 import { actionDefinitions, executeAction } from "./index.ts";
 import { agentChat } from "./assistant.ts";
 import { HttpError } from "../http.ts";
-import { Router, StreamResponse } from "../router.ts";
+import { type Router, StreamResponse } from "../router.ts";
 import * as projects from "../modules/projects/projects.ts";
 
 export function registerActionsRoutes(r: Router<RouteCtx>) {

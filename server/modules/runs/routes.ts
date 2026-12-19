@@ -2,7 +2,7 @@ import type { RouteCtx } from "../../api/context.ts";
 import { extractionEngine, rejectArchivedExtraction } from "../extraction/autore.ts";
 import { HttpError } from "../../http.ts";
 import { requireString, optionalString, optionalStringArray } from "../extraction/validation.ts";
-import { Router, StatusResponse } from "../../router.ts";
+import { type Router, StatusResponse } from "../../router.ts";
 import * as research from "../answers/research.ts";
 import * as runs from "./runs.ts";
 import * as review from "../review/review.ts";

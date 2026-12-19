@@ -2,7 +2,7 @@ import type { RouteCtx } from "../../api/context.ts";
 import { searchSavedEvidence, savedPassageContext } from "../evidence/sourceRetrieval.ts";
 import { HttpError } from "../../http.ts";
 import { requireString, optionalString } from "../extraction/validation.ts";
-import { Router, StreamResponse } from "../../router.ts";
+import { type Router, StreamResponse } from "../../router.ts";
 import * as projects from "../projects/projects.ts";
 import * as assistant from "./assistant.ts";
 import * as graphChat from "../../services/graphChat.ts";

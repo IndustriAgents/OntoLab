@@ -2,7 +2,7 @@ import type { RouteCtx } from "../../api/context.ts";
 import { createReviewedSample } from "./reviewedSample.ts";
 import { requireString } from "../extraction/validation.ts";
 import { MAX_ARCHIVE_BYTES } from "../../config.ts";
-import { Router, StatusResponse } from "../../router.ts";
+import { type Router, StatusResponse } from "../../router.ts";
 import * as projects from "./projects.ts";
 import * as archive from "../archives/archive.ts";
 import * as templates from "./templates.ts";

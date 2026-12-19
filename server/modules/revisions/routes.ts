@@ -2,7 +2,7 @@ import type { RouteCtx } from "../../api/context.ts";
 import { saveVersion } from "../../actions/saveVersion.ts";
 import { HttpError } from "../../http.ts";
 import { requireString } from "../extraction/validation.ts";
-import { Router, FileResponse, StatusResponse } from "../../router.ts";
+import { type Router, FileResponse, StatusResponse } from "../../router.ts";
 import * as revisions from "./revisions.ts";
 import * as validation from "../ontology/validation.ts";
 import * as graphChat from "../../services/graphChat.ts";
