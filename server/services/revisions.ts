@@ -14,7 +14,7 @@ import { diffContents } from "../../src/lib/ontology/aboxMerge.ts";
 import { HttpError } from "../http.ts";
 import { ConflictError } from "../store/types.ts";
 import { iso, newId, type ServiceCtx } from "./context.ts";
-import { requireProject, touchProject } from "./projects.ts";
+import { requireProject, touchProject } from "../modules/projects/access.ts";
 import { contentHash, contentStats, tboxOf } from "./ontology.ts";
 import { migrateAbox } from "./migration.ts";
 

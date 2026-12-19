@@ -19,7 +19,7 @@ import {
   STORAGE_QUOTA_BYTES,
 } from "../config.ts";
 import { iso, newId, type ServiceCtx } from "./context.ts";
-import { requireProject, touchProject } from "./projects.ts";
+import { requireProject, touchProject } from "../modules/projects/access.ts";
 import { detectKind, parseDocument } from "./parsing.ts";
 import { buildTokenChunks } from "./tokenChunking.ts";
 import { chunkText } from "./chunking.ts";

@@ -1,3 +1,5 @@
+import { requireProject } from "../modules/projects/access.ts";
+export { requireProject, touchProject } from "../modules/projects/access.ts";
 import { requirementsHistory, requirementsIdentity } from "../../src/lib/requirementsVersions.ts";
 // Projects: create, list (with dashboard counters), update, delete, sample.
 
@@ -6,7 +8,7 @@ import { join, resolve } from "node:path";
 import type { Project, ProjectSummary, ProjectSettings } from "../../src/types/project.ts";
 import { CHUNK_CHARS, CHUNK_OVERLAP } from "../config.ts";
 import { HttpError } from "../http.ts";
-import { ConflictError, NotFoundError } from "../store/types.ts";
+import { ConflictError } from "../store/types.ts";
 import { iso, newId, type ServiceCtx } from "./context.ts";
 import { createRevision, commitRevision } from "./revisions.ts";
 import { uploadDocument } from "./documents.ts";
@@ -94,15 +96,6 @@ function clean(input: ProjectInput): ProjectInput {
   }
   if (input.archived !== undefined) out.archived = !!input.archived;
   return out;
-}
-
-export async function requireProject(ctx: ServiceCtx, id: string): Promise<Project> {
-  const p = await ctx.store.projects.get(id).catch((e) => {
-    if (e instanceof NotFoundError) return null;
-    throw e;
-  });
-  if (!p) throw new HttpError(404, "Project not found.");
-  return p;
 }
 
 export async function createProject(ctx: ServiceCtx, input: ProjectInput, identity?: string): Promise<Project> {
@@ -220,9 +213,6 @@ export async function deleteProject(ctx: ServiceCtx, id: string): Promise<void> 
 }
 
 /** Touch updatedAt so the dashboard orders by recent activity. */
-export async function touchProject(ctx: ServiceCtx, id: string): Promise<void> {
-  await ctx.store.projects.update(id, { updatedAt: iso(ctx.now()) });
-}
 
 /* ───────────────────────── bundled sample ───────────────────────── */
 
