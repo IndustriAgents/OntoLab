@@ -1,8 +1,10 @@
+import { registerModelEndpoints } from "./api/modelEndpoints.ts";
+import type { RouteCtx } from "./api/context.ts";
+export type { RouteCtx } from "./api/context.ts";
 import { extractRHF } from "./services/rhf.ts";
 import { registerServiceRoutes } from "./serviceRoutes.ts";
 import { extractAutoRE, extractionEngine, rejectArchivedExtraction } from "./services/autore.ts";
 import { createReviewedSample, reviewedSampleEnabled } from "./services/reviewedSample.ts";
-import { executionSettings, saveExecutionSettings } from "./executionSettings.ts";
 import { searchSavedEvidence, savedPassageContext } from "./services/sourceRetrieval.ts";
 import { workspaceEvents, readState } from "./actions/state.ts";
 import { actionDefinitions, executeAction } from "./actions/index.ts";
@@ -11,7 +13,6 @@ import { agentChat } from "./actions/assistant.ts";
 import { registerConnectionRoutes } from "./connections/routes.ts";
 import { serveDocumentation } from "./documentation.ts";
 import { registerCorpusRoutes } from "./corpusRoutes.ts";
-import { deleteModelEndpoint, discoverModels, listModelEndpoints, saveModelEndpoint } from "./customProviders.ts";
 import {
   inspectEvidence,
   parseEvidenceRequest,
@@ -268,16 +269,6 @@ const legacyRoutes: Record<string, { handler: LegacyHandler; llm?: boolean }> = 
 
 /* ───────────────────────── project API ───────────────────────── */
 
-export interface RouteCtx {
-  req: http.IncomingMessage;
-  params: Record<string, string>;
-  query: URLSearchParams;
-  svc: ServiceCtx;
-  signal: AbortSignal;
-  json<T = Record<string, unknown>>(): Promise<T>;
-  raw(max: number): Promise<Buffer>;
-}
-
 const str = (v: unknown) => (typeof v === "string" ? v : undefined);
 
 function buildRouter(): Router<RouteCtx> {
@@ -319,18 +310,7 @@ function buildRouter(): Router<RouteCtx> {
   registerServiceRoutes(r);
   registerEvaluationRoutes(r);
   registerConnectionRoutes(r);
-  // Saved OpenAI-compatible endpoints. Responses never include the stored key.
-  r.get("/api/execution-settings", async () => executionSettings());
-  r.put("/api/execution-settings", async ({ json: body }) => saveExecutionSettings(await body()));
-  r.get("/api/model-endpoints", async () => listModelEndpoints());
-  r.post("/api/model-endpoints", async ({ svc, json: body }) => ({
-    endpoint: await saveModelEndpoint(await body(), undefined, svc.now()),
-  }));
-  r.put("/api/model-endpoints/:eid", async ({ svc, params, json: body }) => ({
-    endpoint: await saveModelEndpoint(await body(), params.eid, svc.now()),
-  }));
-  r.delete("/api/model-endpoints/:eid", async ({ params }) => deleteModelEndpoint(params.eid));
-  r.post("/api/model-endpoints/discover", async ({ json: body, signal }) => discoverModels(await body(), signal));
+  registerModelEndpoints(r);
   r.post("/api/projects/:pid/evidence/inspect", async ({ svc, params, json: body }) =>
     inspectEvidence(svc, params.pid, parseEvidenceRequest(await body())),
   );
