@@ -20,7 +20,7 @@ import type {
   RevisionWithContent,
 } from "../../shared/contracts/project.ts";
 import { HttpError } from "../http.ts";
-import { resolveModel, type ChatMessage, type ProviderId } from "../providers.ts";
+import { resolveModel, type ChatMessage, type ProviderId } from "../integrations/llm/index.ts";
 import { projectBackend, type GraphBackend } from "../graphchat/backend.ts";
 import { checkRepository, graphdbConfigured, publishTurtle } from "../graphchat/graphdb.ts";
 import { runTurn, type Passage } from "../graphchat/turn.ts";

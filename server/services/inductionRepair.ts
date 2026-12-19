@@ -1,6 +1,6 @@
 import { Parser } from "n3";
 import type { CallContext } from "../extract.ts";
-import { callStructured } from "../structured.ts";
+import { callStructured } from "../integrations/llm/structured.ts";
 import { HttpError } from "../http.ts";
 import { buildRepairContext } from "./inductionRepairContext.ts";
 

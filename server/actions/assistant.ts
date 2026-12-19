@@ -5,7 +5,7 @@ import type { ActionResult } from "../../shared/contracts/actions.ts";
 import type { ServiceCtx } from "../services/context.ts";
 import { requireProject } from "../services/projects.ts";
 import { requireRevision } from "../services/revisions.ts";
-import { resolveModel } from "../providers.ts";
+import { resolveModel } from "../integrations/llm/index.ts";
 import { runLoop } from "../graphchat/loop.ts";
 import { actionDefinitions, executeAction, actionFailure } from "./index.ts";
 import { readState, writeState, serialized } from "./state.ts";

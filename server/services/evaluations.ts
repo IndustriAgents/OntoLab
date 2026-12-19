@@ -16,7 +16,7 @@ import type { ResearchInputs } from "../../shared/contracts/research.ts";
 import type { StoredDocumentText } from "../store/types.ts";
 import { ConflictError } from "../store/types.ts";
 import { HttpError } from "../http.ts";
-import { resolveModel } from "../providers.ts";
+import { resolveModel } from "../integrations/llm/index.ts";
 import { MAX_TOOL_ROUNDS } from "../config.ts";
 import { projectBackend, projectGraphImplementation } from "../graphchat/backend.ts";
 import { graphLoopImplementation } from "../graphchat/loop.ts";

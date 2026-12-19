@@ -10,7 +10,7 @@ import { citedReferences } from "../../shared/domain/answerCitations.ts";
 
 import type { AgentUsage, ChatEvent, EvidenceGraph, SparqlRun, ToolCall, TraceItem } from "../../shared/contracts/graphChat.ts";
 import type { DocumentChunk } from "../../shared/contracts/project.ts";
-import type { ChatMessage, ProviderId } from "../providers.ts";
+import type { ChatMessage, ProviderId } from "../integrations/llm/index.ts";
 import { MAX_TOOL_ROUNDS } from "../config.ts";
 import type { GraphBackend, LlmTool } from "./backend.ts";
 import { passageCitation } from "../services/sourceRetrieval.ts";

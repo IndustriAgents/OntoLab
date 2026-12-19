@@ -11,7 +11,7 @@ import { startWorker } from "../server/worker";
 import { createLocalStore } from "../server/store/local";
 import { silentLogger } from "../server/services/context";
 import { it, vi } from "vitest";
-import * as structured from "../server/structured";
+import * as structured from "../server/integrations/llm/structured";
 import { startApp, driveRun } from "./helpers";
 import { seedPizza, fixture } from "./pizzaFixture";
 

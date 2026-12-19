@@ -10,7 +10,7 @@ import type { AddressInfo } from "node:net";
 import type { Project, RevisionWithContent, RunView, Conversation, DocumentText } from "../../shared/contracts/project.ts";
 import type { CorpusPlan } from "../../shared/contracts/corpus.ts";
 import type { ChatEvent } from "../../shared/contracts/graphChat.ts";
-import type { ProviderId } from "../../server/providers.ts";
+import type { ProviderId } from "../../server/integrations/llm/index.ts";
 import { listFacts } from "../../shared/ontology/factReview.ts";
 config({ path: process.env.EVIDENCE_ENV_FILE || ".env", quiet: true });
 process.env.MOCK_LLM = "0";
@@ -21,7 +21,7 @@ process.env.REUSE_SOURCES = "";
 if (!!process.env.RESEARCH_PROVIDER !== !!process.env.RESEARCH_MODEL) throw new Error("Set RESEARCH_PROVIDER and RESEARCH_MODEL together");
 const provider = (process.env.RESEARCH_PROVIDER || "gemini") as ProviderId,
   model = process.env.RESEARCH_MODEL || "gemini-3.8-flash";
-const { listProviders } = await import("../../server/providers.ts");
+const { listProviders } = await import("../../server/integrations/llm/index.ts");
 const configured = listProviders().find((p) => p.id === provider && p.enabled && p.models.includes(model));
 if (!configured || provider === "mock") throw new Error(`Real provider/model unavailable: ${provider}/${model}`);
 const out = resolve(process.env.EVIDENCE_OUTPUT || "output/research-e2e");

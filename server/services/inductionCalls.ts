@@ -1,7 +1,7 @@
 import type { GenerationTokenBudget } from "../../shared/contracts/research.ts";
 import type { ExtractDoc } from "../../shared/contracts/abox.ts";
-import { callStructured, type StructuredCall, type Usage } from "../structured.ts";
-import { TruncatedOutputError } from "../providers.ts";
+import { callStructured, type StructuredCall, type Usage } from "../integrations/llm/structured.ts";
+import { TruncatedOutputError } from "../integrations/llm/index.ts";
 import { HttpError } from "../http.ts";
 import { generationCounter, byteCounter } from "../ml/tokenization.ts";
 import { tokenSpans } from "../ml/tokenSplitting.ts";

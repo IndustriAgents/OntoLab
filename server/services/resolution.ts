@@ -21,7 +21,7 @@ import type { TBoxModel } from "../../shared/contracts/tbox.ts";
 import { localName } from "../../shared/ontology/iri.ts";
 import { classesCompatible, displayName, nameSimilarity, normalizeEntityName } from "../../shared/ontology/resolution.ts";
 import { cosine, type Embedder } from "../ml/embeddings.ts";
-import { callStructured } from "../structured.ts";
+import { callStructured } from "../integrations/llm/structured.ts";
 import type { CallContext } from "../extract.ts";
 import { newId } from "./context.ts";
 

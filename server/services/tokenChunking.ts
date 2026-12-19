@@ -6,7 +6,7 @@ import { chunkEmbeddingText } from "./vectorIndex.ts";
 import { sectionPathAt } from "./chunking.ts";
 import { HttpError } from "../http.ts";
 import { isCliProvider } from "../cli/catalog.ts";
-import { isCustomProvider } from "../customProviders.ts";
+import { isCustomProvider } from "../integrations/llm/customProviders.ts";
 
 // TokenChunkSettings is shared with document research. Graph extraction only
 // needs the generation budget and never schedules embedding passages.

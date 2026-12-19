@@ -1,22 +1,22 @@
-import { executionSettings } from "./executionSettings.ts";
+import { executionSettings } from "../../executionSettings.ts";
 // Structured (tool-calling) provider layer. Every provider is asked for a JSON
 // object matching a schema, and every response is checked for truncation before
 // it is parsed — a model that hit its output cap used to yield a partial
 // individuals array (or a raw SyntaxError) that looked like a successful,
 // merely smaller, extraction.
 
-import { checkGenerationRequest, generationOutputTokens, generationContextTokens } from "./ml/generationBudget.ts";
+import { checkGenerationRequest, generationOutputTokens, generationContextTokens } from "../../ml/generationBudget.ts";
 import Anthropic from "@anthropic-ai/sdk";
-import type { ExtractDoc } from "../shared/contracts/abox.ts";
-import type { ProviderId } from "./providers.ts";
-import { postJson, parseModelJson, ProviderError, TruncatedOutputError } from "./providers.ts";
-import { toGeminiSchema, toStrictSchema, type JsonSchema } from "./schemas.ts";
-import { docsToText } from "./prompts.ts";
+import type { ExtractDoc } from "../../../shared/contracts/abox.ts";
+import type { ProviderId } from "./index.ts";
+import { postJson, parseModelJson, ProviderError, TruncatedOutputError } from "./index.ts";
+import { toGeminiSchema, toStrictSchema, type JsonSchema } from "../../schemas.ts";
+import { docsToText } from "../../prompts.ts";
 import { mockStructured } from "./mockLlm.ts";
-import { MAX_OUTPUT_TOKENS } from "./config.ts";
-import { geminiThinkingConfig } from "../shared/domain/generationLimits.ts";
-import { isCliProvider } from "./cli/catalog.ts";
-import { callCli } from "./cli/invoke.ts";
+import { MAX_OUTPUT_TOKENS } from "../../config.ts";
+import { geminiThinkingConfig } from "../../../shared/domain/generationLimits.ts";
+import { isCliProvider } from "../../cli/catalog.ts";
+import { callCli } from "../../cli/invoke.ts";
 import { customEndpoint, isCustomProvider } from "./customProviders.ts";
 
 export interface Usage {

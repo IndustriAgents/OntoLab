@@ -5,7 +5,7 @@ import { parseTBox } from "../shared/ontology/tboxParser.ts";
 import type { ABoxResult } from "../shared/contracts/abox.ts";
 
 const model = vi.hoisted(() => vi.fn());
-vi.mock("../server/structured.ts", () => ({ callStructured: model }));
+vi.mock("../server/integrations/llm/structured.ts", () => ({ callStructured: model }));
 
 it("extends the frozen graph only with new, typed edges whose two mentions occur in the located quote", async () => {
   const schema = parseTBox(`@prefix :<https://ex.test/>. @prefix owl:<http://www.w3.org/2002/07/owl#>.

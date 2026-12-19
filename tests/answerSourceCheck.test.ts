@@ -1,6 +1,6 @@
 import { beforeEach, expect, it, vi } from "vitest";
 const { structured, loop } = vi.hoisted(() => ({ structured: vi.fn(), loop: vi.fn() }));
-vi.mock("../server/structured.ts", () => ({ callStructured: structured }));
+vi.mock("../server/integrations/llm/structured.ts", () => ({ callStructured: structured }));
 vi.mock("../server/graphchat/loop.ts", () => ({ runLoop: loop }));
 import { answerSourceIssues, checkAnswerSources, temporalFormulas } from "../server/graphchat/sourceCheck.ts";
 import { runTurn } from "../server/graphchat/turn.ts";

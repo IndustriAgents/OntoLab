@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { extractABox, type CallContext, type ExtractRequest, type ExtractResponse } from "../extract.ts";
-import { callStructured, type Usage } from "../structured.ts";
+import { callStructured, type Usage } from "../integrations/llm/structured.ts";
 import { conformAbox } from "../validation.ts";
 import { sourceMention } from "../sourceRelations.ts";
 import { HttpError } from "../http.ts";

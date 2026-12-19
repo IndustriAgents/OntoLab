@@ -3,7 +3,7 @@ import "dotenv/config";
 import { readFile, mkdir, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
-import { callStructured, type Usage } from "../../../server/structured.ts";
+import { callStructured, type Usage } from "../../../server/integrations/llm/structured.ts";
 import { usageTrace } from "./luna-usage.ts";
 
 interface Fact {

@@ -3,7 +3,7 @@ import type { ExtractionRun, JobCheckpoint, RunStep } from "../../shared/contrac
 import { mergeTBox, parseTBox } from "../../shared/ontology/tboxParser.ts";
 import { HttpError } from "../http.ts";
 import { getEmbedder } from "../ml/embeddings.ts";
-import { resolveModel } from "../providers.ts";
+import { resolveModel } from "../integrations/llm/index.ts";
 import type { CallContext } from "../extract.ts";
 import { iso, newId, type ServiceCtx } from "./context.ts";
 import { requireProject, touchProject } from "./projects.ts";

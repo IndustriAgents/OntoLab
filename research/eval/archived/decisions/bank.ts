@@ -4,8 +4,8 @@ import type { TBoxModel } from "../../../../shared/contracts/tbox.ts";
 import { localName } from "../../../../shared/ontology/iri.ts";
 import { isCliProvider } from "../../../../server/cli/catalog.ts";
 import { HttpError } from "../../../../server/http.ts";
-import { resolveModel } from "../../../../server/providers.ts";
-import { callStructured } from "../../../../server/structured.ts";
+import { resolveModel } from "../../../../server/integrations/llm/index.ts";
+import { callStructured } from "../../../../server/integrations/llm/structured.ts";
 import type { ServiceCtx } from "../../../../server/services/context.ts";
 
 const MAX_TERMS = 40;

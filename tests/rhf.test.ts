@@ -1,7 +1,7 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { parseTBox } from "../shared/ontology/tboxParser.ts";
 import { extractRHF } from "../server/services/rhf.ts";
-import * as structured from "../server/structured.ts";
+import * as structured from "../server/integrations/llm/structured.ts";
 
 const tbox = parseTBox(`
 @prefix : <https://factory.example/> .

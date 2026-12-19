@@ -5,7 +5,7 @@ import type { TBoxModel } from "../../../shared/contracts/tbox.ts";
 import { ancestorsOf } from "../../../shared/ontology/hierarchy.ts";
 import { normalizeDatatype, XSD } from "../../../shared/ontology/iri.ts";
 import { describeTBox } from "../../../server/prompts.ts";
-import { callStructured, type StructuredCall, type Usage } from "../../../server/structured.ts";
+import { callStructured, type StructuredCall, type Usage } from "../../../server/integrations/llm/structured.ts";
 import { recommendationCues, uncoveredRecommendations } from "../../../server/services/recommendationCoverage.ts";
 
 /** Candidate-only review of literal coverage and property meaning, with at most

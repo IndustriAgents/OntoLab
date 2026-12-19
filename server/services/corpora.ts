@@ -20,7 +20,7 @@ import { HttpError } from "../http.ts";
 import { MAX_SOURCES_PER_CORPUS } from "../config.ts";
 import { graphChunkSettings, NO_EMBEDDING } from "./tokenChunking.ts";
 import { defaultGenerationBudget } from "../ml/tokenization.ts";
-import { listProviders, resolveModel } from "../providers.ts";
+import { listProviders, resolveModel } from "../integrations/llm/index.ts";
 import { iso, newId, type ServiceCtx } from "./context.ts";
 import { requireProject } from "./projects.ts";
 import { createRevision, currentRevision, requireRevision, listRevisions, updateDraft } from "./revisions.ts";

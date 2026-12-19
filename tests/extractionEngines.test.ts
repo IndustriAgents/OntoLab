@@ -13,7 +13,7 @@ import * as tokenization from "../server/ml/tokenization.ts";
 import * as embeddings from "../server/ml/embeddings.ts";
 import * as nli from "../server/ml/nli.ts";
 import * as decisions from "../server/decisions/client.ts";
-import * as structured from "../server/structured.ts";
+import * as structured from "../server/integrations/llm/structured.ts";
 import { extractABox } from "../server/extract.ts";
 
 const ttl = `

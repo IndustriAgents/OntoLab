@@ -63,7 +63,7 @@ import { mergeAboxes, findPossibleDuplicates } from "../../shared/ontology/aboxM
 import { autoReview, listFacts } from "../../shared/ontology/factReview.ts";
 import { validateABox } from "../../shared/ontology/aboxValidator.ts";
 import { HttpError } from "../http.ts";
-import { ProviderError, TruncatedOutputError, resolveModel } from "../providers.ts";
+import { ProviderError, TruncatedOutputError, resolveModel } from "../integrations/llm/index.ts";
 import { extractABox, refineABox, type CallContext } from "../extract.ts";
 import { renderTBox } from "../prompts.ts";
 import {

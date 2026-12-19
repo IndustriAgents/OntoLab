@@ -1,4 +1,4 @@
-import { ProviderError, TruncatedOutputError } from "../providerErrors.ts";
+import { ProviderError, TruncatedOutputError } from "../integrations/llm/errors.ts";
 import Ajv from "ajv";
 import type { ActionDefinition, ActionResult, ActionFailure, AgentActivity } from "../../shared/contracts/actions.ts";
 import type { ServiceCtx } from "../services/context.ts";

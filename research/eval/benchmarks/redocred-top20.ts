@@ -5,7 +5,7 @@ import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { performance } from "node:perf_hooks";
 import { localScorer } from "../../../server/ml/nli.ts";
-import { callStructured } from "../../../server/structured.ts";
+import { callStructured } from "../../../server/integrations/llm/structured.ts";
 import { contextAround, verifyAbox } from "../../../server/services/verification.ts";
 import { resolveEvidence } from "../../../server/services/evidence.ts";
 import { locateQuoteDetailed } from "../../../shared/domain/sourceQuote.ts";

@@ -4,7 +4,7 @@ import type { TBoxModel } from "../../../shared/contracts/tbox.ts";
 import { locateQuoteDetailed } from "../../../shared/domain/sourceQuote.ts";
 import { describeTBox } from "../../../server/prompts.ts";
 import { sourceRelationsSchema } from "../../../server/schemas.ts";
-import { callStructured, type StructuredCall } from "../../../server/structured.ts";
+import { callStructured, type StructuredCall } from "../../../server/integrations/llm/structured.ts";
 
 export async function reviewRelationCoverage(
   nodes: Record<string, unknown>[],

@@ -22,7 +22,7 @@ import {
   MODEL_CACHE_DIR,
   type EmbeddingsBackend,
 } from "../config.ts";
-import { postJson } from "../providers.ts";
+import { postJson } from "../integrations/llm/index.ts";
 import { tokenize } from "../store/search.ts";
 
 export interface Embedder {

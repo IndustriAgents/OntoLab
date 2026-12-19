@@ -3,8 +3,8 @@ import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { driveRun, startApp, type Client, type TestApp } from "./helpers.ts";
 import type { ProjectDocument, RunView } from "../shared/contracts/project.ts";
-import * as structured from "../server/structured.ts";
-import { mockStructured } from "../server/mockLlm.ts";
+import * as structured from "../server/integrations/llm/structured.ts";
+import { mockStructured } from "../server/integrations/llm/mockLlm.ts";
 import * as cli from "../server/cli/invoke.ts";
 
 let app: TestApp;

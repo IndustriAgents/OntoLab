@@ -13,7 +13,7 @@ import type { ShaclExecution } from "../../shared/contracts/transparency.ts";
 import { HttpError } from "../http.ts";
 import { competencyQuestion, mergedGraphTurtle, type CallContext } from "../extract.ts";
 import { querySparql } from "./sparqlPool.ts";
-import { resolveModel } from "../providers.ts";
+import { resolveModel } from "../integrations/llm/index.ts";
 import { iso, newId, type ServiceCtx } from "./context.ts";
 import { requireRevision } from "./revisions.ts";
 import { graphAbox, graphKey, reviewPolicyOf, tboxOf } from "./ontology.ts";

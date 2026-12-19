@@ -1,7 +1,7 @@
 import "dotenv/config";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { callStructured } from "../../../server/structured.ts";
+import { callStructured } from "../../../server/integrations/llm/structured.ts";
 import { usageTrace } from "./luna-usage.ts";
 
 type Span = [number, number];

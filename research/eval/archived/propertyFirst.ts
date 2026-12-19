@@ -1,4 +1,4 @@
-import type { StructuredCall, Parsed } from "../../../server/structured.ts";
+import type { StructuredCall, Parsed } from "../../../server/integrations/llm/structured.ts";
 import type { TBoxModel } from "../../../shared/contracts/tbox.ts";
 import { describeTBox } from "../../../server/prompts.ts";
 import { sourceMention } from "../../../server/sourceRelations.ts";

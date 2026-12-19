@@ -1,5 +1,5 @@
 import { executionSettings, saveExecutionSettings } from "../executionSettings.ts";
-import { deleteModelEndpoint, discoverModels, listModelEndpoints, saveModelEndpoint } from "../customProviders.ts";
+import { deleteModelEndpoint, discoverModels, listModelEndpoints, saveModelEndpoint } from "../integrations/llm/customProviders.ts";
 import type { Router } from "../router.ts";
 import type { RouteCtx } from "./context.ts";
 

@@ -36,7 +36,7 @@ import { localName } from "../../shared/ontology/iri.ts";
 import { mergedGraphTurtle } from "../extract.ts";
 import { querySparql } from "./sparqlPool.ts";
 import { HttpError } from "../http.ts";
-import { resolveModel } from "../providers.ts";
+import { resolveModel } from "../integrations/llm/index.ts";
 import { iso, newId, type ServiceCtx } from "./context.ts";
 import { requireProject, touchProject } from "./projects.ts";
 import { commitRevision, createRevision, requireRevision, updateDraft } from "./revisions.ts";

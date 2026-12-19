@@ -13,8 +13,8 @@
 
 import { MODEL_CACHE_DIR, NLI_BACKEND, NLI_LOCAL_MODEL, type NliBackend } from "../config.ts";
 import { tokenize } from "../store/search.ts";
-import { callStructured } from "../structured.ts";
-import type { ProviderId } from "../providers.ts";
+import { callStructured } from "../integrations/llm/structured.ts";
+import type { ProviderId } from "../integrations/llm/index.ts";
 
 export interface NliPair {
   premise: string;

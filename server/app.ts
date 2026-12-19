@@ -34,7 +34,7 @@ import { readFile, stat } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { join, resolve, sep, extname } from "node:path";
 import mammoth from "mammoth";
-import { listProviders, resolveModel, callProvider, ProviderError, TruncatedOutputError, type ChatMessage } from "./providers.ts";
+import { listProviders, resolveModel, callProvider, ProviderError, TruncatedOutputError, type ChatMessage } from "./integrations/llm/index.ts";
 import { isLocalCliConnection } from "./cli/localAccess.ts";
 import { localCliEnabled } from "./cli/catalog.ts";
 import { extractABox, refineABox, editABox, generateTBox, suggestTBox, competencyQuestion, type CallContext } from "./extract.ts";

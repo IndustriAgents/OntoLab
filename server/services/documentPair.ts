@@ -1,7 +1,7 @@
 import { locateQuoteDetailed } from "../../shared/domain/sourceQuote.ts";
 import { HttpError } from "../http.ts";
-import { TruncatedOutputError } from "../providerErrors.ts";
-import { callStructured, type StructuredCall, type Parsed, type Usage } from "../structured.ts";
+import { TruncatedOutputError } from "../integrations/llm/errors.ts";
+import { callStructured, type StructuredCall, type Parsed, type Usage } from "../integrations/llm/structured.ts";
 
 export const MAX_PAIR_CHARS = 800;
 type Send = typeof callStructured;

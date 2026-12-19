@@ -51,7 +51,7 @@ import { tboxOf } from "../../server/services/ontology.ts";
 import { getEmbedder, cosine } from "../../server/ml/embeddings.ts";
 import { getNliScorer } from "../../server/ml/nli.ts";
 import { NLI_REVIEW_THRESHOLD } from "../../server/config.ts";
-import type { ProviderId } from "../../server/providers.ts";
+import type { ProviderId } from "../../server/integrations/llm/index.ts";
 import {
   agreement,
   answerCorrect,

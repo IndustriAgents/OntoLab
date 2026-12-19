@@ -18,7 +18,7 @@ import { nameSimilarity } from "../../shared/ontology/resolution.ts";
 import { reasonModules, explanationLines } from "../../shared/ontology/reasoner/index.ts";
 import type { OntoModule } from "../../shared/contracts/validation.ts";
 import { cosine, type Embedder } from "../ml/embeddings.ts";
-import { callStructured } from "../structured.ts";
+import { callStructured } from "../integrations/llm/structured.ts";
 import type { CallContext } from "../extract.ts";
 import { termText } from "./schemaRetrieval.ts";
 import { newId } from "./context.ts";

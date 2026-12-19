@@ -12,7 +12,7 @@ import type { CompetencyQuestion, CqAnswerability, CqTermMention, Project, Store
 import type { TBoxModel } from "../../shared/contracts/tbox.ts";
 import { localName, OWL, RDF, RDFS, XSD, STD_NAMESPACES, namespaceOf } from "../../shared/ontology/iri.ts";
 import { renderTBox } from "../prompts.ts";
-import { callStructured } from "../structured.ts";
+import { callStructured } from "../integrations/llm/structured.ts";
 import type { CallContext } from "../extract.ts";
 import { retrieveSchema, termCount } from "./schemaRetrieval.ts";
 import type { Embedder } from "../ml/embeddings.ts";

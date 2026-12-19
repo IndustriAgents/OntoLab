@@ -3,7 +3,7 @@ import "dotenv/config";
 import { usageTrace } from "./luna-usage.ts";
 import { readFile, mkdir, writeFile, rename } from "node:fs/promises";
 import { join } from "node:path";
-import { callStructured } from "../../../server/structured.ts";
+import { callStructured } from "../../../server/integrations/llm/structured.ts";
 
 const args = process.argv.slice(2);
 const ranked = args.includes("--rank");

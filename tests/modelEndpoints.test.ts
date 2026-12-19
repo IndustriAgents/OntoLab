@@ -4,9 +4,9 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { startApp, type TestApp } from "./helpers.ts";
-import { closeModelEndpoints, normalizeBaseUrl, openModelEndpoints, parseModels } from "../server/customProviders.ts";
-import { callProvider, resolveModel } from "../server/providers.ts";
-import { callStructured } from "../server/structured.ts";
+import { closeModelEndpoints, normalizeBaseUrl, openModelEndpoints, parseModels } from "../server/integrations/llm/customProviders.ts";
+import { callProvider, resolveModel } from "../server/integrations/llm/index.ts";
+import { callStructured } from "../server/integrations/llm/structured.ts";
 import type { ProviderInfo } from "../src/lib/api.ts";
 import type { ModelEndpoint } from "../src/lib/modelEndpointsApi.ts";
 

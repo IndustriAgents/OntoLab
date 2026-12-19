@@ -12,8 +12,8 @@ import * as projects from "../../../server/services/projects.ts";
 import * as revisions from "../../../server/services/revisions.ts";
 import * as runs from "../../../server/services/runs.ts";
 import { stopSparqlPool } from "../../../server/services/sparqlPool.ts";
-import { resolveModel } from "../../../server/providers.ts";
-import { callStructured } from "../../../server/structured.ts";
+import { resolveModel } from "../../../server/integrations/llm/index.ts";
+import { callStructured } from "../../../server/integrations/llm/structured.ts";
 import { parseTBox } from "../../../shared/ontology/tboxParser.ts";
 import type { ABoxResult } from "../../../shared/contracts/abox.ts";
 

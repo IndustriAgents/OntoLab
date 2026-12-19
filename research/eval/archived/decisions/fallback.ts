@@ -7,12 +7,12 @@ import { validateABox } from "../../../../shared/ontology/aboxValidator.ts";
 import { isCliProvider } from "../../../../server/cli/catalog.ts";
 import { readProposedTerms, type CallContext } from "../../../../server/extract.ts";
 import { HttpError } from "../../../../server/http.ts";
-import { resolveModel } from "../../../../server/providers.ts";
+import { resolveModel } from "../../../../server/integrations/llm/index.ts";
 import { renderTBox } from "../../../../server/prompts.ts";
 import { buildExtractSchema } from "../../../../server/schemas.ts";
 import { resolveEvidence } from "../../../../server/services/evidence.ts";
-import { callStructured, type Usage } from "../../../../server/structured.ts";
-import { ProviderError, TruncatedOutputError } from "../../../../server/providerErrors.ts";
+import { callStructured, type Usage } from "../../../../server/integrations/llm/structured.ts";
+import { ProviderError, TruncatedOutputError } from "../../../../server/integrations/llm/errors.ts";
 import { conformAbox } from "../../../../server/validation.ts";
 import { isStructuralNumber, type DecisionGap, type PassageBounds } from "./extraction.ts";
 

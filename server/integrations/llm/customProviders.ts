@@ -6,10 +6,10 @@
 import { randomBytes } from "node:crypto";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import { HttpError } from "./http.ts";
-import { endpoint } from "./connections/http.ts";
-import { decryptAuth, encryptAuth } from "./connections/secrets.ts";
-import type { ProviderInfo } from "./providers.ts";
+import { HttpError } from "../../http.ts";
+import { endpoint } from "../../connections/http.ts";
+import { decryptAuth, encryptAuth } from "../../connections/secrets.ts";
+import type { ProviderInfo } from "./catalog.ts";
 
 export const CUSTOM_PROVIDER = "openai-compatible";
 export type CustomProviderId = typeof CUSTOM_PROVIDER | `${typeof CUSTOM_PROVIDER}:${string}`;

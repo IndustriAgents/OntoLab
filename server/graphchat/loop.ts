@@ -9,10 +9,10 @@
 
 import type { AgentUsage, ChatEvent } from "../../shared/contracts/graphChat.ts";
 import { HttpError } from "../http.ts";
-import { postJson, type ChatMessage, type ProviderId } from "../providers.ts";
+import { postJson, type ChatMessage, type ProviderId } from "../integrations/llm/index.ts";
 import type { LlmTool } from "./backend.ts";
 import { isCliProvider } from "../cli/catalog.ts";
-import { customEndpoint, isCustomProvider } from "../customProviders.ts";
+import { customEndpoint, isCustomProvider } from "../integrations/llm/customProviders.ts";
 import { runCliLoop } from "./cliLoop.ts";
 
 export interface LoopArgs {

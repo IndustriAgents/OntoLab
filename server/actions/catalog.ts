@@ -18,7 +18,7 @@ import * as review from "../services/review.ts";
 import * as submissions from "./submissions.ts";
 import { saveVersion } from "./saveVersion.ts";
 import { contentHash } from "../services/ontology.ts";
-import { listProviders } from "../providers.ts";
+import { listProviders } from "../integrations/llm/index.ts";
 import { MAX_UPLOAD_BYTES } from "../config.ts";
 import { HttpError } from "../http.ts";
 import { digest, readState, writeState, stale } from "./state.ts";

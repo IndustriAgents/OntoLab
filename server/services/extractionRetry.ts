@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import type { Parsed, StructuredCall } from "../structured.ts";
-import { ProviderError } from "../providerErrors.ts";
+import type { Parsed, StructuredCall } from "../integrations/llm/structured.ts";
+import { ProviderError } from "../integrations/llm/errors.ts";
 
 // A coverage outage should not require paying for the same extraction twice.
 // Retain completed stages only after a downstream interruption.

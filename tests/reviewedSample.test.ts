@@ -1,5 +1,5 @@
 import { it, expect, vi } from "vitest";
-import * as generation from "../server/structured";
+import * as generation from "../server/integrations/llm/structured";
 import { driveRun, startApp } from "./helpers";
 import { listFacts } from "../shared/ontology/factReview";
 import type { CorpusPlan } from "../shared/contracts/corpus";
