@@ -4,10 +4,10 @@ import {
   decisionPassages,
   extractDecisionPassage,
   isStructuralNumber,
-} from "../eval/archived/decisions/extraction.ts";
+} from "../research/eval/archived/decisions/extraction.ts";
 import { decideInBatches, decisionConnection, type Question } from "../server/decisions/client.ts";
-import { coverageCandidates } from "../eval/archived/decisions/coverage.ts";
-import { joinAdjacentCoverage, type DecisionFallbackScope } from "../eval/archived/decisions/fallback.ts";
+import { coverageCandidates } from "../research/eval/archived/decisions/coverage.ts";
+import { joinAdjacentCoverage, type DecisionFallbackScope } from "../research/eval/archived/decisions/fallback.ts";
 import { parseTBox } from "../src/lib/ontology/tboxParser.ts";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";

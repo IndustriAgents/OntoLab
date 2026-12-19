@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { parseTBox } from "../src/lib/ontology/tboxParser";
-import { recordPlan, supportsDirectRecord } from "../eval/archived/recordExtraction";
-import { extractABox } from "../eval/archived/extract";
+import { recordPlan, supportsDirectRecord } from "../research/eval/archived/recordExtraction";
+import { extractABox } from "../research/eval/archived/extract";
 import type { StructuredCall } from "../server/structured";
 
 const schema =

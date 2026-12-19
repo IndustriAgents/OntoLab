@@ -52,10 +52,10 @@ All three engines queue new facts for review. Decision models, embeddings and le
 
 ### Set up AutoRE on the server
 
-Use the Mistral 7B Instruct v0.2 base and the three English Re-DocRED adapters. The repository's `benchmarks/releases/luna-pair-retrieval/autore.md` lists the pinned weights, conversion script and upstream catalogue. Place the converted files and checkout under the same runtime directory. Run the following in a terminal on the server, adjusting the path as needed.
+Use the Mistral 7B Instruct v0.2 base and the three English Re-DocRED adapters. The repository's `research/benchmarks/releases/luna-pair-retrieval/autore.md` lists the pinned weights, conversion script and upstream catalogue. Place the converted files and checkout under the same runtime directory. Run the following in a terminal on the server, adjusting the path as needed.
 
 ```bash
-rt="$PWD/eval/results/autore-runtime"
+rt="$PWD/research/eval/results/autore-runtime"
 llama-server -m "$rt/base.gguf" --lora "$rt/relation.gguf" \
   --lora "$rt/subject.gguf" --lora "$rt/fact.gguf" \
   --lora-init-without-apply -c 4096 -np 1 --host 127.0.0.1 --port 18739
@@ -65,7 +65,7 @@ Set these variables in the OntoLab server environment and restart OntoLab. The c
 
 ```bash
 export ONTOLAB_AUTORE_URL=http://127.0.0.1:18739
-export ONTOLAB_AUTORE_DIR="$PWD/eval/results/autore-runtime/upstream/AutoRE"
+export ONTOLAB_AUTORE_DIR="$PWD/research/eval/results/autore-runtime/upstream/AutoRE"
 ```
 
 Use shorter passages if the model reports truncation. OntoLab uses the released adapters with its own ontology mapping, source filtering and review logic. Scores from the separate benchmark runner do not measure this integration.

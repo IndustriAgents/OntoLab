@@ -9,8 +9,7 @@ dist
 .DS_Store
 .vite
 .data
-eval/results
-sidecar/docling/__pycache__
+research/eval/results
 
 # Documentation build and local browser verification
 website/build/
@@ -19,7 +18,7 @@ website/.wrangler/
 output/
 .playwright-cli/
 .desktop/
-release/
+/release/
 
 # Generated from the application tutorial samples at docs build time
 website/static/mechatronic-tbox.ttl
@@ -27,3 +26,8 @@ website/static/distributing-manual.txt
 
 # Generated from the shared OntoLab paper-theme tokens
 website/src/css/product-tokens.css
+
+# Local editor and research artifacts
+.claude/launch.json
+*.drawio.bkp
+__pycache__/

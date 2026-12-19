@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { hashEmbedder } from "../server/ml/embeddings.ts";
 import { expandQuestionEvidence, expandRecordEvidence } from "../server/services/expandedEvidence.ts";
 import { evidenceWindows, questionWindows } from "../server/services/evidenceWindows.ts";
-import { recordWindowOptions, recordWindowVersion } from "../eval/archived/recordExtraction.ts";
+import { recordWindowOptions, recordWindowVersion } from "../research/eval/archived/recordExtraction.ts";
 describe("expanded source coverage", () => {
   it("preserves the original source IDs and picks up inflected short keys near the end", () => {
     const lines = ["A record", ...Array(200).fill("unrelated ".repeat(20)), "The laws of X apply."];

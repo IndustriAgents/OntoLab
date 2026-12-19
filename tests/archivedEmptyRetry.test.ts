@@ -10,7 +10,7 @@ vi.mock("../server/structured.ts", () => ({
   }),
 }));
 
-const { extractABox, isEmptyExtraction, extractableChars, EMPTY_RETRY_MIN_CHARS } = await import("../eval/archived/extract.ts");
+const { extractABox, isEmptyExtraction, extractableChars, EMPTY_RETRY_MIN_CHARS } = await import("../research/eval/archived/extract.ts");
 
 const NS = "http://ex/music#";
 const tbox = parseTBox(`

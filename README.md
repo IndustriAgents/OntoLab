@@ -28,8 +28,8 @@ OntoLab is an open-source workspace for defining a domain’s vocabulary and tur
 ## How it works
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/ontolab-workflows-dark.png">
-  <img alt="How OntoLab works: highlighted phrases from a source manual pass through the ontology, drawn as a prism, and come out as color-coded knowledge graph nodes (a station, a component, an actuator, and a sensor), so each fact can be traced back to the words it came from. Below, the five steps of the ontology workflow and of the knowledge graph workflow." src="docs/diagrams/ontolab-workflows.png">
+  <source media="(prefers-color-scheme: dark)" srcset="media/diagrams/ontolab-workflows-dark.png">
+  <img alt="How OntoLab works: highlighted phrases from a source manual pass through the ontology, drawn as a prism, and come out as color-coded knowledge graph nodes (a station, a component, an actuator, and a sensor), so each fact can be traced back to the words it came from. Below, the five steps of the ontology workflow and of the knowledge graph workflow." src="media/diagrams/ontolab-workflows.png">
 </picture>
 
 The two workflows share one project. A saved ontology guides knowledge graph extraction, and new documents can feed back into the ontology. Each step that uses a model produces proposals for review, and nothing is saved as a version until you choose to save it.
@@ -54,7 +54,7 @@ A knowledge graph records the specific entities and facts found in your sources.
 
 ## Quick start
 
-Install **Node.js 22.22 or newer** and choose a model provider. If you already use **Codex CLI** or **Claude Code**, install and sign in through the official CLI on the same machine and account where you’ll run OntoLab. [Local CLI setup](docs/LOCAL_CLI_PROVIDERS.md)
+Install **Node.js 22.22 or newer** and choose a model provider. If you already use **Codex CLI** or **Claude Code**, install and sign in through the official CLI on the same machine and account where you’ll run OntoLab. [Local CLI setup](website/docs/developers/cli-providers.md)
 
 Follow the guide for your operating system. Each one installs the prerequisites, fetches the code, and starts OntoLab with local storage.
 
@@ -126,32 +126,32 @@ For **Ollama**, start Ollama and pull a model such as `llama3.1`. Set `OLLAMA_BA
 ## Architecture
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/ontolab-architecture-dark.png">
-  <img alt="OntoLab architecture: the server is drawn as a circle with the RDF engine at its core and nine services around it. Web, desktop, and MCP clients connect from the left; model providers, project storage, and optional graph databases and sidecars connect on the right. Credentials stay inside the server." src="docs/diagrams/ontolab-architecture.png">
+  <source media="(prefers-color-scheme: dark)" srcset="media/diagrams/ontolab-architecture-dark.png">
+  <img alt="OntoLab architecture: the server is drawn as a circle with the RDF engine at its core and nine services around it. Web, desktop, and MCP clients connect from the left; model providers, project storage, and optional graph databases and sidecars connect on the right. Credentials stay inside the server." src="media/diagrams/ontolab-architecture.png">
 </picture>
 
-| Layer          | What it does                                                                                                                              |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| **Clients**    | React/Vite web app, Electron desktop app, and AI clients through the [local MCP bridge](docs/LOCAL_MCP.md). Docs are bundled at `/docs/`. |
-| **HTTP API**   | Node server with loopback Host and Origin checks. Provider credentials stay on the server.                                                |
-| **Services**   | Documents, requirements, induction, alignment, extraction, review, revisions, graph chat, and validation (`server/services/`).            |
-| **RDF engine** | N3.js for Turtle, `rdf-validate-shacl` for shapes, Oxigraph (WASM) for SPARQL, and built-in OWL RL checks.                                |
-| **Models**     | Codex or Claude Code CLIs, Claude, OpenAI, Gemini, DeepSeek, or Ollama.                                                                   |
-| **Storage**    | Local filesystem or Postgres/Neon. Optional connections to GraphDB, Fuseki, RDF4J, generic SPARQL, or Neo4j.                              |
-| **Sidecars**   | Optional Docling parser and DL reasoner.                                                                                                  |
+| Layer          | What it does                                                                                                                                                 |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Clients**    | React/Vite web app, Electron desktop app, and AI clients through the [local MCP bridge](website/docs/developers/local-mcp.md). Docs are bundled at `/docs/`. |
+| **HTTP API**   | Node server with loopback Host and Origin checks. Provider credentials stay on the server.                                                                   |
+| **Services**   | Documents, requirements, induction, alignment, extraction, review, revisions, graph chat, and validation (`server/services/`).                               |
+| **RDF engine** | N3.js for Turtle, `rdf-validate-shacl` for shapes, Oxigraph (WASM) for SPARQL, and built-in OWL RL checks.                                                   |
+| **Models**     | Codex or Claude Code CLIs, Claude, OpenAI, Gemini, DeepSeek, or Ollama.                                                                                      |
+| **Storage**    | Local filesystem or Postgres/Neon. Optional connections to GraphDB, Fuseki, RDF4J, generic SPARQL, or Neo4j.                                                 |
+| **Sidecars**   | Optional Docling parser and DL reasoner.                                                                                                                     |
 
-The diagram sources are in [`docs/diagrams/`](docs/diagrams). Each diagram has a light and a `-dark` version, and GitHub shows the one that matches your theme. Open the `.drawio` files in [draw.io](https://app.diagrams.net) to edit them, then export a PNG with the same name. See the [architecture guide](website/docs/developers/architecture.md) for details.
+The diagram sources are in [`media/diagrams/`](media/diagrams). Each diagram has a light and a `-dark` version, and GitHub shows the one that matches your theme. Open the `.drawio` files in [draw.io](https://app.diagrams.net) to edit them, then export a PNG with the same name. See the [architecture guide](website/docs/developers/architecture.md) for details.
 
 ## Documentation
 
-| I want to…                                  | Start here                                                                                                                                         |
-| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Start with my own documents                 | [Create your first project](website/docs/start/first-project.md)                                                                                   |
-| Configure models or storage                 | [Local setup](website/docs/developers/local-setup.md) · [CLI providers](docs/LOCAL_CLI_PROVIDERS.md) · [Postgres](docs/LOCAL.md)                   |
-| Run the desktop app or connect an AI client | [Desktop setup](docs/DESKTOP.md) · [Local MCP](docs/LOCAL_MCP.md)                                                                                  |
-| Review facts or query a graph               | [Review](website/docs/guides/review.md) · [Ask](website/docs/guides/ask.md) · [Connect a graph database](website/docs/guides/graph-connections.md) |
-| Inspect how a run was produced              | [Research records](website/docs/research/experiments.md) · [Evaluation](website/docs/research/evaluation.md)                                       |
-| Work on the code                            | [Architecture](website/docs/developers/architecture.md) · [API](website/docs/developers/api.md)                                                    |
+| I want to…                                  | Start here                                                                                                                                                                 |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Start with my own documents                 | [Create your first project](website/docs/start/first-project.md)                                                                                                           |
+| Configure models or storage                 | [Local setup](website/docs/developers/local-setup.md) · [CLI providers](website/docs/developers/cli-providers.md) · [Postgres](website/docs/developers/docker-postgres.md) |
+| Run the desktop app or connect an AI client | [Desktop setup](website/docs/developers/desktop.md) · [Local MCP](website/docs/developers/local-mcp.md)                                                                    |
+| Review facts or query a graph               | [Review](website/docs/guides/review.md) · [Ask](website/docs/guides/ask.md) · [Connect a graph database](website/docs/guides/graph-connections.md)                         |
+| Inspect how a run was produced              | [Research records](website/docs/research/experiments.md) · [Evaluation](website/docs/research/evaluation.md) · [Benchmarks](research/README.md)                            |
+| Work on the code                            | [Architecture](website/docs/developers/architecture.md) · [API](website/docs/developers/api.md)                                                                            |
 
 ## Contributing
 

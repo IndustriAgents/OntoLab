@@ -5,7 +5,7 @@ import http from "node:http";
 import type { AddressInfo } from "node:net";
 import { describe, expect, it } from "vitest";
 import { parseTBox } from "../src/lib/ontology/tboxParser.ts";
-import { agreement, alignIndividuals, answerCorrect, cqSimilarity, extractionMetrics, inductionMetrics, normValue, prf, resolutionMetrics, tokenJaccard, verifiedShare, type GoldAbox } from "../eval/metrics.ts";
+import { agreement, alignIndividuals, answerCorrect, cqSimilarity, extractionMetrics, inductionMetrics, normValue, prf, resolutionMetrics, tokenJaccard, verifiedShare, type GoldAbox } from "../research/eval/metrics.ts";
 import { parseWithDocling } from "../server/services/parsing.ts";
 import type { ABoxResult } from "../src/types/abox.ts";
 
@@ -127,8 +127,8 @@ describe("Docling sidecar contract", () => {
 });
 
 describe("research metrics", async () => {
-  const { axiomMetrics, calibration, claimScores, cqTermCoverage, llms4olMetrics, alignmentMetrics, extensionRecovery, leafClasses } = await import("../eval/research.ts");
-  const { loadOaeiAlignment, thresholdUnverified } = await import("../eval/oaei.ts");
+  const { axiomMetrics, calibration, claimScores, cqTermCoverage, llms4olMetrics, alignmentMetrics, extensionRecovery, leafClasses } = await import("../research/eval/research.ts");
+  const { loadOaeiAlignment, thresholdUnverified } = await import("../research/eval/oaei.ts");
   const P = `@prefix owl: <http://www.w3.org/2002/07/owl#> . @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .`;
   const gold = parseTBox(`@prefix : <${NS}> . ${P}
     :Organisation a owl:Class ; owl:disjointWith :Agreement . :Agreement a owl:Class . :Supplier rdfs:subClassOf :Organisation . :Buyer rdfs:subClassOf :Organisation .

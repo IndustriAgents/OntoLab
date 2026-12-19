@@ -4,7 +4,7 @@ The documentation imports the actual paper-theme tokens from `src/styles/helix.c
 
 Sample downloads are copied from the root application `samples/` directory before build/dev, keeping a single source of truth.
 
-The docs have separate dependencies and a lockfile. Engineering notes live in the root `docs/` folder.
+The docs have separate dependencies and a lockfile. Engineering notes live in the `research/notes/` folder.
 
 The app also bundles this source at `/docs/`. `npm run docs:bundle` from the repository root writes development help to `.data/bundled-docs/`; the API serves it through Vite's `/docs` proxy. `npm run build` and `npm run desktop:build` include documentation and Pagefind search in their distribution directories. Bundled help uses local assets, preserves the desktop content security policy, and provides a safe return link to the previous workspace. `BASE_PATH` prefixes are included in production builds. Standalone preview builds use `/ontolab/`.
 

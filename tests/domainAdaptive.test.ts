@@ -1,5 +1,5 @@
 import type { ABoxResult } from "../src/types/abox";
-import { reconcileCandidates } from "../eval/archived/adaptiveReview";
+import { reconcileCandidates } from "../research/eval/archived/adaptiveReview";
 import { it, expect, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { parseTBox } from "../src/lib/ontology/tboxParser";
@@ -8,7 +8,7 @@ import { evidenceContext } from "../src/lib/evidenceContext";
 import { existingPropertyFor } from "../server/proposedFacts";
 import { resumeExtraction } from "../server/services/extractionRetry";
 import { ProviderError } from "../server/providerErrors";
-import { relationRisks, literalRisk } from "../eval/archived/adaptiveReview";
+import { relationRisks, literalRisk } from "../research/eval/archived/adaptiveReview";
 import type { StructuredCall } from "../server/structured";
 
 const load = (name: string) => readFileSync("tests/fixtures/domains/" + name, "utf8");
