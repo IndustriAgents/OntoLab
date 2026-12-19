@@ -46,7 +46,7 @@ describe("run configurations and ablation switches", () => {
 
     const first = await extract(pid, [did], quiet);
     expect(first.status).toBe("ready_for_review");
-    expect(first.config).toMatchObject({ schemaRetrieval: "auto", embedder: expect.any(String) });
+    expect(first.config).toMatchObject({ engine:"direct",schemaRetrieval: "off", embedder: null, nli:"off" });
     expect(first.config.promptVersion).toBeTruthy();
 
     const again = await extract(pid, [did], quiet);
@@ -63,7 +63,7 @@ describe("run configurations and ablation switches", () => {
     const did = await upload(pid, "a.txt", "The station has a sensor.");
     const run = await extract(pid, [did], { promptStyle: "yaml", schemaRetrieval: "sometimes", schemaTopK: -3 });
     expect(run.options.promptStyle).toBeUndefined();
-    expect(run.options.schemaRetrieval).toBeUndefined();
+    expect(run.options.schemaRetrieval).toBe("off");
     expect(run.options.schemaTopK).toBeUndefined();
   });
 });
@@ -275,14 +275,14 @@ describe("per-fact review", () => {
     const did = await upload(pid, "a.txt", "The station has a sensor and a cylinder. The sensor monitors the cylinder.");
     const done = await extract(pid, [did], { resolveEntities: false });
     expect(done.notes.join(" ")).toMatch(/new facts?: \d+ trusted automatically, \d+ waiting for review/);
-    expect(done.config.evidenceGate).toBe("auto-accept");
+    expect(done.config.evidenceGate).toBe("flag");
     const rid = done.resultRevisionId as string;
 
     const all = await alice.json<J>("GET", `/api/projects/${pid}/revisions/${rid}/facts?status=all`);
     expect(all.status).toBe(200);
     const facts = all.body.facts as J[];
     expect(facts.length).toBeGreaterThan(0);
-    expect(all.body.counts.accepted + all.body.counts.candidate).toBe(facts.length);
+    expect(all.body.counts.candidate).toBe(facts.length);
 
     // reject one individual's type: it leaves the export (the run's draft is edited in place)
     const target = facts.find((f) => f.kind === "type")!;

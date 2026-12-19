@@ -158,15 +158,14 @@ describe("phase 2 — incremental graph", () => {
 });
 
 describe("phase 3 — quality", () => {
-  it("lists merge candidates on the draft and applies a decision", async () => {
+  it("applies a manual merge without automatic entailment scoring", async () => {
     const pid = await projectWithOntology();
     const a = await upload(pid, "a.txt", "The station has a sensor.");
     const b = await upload(pid, "b.txt", "Sensor details: the station sensor is inductive.");
     const done = await extract(pid, [a, b]);
     const draft = (await alice.json<J>("GET", `/api/projects/${pid}/revisions/${done.resultRevisionId}`)).body.revision;
-    // claims carry an entailment score from the evidence gate
     const ev = (draft.content.abox.individuals as J[]).flatMap((i) => i.evidence ?? []);
-    expect(ev.every((e: J) => typeof e.confidence === "number")).toBe(true);
+    expect(ev.every((e: J) => !e.check && e.confidence === undefined)).toBe(true);
     // fabricate a pending candidate to decide on
     const inds = draft.content.abox.individuals as J[];
     draft.content.resolution = { candidates: [{ id: "mc_test", ids: [inds[0].id, inds[1].id], label: "x", score: 0.8, method: "label", decision: "pending", explanation: "test" }] };

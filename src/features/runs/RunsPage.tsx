@@ -40,28 +40,27 @@ export function NewRun({ onCreated, documentIds }: { onCreated: (run: RunView) =
   const [mode, setMode] = useState<RunMode>("automatic");
   const [options, setOptions] = useState<Partial<RunOptions>>({
     incremental: true,
-    relevanceScreen: true,
-    resolveEntities: true,
-    verifyEvidence: true,
-    reviewRelationPairs: true,
+    engine: "direct",
   });
   const { config } = useAuth();
   useEffect(() => {
     setSelected(new Set(documentIds ?? parsed.filter((d) => !d.variantOf).map((d) => d.id)));
   }, [parsed, documentIds]);
   const qc = useQueryClient();
+  const autore = options.engine === "autore";
+  const textOnly = autore || options.engine === "rhf";
   const body = {
     documentIds: [...selected],
-    mode,
+    mode: textOnly ? ("automatic" as const) : mode,
     provider: choice.provider,
     model: choice.model,
-    vision: choice.selected?.supportsVision ? [...vision].filter((v) => selected.has(v)) : [],
+    vision: !textOnly && choice.selected?.supportsVision ? [...vision].filter((v) => selected.has(v)) : [],
     options,
   };
   const estimate = useQuery({
     queryKey: ["estimate", pid, body],
     queryFn: ({ signal }) => api.estimateRun(pid, body, signal),
-    enabled: selected.size > 0 && choice.providerEnabled && !!current?.stats.modules,
+    enabled: selected.size > 0 && (autore || choice.providerEnabled) && !!current?.stats.modules,
     staleTime: 60_000,
     retry: false,
   });
@@ -72,7 +71,7 @@ export function NewRun({ onCreated, documentIds }: { onCreated: (run: RunView) =
       onCreated(run);
     },
   });
-  const chunks = parsed.filter((d) => selected.has(d.id)).reduce((n, d) => n + (vision.has(d.id) ? 1 : d.chunkCount), 0);
+  const chunks = parsed.filter((d) => selected.has(d.id)).reduce((n, d) => n + (!textOnly && vision.has(d.id) ? 1 : d.chunkCount), 0);
 
   if (!current || current.stats.modules === 0)
     return (
@@ -107,8 +106,28 @@ export function NewRun({ onCreated, documentIds }: { onCreated: (run: RunView) =
         <h3 id="new-run">Extract knowledge</h3>
         <span className="file">Ontology: revision {current.number}</span>
       </div>
+      <label className="field">
+        <span>Extraction engine</span>
+        <select
+          value={options.engine}
+          onChange={(e) =>
+            setOptions({ ...options, engine: e.target.value === "autore" ? "autore" : e.target.value === "rhf" ? "rhf" : "direct" })
+          }
+        >
+          <option value="direct">Direct LLM</option>
+          <option value="rhf">Three-step LLM</option>
+          <option value="autore">AutoRE</option>
+        </select>
+        <span className="field-hint">
+          {autore
+            ? "Uses local AutoRE for parsed text. Each property must map to a supported Re-DocRED relation with an explicit domain and range. Call counts depend on the passage."
+            : options.engine === "rhf"
+              ? "Use your LLM to select properties, identify subjects and extract facts in up to three calls per text passage."
+              : "Extract facts in one call per passage using the full ontology."}
+        </span>
+      </label>
       <details open={!documentIds}>
-        <summary>Selected documents & PDF vision options</summary>
+        <summary>{textOnly ? "Selected documents" : "Selected documents & PDF vision options"}</summary>
         <fieldset className="fieldset">
           <legend>Documents</legend>
           <ul className="check-list">
@@ -131,7 +150,7 @@ export function NewRun({ onCreated, documentIds }: { onCreated: (run: RunView) =
                       · {d.chunkCount} chunk{d.chunkCount === 1 ? "" : "s"}
                     </span>
                   </label>
-                  {d.kind === "pdf" && choice.selected?.supportsVision && (
+                  {!textOnly && d.kind === "pdf" && choice.selected?.supportsVision && (
                     <label className="check sub">
                       <input
                         type="checkbox"
@@ -148,23 +167,25 @@ export function NewRun({ onCreated, documentIds }: { onCreated: (run: RunView) =
           </ul>
         </fieldset>
       </details>
-      <fieldset className="fieldset">
-        <legend>Mode</legend>
-        <div className="mode-grid">
-          {(
-            [
-              ["automatic", "Automatic", "Extract everything in one pass per chunk."],
-              ["interactive", "Interactive", "After extraction, the model asks clarifying questions you answer before review."],
-            ] as const
-          ).map(([id, label, desc]) => (
-            <label key={id} className={"mode-card" + (mode === id ? " on" : "")}>
-              <input type="radio" name="run-mode" value={id} checked={mode === id} onChange={() => setMode(id)} />
-              <span className="mode-title">{label}</span>
-              <span className="mode-desc">{desc}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      {!textOnly && (
+        <fieldset className="fieldset">
+          <legend>Mode</legend>
+          <div className="mode-grid">
+            {(
+              [
+                ["automatic", "Automatic", "Extract facts from each chunk and prepare a draft for review."],
+                ["interactive", "Interactive", "After extraction, the model asks clarifying questions you answer before review."],
+              ] as const
+            ).map(([id, label, desc]) => (
+              <label key={id} className={"mode-card" + (mode === id ? " on" : "")}>
+                <input type="radio" name="run-mode" value={id} checked={mode === id} onChange={() => setMode(id)} />
+                <span className="mode-title">{label}</span>
+                <span className="mode-desc">{desc}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
       <fieldset className="fieldset">
         <legend>Options</legend>
         <ul className="check-list">
@@ -175,32 +196,11 @@ export function NewRun({ onCreated, documentIds }: { onCreated: (run: RunView) =
                 "Add to the current graph",
                 `Merge into the ${current.stats.individuals} individuals of revision ${current.number} instead of replacing them.`,
               ],
-              [
-                "reviewRelationPairs",
-                "Check for missing relation pairs",
-                "With evidence checks enabled, make an extra model call to look for additional relations.",
-              ],
-              ["relevanceScreen", "Skip unrelated parts", "A free similarity check skips parts that mention nothing the ontology covers."],
-              [
-                "resolveEntities",
-                "Find duplicate entities",
-                "Names, meaning and grounding are compared; the model only judges unclear pairs. You decide in Explore.",
-              ],
-              [
-                "verifyEvidence",
-                "Check claims against their quotes",
-                "Each extracted fact is scored for whether its quote really says it; weak ones are marked for review.",
-              ],
             ] as const
           ).map(([key, label, hint]) => (
             <li key={key}>
               <label className="check">
-                <input
-                  type="checkbox"
-                  checked={options[key]}
-                  disabled={key === "reviewRelationPairs" && !options.verifyEvidence}
-                  onChange={(e) => setOptions((o) => ({ ...o, [key]: e.target.checked }))}
-                />
+                <input type="checkbox" checked={options[key]} onChange={(e) => setOptions((o) => ({ ...o, [key]: e.target.checked }))} />
                 {label}
                 <span className="row-sub">{hint}</span>
               </label>
@@ -209,7 +209,7 @@ export function NewRun({ onCreated, documentIds }: { onCreated: (run: RunView) =
         </ul>
       </fieldset>
       <ExperimentOptions kind="extraction" options={options} onChange={setOptions} />
-      <ProviderModelSelect {...selectProps(choice)} structuredOnly />
+      {!autore && <ProviderModelSelect {...selectProps(choice)} structuredOnly />}
       <p className="field-hint">
         <EstimateLine estimate={estimate.data} loading={estimate.isFetching} />
       </p>
@@ -218,14 +218,16 @@ export function NewRun({ onCreated, documentIds }: { onCreated: (run: RunView) =
         {config?.features?.worker
           ? "The server keeps processing even if you close this tab."
           : "The run advances while this tab is open — if you close it, reopen the project and choose Resume."}{" "}
-        Provider usage is billed by your provider; the estimate is approximate.
+        {autore
+          ? "AutoRE runs locally. Call counts vary with detected relations and subjects."
+          : "Your provider bills for usage. The estimate is approximate."}
       </p>
       <InlineError error={create.error ?? estimate.error} />
       <BudgetRecovery error={create.error ?? estimate.error} />
       <div className="row-actions">
         <button
           className="btn"
-          disabled={!selected.size || !choice.providerEnabled || !!activeRun || create.isPending}
+          disabled={!selected.size || (!autore && !choice.providerEnabled) || !!estimate.error || !!activeRun || create.isPending}
           onClick={() => create.mutate()}
         >
           <IconPlay /> {create.isPending ? "Starting…" : "Extract knowledge"}
@@ -235,7 +237,7 @@ export function NewRun({ onCreated, documentIds }: { onCreated: (run: RunView) =
             Finish or pause the active activity first. <Link to={`/p/${pid}/runs/${activeRun.id}`}>Open active activity →</Link>
           </span>
         )}
-        {!choice.providerEnabled && (
+        {!autore && !choice.providerEnabled && (
           <p>
             Choose an enabled model. <Link to="/settings#providers">Open model connections →</Link>
           </p>

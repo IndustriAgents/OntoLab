@@ -1,14 +1,14 @@
 import { createHash } from "node:crypto";
-import type { ABoxIndividual, ABoxResult, EvidenceRef } from "../../src/types/abox.ts";
-import type { DecisionBank, DecisionRunConfig, DecisionTemplate } from "../../src/types/decision.ts";
-import type { TBoxModel } from "../../src/types/tbox.ts";
-import type { DocumentChunk } from "../../src/types/project.ts";
-import { satisfies } from "../../src/lib/ontology/hierarchy.ts";
-import { checkLexicalForm, localName, XSD } from "../../src/lib/ontology/iri.ts";
-import { effectiveDomain, effectiveRange } from "../../src/lib/ontology/schemaGuide.ts";
-import { validateABox } from "../../src/lib/ontology/aboxValidator.ts";
-import { executionSettings } from "../executionSettings.ts";
-import { decide, decideInBatches, type Answer, type DecisionBatchTrace, type Question } from "./client.ts";
+import type { ABoxIndividual, ABoxResult, EvidenceRef } from "../../../src/types/abox.ts";
+import type { DecisionBank, DecisionRunConfig, DecisionTemplate } from "../../../src/types/decision.ts";
+import type { TBoxModel } from "../../../src/types/tbox.ts";
+import type { DocumentChunk } from "../../../src/types/project.ts";
+import { satisfies } from "../../../src/lib/ontology/hierarchy.ts";
+import { checkLexicalForm, localName, XSD } from "../../../src/lib/ontology/iri.ts";
+import { effectiveDomain, effectiveRange } from "../../../src/lib/ontology/schemaGuide.ts";
+import { validateABox } from "../../../src/lib/ontology/aboxValidator.ts";
+import { executionSettings } from "../../../server/executionSettings.ts";
+import { decide, decideInBatches, type Answer, type DecisionBatchTrace, type Question } from "../../../server/decisions/client.ts";
 
 export const DECISION_POLICY = "fact-coverage-5";
 export const usesBoundedDecisions = (policy: string) => policy === "bounded-decisions-4" || policy === DECISION_POLICY;

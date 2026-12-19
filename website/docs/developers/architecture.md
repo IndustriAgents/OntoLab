@@ -36,3 +36,17 @@ Background run advancement is optional. With the worker disabled, the browser dr
 Application code and docs are reviewed in the same repository. Their deployments are independent. Other products can publish their own documentation under more specific paths on the shared documentation hostname, using their own repositories and deployments.
 
 See [deployment](./deployment.md) and [contributing](./contributing.md) for operational boundaries.
+
+## Graph extraction and independent services
+
+For existing ontologies the supported engine values are `direct` (default) and `autore`. Set `engine` on graph creation or in `PUT /api/projects/:pid/corpus/settings`. A one-time override must match on the plan and update requests. Project runs take `options.engine` and the stateless `POST /api/extract` takes `engine`. See [engine setup](../guides/extract-abox.md#choose-an-extraction-engine).
+
+Use the following authenticated POST routes independently of any project. They return results directly and never write graph facts or run checkpoints.
+
+| Route | Example JSON body | Result |
+| --- | --- | --- |
+| `/api/services/decision` | `{"state":"The valve is open.","question":"Is the valve open?"}` | System One binary response in `answers.answer.noul` and reported usage |
+| `/api/services/embeddings` | `{"texts":["The valve is open."]}` | Configured model ID and normalized vectors |
+| `/api/services/lexical` | `{"premise":"The valve is open.","hypothesis":"Valve open"}` | Lexical coverage score from 0 to 1 |
+
+Decision and embedding calls require a local connection. Configure the decision client with `DECISION_BASE_URL`, `DECISION_MODEL` and optionally `DECISION_API_KEY`. The embedding service uses `EMBEDDINGS_BACKEND`. Lexical scoring runs without a model. A score measures text overlap and cannot establish factual accuracy.

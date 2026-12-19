@@ -60,7 +60,7 @@ export function chunkConfigurationLabel(document: Pick<ProjectDocument, "chunkCo
     mock: "Mock",
   };
   const model = tokens ? `${providers[tokens.generation.provider] ?? tokens.generation.provider} / ${tokens.generation.model} · ` : "";
-  const embedding = tokens?.embedding?.profile ? `Embedding: ${tokens.embedding.profile} · ` : "";
+  const embedding = tokens?.embedding?.profile && tokens.embedding.profile !== "off" ? `Embedding: ${tokens.embedding.profile} · ` : "";
   return `${model}${embedding}${method} · ${budget} · ${Math.round(settings.overlap * 100)}% overlap`;
 }
 

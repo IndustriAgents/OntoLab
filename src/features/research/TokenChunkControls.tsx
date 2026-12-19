@@ -13,26 +13,30 @@ export function TokenChunkControls({
   settings,
   onChange,
   onModelChoice,
+  generationOnly = false,
 }: {
   pid: string;
+  generationOnly?: boolean;
   settings: ChunkSettings;
   onChange: (s: ChunkSettings) => void;
   onModelChoice?: (choice: GenerationModelChoice) => void;
 }) {
   const choice = useModelChoice();
-  const profiles = useQuery({ queryKey: ["chunk-models", pid], queryFn: () => api.chunkModels(pid) });
+  const profiles = useQuery({ enabled: !generationOnly, queryKey: ["chunk-models", pid], queryFn: () => api.chunkModels(pid) });
   const tokens = settings.tokens;
   const list = useMemo(() => profiles.data?.embeddings ?? [], [profiles.data]);
   useEffect(() => {
-    if (settings.unit !== "tokens" || tokens || !list.length || !choice.model || choice.status !== "ready") return;
+    if (settings.unit !== "tokens" || tokens || (!generationOnly && !list.length) || !choice.model || choice.status !== "ready") return;
     onChange({
       ...settings,
       tokens: {
-        embedding: { profile: list[0].id, maxTokens: Math.min(256, list[0].inputLimit) },
+        embedding: generationOnly
+          ? { profile: "off", maxTokens: 0 }
+          : { profile: list[0].id, maxTokens: Math.min(256, list[0].inputLimit) },
         generation: defaults(choice.provider, choice.model),
       },
     });
-  }, [settings, tokens, list, choice.provider, choice.model, choice.status, onChange]);
+  }, [generationOnly, settings, tokens, list, choice.provider, choice.model, choice.status, onChange]);
   const generation = tokens?.generation;
   const modelContext = choice.providers.find((entry) => entry.id === generation?.provider)?.contextWindows?.[generation?.model ?? ""];
   const profile = list.find((p) => p.id === tokens?.embedding.profile);
@@ -54,34 +58,41 @@ export function TokenChunkControls({
       {settings.unit === "tokens" && (
         <>
           <div className="token-budget-section">
-            <h4>1. Select models before chunking</h4>
-            <label className="field">
-              <span>Embedding model</span>
-              <select
-                value={tokens?.embedding.profile ?? ""}
-                disabled={!list.length}
-                onChange={(e) => {
-                  const p = list.find((p) => p.id === e.target.value)!;
-                  if (tokens)
-                    onChange({
-                      ...settings,
-                      tokens: { ...tokens, embedding: { profile: p.id, maxTokens: Math.min(tokens.embedding.maxTokens, p.inputLimit) } },
-                    });
-                }}
-              >
-                {!tokens && <option value="">Loading models…</option>}
-                {list.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <p className="field-hint">
-              {profile
-                ? `${profile.tokenizer} · passage limit ${profile.inputLimit.toLocaleString()} tokens`
-                : "Loading embedding profiles…"}
-            </p>
+            <h4>{generationOnly ? "Generation model" : "1. Select models before chunking"}</h4>
+            {!generationOnly && (
+              <>
+                <label className="field">
+                  <span>Embedding model</span>
+                  <select
+                    value={tokens?.embedding.profile ?? ""}
+                    disabled={!list.length}
+                    onChange={(e) => {
+                      const p = list.find((p) => p.id === e.target.value)!;
+                      if (tokens)
+                        onChange({
+                          ...settings,
+                          tokens: {
+                            ...tokens,
+                            embedding: { profile: p.id, maxTokens: Math.min(tokens.embedding.maxTokens, p.inputLimit) },
+                          },
+                        });
+                    }}
+                  >
+                    {!tokens && <option value="">Loading models…</option>}
+                    {list.map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {p.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <p className="field-hint">
+                  {profile
+                    ? `${profile.tokenizer} · passage limit ${profile.inputLimit.toLocaleString()} tokens`
+                    : "Loading embedding profiles…"}
+                </p>
+              </>
+            )}
             {generation && (
               <ProviderModelSelect
                 providers={choice.providers}
@@ -120,25 +131,27 @@ export function TokenChunkControls({
           {tokens && generation && (
             <div className="token-budget-section">
               <div className="token-budget-heading">
-                <h4>2. Set separate token budgets</h4>
+                <h4>{generationOnly ? "Token budget" : "2. Set separate token budgets"}</h4>
                 <span>All values in tokens</span>
               </div>
               <div className="token-sizing-grid">
-                <label className="field">
-                  <span>Embedding passage</span>
-                  <input
-                    type="number"
-                    min={8}
-                    max={profile?.inputLimit}
-                    value={tokens.embedding.maxTokens}
-                    onChange={(e) =>
-                      onChange({
-                        ...settings,
-                        tokens: { ...tokens, embedding: { ...tokens.embedding, maxTokens: e.target.valueAsNumber } },
-                      })
-                    }
-                  />
-                </label>
+                {!generationOnly && (
+                  <label className="field">
+                    <span>Embedding passage</span>
+                    <input
+                      type="number"
+                      min={8}
+                      max={profile?.inputLimit}
+                      value={tokens.embedding.maxTokens}
+                      onChange={(e) =>
+                        onChange({
+                          ...settings,
+                          tokens: { ...tokens, embedding: { ...tokens.embedding, maxTokens: e.target.valueAsNumber } },
+                        })
+                      }
+                    />
+                  </label>
+                )}
                 <label className="field">
                   <span>Generation chunk</span>
                   <input
@@ -151,7 +164,8 @@ export function TokenChunkControls({
                 </label>
               </div>
               <p className="token-budget-explainer">
-                Use smaller passages for embedding and larger chunks for generation. Overlap stays within the chunk budget.
+                {!generationOnly && "Use smaller passages for embedding and larger chunks for generation. "}Overlap stays within the chunk
+                budget.
               </p>
               {generation?.provider.endsWith("-cli") && (
                 <p className="field-hint">
@@ -231,15 +245,12 @@ export function TokenChunkControls({
               {generation.maxTokens + generation.outputTokens + generation.promptReserveTokens > generation.contextTokens && (
                 <p className="banner warn">Chunk, prompt reserve and output reserve exceed the context budget.</p>
               )}
-              <p className="token-budget-note">
-                Token counts are labelled as estimates when an exact tokenizer is unavailable. Chunking does not run ontology generation or
-                embedding inference.
-              </p>
+              <p className="token-budget-note">Token counts are labelled as estimates when an exact tokenizer is unavailable.</p>
             </div>
           )}
         </>
       )}
-      <InlineError error={profiles.error} />
+      {!generationOnly && <InlineError error={profiles.error} />}
     </div>
   );
 }

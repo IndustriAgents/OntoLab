@@ -21,13 +21,13 @@ Rejected facts are never included in the RDF export. Accepted-only commits may a
 
 ## Retrieval and evidence
 
-Embedding choices include local, provider, deterministic lexical/hash and off. NLI/entailment choices include local, provider, lexical and off. Defaults come from the server; project overrides and run parameters affect individual operations.
+Embedding choices include local, provider, deterministic lexical/hash and off. NLI/entailment choices include local, provider, lexical and off. These settings apply to independent services and other workflows. Neither graph extraction engine uses them.
 
 Use the recorded backend and scores when comparing runs. A cosine similarity or entailment score is not a calibrated probability of correctness.
 
 ## Research parameters
 
-Run setup can expose prompt rendering, schema retrieval/top-k, competency guidance, axiom induction, repair and strict grounding. Chunk experiments have their own strategy, size and overlap. Change one parameter at a time for an interpretable comparison.
+Direct LLM offers prompt rendering options. Ontology induction has separate settings for competency guidance, axioms, repair and strict grounding. Chunk experiments have their own strategy, size and overlap. Change one parameter at a time for an interpretable comparison.
 
 Changing settings does not rewrite historical measurements. Read [experiment inspection](../research/experiments.md) before comparing a new run with an old one.
 

@@ -79,7 +79,16 @@ export function verifiedCandidates(plans: ReviewPlan[], text: string, onRejected
 }
 
 // A learned implication remains a prediction. Keep the parent and never invent a citation.
-export type Implication = { from: string; to: string; head: string; tail: string; matches: number; observations: number };
+export type Implication = {
+  from: string;
+  to: string;
+  head: string;
+  tail: string;
+  matches: number;
+  observations: number;
+  /** Types describe the parent. Swap its endpoints only in the derived suggestion. */
+  reverse?: boolean;
+};
 export function supportedImplications(source: GraphSource, links: Link[], rules: Implication[], minimum = 0.8) {
   const known = new Set(links.map((l) => JSON.stringify(l)));
   const derived: { link: Link; parents: Link[]; anchors: number[] }[] = [];
@@ -88,7 +97,7 @@ export function supportedImplications(source: GraphSource, links: Link[], rules:
     for (const l of links) {
       const [h, r, t] = l;
       if (r !== rule.from || source.entities[h]?.type !== rule.head || source.entities[t]?.type !== rule.tail) continue;
-      const link: Link = [h, rule.to, t],
+      const link: Link = rule.reverse ? [t, rule.to, h] : [h, rule.to, t],
         key = JSON.stringify(link);
       if (!known.has(key)) {
         derived.push({ link, parents: [l], anchors: [] });

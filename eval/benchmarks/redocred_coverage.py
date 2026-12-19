@@ -69,8 +69,8 @@ def collect(run, bundle, prior_trace):
         record["inferred"] = derived
     save(bundle / "predictions.json.gz", records)
     save(bundle / "frozen-responses.json.gz", frozen)
-    sources = ["server/sourceRelations.ts", "server/services/relationCoverage.ts", "server/extract.ts",
-               "server/prompts.ts", "server/schemas.ts", "server/validation.ts", "server/services/quoteRepair.ts",
+    sources = ["server/sourceRelations.ts", "eval/archived/relationCoverage.ts", "eval/archived/extract.ts",
+               "server/prompts.ts", "server/schemas.ts", "server/validation.ts", "eval/archived/quoteRepair.ts",
                "eval/benchmarks/redocred-run.ts", "eval/benchmarks/redocred-reason.ts", "eval/benchmarks/redocred.py",
                "eval/benchmarks/redocred_coverage.py", "benchmarks/tracks/knowledge-graph-extraction/re-docred/family-rules.ttl"]
     save(bundle / "manifest.json", {"test_sha256": HASHES["test"], "properties_sha256": HASHES["properties"],

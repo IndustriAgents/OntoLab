@@ -47,7 +47,24 @@ function SampledInputs({ value }: { value: unknown }) {
 function StageView({ report, step, cp, pid }: { report: RunResearch; step: RunStep; cp?: JobCheckpoint; pid: string }) {
   const evidence = useEvidenceViewer(pid);
   const [tab, setTab] = useState<"output" | "input" | "parameters">("output");
-  const method = STAGE_METHODS[step.kind];
+  const method =
+    step.kind === "chunk" && report.run.config?.engine
+      ? {
+          ...STAGE_METHODS.chunk,
+          method:
+            report.run.config.engine === "autore"
+              ? "AutoRE detects relations, subjects and facts with three local adapters. OntoLab matches them to ontology properties and locates mentions."
+              : report.run.config.engine === "rhf"
+                ? "Three-step LLM selects properties, identifies subjects and extracts source-backed facts."
+                : "Direct LLM sends the full ontology and passage in one structured extraction call, checks identifiers and locates quotations.",
+          input:
+            report.run.config.engine === "autore"
+              ? "Text passage and supported relation descriptions"
+              : "Text passage, section path and full ontology",
+          output: "Proposed entities, properties and source locations for manual review",
+          tuning: "Compare passage sizes and overlap. Cache hits reuse earlier output without new model calls.",
+        }
+      : STAGE_METHODS[step.kind];
   const sourceIds = step.chunkIds ?? (step.chunkId ? [step.chunkId] : []);
   const chunks =
     report.inputs?.chunks.filter((c) => sourceIds.includes(c.id) || (step.kind === "summary" && c.documentId === step.documentId)) ?? [];
@@ -279,32 +296,49 @@ function StageView({ report, step, cp, pid }: { report: RunResearch; step: RunSt
             </dd>
             <dt>Prompt version</dt>
             <dd>{report.run.config?.promptVersion ?? "Not recorded"}</dd>
-            <dt>Prompt rendering</dt>
-            <dd>{report.run.config?.promptStyle ?? "Not recorded"}</dd>
-            <dt>Schema retrieval</dt>
-            <dd>
-              {report.run.config
-                ? `${report.run.config.schemaRetrieval} · top-k ${report.run.config.schemaTopK} · threshold ${report.run.config.schemaMinTerms} terms`
-                : "Not recorded"}
-            </dd>
-            {report.run.kind === "extraction" && report.run.config?.reviewRelationPairs !== undefined && (
+            {report.run.config?.engine ? (
               <>
-                <dt>Check for missing relation pairs</dt>
-                <dd>{report.run.config.reviewRelationPairs && report.run.options?.verifyEvidence !== false
-                  ? report.run.config.adaptive ? "Selective for short passages" : "Enabled"
-                  : "Off"}</dd>
+                <dt>Extraction engine</dt>
+                <dd>
+                  {report.run.config.engine === "autore" ? "AutoRE" : report.run.config.engine === "rhf" ? "Three-step LLM" : "Direct LLM"}
+                </dd>
+                <dt>Evidence</dt>
+                <dd>Source locations and manual review</dd>
+              </>
+            ) : (
+              <>
+                <dt>Prompt rendering</dt>
+                <dd>{report.run.config?.promptStyle ?? "Not recorded"}</dd>
+                <dt>Schema retrieval</dt>
+                <dd>
+                  {report.run.config
+                    ? `${report.run.config.schemaRetrieval} · top-k ${report.run.config.schemaTopK} · threshold ${report.run.config.schemaMinTerms} terms`
+                    : "Not recorded"}
+                </dd>
+                {report.run.kind === "extraction" && report.run.config?.reviewRelationPairs !== undefined && (
+                  <>
+                    <dt>Check for missing relation pairs</dt>
+                    <dd>
+                      {report.run.config.reviewRelationPairs && report.run.options?.verifyEvidence !== false
+                        ? report.run.config.adaptive
+                          ? "Selective for short passages"
+                          : "Enabled"
+                        : "Off"}
+                    </dd>
+                  </>
+                )}
+                <dt>Embedding model</dt>
+                <dd>{report.run.config?.embedder ?? "Off / not recorded"}</dd>
+                <dt>NLI backend</dt>
+                <dd>{report.run.config?.nli ?? "Not recorded"}</dd>
+                <dt>Relevance / review / acceptance thresholds</dt>
+                <dd>
+                  {report.run.config
+                    ? `${report.run.config.relevanceThreshold} / ${report.run.config.nliReviewThreshold} / ${report.run.config.acceptAt ?? "not recorded"}`
+                    : "Not recorded"}
+                </dd>
               </>
             )}
-            <dt>Embedding model</dt>
-            <dd>{report.run.config?.embedder ?? "Off / not recorded"}</dd>
-            <dt>NLI backend</dt>
-            <dd>{report.run.config?.nli ?? "Not recorded"}</dd>
-            <dt>Relevance / review / acceptance thresholds</dt>
-            <dd>
-              {report.run.config
-                ? `${report.run.config.relevanceThreshold} / ${report.run.config.nliReviewThreshold} / ${report.run.config.acceptAt ?? "not recorded"}`
-                : "Not recorded"}
-            </dd>
           </dl>
           <JsonDetails label="All recorded options and configuration" value={{ options: report.run.options, config: report.run.config }} />
         </div>

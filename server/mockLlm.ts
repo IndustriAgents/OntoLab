@@ -80,6 +80,7 @@ export async function mockStructured(call: MockCall): Promise<{ data: Obj; usage
   const usage = { input_tokens: Math.ceil((docsText(call).length + (call.extra?.length ?? 0)) / 4), output_tokens: 200 };
   const props = get(call.schema, "properties") as Obj | undefined;
 
+  if (call.toolName.startsWith("rhf_")) return { data: { rows: [] }, usage };
   if (call.toolName === "emit_abox" && props?.operations) {
     // Edit mode: a single deterministic change keeps proposals testable.
     const item = get(props, "operations", "items", "properties", "individual");
@@ -96,11 +97,21 @@ export async function mockStructured(call: MockCall): Promise<{ data: Obj; usage
     if (props?.relations) {
       const [a, b] = data.individuals as Obj[];
       const propsAllowed = enumOf(get(props.relations, "items", "properties", "propUri"));
-      data.relations = a && b && propsAllowed.length ? [{
-        subject: a.label, subjectId: a.id, subjectType: a.classUri,
-        object: b.label, objectId: b.id, objectType: b.classUri,
-        propUri: propsAllowed[0], quote: a.sourceEvidence,
-      }] : [];
+      data.relations =
+        a && b && propsAllowed.length
+          ? [
+              {
+                subject: a.label,
+                subjectId: a.id,
+                subjectType: a.classUri,
+                object: b.label,
+                objectId: b.id,
+                objectType: b.classUri,
+                propUri: propsAllowed[0],
+                quote: a.sourceEvidence,
+              },
+            ]
+          : [];
     }
     if (props?.proposedTerms) {
       // Propose the first capitalised word the ontology has no class for, so the improvement loop has work.

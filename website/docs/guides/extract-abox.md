@@ -8,7 +8,7 @@ For a ready-made result, try the [reviewed Pizza preview](../start/quickstart.md
 
 ## Create a knowledge graph
 
-Save an ontology and open **Knowledge graphs** in the project sidebar. Choose **New knowledge graph**, enter a name, select a saved ontology version and an enabled extraction model, then choose **Create knowledge graph**. A new graph workspace starts with no documents or facts.
+Save an ontology and open **Knowledge graphs** in the project sidebar. Choose **New knowledge graph**, enter a name, select a saved ontology version and an extraction engine, then choose **Create knowledge graph**. A new graph workspace starts with no documents or facts.
 
 Use **Knowledge graphs** or the **Selected graph** picker in the sidebar to switch workspaces. The graph navigation includes **Documents**, **Extract & review**, **Explore**, **Validation**, **Versions** and **Graph settings**. The selected ontology is pinned until you explicitly upgrade it.
 
@@ -28,42 +28,51 @@ To reuse a project file, open **Documents → Add to graph** beside the file. Ch
 
 Each graph stores and prepares an independent copy. This uses additional storage. Editing or deleting the project file leaves the graph’s evidence intact. Reusing an identical file shows its existing version. Use **Graph documents** to restore a removed source or replace a file explicitly. Files with matching names and different contents are separate sources. Reuse requires the original bytes and is available only from a project to its own managed graphs.
 
-You can also upload corpus files directly. Parsing and token-aware chunk preparation start automatically. Inspect the original file, extracted text and chunks before extraction. The corpus settings contain the embedding model, generation model and separate token budgets.
+You can also upload corpus files directly. Parsing and token-aware chunk preparation start automatically. Inspect the original file, extracted text and chunks before extraction. Graph settings control chunk boundaries and, for Direct LLM and Three-step LLM, the generation model and token budget.
 
 Click a document’s filename to inspect it. Each row shows its status, version and chunk count; expand **Details** for preparation settings and source history. The **•••** document actions menu contains **Replace document** and **Remove document**.
 
 Identical file contents are deduplicated even when the filenames differ. Use **Replace document** in the source’s actions menu to upload its next version. Previous file versions, chunks and evidence remain available for history. The saved graph stays available until you review and save the update.
 
-## Use a decision model for extraction
+## Choose an extraction engine
 
-The pilot is available in **Graph settings → Extraction pipeline** when a System One decision model responds and a connected local CLI
-is available. A supported local Ollama installation can serve `nimble`. OntoLab defaults to `http://127.0.0.1:11434` and `nimble`.
-For a different server or model, set `DECISION_BASE_URL` and `DECISION_MODEL` on the OntoLab server. Set `DECISION_API_KEY` there
-if the server requires authentication.
+Choose **Direct LLM**, **Three-step LLM** or **AutoRE** when creating a graph. To change it later, open **Graph settings → Extraction engine**, save the settings and check **Extract & review**. A change of engine marks previously processed documents for reconsideration. The plan shows the affected sources before any model calls.
 
-1. Choose **Decision model first (pilot)** and pick the CLI and model to draft the ontology questions and handle difficult passages.
-2. Select **Generate question bank**. Inspect the reusable Noul and Choice questions, then save the graph settings to approve the bank.
-3. Open **Extract & review** and start the graph update. The decision model assesses source candidates first. OntoLab groups up to four
-   unresolved passages from one document into a single CLI request. The request names the uncertain facts and supplies the source context
-   needed to find missing facts. OntoLab keeps supported facts and retries omitted or ambiguous CLI scopes individually within the
-   run’s fallback limit. Scopes that remain unresolved appear in the run trace. Review the draft before saving it.
+**Direct LLM** is the default for any existing ontology with at least one class. Each uncached text passage goes to the selected model once with the complete ontology and a structured output schema. OntoLab checks returned identifiers and links, locates quotations and creates a draft. Large ontologies must fit in the model context together with the passage and response. Choose a larger context or a smaller ontology module if needed.
 
-The decision model assigns repeated chunk text to the earlier passage and still examines statements that cross chunk boundaries.
-A named ontology match gets a short yes-or-no check. When a passage has no matching entity, value, or property cue, a vague
-coverage result stays in the decision trace. A strong coverage result can still send that passage to the CLI.
-An unresolved entity type also sends dependent property checks to the CLI when the passage contains plausible candidates.
-Adjacent passages that both need a coverage review go to the CLI as one continuous excerpt so it can resolve references across them.
-OntoLab splits large decision batches and keeps completed answers when the endpoint reaches a context limit. Questions it cannot assess
-go to the CLI for review. Literal selection checks the source context for numbers and excludes numbered table rows and list markers.
-After the first CLI pass, OntoLab compares the draft with ontology cues in the source. It asks the decision model about missing
-attributes and relationships. A remaining gap is sent to the CLI as a specific fact request with its evidence excerpt. The coverage
-check uses at most one CLI call per document and skips that call when there are no qualifying gaps.
-Run traces record reported decision and CLI token usage, including CLI cache reads when available. The reusable bank records its
-generation usage separately.
+**Three-step LLM** uses your selected structured-output model and the imported ontology. For each text passage it selects properties, identifies subjects for those properties and extracts supported objects and literal values. The model sees each passage up to three times. The first pass suggests candidate properties. The subject pass checks the full catalogue again, even if the first pass found nothing. When a proposed name does not appear in the text, OntoLab checks an alternate mention supplied by the model. The last pass runs only for located subjects with compatible properties. Review the selected names and sentence evidence. Class-only ontologies use the single Direct LLM call. Use Direct LLM for standalone individuals in a mixed ontology, vision or interactive clarification.
 
-The pilot supports parsed text and ontologies with up to 40 classes and properties combined. Switching to another ontology requires
-a matching question bank. If the decision service is unavailable when planning a new update, the plan uses standard extraction for the
-sources that need processing. An in-progress decision run records its selected model and can be retried if the service goes down.
+This workflow supports custom properties without AutoRE adapters. The class list and initial property catalogue still need to fit the model context. A located quotation confirms the words appear in the passage. Check whether it supports the relationship and its direction. API clients can select this engine with `engine: "rhf"`.
+
+**AutoRE** runs locally on parsed text. Its three adapters identify relations, subjects and facts. It only extracts facts for supported Re-DocRED relations. Each property must have a unique match through its Wikidata property ID, local name or label and a single explicit domain and range. For example, `P19` maps to place of birth. Choose Direct LLM for a custom vocabulary, standalone individuals, vision or interactive clarification.
+
+AutoRE's call estimate assumes one subject for each property in each passage. Actual token counts include all completed stages. The engine can miss facts whose endpoints do not appear in the text. Its source spans locate the two mentions and can include unrelated text. Verify the relationship, direction and assigned types yourself.
+
+All three engines queue new facts for review. Decision models, embeddings and lexical scoring are separate services. Extraction never invokes them. A cached result uses no new generation tokens. An incompatible schema or an unavailable AutoRE installation produces an error without switching to another engine.
+
+### Set up AutoRE on the server
+
+Use the Mistral 7B Instruct v0.2 base and the three English Re-DocRED adapters. The repository's `benchmarks/releases/luna-pair-retrieval/autore.md` lists the pinned weights, conversion script and upstream catalogue. Place the converted files and checkout under the same runtime directory. Run the following in a terminal on the server, adjusting the path as needed.
+
+```bash
+rt="$PWD/eval/results/autore-runtime"
+llama-server -m "$rt/base.gguf" --lora "$rt/relation.gguf" \
+  --lora "$rt/subject.gguf" --lora "$rt/fact.gguf" \
+  --lora-init-without-apply -c 4096 -np 1 --host 127.0.0.1 --port 18739
+```
+
+Set these variables in the OntoLab server environment and restart OntoLab. The catalogue directory must contain `data/relations_desc/relation_pid_name.json` and `data/relations_desc/relation_description_redocred.json`.
+
+```bash
+export ONTOLAB_AUTORE_URL=http://127.0.0.1:18739
+export ONTOLAB_AUTORE_DIR="$PWD/eval/results/autore-runtime/upstream/AutoRE"
+```
+
+Use shorter passages if the model reports truncation. OntoLab uses the released adapters with its own ontology mapping, source filtering and review logic. Scores from the separate benchmark runner do not measure this integration.
+
+### Earlier graph versions
+
+Standard, Selective, Record, Decision-first and Property-first extraction are archived. Existing drafts, saved graphs and evidence remain available. Cancel an unfinished historical run and start a new extraction. Use **Rebuild** to process every source with the new engine.
 
 ## Review an extraction plan
 

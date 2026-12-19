@@ -1,3 +1,6 @@
+import { extractRHF } from "./services/rhf.ts";
+import { registerServiceRoutes } from "./serviceRoutes.ts";
+import { extractAutoRE, extractionEngine, rejectArchivedExtraction } from "./services/autore.ts";
 import { createReviewedSample, reviewedSampleEnabled } from "./services/reviewedSample.ts";
 import { executionSettings, saveExecutionSettings } from "./executionSettings.ts";
 import { searchSavedEvidence, savedPassageContext } from "./services/sourceRetrieval.ts";
@@ -125,8 +128,16 @@ function callContext(body: Record<string, unknown>, signal: AbortSignal, structu
 const legacyRoutes: Record<string, { handler: LegacyHandler; llm?: boolean }> = {
   "/api/extract": {
     llm: true,
-    handler: async (body, { signal }) =>
-      extractABox({ tbox: requireTBox(body.tbox), documents: requireDocs(body.documents) }, callContext(body, signal)),
+    handler: async (body, { signal }) => {
+      const tbox = requireTBox(body.tbox),
+        documents = requireDocs(body.documents);
+      rejectArchivedExtraction(body);
+      const engine = extractionEngine(body.engine);
+      if (engine === "rhf") return extractRHF({ tbox, documents }, callContext(body, signal));
+      return engine === "autore"
+        ? extractAutoRE(tbox, documents, signal)
+        : extractABox({ tbox, documents }, callContext(body, signal));
+    },
   },
   "/api/refine": {
     llm: true,
@@ -305,6 +316,7 @@ function buildRouter(): Router<RouteCtx> {
     llm: true,
   });
   registerCorpusRoutes(r);
+  registerServiceRoutes(r);
   registerEvaluationRoutes(r);
   registerConnectionRoutes(r);
   // Saved OpenAI-compatible endpoints. Responses never include the stored key.
@@ -754,6 +766,11 @@ function buildRouter(): Router<RouteCtx> {
       throw new HttpError(400, "Starting version must be a revision ID or null.");
     const o = (b.options && typeof b.options === "object" ? b.options : {}) as Record<string, unknown>;
     const options: Partial<RunOptions> = {};
+    if (b.kind !== "induction") {
+      rejectArchivedExtraction(b);
+      rejectArchivedExtraction(o);
+      options.engine = extractionEngine(o.engine ?? b.engine);
+    }
     options.reasoningEffort = optionalString(o.reasoningEffort, "reasoningEffort", { max: 20 });
     for (const k of [
       "reuseCache",

@@ -1,19 +1,19 @@
-import type { ABoxIndividual, ABoxResult, EvidenceRef } from "../../src/types/abox.ts";
-import type { DocumentChunk } from "../../src/types/project.ts";
-import type { TBoxModel } from "../../src/types/tbox.ts";
-import { normalizeCorpusLiterals } from "../../src/lib/corpusGraph.ts";
-import { dataKey, linkKey } from "../../src/lib/ontology/factReview.ts";
-import { validateABox } from "../../src/lib/ontology/aboxValidator.ts";
-import { isCliProvider } from "../cli/catalog.ts";
-import { readProposedTerms, type CallContext } from "../extract.ts";
-import { HttpError } from "../http.ts";
-import { resolveModel } from "../providers.ts";
-import { renderTBox } from "../prompts.ts";
-import { buildExtractSchema } from "../schemas.ts";
-import { resolveEvidence } from "../services/evidence.ts";
-import { callStructured, type Usage } from "../structured.ts";
-import { ProviderError, TruncatedOutputError } from "../providerErrors.ts";
-import { conformAbox } from "../validation.ts";
+import type { ABoxIndividual, ABoxResult, EvidenceRef } from "../../../src/types/abox.ts";
+import type { DocumentChunk } from "../../../src/types/project.ts";
+import type { TBoxModel } from "../../../src/types/tbox.ts";
+import { normalizeCorpusLiterals } from "../../../src/lib/corpusGraph.ts";
+import { dataKey, linkKey } from "../../../src/lib/ontology/factReview.ts";
+import { validateABox } from "../../../src/lib/ontology/aboxValidator.ts";
+import { isCliProvider } from "../../../server/cli/catalog.ts";
+import { readProposedTerms, type CallContext } from "../../../server/extract.ts";
+import { HttpError } from "../../../server/http.ts";
+import { resolveModel } from "../../../server/providers.ts";
+import { renderTBox } from "../../../server/prompts.ts";
+import { buildExtractSchema } from "../../../server/schemas.ts";
+import { resolveEvidence } from "../../../server/services/evidence.ts";
+import { callStructured, type Usage } from "../../../server/structured.ts";
+import { ProviderError, TruncatedOutputError } from "../../../server/providerErrors.ts";
+import { conformAbox } from "../../../server/validation.ts";
 import { isStructuralNumber, type DecisionGap, type PassageBounds } from "./extraction.ts";
 
 export async function extractDecisionFallback(

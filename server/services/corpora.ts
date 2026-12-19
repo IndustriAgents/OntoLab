@@ -1,12 +1,11 @@
-import type { DecisionRunConfig } from "../../src/types/decision.ts";
-import { generateBank, loadBank } from "../decisions/bank.ts";
-import { decisionConnection } from "../decisions/client.ts";
-import { DECISION_FALLBACK_LIMIT, DECISION_POLICY } from "../decisions/extraction.ts";
+import { RHF_VERSION } from "./rhf.ts";
+import { AUTORE_MODEL, extractionEngine } from "./autore.ts";
 import { validateABox } from "../../src/lib/ontology/aboxValidator.ts";
 import { createHash } from "node:crypto";
 import type { Project, ProjectDocument, RevisionContent } from "../../src/types/project.ts";
 import type {
   CorpusMetadata,
+  ExtractionChoices,
   CorpusPlan,
   CorpusRunContext,
   CorpusSourceView,
@@ -19,15 +18,12 @@ import { chunkSettingsKey } from "../../src/lib/research.ts";
 import { ConflictError } from "../store/types.ts";
 import { HttpError } from "../http.ts";
 import { MAX_SOURCES_PER_CORPUS } from "../config.ts";
-import { defaultGenerationBudget, embeddingProfiles } from "../ml/tokenization.ts";
+import { graphChunkSettings, NO_EMBEDDING } from "./tokenChunking.ts";
+import { defaultGenerationBudget } from "../ml/tokenization.ts";
 import { listProviders, resolveModel } from "../providers.ts";
 import { iso, newId, type ServiceCtx } from "./context.ts";
 import { requireProject } from "./projects.ts";
 import { createRevision, currentRevision, requireRevision, listRevisions, updateDraft } from "./revisions.ts";
-import { compactOntology } from "../cli/extractionContext.ts";
-import { recordWindowOptions, recordWindowVersion, supportsDirectRecord } from "./recordExtraction.ts";
-import { boundedSchema } from "./adaptiveReview.ts";
-import { compactRelationSchema } from "./compactRelationSchema.ts";
 import { tboxHash, tboxOf, contentHash, contentStats } from "./ontology.ts";
 import { uploadDocument } from "./documents.ts";
 import { previewChunks, saveChunkVariant, validateChunkSettings } from "./research.ts";
@@ -93,7 +89,7 @@ export async function listCorpora(ctx: ServiceCtx, parentId: string) {
 export async function createCorpus(
   ctx: ServiceCtx,
   parentId: string,
-  input: { name?: string; ontologyRevisionId?: string; provider?: string; model?: string },
+  input: ExtractionChoices & { name?: string; ontologyRevisionId?: string; provider?: string; model?: string },
   identity?: string,
 ) {
   const parent = await requireProject(ctx, parentId);
@@ -105,15 +101,8 @@ export async function createCorpus(
   const enabled = listProviders().find((p) => p.enabled),
     provider = input.provider ?? parent.settings.provider ?? enabled?.id,
     model = input.model ?? parent.settings.model;
-  const resolved = provider ? resolveModel(provider, model, { structured: true }) : null;
-  const profile =
-    embeddingProfiles().find((p) =>
-      parent.settings.models?.embeddings === "provider"
-        ? p.backend === "provider"
-        : ["off", "hash"].includes(parent.settings.models?.embeddings ?? "")
-          ? p.backend === "hash"
-          : p.backend === "local",
-    ) ?? embeddingProfiles()[0];
+  const engine = extractionEngine(input.engine);
+  const resolved = engine !== "autore" && provider ? resolveModel(provider, model, { structured: true }) : null;
   const chunking: ChunkSettings = resolved
     ? {
         method: "section",
@@ -121,11 +110,11 @@ export async function createCorpus(
         overlap: 0.12,
         unit: "tokens",
         tokens: {
-          embedding: { profile: profile.id, maxTokens: Math.min(256, profile.inputLimit) },
+          embedding: NO_EMBEDDING,
           generation: defaultGenerationBudget(resolved.provider, resolved.model),
         },
       }
-    : { method: "section", maxChars: 12000, overlap: 0.12 };
+    : { method: "section", maxChars: engine === "autore" ? 5000 : 12000, overlap: 0.12 };
   const now = iso(ctx.now()),
     p: Project = {
       id: identity ?? newId("cor"),
@@ -140,6 +129,7 @@ export async function createCorpus(
         budget: parent.settings.budget,
         reviewPolicy: "accepted-only",
         corpus: {
+          engine,
           parentProjectId: parentId,
           parentName: parent.name,
           version: 1,
@@ -225,7 +215,11 @@ export async function addCorpusDocument(ctx: ServiceCtx, id: string, name: strin
       409,
       `This corpus has reached its limit of ${MAX_SOURCES_PER_CORPUS} source documents. Replacements and existing versions remain available.`,
     );
-  const doc = await uploadDocument(ctx, id, name, bytes, { deferParsing: true, allowDuplicate: true, chunking: c.chunking });
+  const doc = await uploadDocument(ctx, id, name, bytes, {
+    deferParsing: true,
+    allowDuplicate: true,
+    chunking: c.chunking && graphChunkSettings(c.chunking),
+  });
   const cleanup = async () => {
     await ctx.store.documents.delete(id, doc.id);
     await ctx.store.blobs.delete(doc.storagePath);
@@ -314,38 +308,14 @@ export async function prepareSource(ctx: ServiceCtx, id: string, memberId: strin
   const p = await requireCorpus(ctx, id),
     m = p.settings.corpus!.members.find((m) => m.id === memberId && !m.removed);
   if (!m) throw new HttpError(404, "Source not found.");
-  const settings = p.settings.corpus!.chunking;
-  if (!settings) throw new HttpError(409, "Choose preparation models and budgets in corpus settings.");
+  const saved = p.settings.corpus!.chunking;
+  if (!saved) throw new HttpError(409, "Choose preparation settings in Graph settings.");
+  const settings = graphChunkSettings(saved);
   const preview = await previewChunks(ctx, id, m.headDocumentId, settings);
   const doc = await saveChunkVariant(ctx, id, m.headDocumentId, settings, preview.textHash);
   await setPreparation(ctx, id, memberId, doc.id);
   return doc;
 }
-export async function corpusDecisionSettings(ctx: ServiceCtx, id: string, local: boolean, refresh: boolean) {
-  const corpus = await requireCorpus(ctx, id);
-  const meta = corpus.settings.corpus!;
-  const { available, model, apiKeyConfigured, message } = local
-    ? await decisionConnection(refresh)
-    : { available: false, model: "", apiKeyConfigured: false, message: "Decision extraction requires local CLI access." };
-  const bank = meta.decisionBank ? await loadBank(ctx, id, meta.decisionBank.id).catch(() => undefined) : undefined;
-  return { connection: { available, model, apiKeyConfigured, message }, bank };
-}
-
-export async function generateCorpusDecisionBank(
-  ctx: ServiceCtx,
-  id: string,
-  revisionId: string,
-  provider: string,
-  model: string,
-  signal?: AbortSignal,
-) {
-  const corpus = await requireCorpus(ctx, id);
-  if (!(await decisionConnection()).available) throw new HttpError(409, "Connect a decision model before generating questions.");
-  const pin = await pinFor(ctx, corpus.settings.corpus!.parentProjectId, revisionId);
-  const revision = await requireRevision(ctx, pin.projectId, pin.revisionId);
-  return generateBank(ctx, id, pin.hash, tboxOf(revision.content), provider, model, signal);
-}
-
 export async function updateCorpusSettings(
   ctx: ServiceCtx,
   id: string,
@@ -355,27 +325,22 @@ export async function updateCorpusSettings(
     provider?: string;
     model?: string;
     chunking?: ChunkSettings;
-    decisionBankId?: string | null;
+    engine?: ExtractionChoices["engine"];
   },
 ) {
   const p = await requireCorpus(ctx, id);
   if (input.ontologyRevisionId) await pinFor(ctx, p.settings.corpus!.parentProjectId, input.ontologyRevisionId);
-  if (input.chunking) input.chunking = validateChunkSettings(input.chunking);
+  if (input.chunking) {
+    input.chunking = validateChunkSettings(graphChunkSettings(input.chunking));
+  }
   if (input.name !== undefined && (!input.name.trim() || input.name.trim().length > 200))
     throw new HttpError(400, "Enter a corpus name of 1–200 characters.");
   const provider = input.provider ?? p.settings.provider,
     model = input.model ?? p.settings.model;
-  if (provider) resolveModel(provider, model, { structured: true });
+  if ((input.engine ?? p.settings.corpus?.engine) !== "autore" && provider) resolveModel(provider, model, { structured: true });
   for (let n = 0; n < 8; n++) {
     const current = await requireCorpus(ctx, id);
     const meta = current.settings.corpus!;
-    const bank = input.decisionBankId ? await loadBank(ctx, id, input.decisionBankId) : undefined;
-    if (bank) {
-      const pin = await pinFor(ctx, meta.parentProjectId, input.ontologyRevisionId ?? meta.requestedOntologyRevisionId);
-      if (bank.ontologyHash !== pin.hash)
-        throw new HttpError(409, "Generate questions for the selected ontology before enabling Decision model extraction.");
-    }
-    const ontologyChanged = !!input.ontologyRevisionId && input.ontologyRevisionId !== meta.requestedOntologyRevisionId;
     try {
       const next = await ctx.store.projects.compareAndSwapSettings(
         id,
@@ -389,14 +354,7 @@ export async function updateCorpusSettings(
             version: meta.version + 1,
             ...(input.ontologyRevisionId ? { requestedOntologyRevisionId: input.ontologyRevisionId } : {}),
             ...(input.chunking ? { chunking: input.chunking } : {}),
-            ...(bank
-              ? {
-                  decisionBank: { id: bank.id, ontologyHash: bank.ontologyHash, provider: bank.provider, model: bank.model },
-                  decisionEnabled: true,
-                }
-              : input.decisionBankId === null || ontologyChanged
-                ? { decisionEnabled: false }
-                : {}),
+            ...(input.engine ? { engine: input.engine } : {}),
           },
         },
         iso(ctx.now()),
@@ -413,7 +371,9 @@ export async function updateCorpusSettings(
   }
   throw new HttpError(409, "Corpus settings changed. Refresh and try again.");
 }
-export function corpusSourceFingerprint(doc: ProjectDocument, p: Project, pin: OntologyPin, decision?: DecisionRunConfig) {
+// A saved graph from the previous release can keep its reviewed sources until
+// their inputs change or the owner explicitly requests a rebuild.
+function legacySourceFingerprint(doc: ProjectDocument, p: Project, pin: OntologyPin) {
   return hash([
     doc.checksum,
     doc.parsing?.textHash,
@@ -424,18 +384,35 @@ export function corpusSourceFingerprint(doc: ProjectDocument, p: Project, pin: O
     p.settings.model,
     p.settings.models,
     p.settings.grounding,
-    PROMPT_VERSION,
-    ...(decision ? [decision] : []),
+    "2026-12-relation-coverage-prompt-v19",
   ]);
 }
-const managedOptions = { incremental: true, resolveEntities: true, verifyEvidence: true, evidenceGate: "flag" } as const;
+
+export function corpusSourceFingerprint(
+  doc: ProjectDocument,
+  p: Project,
+  pin: OntologyPin,
+  engine = p.settings.corpus?.engine ?? "direct",
+) {
+  return hash([
+    doc.checksum,
+    doc.parsing?.textHash,
+    doc.preprocessing?.textHash,
+    doc.preprocessing ? chunkSettingsKey(doc.preprocessing.settings) : null,
+    pin.hash,
+    engine === "rhf" ? RHF_VERSION : engine,
+    ...(engine === "autore" ? [AUTORE_MODEL] : [p.settings.provider, p.settings.model]),
+    PROMPT_VERSION,
+  ]);
+}
+const managedOptions = { incremental: true, evidenceGate: "flag" } as const;
 
 export async function planUpdate(
   ctx: ServiceCtx,
   id: string,
   mode: CorpusUpdateMode = "changes",
   selected: string[] = [],
-  options: { discoverTerms?: boolean; directRecord?: boolean; external?: boolean; localDecision?: boolean; recheckDecision?: boolean } = {},
+  options: ExtractionChoices & { external?: boolean } = {},
 ): Promise<CorpusPlan> {
   const p = await requireCorpus(ctx, id),
     c = p.settings.corpus!,
@@ -446,40 +423,11 @@ export async function planUpdate(
     previous = base.content.corpus.sources,
     errors: string[] = [],
     warnings: string[] = [];
-  let decision: DecisionRunConfig | undefined;
-  let unavailableDecision: DecisionRunConfig | undefined;
-  if (c.decisionEnabled && c.decisionBank?.ontologyHash === ontology.hash) {
-    if (!options.localDecision) {
-      errors.push("Start this Decision model graph update from a local OntoLab browser or disable the pilot in Graph settings.");
-    } else {
-      const connection = await decisionConnection(options.recheckDecision);
-      const configured = connection.connectionId
-        ? {
-            bank: c.decisionBank,
-            model: connection.model,
-            connectionId: connection.connectionId,
-            policy: DECISION_POLICY,
-            fallbackLimit: DECISION_FALLBACK_LIMIT,
-          }
-        : undefined;
-      if (connection.available && configured) {
-        const bank = await loadBank(ctx, id, c.decisionBank.id).catch(() => null);
-        if (!bank) errors.push("The approved question bank is unavailable. Generate a new bank in Graph settings.");
-        else decision = configured;
-      } else {
-        unavailableDecision = configured;
-        warnings.push("Decision model is unavailable. This update uses the standard extractor for sources that need processing.");
-      }
-    }
-  }
+  const engine = extractionEngine(options.engine ?? c.engine);
   const sources: CorpusSourceView[] = c.members.map((member) => {
     const document = documents.find((d) => d.id === member.headDocumentId) ?? null,
-      old = previous.find((s) => s.memberId === member.id),
-      pendingDecisionKey =
-        document && unavailableDecision ? corpusSourceFingerprint(document, p, ontology, unavailableDecision) : undefined;
-    const configuredForSource =
-      mode === "changes" && old?.documentId === document?.id && pendingDecisionKey === old?.fingerprint ? unavailableDecision : decision;
-    const key = document ? corpusSourceFingerprint(document, p, ontology, configuredForSource) : "";
+      old = previous.find((s) => s.memberId === member.id);
+    const key = document ? corpusSourceFingerprint(document, p, ontology, engine) : "";
     let status: CorpusSourceView["status"], reason: string;
     if (member.removed) {
       status = old ? "removal-pending" : "removed";
@@ -493,7 +441,10 @@ export async function planUpdate(
     } else if (!document.chunkCount) {
       status = "attention";
       reason = "Create chunks before extracting knowledge.";
-    } else if (old?.documentId === document.id && old.fingerprint === key) {
+    } else if (
+      old?.documentId === document.id &&
+      (old.fingerprint === key || (engine === "direct" && old.fingerprint === legacySourceFingerprint(document, p, ontology)))
+    ) {
       status = "included";
       reason = "This source version and extraction configuration are already included.";
     } else {
@@ -528,21 +479,12 @@ export async function planUpdate(
     calls = 0,
     inputTokens = 0,
     outputTokens = 0;
-  const provider = decision?.bank.provider ?? p.settings.provider;
-  const model = decision?.bank.model ?? p.settings.model;
+  const provider = engine === "autore" ? "autore" : p.settings.provider;
+  const model = engine === "autore" ? AUTORE_MODEL : p.settings.model;
   const execution =
     !options.external && provider && model
       ? { provider, model, evidenceGate: managedOptions.evidenceGate, reviewPolicy: "accepted-only" as const }
       : undefined;
-  let adaptive: boolean | undefined;
-  let directRecord: boolean | undefined;
-  const windows = recordWindowOptions();
-  if (execution && !decision && compactOntology(execution.provider, execution.model) && p.settings.models?.nli !== "off") {
-    const schema = tboxOf((await requireRevision(ctx, ontology.projectId, ontology.revisionId)).content);
-    if (boundedSchema(schema) || (schema.classes.length + schema.objectProps.length <= 64 && compactRelationSchema(schema, true)))
-      adaptive = !options.discoverTerms;
-    if (adaptive !== undefined && supportsDirectRecord(schema, windows.windowedRecord)) directRecord = adaptive && options.directRecord === true;
-  }
   if (execution && process.length && !errors.length) {
     try {
       const estimate = await estimateRun(ctx, id, {
@@ -551,7 +493,7 @@ export async function planUpdate(
         mode: "automatic",
         provider: execution.provider,
         model: execution.model,
-        options: { ...managedOptions, adaptive, directRecord },
+        options: { ...managedOptions, engine },
         corpus: {
           corpusId: id,
           mode,
@@ -559,7 +501,6 @@ export async function planUpdate(
           baseContent: { ...base.content, modules: (await requireRevision(ctx, c.parentProjectId, ontology.revisionId)).content.modules },
           nextSources: [],
           membersVersion: c.version,
-          decision,
         },
       });
       estimatedUsd = estimate.usd;
@@ -570,24 +511,18 @@ export async function planUpdate(
       errors.push(e instanceof Error ? e.message : "Cannot estimate extraction.");
     }
   }
-  if (!options.external && !decision && process.length && (!p.settings.provider || !p.settings.model))
-    errors.push("Choose an extraction model in corpus settings.");
+  if (!options.external && process.length && (!provider || !model)) errors.push("Choose an extraction model in corpus settings.");
   const plan: CorpusPlan = {
     membersVersion: c.version,
     ...(execution ? { execution } : {}),
-    ...(adaptive !== undefined ? { adaptive } : {}),
-    ...(directRecord !== undefined ? { directRecord } : {}),
-    ...(decision ? { decision } : {}),
+    engine,
     corpusId: id,
     hash: hash([
       base.id,
       mode,
       [...selected].sort(),
       ontology.revisionId,
-      ...(adaptive !== undefined ? [adaptive] : []),
-      ...(directRecord ? ["direct-record-v1"] : []),
-      ...(directRecord ? recordWindowVersion(windows) : []),
-      ...(decision ? [decision] : []),
+      engine,
       sources.map((s) => [s.member.id, s.member.headDocumentId, s.member.removed, s.fingerprint]),
     ]),
     mode,
@@ -611,13 +546,10 @@ export async function planUpdate(
 export async function startUpdate(
   ctx: ServiceCtx,
   id: string,
-  input: { hash: string; discoverTerms?: boolean; directRecord?: boolean; mode?: CorpusUpdateMode; selected?: string[]; interactive?: boolean; localDecision?: boolean },
+  input: ExtractionChoices & { hash: string; mode?: CorpusUpdateMode; selected?: string[]; interactive?: boolean },
 ) {
   const plan = await planUpdate(ctx, id, input.mode ?? "changes", input.selected ?? [], {
-    localDecision: input.localDecision,
-    discoverTerms: input.discoverTerms,
-    directRecord: input.directRecord,
-    recheckDecision: true,
+    engine: input.engine,
   });
   if (plan.hash !== input.hash)
     throw new HttpError(409, "Sources, ontology or extraction settings changed. Review the refreshed extraction plan.");
@@ -696,7 +628,6 @@ export async function startUpdate(
     const corpus: CorpusRunContext = {
       identityIndex: corpusIdentityIndex(base.content.abox ?? { individuals: [] }),
       planHash: plan.hash,
-      ...(plan.decision ? { decision: plan.decision } : {}),
       corpusId: id,
       mode: plan.mode,
       baseGraphRevisionId: base.id,
@@ -712,7 +643,7 @@ export async function startUpdate(
       mode: input.interactive ? "interactive" : "automatic",
       provider: plan.execution!.provider,
       model: plan.execution!.model,
-      options: { ...managedOptions, adaptive: plan.adaptive, directRecord: plan.directRecord },
+      options: { ...managedOptions, engine: plan.engine },
       corpus,
     });
     return { run };
@@ -838,7 +769,7 @@ export async function reparseSource(ctx: ServiceCtx, id: string, memberId: strin
   const document = await uploadDocument(ctx, id, source.name, bytes, {
     deferParsing: true,
     allowDuplicate: true,
-    chunking: meta.chunking,
+    chunking: meta.chunking && graphChunkSettings(meta.chunking),
     variantOf: source.id,
   });
   await mutate(ctx, id, (m) => {

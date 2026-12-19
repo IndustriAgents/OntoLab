@@ -23,7 +23,7 @@ Open **Knowledge graphs → Explore**. The graph canvas is the main view; **Revi
 4. Does the quoted passage support this exact assertion?
 5. Is the source sufficiently reliable for your use?
 
-Evidence labels distinguish quotations located in text from unverified, vision-derived or legacy evidence. An entailment score is a model or lexical signal, not a probability that the fact is true.
+Evidence labels distinguish quotations located in text from unverified, vision-derived or legacy evidence. Older runs can include an entailment score. Current extractions leave the support check to you.
 
 Choose **Inspect evidence** beside a fact or quotation. The shared inspector opens the highlighted source and keeps **Quote location**, **Claim support**, and **Review decision** separate. Switch supporting sources when a fact has several references. **Model input** shows recorded inputs or explains what was reconstructed, reused, or not recorded; **History** shows the retained source, run, and graph version.
 

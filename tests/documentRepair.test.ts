@@ -3,7 +3,7 @@ import { mergeAboxes } from "../src/lib/ontology/aboxMerge.ts";
 import { describe, it, expect } from "vitest";
 import { repairDocumentLinks } from "../server/services/documentRepair.ts";
 import { autoReview } from "../src/lib/ontology/factReview.ts";
-import { recordPlan, supportsDirectRecord } from "../server/services/recordExtraction.ts";
+import { recordPlan, supportsDirectRecord } from "../eval/archived/recordExtraction.ts";
 import { evidenceWindows, questionWindows } from "../server/services/evidenceWindows.ts";
 import type { ABoxResult } from "../src/types/abox.ts";
 import type { TBoxModel } from "../src/types/tbox.ts";

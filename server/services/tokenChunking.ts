@@ -8,14 +8,26 @@ import { HttpError } from "../http.ts";
 import { isCliProvider } from "../cli/catalog.ts";
 import { isCustomProvider } from "../customProviders.ts";
 
+// TokenChunkSettings is shared with document research. Graph extraction only
+// needs the generation budget and never schedules embedding passages.
+export const NO_EMBEDDING = { profile: "off", maxTokens: 0 } as const;
+
+/** Older saved graphs may still carry an embedding tokenizer preference. */
+export function graphChunkSettings(settings: ChunkSettings): ChunkSettings {
+  if (settings.unit !== "tokens" || !settings.tokens) return settings;
+  return { ...settings, tokens: { ...settings.tokens, embedding: NO_EMBEDDING } };
+}
+
 export function validateTokenSettings(t: TokenChunkSettings): TokenChunkSettings {
   if (!t?.embedding || !t.generation) throw new HttpError(400, "Select embedding and generation models before token chunking.");
-  const profile = embeddingProfile(t.embedding.profile);
-  if (!Number.isInteger(t.embedding.maxTokens) || t.embedding.maxTokens < 8 || t.embedding.maxTokens > profile.inputLimit)
+  const profile = t.embedding.profile === "off" ? null : embeddingProfile(t.embedding.profile);
+  if (profile && (!Number.isInteger(t.embedding.maxTokens) || t.embedding.maxTokens < 8 || t.embedding.maxTokens > profile.inputLimit))
     throw new HttpError(400, `Embedding passage budget must be 8–${profile.inputLimit} tokens.`);
   const g = t.generation;
   if (
-    (!["openai", "claude", "gemini", "deepseek", "ollama", "mock"].includes(g.provider) && !isCliProvider(g.provider) && !isCustomProvider(g.provider)) ||
+    (!["openai", "claude", "gemini", "deepseek", "ollama", "mock"].includes(g.provider) &&
+      !isCliProvider(g.provider) &&
+      !isCustomProvider(g.provider)) ||
     typeof g.model !== "string" ||
     !g.model ||
     g.model.length > 160
@@ -32,7 +44,7 @@ export function validateTokenSettings(t: TokenChunkSettings): TokenChunkSettings
   if (g.maxTokens + g.outputTokens + g.promptReserveTokens > g.contextTokens)
     throw new HttpError(400, "Chunk + prompt reserve + output reserve exceed the generation context budget.");
   return {
-    embedding: { profile: profile.id, maxTokens: t.embedding.maxTokens },
+    embedding: profile ? { profile: profile.id, maxTokens: t.embedding.maxTokens } : NO_EMBEDDING,
     generation: {
       provider: g.provider,
       model: g.model,
@@ -47,8 +59,8 @@ export function validateTokenSettings(t: TokenChunkSettings): TokenChunkSettings
 export async function buildTokenChunks(data: Pick<DocumentText, "text" | "pages" | "sections">, settings: ChunkSettings) {
   const budgets = validateTokenSettings(settings.tokens!);
   const generation = generationCounter(budgets.generation.provider, budgets.generation.model);
-  const embedding = await embeddingCounter(embeddingProfile(budgets.embedding.profile));
-  if (embedding.inputLimit && budgets.embedding.maxTokens > embedding.inputLimit)
+  const embedding = budgets.embedding.profile === "off" ? null : await embeddingCounter(embeddingProfile(budgets.embedding.profile));
+  if (embedding?.inputLimit && budgets.embedding.maxTokens > embedding.inputLimit)
     throw new HttpError(400, `This tokenizer supports at most ${embedding.inputLimit} input tokens. Reduce the embedding passage budget.`);
   const spans = tokenSpans(data.text, generation, budgets.generation.maxTokens, {
     method: settings.method,
@@ -58,9 +70,9 @@ export async function buildTokenChunks(data: Pick<DocumentText, "text" | "pages"
   const chunks = spans.map((span, ordinal) => {
     const text = data.text.slice(span.start, span.end);
     const sectionPath = sectionPathAt(data.sections ?? [], span.start);
-    const embeddingText = chunkEmbeddingText({ text, sectionPath });
+    const embeddingText = embedding ? chunkEmbeddingText({ text, sectionPath }) : text;
     const prefixLength = embeddingText.length - text.length;
-    const passages = tokenSpans(embeddingText, embedding, budgets.embedding.maxTokens, { method: "paragraph" });
+    const passages = embedding ? tokenSpans(embeddingText, embedding, budgets.embedding.maxTokens, { method: "paragraph" }) : [];
     const page = data.pages.find((p) => span.start >= p.start && span.start < p.end)?.page;
     const pageEnd = data.pages.find((p) => span.end - 1 >= p.start && span.end - 1 < p.end)?.page;
     return {
@@ -74,7 +86,7 @@ export async function buildTokenChunks(data: Pick<DocumentText, "text" | "pages"
       sectionPath,
       tokenization: {
         generation: { count: span.tokens, tokenizer: generation.id, exact: generation.exact, note: generation.note },
-        embedding: { tokenizer: embedding.id, exact: embedding.exact },
+        embedding: { tokenizer: embedding?.id ?? "off", exact: embedding?.exact ?? false },
         embeddingPassages: passages.map((p) => ({
           start: span.start + Math.max(0, p.start - prefixLength),
           end: span.start + Math.max(0, p.end - prefixLength),
@@ -94,9 +106,9 @@ export async function buildTokenChunks(data: Pick<DocumentText, "text" | "pages"
       },
       embedding: {
         count: chunks.reduce((n, c) => n + c.tokenization.embeddingPassages.reduce((sum, p) => sum + p.tokens, 0), 0),
-        tokenizer: embedding.id,
-        exact: embedding.exact,
-        note: embedding.note,
+        tokenizer: embedding?.id ?? "off",
+        exact: embedding?.exact ?? false,
+        note: embedding?.note,
       },
       embeddingPassages: chunks.reduce((n, c) => n + c.tokenization.embeddingPassages.length, 0),
       fullCoverage: true,

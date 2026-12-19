@@ -1,12 +1,12 @@
 import { createHash } from "node:crypto";
-import type { DecisionBank, DecisionTemplate, DecisionTemplateKind } from "../../src/types/decision.ts";
-import type { TBoxModel } from "../../src/types/tbox.ts";
-import { localName } from "../../src/lib/ontology/iri.ts";
-import { isCliProvider } from "../cli/catalog.ts";
-import { HttpError } from "../http.ts";
-import { resolveModel } from "../providers.ts";
-import { callStructured } from "../structured.ts";
-import type { ServiceCtx } from "../services/context.ts";
+import type { DecisionBank, DecisionTemplate, DecisionTemplateKind } from "../../../src/types/decision.ts";
+import type { TBoxModel } from "../../../src/types/tbox.ts";
+import { localName } from "../../../src/lib/ontology/iri.ts";
+import { isCliProvider } from "../../../server/cli/catalog.ts";
+import { HttpError } from "../../../server/http.ts";
+import { resolveModel } from "../../../server/providers.ts";
+import { callStructured } from "../../../server/structured.ts";
+import type { ServiceCtx } from "../../../server/services/context.ts";
 
 const MAX_TERMS = 40;
 const VERSION = 1;

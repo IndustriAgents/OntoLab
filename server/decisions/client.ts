@@ -165,7 +165,7 @@ export function decide(
   signal: AbortSignal,
 ) {
   const connection = profile();
-  if (connection.connectionId !== config.connectionId) throw new Error("The decision connection changed. Start a new extraction plan.");
+  if (connection.connectionId !== config.connectionId) throw new Error("The decision connection changed. Retry the request.");
   return request(connection, state, questions, signal);
 }
 

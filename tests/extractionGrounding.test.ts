@@ -1,7 +1,7 @@
 import { beforeEach, expect, it, vi } from "vitest";
 const { call } = vi.hoisted(() => ({ call: vi.fn() }));
 vi.mock("../server/structured.ts", () => ({ callStructured: call }));
-import { extractABox } from "../server/extract.ts";
+import { extractABox } from "../eval/archived/extract.ts";
 import { parseTBox } from "../src/lib/ontology/tboxParser.ts";
 import { resolveEvidence } from "../server/services/evidence.ts";
 const tbox = parseTBox(
@@ -299,7 +299,7 @@ it("restores compact Luna IDs before assembly and proposal review in a normal tr
 });
 
 it("copies a unique full source line locally and sends only unresolved citations to the repair model", async () => {
-  const { repairSourceQuotes } = await import("../server/services/quoteRepair.ts");
+  const { repairSourceQuotes } = await import("../eval/archived/quoteRepair.ts");
   const quotes = ["The finding holds.", "A repeated line.", "The amount is 2.5.", "A full line with an invented ending."];
   const text = ["The finding holds .", "A repeated line .", "A repeated line .", "The amount is 25 .", "A full line ."].join("\n");
   const nodes = quotes.map((sourceEvidence, i) => ({ id: String(i), classUri: "urn:test:Tool", sourceEvidence }));
@@ -314,7 +314,7 @@ it("copies a unique full source line locally and sends only unresolved citations
 });
 
 it("locates evidence for imported triples using the property label and only the asserted links", async () => {
-  const { repairSourceQuotes } = await import("../server/services/quoteRepair.ts");
+  const { repairSourceQuotes } = await import("../eval/archived/quoteRepair.ts");
   const ns = "https://example.test/";
   const source = "Ada worked for Acme.";
   const nodes = [

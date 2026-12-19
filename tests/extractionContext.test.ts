@@ -10,7 +10,7 @@ it("honors explicit transport retry policies even for quota and malformed output
   expect(isTransient(new ProviderError("network", 503, true))).toBe(true);
 });
 it("isolates Luna cache entries across extraction instruction profiles", () => {
-  const key = (model: string) => extractionCacheKey({ text: "test" }, "schema", "codex-cli", model, null);
+  const key = (model: string) => extractionCacheKey({ text: "test" }, "schema", "codex-cli", model);
   try {
     vi.stubEnv("ONTOLAB_CODEX_EXTRACTION_CONTEXT", undefined);
     const compact = key("gpt-5.6-luna"),

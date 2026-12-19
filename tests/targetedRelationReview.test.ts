@@ -1,6 +1,6 @@
 import { expect, it, vi } from "vitest";
 import { hashEmbedder } from "../server/ml/embeddings.ts";
-import { targetedRelationReview } from "../server/services/targetedRelationReview.ts";
+import { targetedRelationReview } from "../eval/archived/targetedRelationReview.ts";
 import { parseTBox } from "../src/lib/ontology/tboxParser.ts";
 import type { ABoxResult } from "../src/types/abox.ts";
 

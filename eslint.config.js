@@ -11,6 +11,7 @@ export default tseslint.config(
       ".data/**",
       "node_modules/**",
       "coverage/**",
+      "eval/results/**",
       "scripts/_*.ts",
       ".worktrees/**",
       ".playwright-cli/**",
