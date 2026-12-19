@@ -1,5 +1,5 @@
-import { useId, useState } from "react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { Link, useLocation } from "react-router";
 import { api, qk } from "../../lib/projectApi";
 import { corpusApi, type CorpusDetail } from "../../lib/corpusApi";
@@ -11,8 +11,6 @@ import { useModelChoice } from "../../app/providers";
 import { ProviderModelSelect } from "../../components/common/ProviderModelSelect";
 export function CorpusSettings({ pid, detail, refresh }: { pid: string; detail: CorpusDetail; refresh: () => void }) {
   const location = useLocation();
-  const client = useQueryClient();
-  const cliModelId = useId();
   const p = detail.corpus,
     meta = p.settings.corpus!,
     choice = useModelChoice();
@@ -21,30 +19,7 @@ export function CorpusSettings({ pid, detail, refresh }: { pid: string; detail: 
     [chunking, setChunking] = useState<ChunkSettings>(
       meta.chunking ?? { method: "section", maxChars: 12000, overlap: 0.12, unit: "tokens" },
     );
-  const [pilot, setPilot] = useState(!!meta.decisionEnabled);
-  const [cliId, setCliId] = useState(meta.decisionBank?.provider ?? "");
-  const [cliModel, setCliModel] = useState(meta.decisionBank?.model ?? "");
-  const clis = choice.providers.filter((provider) => provider.kind === "cli" && provider.enabled);
-  const cli = clis.find((provider) => provider.id === cliId) ?? clis[0];
-  const models = cli?.models.filter((model) => !cli.chatOnlyModels?.includes(model)) ?? [];
-  const authorModel = models.includes(cliModel) ? cliModel : (models[0] ?? "");
-  const decisionKey = ["corpus-decision", pid] as const;
-  const decision = useQuery({ queryKey: decisionKey, queryFn: () => corpusApi.decision(pid) });
-  const checkConnection = useMutation({
-    mutationFn: () => corpusApi.decision(pid, true),
-    onSuccess: (result) => client.setQueryData(decisionKey, result),
-  });
-  const generate = useMutation({
-    mutationFn: (input: { ontologyRevisionId: string; provider: string; model: string }) => corpusApi.generateDecisionBank(pid, input),
-  });
-  const approved = decision.data?.bank;
-  const bank =
-    generate.variables?.ontologyRevisionId === ontology && generate.data
-      ? generate.data
-      : ontology === meta.requestedOntologyRevisionId
-        ? approved
-        : undefined;
-  const connection = decision.data?.connection;
+  const [engine, setEngine] = useState(meta.engine ?? "direct");
   const versions = useQuery({ queryKey: qk.revisions(meta.parentProjectId), queryFn: () => api.listRevisions(meta.parentProjectId) });
   const [manual, setManual] = useState<{ provider: ProviderId; model: string } | null>(null);
   const nonToken =
@@ -58,14 +33,16 @@ export function CorpusSettings({ pid, detail, refresh }: { pid: string; detail: 
       corpusApi.settings(pid, {
         name,
         ontologyRevisionId: ontology,
-        chunking,
-        provider: chunking.unit === "tokens" ? chunking.tokens!.generation.provider : nonToken.provider,
-        model: chunking.unit === "tokens" ? chunking.tokens!.generation.model : nonToken.model,
-        ...(pilot && bank ? { decisionBankId: bank.id } : !pilot && meta.decisionEnabled ? { decisionBankId: null } : {}),
+        chunking:
+          engine === "autore"
+            ? { method: chunking.method, maxChars: Math.min(chunking.maxChars, 5000), overlap: chunking.overlap }
+            : chunking,
+        provider: engine === "autore" ? undefined : chunking.unit === "tokens" ? chunking.tokens!.generation.provider : nonToken.provider,
+        model: engine === "autore" ? undefined : chunking.unit === "tokens" ? chunking.tokens!.generation.model : nonToken.model,
+        engine,
       }),
     onSuccess: () => {
       refresh();
-      void client.invalidateQueries({ queryKey: decisionKey });
     },
   });
   const current = detail.graph.content.corpus!.ontology;
@@ -110,41 +87,63 @@ export function CorpusSettings({ pid, detail, refresh }: { pid: string; detail: 
       </section>
       <section className="card">
         <h2>Preparation and extraction defaults</h2>
-        <p className="field-hint">
-          Choose models and separate token budgets before preparing source documents. A change marks affected sources for reprocessing;
-          previously published versions remain intact.
-        </p>
-        <p>
-          Saved model · {p.settings.provider} / {p.settings.model}{" "}
-          <button type="button" className="btn ghost sm" onClick={choice.reload} disabled={choice.status === "loading"}>
-            Refresh models
-          </button>
-        </p>
-        {missing && (
-          <p role="alert">
-            Model {target?.model} unavailable for extraction. Check your provider sign-in and refresh models, or select a replacement
-            explicitly.
+        <label className="field">
+          <span>Extraction engine</span>
+          <select
+            value={engine}
+            onChange={(e) => setEngine(e.target.value === "autore" ? "autore" : e.target.value === "rhf" ? "rhf" : "direct")}
+          >
+            <option value="direct">Direct LLM</option>
+            <option value="rhf">Three-step LLM</option>
+            <option value="autore">AutoRE</option>
+          </select>
+        </label>
+        {engine === "rhf" && (
+          <p className="field-hint">
+            Your model selects properties, identifies subjects and extracts facts in up to three calls per text passage. Custom properties
+            are supported.
           </p>
         )}
-        {target && (target.provider !== p.settings.provider || target.model !== p.settings.model) && (
-          <p className="banner warn">
-            Saving switches extraction to {target.provider} / {target.model}. Review the new plan before processing documents.
+        {engine === "autore" ? (
+          <p className="field-hint">
+            Requires the local AutoRE server, parsed text and supported Re-DocRED properties with explicit domains and ranges. New documents
+            use passages of up to 5,000 characters. Check the extraction plan for compatibility.
           </p>
-        )}
-        <TokenChunkControls pid={pid} settings={chunking} onChange={setChunking} />
-        {chunking.unit !== "tokens" && (
-          <ProviderModelSelect
-            providers={choice.providers}
-            provider={nonToken.provider}
-            model={nonToken.model}
-            models={available?.models ?? []}
-            onProvider={(provider) => {
-              const group = choice.providers.find((p) => p.id === provider);
-              setManual({ provider, model: group?.models.find((m) => !group.chatOnlyModels?.includes(m)) ?? "" });
-            }}
-            onModel={(model) => setManual({ provider: nonToken.provider, model })}
-            structuredOnly
-          />
+        ) : (
+          <>
+            <p>
+              Saved model · {p.settings.provider} / {p.settings.model}{" "}
+              <button type="button" className="btn ghost sm" onClick={choice.reload} disabled={choice.status === "loading"}>
+                Refresh models
+              </button>
+            </p>
+            {missing && (
+              <p role="alert">
+                Model {target?.model} unavailable for extraction. Check your provider sign-in and refresh models, or select a replacement
+                explicitly.
+              </p>
+            )}
+            {target && (target.provider !== p.settings.provider || target.model !== p.settings.model) && (
+              <p className="banner warn">
+                Saving switches extraction to {target.provider} / {target.model}. Review the new plan before processing documents.
+              </p>
+            )}
+            <TokenChunkControls generationOnly pid={pid} settings={chunking} onChange={setChunking} />
+            {chunking.unit !== "tokens" && (
+              <ProviderModelSelect
+                providers={choice.providers}
+                provider={nonToken.provider}
+                model={nonToken.model}
+                models={available?.models ?? []}
+                onProvider={(provider) => {
+                  const group = choice.providers.find((p) => p.id === provider);
+                  setManual({ provider, model: group?.models.find((m) => !group.chatOnlyModels?.includes(m)) ?? "" });
+                }}
+                onModel={(model) => setManual({ provider: nonToken.provider, model })}
+                structuredOnly
+              />
+            )}
+          </>
         )}
         <label className="field">
           <span>Chunk boundaries</span>
@@ -156,117 +155,14 @@ export function CorpusSettings({ pid, detail, refresh }: { pid: string; detail: 
         </label>
       </section>
       <section className="card">
-        <h2>Extraction pipeline</h2>
-        <div className="corpus-form">
-          <div className="row-actions">
-            <StatusBadge tone={connection?.available ? "ok" : "muted"}>
-              {connection?.available
-                ? `Decision model connected · ${connection.model}`
-                : decision.isPending
-                  ? "Checking decision model…"
-                  : "Decision model unavailable"}
-            </StatusBadge>
-            <button type="button" className="btn ghost" onClick={() => checkConnection.mutate()} disabled={checkConnection.isPending}>
-              {checkConnection.isPending ? "Checking…" : "Check decision connection"}
-            </button>
-          </div>
-          {connection?.available && (
-            <p className="field-hint">Decision API key {connection.apiKeyConfigured ? "configured on the server" : "not configured"}.</p>
-          )}
-          {connection && !connection.available && (
-            <p className="field-hint">
-              Standard extraction is available. Run a local Ollama decision model or set <code>DECISION_BASE_URL</code> and{" "}
-              <code>DECISION_MODEL</code> on the OntoLab server. For authenticated endpoints, set <code>DECISION_API_KEY</code>.
-            </p>
-          )}
-          <label className="field">
-            <span>Pipeline for the next update</span>
-            <select value={pilot ? "decision" : "standard"} onChange={(e) => setPilot(e.target.value === "decision")}>
-              <option value="standard">Standard extraction</option>
-              <option value="decision" disabled={!connection?.available && !meta.decisionEnabled}>
-                Decision model first (pilot)
-              </option>
-            </select>
-          </label>
-          {pilot && (
-            <>
-              <ol>
-                <li>Generate and save reusable ontology questions.</li>
-                <li>Extract source-backed facts with the decision model.</li>
-                <li>Ask the connected CLI to resolve missing or uncertain facts, then review the graph draft.</li>
-              </ol>
-              <label className="field">
-                <span>CLI for question generation and fallback</span>
-                <select
-                  value={cli?.id ?? ""}
-                  onChange={(e) => {
-                    setCliId(e.target.value);
-                    setCliModel("");
-                  }}
-                >
-                  {!clis.length && <option value="">No CLI available</option>}
-                  {clis.map((provider) => (
-                    <option key={provider.id} value={provider.id}>
-                      {provider.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <div className="field">
-                <label htmlFor={cliModelId}>CLI model</label>
-                <select id={cliModelId} value={authorModel} onChange={(e) => setCliModel(e.target.value)}>
-                  {models.map((model) => (
-                    <option key={model} value={model}>
-                      {model === "default" ? "Provider default" : model}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div className="row-actions">
-                <button
-                  type="button"
-                  className="btn"
-                  disabled={!cli || !authorModel || !connection?.available || generate.isPending}
-                  onClick={() => cli && generate.mutate({ ontologyRevisionId: ontology, provider: cli.id, model: authorModel })}
-                >
-                  {generate.isPending ? "Generating questions…" : "Generate question bank"}
-                </button>
-              </div>
-              {bank && (
-                <details open={generate.data?.id === bank.id && approved?.id !== bank.id}>
-                  <summary>
-                    {bank.templates.length} questions · {bank.provider} / {bank.model}
-                  </summary>
-                  <ul>
-                    {bank.templates.map((template) => (
-                      <li key={`${template.kind}:${template.uri}`}>
-                        <strong>{template.kind === "type" || template.kind === "attribute" ? "Choice" : "Noul"}</strong> {template.question}{" "}
-                        <span className="field-hint">{template.criterion}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              )}
-              {bank && bank.id !== approved?.id && (
-                <p className="field-hint">Save graph settings to approve this question bank and enable the pilot.</p>
-              )}
-            </>
-          )}
-          <InlineError error={decision.error ?? checkConnection.error ?? generate.error} />
-        </div>
-      </section>
-      <section className="card">
         <h2>Review policy</h2>
         <StatusBadge tone="info">Only accepted facts appear in answers and exports</StatusBadge>
-        <p className="field-hint">
-          New extraction claims are proposed for review. A located quote, an automatic entailment check and a person's decision are shown
-          separately. Rejected claims and unresolved relationships remain in history.
-        </p>
+        <p className="field-hint">New facts require review. Check each claim against its source before accepting it.</p>
       </section>
       <div className="row-actions">
         <button
           className="btn"
-          disabled={!!missing || choice.status !== "ready" || save.isPending || generate.isPending || !name.trim() || (pilot && !bank)}
+          disabled={(engine !== "autore" && (!!missing || choice.status !== "ready")) || save.isPending || !name.trim()}
           onClick={() => save.mutate()}
         >
           {save.isPending ? "Saving…" : "Save graph settings"}

@@ -41,7 +41,7 @@ def collect(root, bundle):
     })
     manifest["implementation_sha256"] = {name: digest(Path(name)) for name in [
         "eval/benchmarks/redocred-run.ts", "eval/benchmarks/redocred-direct.ts", "eval/benchmarks/redocred-top20.ts",
-        "server/extract.ts", "server/sourceRelations.ts", "server/prompts.ts", "server/schemas.ts",
+        "eval/archived/extract.ts", "server/sourceRelations.ts", "server/prompts.ts", "server/schemas.ts",
         "server/services/evidence.ts", "server/services/verification.ts", "server/ml/nli.ts"]}
     candidates = {}
     for arm, path in [("direct", f"direct-ranked/{model}/full"), ("ontolab", f"review-benchmark/{model}/full")]:

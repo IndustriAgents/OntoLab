@@ -1,10 +1,10 @@
-import type { compactRelationSchema } from "./compactRelationSchema.ts";
+import type { compactRelationSchema } from "../../server/services/compactRelationSchema.ts";
 import type { ExtractDoc } from "../../src/types/abox.ts";
 import type { TBoxModel } from "../../src/types/tbox.ts";
 import { locateQuoteDetailed } from "../../src/lib/sourceQuote.ts";
-import { describeTBox } from "../prompts.ts";
-import { sourceRelationsSchema } from "../schemas.ts";
-import { callStructured, type StructuredCall } from "../structured.ts";
+import { describeTBox } from "../../server/prompts.ts";
+import { sourceRelationsSchema } from "../../server/schemas.ts";
+import { callStructured, type StructuredCall } from "../../server/structured.ts";
 
 export async function reviewRelationCoverage(
   nodes: Record<string, unknown>[],

@@ -3,7 +3,7 @@ import type { ABoxResult } from "../../src/types/abox.ts";
 import type { TBoxModel } from "../../src/types/tbox.ts";
 import { localName } from "../../src/lib/ontology/iri.ts";
 import { typeClosure } from "../../src/lib/ontology/hierarchy.ts";
-import { sourceMention } from "../sourceRelations.ts";
+import { sourceMention } from "../../server/sourceRelations.ts";
 import { locateQuoteDetailed } from "../../src/lib/sourceQuote.ts";
 
 const normalize = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();

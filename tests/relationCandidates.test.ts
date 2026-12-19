@@ -57,6 +57,17 @@ it("requires validation support and preserves parent provenance", () => {
   ]);
   expect(supportedImplications(source, [[0, "hasTopping", 1]], [{ ...rule, matches: 12 }])).toEqual([]);
 });
+it("keeps the original endpoint types and provenance when learning an inverse direction", () => {
+  const parent: [number, string, number] = [0, "hasTopping", 1];
+  const rule = { head: "Pizza", tail: "Topping", from: "hasTopping", to: "usedIn", matches: 50, observations: 50, reverse: true };
+  const chain = { ...rule, head: "Topping", tail: "Pizza", from: "usedIn", to: "ingredient" };
+  expect(supportedImplications(source, [parent], [rule, chain], 1)).toEqual([
+    { link: [1, "usedIn", 0], parents: [parent], anchors: [] },
+  ]);
+  expect(supportedImplications(source, [parent, [1, "usedIn", 0]], [rule], 1)).toEqual([]);
+  expect(supportedImplications(source, [parent], [{ ...rule, matches: 49 }], 1)).toEqual([]);
+  expect(supportedImplications(source, [parent], [{ ...rule, head: "Topping" }], 1)).toEqual([]);
+});
 it("keeps suggestions below the score floor separate from predicted links", () => {
   const plan = planReview(
     generate(source, () => 0.15),

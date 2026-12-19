@@ -47,7 +47,15 @@ async function acquire(signal: AbortSignal): Promise<() => void> {
   };
 }
 
-const extractionTasks = new Set(["emit_abox", "review_source_relations", "review_extracted_assertions", "repair_source_quotes"]);
+const extractionTasks = new Set([
+  "rhf_relations",
+  "rhf_subjects",
+  "rhf_facts",
+  "emit_abox",
+  "review_source_relations",
+  "review_extracted_assertions",
+  "repair_source_quotes",
+]);
 export const cliUsage = channel("ontolab.cli.usage");
 export interface CliCall {
   operation?: string;
@@ -310,7 +318,7 @@ export async function callCli(call: CliCall): Promise<Parsed> {
           503,
           true,
         );
-      if (/rate.?limit|usage.?limit|quota|exhausted/i.test(detail))
+      if (/rate.?limit|usage.?limit|quota|exhausted|429 Too Many Requests/i.test(detail))
         throw new ProviderError(
           `${label} reached an account quota or rate limit. Wait for it to reset or select another provider.`,
           429,

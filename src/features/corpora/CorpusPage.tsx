@@ -21,9 +21,6 @@ export default function CorpusPage() {
     { config } = useAuth(),
     qc = useQueryClient(),
     [params, setParams] = useSearchParams();
-  const [strategy, setStrategy] = useState<"fixed" | "discover" | "record">("fixed");
-  const discoverTerms = strategy === "discover",
-    directRecord = strategy === "record";
   const [mode, setMode] = useState<CorpusUpdateMode>("changes"),
     [selected, setSelected] = useState<string[]>([]);
   const tab = graphTab(params.toString());
@@ -36,14 +33,12 @@ export default function CorpusPage() {
   const plan = useQuery({
     queryKey: [
       ...corpusKeys.plan(pid),
-      ...(discoverTerms ? ["discover-terms"] : []),
-      ...(directRecord ? ["direct-record"] : []),
       mode,
       selected,
       detail.data?.corpus.settings.corpus?.version,
       detail.data?.documents.map((d) => [d.id, d.parseState, d.chunkCount]),
     ],
-    queryFn: () => corpusApi.plan(pid, mode, selected, discoverTerms, directRecord),
+    queryFn: () => corpusApi.plan(pid, mode, selected),
     enabled: !!detail.data,
   });
   const parentId = project?.settings.corpus?.parentProjectId;
@@ -59,8 +54,7 @@ export default function CorpusPage() {
     if (tab !== "updates" || params.has("rev") || params.get("run") !== launch.current) launch.current = null;
   }, [tab, params]);
   const start = useMutation({
-    mutationFn: async () =>
-      updateOutcome(await corpusApi.start(pid, { hash: plan.data!.hash, mode, selected, discoverTerms, directRecord })),
+    mutationFn: async () => updateOutcome(await corpusApi.start(pid, { hash: plan.data!.hash, mode, selected })),
     retry: false,
     onSuccess: (result) => {
       refresh();
@@ -159,17 +153,13 @@ export default function CorpusPage() {
               {!activeRun && !draft && changed && plan.data?.execution && (
                 <p>
                   Ontology v{plan.data.ontology.number} ·{" "}
-                  {plan.data.decision?.model ?? plan.data.execution.provider + " / " + plan.data.execution.model} · New facts require review
-                </p>
-              )}
-              {!activeRun && !draft && changed && plan.data?.adaptive !== undefined && (
-                <p>
-                  {plan.data.directRecord
-                    ? "One subject per record"
-                    : plan.data.adaptive
-                      ? "Selective review for short documents"
-                      : "Suggest new terms and check all relations"}{" "}
-                  · <Link to={`/p/${pid}/graph?tab=updates`}>Extraction options</Link>
+                  {plan.data.engine === "autore"
+                    ? "AutoRE"
+                    : (plan.data.engine === "rhf" ? "Three-step LLM · " : "Direct LLM · ") +
+                      plan.data.execution.provider +
+                      " / " +
+                      plan.data.execution.model}{" "}
+                  · New facts require review
                 </p>
               )}
               {!!plan.data?.errors.length && !activeRun && !draft && (
@@ -220,7 +210,6 @@ export default function CorpusPage() {
             planLoading={plan.isFetching || !!plan.error}
             mode={mode}
             onMode={setMode}
-            onStrategy={setStrategy}
             selected={selected}
             refresh={refresh}
             onStart={() => start.mutate()}

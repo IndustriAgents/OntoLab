@@ -429,11 +429,22 @@ define(
     projectId: id,
     name: { ...text, maxLength: 200 },
     ontologyRevisionId: id,
+    engine: { enum: ["direct", "autore", "rhf"] },
     provider: { ...text, maxLength: 40 },
     model: { ...text, maxLength: 160 },
   },
   ["projectId", "name", "ontologyRevisionId"],
-  async (ctx, input: { projectId: string; name: string; ontologyRevisionId: string; provider?: string; model?: string }) => {
+  async (
+    ctx,
+    input: {
+      projectId: string;
+      name: string;
+      ontologyRevisionId: string;
+      engine?: "direct" | "autore" | "rhf";
+      provider?: string;
+      model?: string;
+    },
+  ) => {
     await editable(ctx, input.projectId);
     const pid = identity(ctx, "cor");
     const existing = await ctx.store.projects.get(pid);

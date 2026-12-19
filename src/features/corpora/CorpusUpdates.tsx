@@ -24,7 +24,6 @@ export function CorpusUpdates({
   planLoading,
   mode,
   onMode,
-  onStrategy,
   selected,
   refresh,
   onStart,
@@ -36,7 +35,6 @@ export function CorpusUpdates({
   plan?: CorpusPlan;
   planLoading: boolean;
   mode: CorpusUpdateMode;
-  onStrategy: (strategy: "fixed" | "discover" | "record") => void;
   onMode: (m: CorpusUpdateMode) => void;
   selected: string[];
   refresh: () => void;
@@ -280,23 +278,13 @@ export function CorpusUpdates({
               <dl className="update-settings">
                 <div>
                   <dt>Extraction</dt>
-                  <dd>
-                    {plan.decision
-                      ? "Decision model first"
-                      : plan.directRecord
-                        ? "Direct record extraction"
-                        : plan.adaptive
-                          ? "Selective review"
-                          : "Standard extraction"}
-                  </dd>
+                  <dd>{plan.engine === "autore" ? "AutoRE" : plan.engine === "rhf" ? "Three-step LLM" : "Direct LLM"}</dd>
                 </div>
-                {(plan.decision || plan.execution) && (
+                {plan.execution && (
                   <div>
                     <dt>Model</dt>
                     <dd>
-                      {plan.decision
-                        ? `${plan.decision.model} · CLI fallback ${plan.decision.bank.provider} / ${plan.decision.bank.model}`
-                        : `${plan.execution!.provider} / ${plan.execution!.model}`}
+                      {plan.execution.provider} / {plan.execution.model}
                     </dd>
                   </div>
                 )}
@@ -369,27 +357,9 @@ export function CorpusUpdates({
           <details className="method-details">
             <summary>Advanced update options and processing details</summary>
             <div className="method-details-body">
-              {plan?.adaptive !== undefined && (
-                <label className="field">
-                  <span>Extraction for short documents</span>
-                  <select
-                    value={plan.directRecord ? "record" : plan.adaptive ? "fixed" : "discover"}
-                    onChange={(e) =>
-                      onStrategy(e.target.value === "record" ? "record" : e.target.value === "discover" ? "discover" : "fixed")
-                    }
-                  >
-                    <option value="fixed">Use saved vocabulary · check uncertain relations</option>
-                    {plan.directRecord !== undefined && <option value="record">Direct extraction · one subject per document</option>}
-                    <option value="discover">Suggest new terms · check all relations</option>
-                  </select>
-                  <span className="muted">
-                    {plan.directRecord
-                      ? "Use only for documents about one subject. OntoLab checks source lines and retries flagged fields. Longer documents and records with known entities use standard extraction."
-                      : "Applies to documents processed in this update. Longer passages keep full review and term suggestions."}{" "}
-                    Call estimates include full review.
-                  </span>
-                </label>
-              )}
+              <p>
+                Change the extraction engine in <Link to={`/p/${pid}/graph?tab=settings`}>Graph settings</Link>.
+              </p>
               <label className="field">
                 <span>Update mode</span>
                 <select value={mode} onChange={(e) => onMode(e.target.value as CorpusUpdateMode)}>
@@ -402,9 +372,13 @@ export function CorpusUpdates({
               {plan && (
                 <>
                   <p>
-                    {plan.decision
-                      ? `Up to ${plan.calls} CLI requests. Each request can cover multiple unresolved passages from one document.`
-                      : `Model: ${detail.corpus.settings.provider} / ${detail.corpus.settings.model}. ${plan.calls} estimated calls · ${plan.inputTokens.toLocaleString()} input / ${plan.outputTokens.toLocaleString()} output tokens.`}
+                    {plan.engine === "autore"
+                      ? "AutoRE · call count varies by detected relations and subjects."
+                      : plan.engine === "rhf"
+                        ? "Three-step LLM · up to three calls per passage."
+                        : "Direct LLM · one call per passage."}{" "}
+                    {plan.calls} estimated calls · {plan.inputTokens.toLocaleString()} input / {plan.outputTokens.toLocaleString()} output
+                    tokens.
                   </p>
                   <ul className="corpus-plan-sources">
                     {plan.sources

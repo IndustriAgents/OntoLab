@@ -1,12 +1,12 @@
-import type { CallContext } from "../extract.ts";
+import type { CallContext } from "./extract.ts";
 import { literalWindow } from "./adaptiveReview.ts";
 import type { ABoxResult, ExtractDoc } from "../../src/types/abox.ts";
 import type { TBoxModel } from "../../src/types/tbox.ts";
 import { ancestorsOf } from "../../src/lib/ontology/hierarchy.ts";
 import { normalizeDatatype, XSD } from "../../src/lib/ontology/iri.ts";
-import { describeTBox } from "../prompts.ts";
-import { callStructured, type StructuredCall, type Usage } from "../structured.ts";
-import { recommendationCues, uncoveredRecommendations } from "./recommendationCoverage.ts";
+import { describeTBox } from "../../server/prompts.ts";
+import { callStructured, type StructuredCall, type Usage } from "../../server/structured.ts";
+import { recommendationCues, uncoveredRecommendations } from "../../server/services/recommendationCoverage.ts";
 
 /** Candidate-only review of literal coverage and property meaning, with at most
  * one focused follow-up for uncovered explicit recommendations. It cannot

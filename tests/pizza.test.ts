@@ -62,7 +62,7 @@ it("replays graph creation safely and uses the same Pizza plan over actions and 
     });
     expect(start.status).toBe(200);
     const run = start.body.data.run;
-    expect(run.options).toMatchObject({ verifyEvidence: false, resolveEntities: true, evidenceGate: "flag" });
+    expect(run.options).toMatchObject({ engine:"direct",verifyEvidence: false, resolveEntities: false, evidenceGate: "flag" });
     expect((await c.json("POST", cp + "/updates", { hash: plan.hash })).body).toMatchObject({ run: { id: run.id } });
     expect((await c.json("GET", path + "/runs")).body).toMatchObject({ runs: [{ id: run.id }] });
   } finally {

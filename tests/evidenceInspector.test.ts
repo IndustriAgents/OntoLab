@@ -211,15 +211,13 @@ describe("unified evidence API", () => {
     );
   });
 
-  it("loads recorded support-check inputs lazily and labels cache reuse honestly", async () => {
+  it("omits unperformed support checks and labels cache reuse honestly", async () => {
     const f = await fixture();
-    const fact = listFacts(f.revision.content.abox!).find((r) => r.evidence.some((ev) => ev.check));
-    expect(fact).toBeDefined();
-    const inputs = await inspect(f.pid, { kind: "fact", revisionId: f.revision.id, factKey: fact!.key }, { part: "input" });
-    expect(inputs.body.inputs?.find((b) => b.label === "Support check")).toMatchObject({
-      state: "recorded",
-      text: expect.stringContaining("lexical-1"),
-    });
+    const facts = listFacts(f.revision.content.abox!);
+    expect(facts.some(row=>row.evidence.some(ev=>ev.check))).toBe(false);
+    const fact = facts.find(row=>row.evidence.length)!;
+    const inputs = await inspect(f.pid, { kind: "fact", revisionId: f.revision.id, factKey: fact.key }, { part: "input" });
+    expect(inputs.body.inputs?.find(b=>b.label==="Support check" && b.state==="recorded")).toBeUndefined();
     const again = (
       await alice.json<{ run: RunView }>("POST", `/api/projects/${f.pid}/runs`, {
         documentIds: [f.doc.id],

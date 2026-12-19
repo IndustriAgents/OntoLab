@@ -13,11 +13,11 @@ Induction can group topics, propose classes, consolidate terms, generate relatio
 
 ## Extraction
 
-Each extraction step can use a document summary, section context, a retrieved part of the schema and existing individuals. A relevance screen can skip inputs, and cache hits can reuse earlier outputs. Schema retrieval uses scored candidates plus supported ancestor/domain/range closure.
+[Direct LLM, Three-step LLM and AutoRE](../guides/extract-abox.md#choose-an-extraction-engine) operate on a saved ontology. Direct LLM uses the full schema in one structured request per uncached text chunk. Three-step LLM groups relation selection, subject identification and fact extraction into up to three structured requests per passage using the supplied ontology. AutoRE uses the released relation, subject and fact adapters, then filters outputs to compatible ontology properties. Cache keys distinguish the engine, model, ontology and passage.
 
 ## Resolution and evidence
 
-Entity-resolution candidates combine available lexical, semantic and grounding signals. Ambiguous pairs can be reviewed by a model and then a person. Quote location verifies whether supporting text can be found. NLI or a lexical fallback estimates support for the verbalized claim.
+OntoLab merges stable identifiers and retains prior human decisions. Review possible duplicate labels and inspect source passages. A located quote confirms a text match. AutoRE spans locate mentions. Neither establishes that the statement is true. New graph extractions leave support assessment to the reviewer. Earlier runs can include retrieval, decision or entailment scores.
 
 ## Interpret numerical tables
 

@@ -6,6 +6,7 @@ import type { FactRow } from "../lib/ontology/factReview";
 
 /** Each corpus owns a distinct repository namespace; it never shares source membership with its parent project. */
 export interface CorpusMetadata {
+  engine?: CorpusExtractionStrategy;
   updateLease?: { id: string; expiresAt: string };
   parentProjectId: string;
   parentName: string;
@@ -80,14 +81,14 @@ export interface CorpusSourceView {
   fingerprint: string;
   previous?: CorpusSourceRecord;
 }
+export type CorpusExtractionStrategy = "direct" | "autore" | "rhf";
+export interface ExtractionChoices {
+  engine?: CorpusExtractionStrategy;
+}
 export interface CorpusPlan {
-  /** Undefined when the selective review option is unavailable. */
-  adaptive?: boolean;
-  /** Present only when this ontology supports single-subject records. */
-  directRecord?: boolean;
+  engine?: CorpusExtractionStrategy;
   execution?: { provider: string; model: string; evidenceGate: "flag"; reviewPolicy: "accepted-only" };
   membersVersion?: number;
-  decision?: DecisionRunConfig;
   corpusId: string;
   hash: string;
   mode: CorpusUpdateMode;

@@ -15,7 +15,6 @@ import { stopSparqlPool } from "../../server/services/sparqlPool.ts";
 import { resolveModel } from "../../server/providers.ts";
 import { callStructured } from "../../server/structured.ts";
 import { parseTBox } from "../../src/lib/ontology/tboxParser.ts";
-import { EMBEDDINGS_BACKEND, NLI_BACKEND } from "../../server/config.ts";
 import type { ABoxResult } from "../../src/types/abox.ts";
 
 const { values } = parseArgs({
@@ -137,8 +136,8 @@ const manifest = {
   chunking,
   workers,
   options,
-  embeddings: EMBEDDINGS_BACKEND,
-  entailment: NLI_BACKEND,
+  embeddings: "off",
+  entailment: "off",
   schema,
   directPrompt: system,
   productionPrompt: runs.PROMPT_VERSION,
@@ -152,7 +151,6 @@ const manifest = {
         "server/prompts.ts",
         "server/services/runs.ts",
         "server/services/evidence.ts",
-        "server/services/quoteRepair.ts",
         "server/validation.ts",
         "src/lib/ontology/aboxMerge.ts",
       ].map(async (path) => [path, schemaHash(await readFile(path, "utf8"))]),

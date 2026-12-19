@@ -7,6 +7,7 @@ import {
   type RevisionContent,
   type DocumentChunk,
 } from "../../src/types/project.ts";
+import { graphChunkSettings } from "./tokenChunking.ts";
 import type { CorpusMetadata } from "../../src/types/corpus.ts";
 import { STORAGE_QUOTA_BYTES } from "../config.ts";
 import { HttpError } from "../http.ts";
@@ -236,7 +237,7 @@ export async function importBundle(ctx: ServiceCtx, data: ProjectArchive): Promi
         } else {
           const uploaded = await uploadDocument(ctx, pid, d.name, bytes, {
             allowDuplicate: true,
-            chunking: a.project.settings.corpus?.chunking,
+            chunking: a.project.settings.corpus?.chunking && graphChunkSettings(a.project.settings.corpus.chunking),
           });
           s.docs.set(d.id, uploaded.id);
           for (const c of await ctx.store.documents.chunks(pid, [uploaded.id])) s.chunks.set(`${d.id}_c${c.ordinal}`, c.id);

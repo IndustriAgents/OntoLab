@@ -1,8 +1,8 @@
 import { beforeEach, expect, it, vi } from "vitest";
 const { call } = vi.hoisted(() => ({ call: vi.fn() }));
 vi.mock("../server/structured.ts", () => ({ callStructured: call }));
-import { reviewExtractionAssertions } from "../server/services/assertionReview.ts";
-import { extractABox } from "../server/extract.ts";
+import { reviewExtractionAssertions } from "../eval/archived/assertionReview.ts";
+import { extractABox } from "../eval/archived/extract.ts";
 import { parseTBox } from "../src/lib/ontology/tboxParser.ts";
 import type { ABoxResult } from "../src/types/abox.ts";
 const tbox =

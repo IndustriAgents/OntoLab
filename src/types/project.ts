@@ -575,6 +575,8 @@ export interface TermProposal {
 }
 
 export interface RunOptions {
+  engine?: "direct" | "autore" | "rhf";
+  /** Only present on historical runs from the archived workflows. */
   decision?: DecisionRunConfig;
   /** Explicit Codex CLI reasoning setting; absent uses the model default. */
   reasoningEffort?: string;
@@ -589,14 +591,6 @@ export interface RunOptions {
   resolveEntities: boolean;
   /** entailment-score every claim against its quote */
   verifyEvidence: boolean;
-  /** Additional source-grounded model pass for missing relation pairs (default true). */
-  reviewRelationPairs?: boolean;
-  /** Use the saved vocabulary and review uncertain relationships for eligible passages. */
-  adaptive?: boolean;
-  directRecord?: boolean;
-  hybridBytes?: number;
-  windowedRecord?: boolean;
-  expandEvidence?: boolean;
   /** grounding sources consulted for this run */
   grounding: string[];
   /* ── ablation switches (research testbed); absent = the deployment default ── */
@@ -614,7 +608,7 @@ export interface RunOptions {
   repair?: boolean;
   /** induction: drop terms whose supporting quote cannot be found in the documents (default false: flag only) */
   strictGrounding?: boolean;
-  /** extraction: how new facts are reviewed — trusted when evidence passes (auto-accept, default), all candidates (flag), or no review (off) */
+  /** New extractions use flag. Older runs may have used automatic review. */
   evidenceGate?: "off" | "flag" | "auto-accept";
   /** extraction: only these chunks (re-extraction after the ontology gained terms) */
   onlyChunks?: string[];
@@ -625,6 +619,8 @@ export interface RunOptions {
  * result can be traced to its configuration and ablations compare like with like.
  */
 export interface RunConfig {
+  engine?: "direct" | "autore" | "rhf";
+  /** Only present on historical runs from the archived workflows. */
   decision?: DecisionRunConfig;
   reviewRelationPairs?: boolean;
   /** Use the saved vocabulary and review uncertain relationships for eligible passages. */
@@ -636,10 +632,10 @@ export interface RunConfig {
   promptVersion: string;
   promptStyle: "code" | "tree";
   schemaRetrieval: "auto" | "off" | "force";
-  schemaTopK: number;
-  schemaMinTerms: number;
-  relevanceThreshold: number;
-  nliReviewThreshold: number;
+  schemaTopK?: number;
+  schemaMinTerms?: number;
+  relevanceThreshold?: number;
+  nliReviewThreshold?: number;
   /** embedder id, or null without embeddings */
   embedder: string | null;
   /** NLI backend choice */

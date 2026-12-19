@@ -48,7 +48,7 @@ An ontology defines the kinds of things your graph can describe and how they rel
 
 A knowledge graph records the specific entities and facts found in your sources.
 
-- **Extract from documents.** Choose a saved ontology and extract entities, attributes, and relationships from PDFs, Word documents, spreadsheets, and other supported files. [Build a knowledge graph](website/docs/guides/extract-abox.md)
+- **Extract from documents.** Direct LLM uses your saved ontology by default. Three-step LLM selects properties, identifies subjects and extracts facts for custom ontologies. Choose local AutoRE for text with compatible Re-DocRED relations. All three create drafts for review. [Build a knowledge graph](website/docs/guides/extract-abox.md)
 - **Review and edit facts.** Inspect source passages, resolve duplicates, and accept, reject, or edit proposed facts. You can also edit graph entities and relationships directly. [Review evidence](website/docs/guides/review.md) · [Edit graph facts](website/docs/guides/manual-editing.md#edit-assertions)
 - **Validate and use the graph.** Save a reviewed version, ask questions with citations, or export RDF as Turtle. [Ask questions](website/docs/guides/ask.md) · [Export a graph](website/docs/guides/export.md)
 

@@ -1,14 +1,14 @@
 // Fixed-schema extraction ablation. The runner reads text and schema only.
 import "dotenv/config";
-import { targetedRelationReview } from "../../server/services/targetedRelationReview.ts";
+import { targetedRelationReview } from "../archived/targetedRelationReview.ts";
 import { usageTrace } from "./luna-usage.ts";
 import { createHash } from "node:crypto";
 import { mkdir, readFile, readdir, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { assembleSourceRelations } from "../../server/sourceRelations.ts";
-import { addBiographyDates } from "../../server/services/biographyDates.ts";
-import { extractABox } from "../../server/extract.ts";
+import { addBiographyDates } from "../archived/biographyDates.ts";
+import { extractABox } from "../archived/extract.ts";
 import { getEmbedder } from "../../server/ml/embeddings.ts";
 import { retrieveSchema, subTBox } from "../../server/services/schemaRetrieval.ts";
 import type { TBoxModel } from "../../src/types/tbox.ts";

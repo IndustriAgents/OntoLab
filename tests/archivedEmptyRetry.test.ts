@@ -3,14 +3,14 @@ import { parseTBox } from "../src/lib/ontology/tboxParser.ts";
 
 const calls: unknown[] = [];
 let answers: unknown[] = [];
-vi.mock("./structured.ts", () => ({
+vi.mock("../server/structured.ts", () => ({
   callStructured: vi.fn(async (req: unknown) => {
     calls.push(req);
     return { data: answers.shift() ?? { relations: [], individuals: [] }, usage: { input_tokens: 10, output_tokens: 5 } };
   }),
 }));
 
-const { extractABox, isEmptyExtraction, extractableChars, EMPTY_RETRY_MIN_CHARS } = await import("./extract.ts");
+const { extractABox, isEmptyExtraction, extractableChars, EMPTY_RETRY_MIN_CHARS } = await import("../eval/archived/extract.ts");
 
 const NS = "http://ex/music#";
 const tbox = parseTBox(`

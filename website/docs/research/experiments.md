@@ -19,9 +19,9 @@ Save variants and select the variant instead of its original source. Keep the so
 
 ## Inspect the pipeline
 
-The **T-Box pipeline** shows topic membership, sampled passages, consolidation, relations, axioms, reuse and pitfalls. The **A-Box pipeline** shows summaries, chunk extractions, screening, schema selection, grounding, duplicate comparisons and evidence results.
+The **T-Box pipeline** shows topic membership, sampled passages, consolidation, relations, axioms, reuse and pitfalls. The **A-Box pipeline** records the extraction engine, passage outputs, token usage and draft. Older runs can also show screening, grounding and evidence scores.
 
-Use **Cached extraction results → Recompute with fresh measurements** when you need new extraction calls and screening/retrieval measurements. This can incur provider usage. Cache reuse and fresh measurements should not be interpreted as the same experiment.
+Use **Cached extraction results → Recompute with fresh measurements** when you need new extraction calls and token measurements. This can incur provider usage. Cache reuse and fresh measurements should not be interpreted as the same experiment.
 
 ## Preserve an experiment
 

@@ -29,62 +29,21 @@ export function ExperimentOptions({
               <option value="reuse">Reuse when available</option>
               <option value="fresh">Recompute with fresh measurements</option>
             </select>
-            <span className="field-hint">
-              Recomputing makes new model calls. Existing cached runs have no newly calculated similarity scores.
-            </span>
+            <span className="field-hint">Recomputing makes new model calls.</span>
           </label>
-          <label className="field">
-            <span>Prompt representation</span>
-            <select
-              value={options.promptStyle ?? ""}
-              onChange={(e) => set({ promptStyle: (e.target.value || undefined) as RunOptions["promptStyle"] })}
-            >
-              <option value="">Server default</option>
-              <option value="code">Code-style ontology</option>
-              <option value="tree">Tree-style ontology</option>
-            </select>
-          </label>
-          <label className="field">
-            <span>Schema retrieval</span>
-            <select
-              value={options.schemaRetrieval ?? "auto"}
-              onChange={(e) => set({ schemaRetrieval: e.target.value as RunOptions["schemaRetrieval"] })}
-            >
-              <option value="auto">Auto · large ontologies</option>
-              <option value="off">Off · entire ontology</option>
-              <option value="force">Always retrieve</option>
-            </select>
-          </label>
-          <label className="field">
-            <span>Schema top-k · terms</span>
-            <input
-              type="number"
-              min={1}
-              max={500}
-              placeholder="Server default"
-              value={options.schemaTopK ?? ""}
-              disabled={options.schemaRetrieval === "off"}
-              onChange={(e) =>
-                set({
-                  schemaTopK:
-                    Number.isInteger(e.target.valueAsNumber) && e.target.valueAsNumber >= 1
-                      ? Math.min(500, e.target.valueAsNumber)
-                      : undefined,
-                })
-              }
-            />
-          </label>
-          <label className="field">
-            <span>Fact review policy</span>
-            <select
-              value={options.evidenceGate ?? "auto-accept"}
-              onChange={(e) => set({ evidenceGate: e.target.value as RunOptions["evidenceGate"] })}
-            >
-              <option value="auto-accept">Accept when evidence and checks pass</option>
-              <option value="flag">Keep all new facts as candidates</option>
-              <option value="off">Disable automatic fact review</option>
-            </select>
-          </label>
+          {options.engine !== "autore" && options.engine !== "rhf" && (
+            <label className="field">
+              <span>Prompt representation</span>
+              <select
+                value={options.promptStyle ?? ""}
+                onChange={(e) => set({ promptStyle: (e.target.value || undefined) as RunOptions["promptStyle"] })}
+              >
+                <option value="">Server default</option>
+                <option value="code">Code-style ontology</option>
+                <option value="tree">Tree-style ontology</option>
+              </select>
+            </label>
+          )}
         </div>
       ) : (
         <div className="check-list">
@@ -103,10 +62,7 @@ export function ExperimentOptions({
           ))}
         </div>
       )}
-      <p className="field-hint">
-        Embedding and NLI backends are set in the project settings. Use Documents & chunking in Research to create input variants before
-        starting the run.
-      </p>
+      {kind === "extraction" && <p className="field-hint">All new claims are proposed for review.</p>}
     </details>
   );
 }

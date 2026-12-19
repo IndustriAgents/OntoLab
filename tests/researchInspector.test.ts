@@ -160,9 +160,9 @@ describe("T-Box and A-Box research records", () => {
       expect(report.body.inputs?.baseRevision?.content.modules[0].turtle).toBe(TBOX);
       const chunk = report.body.checkpoints.find((c) => c.key.startsWith("chunk:"))!;
       expect(chunk.trace?.input).toHaveProperty("schema.classes");
-      expect(chunk.trace?.technical?.find((t) => t.title === "Schema retrieval scores")?.rows.length).toBeGreaterThan(0);
+      expect(chunk.trace?.diagnostics).toMatchObject({engine:"direct",fullSchema:true});
       expect(report.body.run.options?.reuseCache).toBe(false);
-      expect(report.body.checkpoints.find((c) => c.key === "resolve")?.trace?.technical).toBeDefined();
+      expect(report.body.checkpoints.find((c) => c.key === "resolve")).toBeUndefined();
       for (const reuseCache of [true, false]) {
         const options = {
           relevanceScreen: false,
@@ -193,11 +193,11 @@ describe("T-Box and A-Box research records", () => {
         const repeated = await alice.json<RunResearch>("GET", `/api/projects/${pid}/runs/${repeat.body.run.id}/research`);
         const repeatedChunk = repeated.body.checkpoints.find((c) => c.key.startsWith("chunk:"))!;
         expect(repeatedChunk.via).toBe(reuseCache ? "cache" : undefined);
-        if (!reuseCache) expect(repeatedChunk.trace?.technical?.some((t) => t.title === "Schema retrieval scores")).toBe(true);
+        if (!reuseCache) expect(repeatedChunk.trace?.diagnostics?.fullSchema).toBe(true);
       }
 
       expect(chunk.abox.individuals.length).toBeGreaterThan(0);
-      expect(report.body.checkpoints.find((c) => c.key === "verify")?.trace?.diagnostics?.backend).toBe("lexical");
+      expect(report.body.checkpoints.find((c) => c.key === "verify")).toBeUndefined();
     } else {
       expect(report.body.run.steps.find((s) => s.kind === "terms")?.technical?.[0].rows.length).toBeGreaterThan(0);
       expect(report.body.checkpoints.find((c) => c.key === "merge")?.trace?.technical?.[0].rows.length).toBeGreaterThan(0);

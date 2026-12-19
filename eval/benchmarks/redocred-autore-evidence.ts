@@ -3,7 +3,7 @@ import { readFile, mkdir, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
 import { FACT_ACCEPT_THRESHOLD, MODEL_CACHE_DIR, NLI_LOCAL_MODEL, nliReviewThreshold } from "../../server/config.ts";
-import { repairSourceQuotes } from "../../server/services/quoteRepair.ts";
+import { repairSourceQuotes } from "../archived/quoteRepair.ts";
 import { resolveEvidence } from "../../server/services/evidence.ts";
 import { contextAround, verifyAbox } from "../../server/services/verification.ts";
 import { localScorer, premiseWindows } from "../../server/ml/nli.ts";

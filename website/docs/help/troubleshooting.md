@@ -27,7 +27,7 @@ Only enabled providers appear as usable choices. In desktop mode, check **Accoun
 
 ## Output is missing facts or chunks
 
-Inspect selected documents/variants, parser output, relevance-screen skips, schema retrieval and cache labels. Check that the necessary class/property exists. Review the run’s actual inputs rather than today’s edited documents.
+Inspect selected documents/variants, parser output, engine compatibility and cache labels. Check that the necessary class/property exists. Review the run’s actual inputs rather than today’s edited documents.
 
 ## A commit asks for confirmation or fails
 

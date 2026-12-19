@@ -70,6 +70,7 @@ export default function CorporaPage() {
     navigate = useNavigate(),
     qc = useQueryClient(),
     choice = useModelChoice();
+  const [engine, setEngine] = useState<"direct" | "autore" | "rhf">("direct");
   const [connecting, setConnecting] = useState(false);
   const [params, setParams] = useSearchParams();
   const [creating, setCreating] = useState(params.has("ontology") || params.has("new")),
@@ -115,7 +116,13 @@ export default function CorporaPage() {
   const create = useMutation({
     retry: false,
     mutationFn: async () => {
-      const input = { projectId: pid, name: name.trim(), ontologyRevisionId: selected, provider: choice.provider, model: choice.model };
+      const input = {
+        projectId: pid,
+        name: name.trim(),
+        ontologyRevisionId: selected,
+        engine,
+        ...(engine !== "autore" ? { provider: choice.provider, model: choice.model } : {}),
+      };
       const key = JSON.stringify(input);
       if (pendingCreation.current?.key !== key) pendingCreation.current = { key, requestId: actionRequestId() };
       const response = await runAction("create_knowledge_graph", { ...input, requestId: pendingCreation.current.requestId });
@@ -275,9 +282,8 @@ export default function CorporaPage() {
                   disabled={
                     !name.trim() ||
                     !selected ||
-                    !choice.providerEnabled ||
-                    !choice.model ||
-                    choice.selected?.chatOnlyModels?.includes(choice.model) ||
+                    (engine !== "autore" &&
+                      (!choice.providerEnabled || !choice.model || choice.selected?.chatOnlyModels?.includes(choice.model))) ||
                     create.isPending
                   }
                   onClick={() => create.mutate()}
@@ -321,22 +327,45 @@ export default function CorporaPage() {
                 </select>
               </label>
               <StatusBadge tone="info">Pinned until you choose to upgrade</StatusBadge>
-              <details className="method-details" open={!choice.providerEnabled}>
-                <summary>
-                  Processing settings · {choice.provider} / {choice.model}
-                </summary>
-                <div className="method-details-body">
-                  <ProviderModelSelect {...selectProps(choice)} structuredOnly />
-                  <p>Project defaults are selected automatically. Models and document preparation can be changed in Settings.</p>
-                </div>
-              </details>
+              <label className="field">
+                <span>Extraction engine</span>
+                <select
+                  value={engine}
+                  onChange={(e) => setEngine(e.target.value === "autore" ? "autore" : e.target.value === "rhf" ? "rhf" : "direct")}
+                >
+                  <option value="direct">Direct LLM</option>
+                  <option value="rhf">Three-step LLM</option>
+                  <option value="autore">AutoRE</option>
+                </select>
+              </label>
+              {engine === "rhf" && (
+                <p className="field-hint">
+                  Your model selects properties, identifies subjects and extracts facts in up to three calls per text passage. Custom
+                  properties are supported.
+                </p>
+              )}
+              {engine === "autore" ? (
+                <p className="field-hint">
+                  Requires a local AutoRE server and compatible Re-DocRED properties. Check compatibility in the extraction plan.
+                </p>
+              ) : (
+                <details className="method-details" open={!choice.providerEnabled}>
+                  <summary>
+                    Processing settings · {choice.provider} / {choice.model}
+                  </summary>
+                  <div className="method-details-body">
+                    <ProviderModelSelect {...selectProps(choice)} structuredOnly />
+                    <p>Project defaults are selected automatically. Models and document preparation can be changed in Settings.</p>
+                  </div>
+                </details>
+              )}
               {!name.trim() && <p className="field-hint">Enter a graph name to continue.</p>}
               {!selected && (
                 <p className="field-hint">
                   Save an ontology version first. <Link to={`/p/${pid}/ontology/overview`}>Open ontology →</Link>
                 </p>
               )}
-              {!choice.providerEnabled && (
+              {engine !== "autore" && !choice.providerEnabled && (
                 <p className="field-hint">
                   Choose an enabled model. <Link to="/settings#providers">Open model connections →</Link>
                 </p>

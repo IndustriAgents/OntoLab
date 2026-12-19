@@ -154,9 +154,9 @@ describe("extraction runs", () => {
     return { pid, did, runId: run.body.run.id as string, steps: run.body.run.steps as J[] };
   }
 
-  it("runs to a reviewable draft with verified evidence", async () => {
+  it("runs a direct call per chunk and locates evidence", async () => {
     const { pid, runId, steps } = await setupRun();
-    expect(steps.length).toBeGreaterThan(2);
+    expect(steps.map(s=>s.kind)).toEqual(["chunk","finalize"]);
     const done = await driveRun(alice, pid, runId);
     expect(done.status).toBe("ready_for_review");
     const rev = await alice.json<J>("GET", `/api/projects/${pid}/revisions/${done.resultRevisionId}`);
@@ -168,6 +168,21 @@ describe("extraction runs", () => {
     const ev = inds.flatMap((i) => i.evidence ?? []);
     expect(ev.length).toBeGreaterThan(0);
     expect(ev.every((e: J) => e.status === "verified" && typeof e.start === "number" && e.documentId)).toBe(true);
+  });
+
+  it("keeps historical checkpoints readable and blocks resuming them with a different engine", async () => {
+    const { pid, runId } = await setupRun();
+    const path = `/api/projects/${pid}/runs/${runId}`;
+    const store = createLocalStore(app.dataDir).forUser({ id: "alice" });
+    await alice.json("POST", path + "/advance");
+    const run = (await store.runs.get(pid, runId))!;
+    const historical = { ...run.options!, engine: undefined };
+    await store.runs.update(pid, runId, { options: historical });
+    const stopped = await alice.json<J>("POST", path + "/advance");
+    expect(stopped.body.run).toMatchObject({ status: "failed", error: expect.stringMatching(/archived/), completedSteps: 1 });
+    expect((await alice.json("POST", path + "/retry")).status).toBe(409);
+    expect((await alice.json("GET", path + "/research")).status).toBe(200);
+    expect(await store.runs.checkpoints(pid, runId)).toHaveLength(1);
   });
 
   it("allows only one active run per project", async () => {

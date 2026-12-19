@@ -1,7 +1,7 @@
 import type { GraphCard, ReusePreview } from "../types/projectObjects";
-import type { DecisionBank, DecisionConnection } from "../types/decision";
+
 import type { Project, ProjectDocument, OntologyRevision, RevisionWithContent, RunView, DocumentText } from "../types/project";
-import type { CorpusPlan, CorpusUpdateMode, CorpusMember, CorpusChangeSummary } from "../types/corpus";
+import type { CorpusPlan, ExtractionChoices, CorpusUpdateMode, CorpusMember, CorpusChangeSummary } from "../types/corpus";
 import type { ChunkSettings } from "../types/research";
 import type { ValidationIssue } from "../types/abox";
 import { request } from "./http";
@@ -50,7 +50,7 @@ export const corpusApi = {
   fromProject: (id: string, documentId: string, expectedChecksum: string) =>
     request<CorpusUpload>("POST", `${path(id)}/documents/from-project`, { body: { documentId, expectedChecksum } }),
   list: (pid: string) => request<{ corpora: Project[] }>("GET", `${root(pid)}/corpora`).then((r) => r.corpora),
-  create: (pid: string, body: { name: string; ontologyRevisionId: string; provider: string; model: string }) =>
+  create: (pid: string, body: ExtractionChoices & { name: string; ontologyRevisionId: string; provider?: string; model?: string }) =>
     request<{ corpus: Project }>("POST", `${root(pid)}/corpora`, { body }).then((r) => r.corpus),
   detail: (id: string) => request<CorpusDetail>("GET", path(id)),
   upload: (id: string, file: File, member?: string) =>
@@ -66,19 +66,13 @@ export const corpusApi = {
       provider?: string;
       model?: string;
       chunking?: ChunkSettings;
-      decisionBankId?: string | null;
+      engine?: ExtractionChoices["engine"];
     },
   ) => request<{ corpus: Project }>("PUT", `${path(id)}/settings`, { body }).then((r) => r.corpus),
-  decision: (id: string, refresh = false) =>
-    request<{ connection: DecisionConnection; bank?: DecisionBank }>("GET", `${path(id)}/decision${refresh ? "?refresh=1" : ""}`),
-  generateDecisionBank: (id: string, body: { ontologyRevisionId: string; provider: string; model: string }) =>
-    request<{ bank: DecisionBank }>("POST", `${path(id)}/decision/questions`, { body }).then((result) => result.bank),
-  plan: (id: string, mode: CorpusUpdateMode = "changes", selected: string[] = [], discoverTerms = false, directRecord = false) =>
-    request<CorpusPlan>("POST", `${path(id)}/plan`, { body: { mode, selected, discoverTerms, directRecord } }),
-  start: (
-    id: string,
-    body: { hash: string; mode: CorpusUpdateMode; selected: string[]; discoverTerms?: boolean; directRecord?: boolean },
-  ) => request<{ run?: RunView; revision?: OntologyRevision; upToDate?: boolean }>("POST", `${path(id)}/updates`, { body }),
+  plan: (id: string, mode: CorpusUpdateMode = "changes", selected: string[] = [], choices: ExtractionChoices = {}) =>
+    request<CorpusPlan>("POST", `${path(id)}/plan`, { body: { mode, selected, ...choices } }),
+  start: (id: string, body: ExtractionChoices & { hash: string; mode: CorpusUpdateMode; selected: string[] }) =>
+    request<{ run?: RunView; revision?: OntologyRevision; upToDate?: boolean }>("POST", `${path(id)}/updates`, { body }),
   member: (id: string, mid: string, body: { removed?: boolean; documentId?: string }) =>
     request<{ corpus: Project }>("PUT", `${path(id)}/members/${encodeURIComponent(mid)}`, { body }).then((r) => r.corpus),
   impact: (id: string, mid: string) =>

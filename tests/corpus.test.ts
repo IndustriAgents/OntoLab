@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { createPostgresStore } from "../server/store/postgres.ts";
 import { gunzipSync } from "node:zlib";
-import { afterAll, afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { startApp, driveRun, type TestApp, type Client } from "./helpers.ts";
 import type { Project, ProjectDocument, RevisionWithContent, RunView } from "../src/types/project.ts";
 import type { CorpusPlan } from "../src/types/corpus.ts";
@@ -146,6 +146,27 @@ describe("isolated, repeat-safe corpus workflow", () => {
     });
     expect(run.status).toBe(409);
   });
+  it("defaults to direct extraction and never silently falls back when AutoRE is unavailable", async () => {
+    const a = await corpus();
+    await upload(a.id, "manual.txt", "Pump connects Sensor.");
+    const regular = await plan(a.id);
+    expect(regular.engine).toBe("direct");
+    const path = cp(a.id);
+    for (const choice of [{ propertyFirst: true }, { decisionBankId: "old" }, { directRecord: true }, { engine: "unknown" }])
+      expect((await c.json("POST", path + "/plan", choice)).status).toBe(400);
+    vi.stubEnv("ONTOLAB_AUTORE_URL", "");
+    try {
+      expect((await c.json("PUT", path + "/settings", { engine: "autore" })).status).toBe(200);
+      const next = await plan(a.id);
+      expect(next.engine).toBe("autore");
+      expect(next.hash).not.toBe(regular.hash);
+      expect(next.errors.join(" ")).toContain("ONTOLAB_AUTORE_URL");
+      expect((await c.json("POST", path + "/updates", { hash: next.hash })).status).toBeGreaterThanOrEqual(400);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
   it("extracts a reviewable draft, saves it, and skips unchanged sources without another run", async () => {
     const a = await corpus();
     await upload(a.id, "paper.txt", "Pump connects Sensor.");

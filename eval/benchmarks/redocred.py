@@ -219,8 +219,8 @@ def pack(root, bundle):
     save(bundle / "selection.json.gz", load(root / "selection.json"))
     manifest["artifacts"] = {name: digest(bundle / name) for name in ("selection.json.gz", "predictions.json.gz")}
     sources = ["eval/benchmarks/redocred.py", "eval/benchmarks/scier.py", "eval/benchmarks/redocred-run.ts",
-               "server/services/schemaRetrieval.ts", "server/ml/embeddings.ts", "server/extract.ts",
-               "server/prompts.ts", "server/schemas.ts", "server/sourceRelations.ts", "server/services/quoteRepair.ts",
+               "server/services/schemaRetrieval.ts", "server/ml/embeddings.ts", "eval/archived/extract.ts",
+               "server/prompts.ts", "server/schemas.ts", "server/sourceRelations.ts", "eval/archived/quoteRepair.ts",
                "server/cli/invoke.ts"]
     manifest.update({"git_base": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
                      "version": load(Path("package.json"))["version"],
