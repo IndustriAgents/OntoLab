@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import type { FactReview } from "../../../shared/contracts/abox";
 import type { EvidenceInspection, EvidenceTab } from "../../../shared/contracts/evidence";
 import { evidenceApi } from "../../lib/evidenceApi";
-import { quoteMatchLabel, reviewLabel } from "../../lib/evidence";
+import { quoteMatchLabel, reviewLabel } from "../../../shared/domain/evidence";
 import { locateQuoteDetailed } from "../../../shared/domain/sourceQuote";
 import { ErrorState, InlineError, LoadingState, StatusBadge, fmtDate } from "../../components/ui/ui";
 

@@ -2,7 +2,7 @@ import { ProviderError, TruncatedOutputError } from "../integrations/llm/errors.
 import Ajv from "ajv";
 import type { ActionDefinition, ActionResult, ActionFailure, AgentActivity } from "../../shared/contracts/actions.ts";
 import type { ServiceCtx } from "../services/context.ts";
-import * as projects from "../services/projects.ts";
+import * as projects from "../modules/projects/projects.ts";
 import { HttpError } from "../http.ts";
 import { ConflictError, NotFoundError } from "../store/types.ts";
 import { digest, readState, writeState, serialized, stale, workspaceEvents } from "./state.ts";

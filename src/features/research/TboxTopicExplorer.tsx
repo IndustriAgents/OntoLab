@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { evidenceFiles, readableChunkPreview, topicChunkEvidence, type TboxEvidence, type EvidenceTerm } from "../../lib/tboxEvidence";
+import { evidenceFiles, readableChunkPreview, topicChunkEvidence, type TboxEvidence, type EvidenceTerm } from "../../../shared/domain/tboxEvidence";
 import { StatusBadge } from "../../components/ui/ui";
 
 export function TboxTopicExplorer({

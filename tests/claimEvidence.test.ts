@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
 import { auditSelected, groundClaims, reviewReasons, excludedStatement } from "../research/eval/archived/claimEvidence";
-import { assembleSourceRelations } from "../server/sourceRelations";
-import { conformAbox } from "../server/validation";
+import { assembleSourceRelations } from "../server/modules/extraction/sourceRelations";
+import { conformAbox } from "../server/modules/extraction/validation";
 import { parseTBox } from "../shared/ontology/tboxParser";
 import { accurate, evaluate, type RecordData } from "../scripts/pizza-evaluation";
 import { cases } from "../scripts/pizza-menus";

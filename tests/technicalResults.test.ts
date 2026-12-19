@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { parseTBox } from "../shared/ontology/tboxParser.ts";
-import { clusterChunks, mergeClasses } from "../server/services/induction.ts";
-import { retrieveSchema, scoreTermsDetailed } from "../server/services/schemaRetrieval.ts";
-import { findMergeCandidates } from "../server/services/resolution.ts";
-import { alignOntologies } from "../server/services/alignment.ts";
+import { clusterChunks, mergeClasses } from "../server/modules/induction/induction.ts";
+import { retrieveSchema, scoreTermsDetailed } from "../server/modules/extraction/schemaRetrieval.ts";
+import { findMergeCandidates } from "../server/modules/review/resolution.ts";
+import { alignOntologies } from "../server/modules/alignment/alignment.ts";
 import type { TechnicalResult } from "../shared/contracts/research.ts";
 import type { DocumentChunk } from "../shared/contracts/project.ts";
 import type { Embedder } from "../server/ml/embeddings.ts";

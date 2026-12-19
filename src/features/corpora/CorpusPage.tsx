@@ -1,4 +1,4 @@
-import { graphResultHref } from "../../lib/runNavigation";
+import { graphResultHref } from "../../../shared/domain/runNavigation";
 import { BudgetRecovery } from "../runs/BudgetRecovery";
 import { useState, useCallback, useRef, useEffect } from "react";
 import { Link, Navigate, useSearchParams, useNavigate } from "react-router";

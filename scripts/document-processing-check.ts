@@ -2,9 +2,9 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { createPostgresStore } from "../server/store/postgres.ts";
-import { createProject } from "../server/services/projects.ts";
-import { uploadDocument, processDocument } from "../server/services/documents.ts";
-import { previewChunks, saveChunkVariant } from "../server/services/research.ts";
+import { createProject } from "../server/modules/projects/projects.ts";
+import { uploadDocument, processDocument } from "../server/modules/documents/documents.ts";
+import { previewChunks, saveChunkVariant } from "../server/modules/answers/research.ts";
 import { silentLogger, type ServiceCtx } from "../server/services/context.ts";
 
 if (!process.env.TEST_DATABASE_URL) throw new Error("TEST_DATABASE_URL must point to an isolated test database.");

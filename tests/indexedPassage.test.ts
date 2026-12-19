@@ -1,10 +1,10 @@
-import { flagTypeMismatches } from "../server/services/indexedPassage";
-import { expandEndpoints } from "../server/services/indexedPassage";
+import { flagTypeMismatches } from "../server/modules/retrieval/indexedPassage";
+import { expandEndpoints } from "../server/modules/retrieval/indexedPassage";
 import { it, expect } from "vitest";
-import { indexPassage, prepareRows, missingEvents, needsValueReview } from "../server/services/indexedPassage";
+import { indexPassage, prepareRows, missingEvents, needsValueReview } from "../server/modules/retrieval/indexedPassage";
 import { parseTBox } from "../shared/ontology/tboxParser";
-import { compactRelationSchema } from "../server/services/compactRelationSchema";
-import { assembleSourceRelations } from "../server/sourceRelations";
+import { compactRelationSchema } from "../server/modules/extraction/compactRelationSchema";
+import { assembleSourceRelations } from "../server/modules/extraction/sourceRelations";
 
 const ns = "https://example.net/";
 const t =

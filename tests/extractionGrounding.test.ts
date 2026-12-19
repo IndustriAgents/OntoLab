@@ -3,7 +3,7 @@ const { call } = vi.hoisted(() => ({ call: vi.fn() }));
 vi.mock("../server/integrations/llm/structured.ts", () => ({ callStructured: call }));
 import { extractABox } from "../research/eval/archived/extract.ts";
 import { parseTBox } from "../shared/ontology/tboxParser.ts";
-import { resolveEvidence } from "../server/services/evidence.ts";
+import { resolveEvidence } from "../server/modules/evidence/evidence.ts";
 const tbox = parseTBox(
   "@prefix :<urn:test:>. @prefix owl:<http://www.w3.org/2002/07/owl#>. :Tool a owl:Class. :version a owl:DatatypeProperty.",
 );
@@ -227,7 +227,7 @@ it("retains two differently worded mentions that share one canonical edge and qu
 });
 
 it("grounds tokenized punctuation and a unique title expansion without changing source text", async () => {
-  const { assembleSourceRelations } = await import("../server/sourceRelations.ts");
+  const { assembleSourceRelations } = await import("../server/modules/extraction/sourceRelations.ts");
   const schema = parseTBox("@prefix :<urn:test:>. @prefix owl:<http://www.w3.org/2002/07/owl#>. :Entity a owl:Class. :p a owl:ObjectProperty.");
   const quote = "Clara Marie Bell was born on May 1 , 1980.";
   const row = { subject: "Clara M. Bell", subjectId: "bell", subjectType: "urn:test:Entity", propUri: "urn:test:p",

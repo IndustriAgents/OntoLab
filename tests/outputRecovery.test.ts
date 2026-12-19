@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { startApp, type TestApp } from "./helpers.ts";
 import { createLocalStore } from "../server/store/local.ts";
-import { advanceRun, retryRun } from "../server/services/runs.ts";
+import { advanceRun, retryRun } from "../server/modules/runs/runs.ts";
 import { silentLogger, type ServiceCtx } from "../server/services/context.ts";
 import type { ProjectDocument, RunView } from "../shared/contracts/project.ts";
 

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "../../app/auth";
-import { graphResultHref } from "../../lib/runNavigation";
+import { graphResultHref } from "../../../shared/domain/runNavigation";
 import { api, qk } from "../../lib/projectApi";
 import type { ProjectSummary } from "../../../shared/contracts/project";
 import {

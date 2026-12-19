@@ -1,6 +1,6 @@
 import type { ChunkSettings } from "../../../shared/contracts/research";
 import type { GenerationModelChoice } from "../../lib/buildPreparation";
-import { CHUNK_METHODS } from "../../lib/research";
+import { CHUNK_METHODS } from "../../../shared/domain/research";
 import { TokenChunkControls } from "./TokenChunkControls";
 
 export function ChunkConfigurationControls({

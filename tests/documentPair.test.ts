@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { documentPair, MAX_PAIR_CHARS } from "../server/services/documentPair";
+import { documentPair, MAX_PAIR_CHARS } from "../server/modules/documents/documentPair";
 import type { StructuredCall, Parsed } from "../server/integrations/llm/structured";
 import { HttpError } from "../server/http";
 import { ProviderError } from "../server/integrations/llm/errors";

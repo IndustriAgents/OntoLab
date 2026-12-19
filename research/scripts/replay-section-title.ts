@@ -1,7 +1,7 @@
 // Deterministic replay of the exact pre-review checkpoint that proposed a section as a publication title.
 import { readFile, readdir, mkdir, writeFile } from "node:fs/promises";
 import { resolve, join } from "node:path";
-import { omitSectionHeadingTitles } from "../../server/services/documentTitle.ts";
+import { omitSectionHeadingTitles } from "../../server/modules/documents/documentTitle.ts";
 import type { ABoxResult } from "../../shared/contracts/abox.ts";
 import type { DocumentText } from "../../shared/contracts/project.ts";
 if (!process.env.EVIDENCE_BASELINE) throw new Error("EVIDENCE_BASELINE must name the preserved semantic-recovery review directory");

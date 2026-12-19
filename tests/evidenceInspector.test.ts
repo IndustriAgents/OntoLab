@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { createLocalStore } from "../server/store/local.ts";
 import { listFacts } from "../shared/ontology/factReview.ts";
-import { buildTboxEvidence } from "../src/lib/tboxEvidence.ts";
+import { buildTboxEvidence } from "../shared/domain/tboxEvidence.ts";
 import type { EvidenceRef } from "../shared/contracts/abox.ts";
 import type { EvidenceInspection, EvidenceStructure, EvidenceTarget } from "../shared/contracts/evidence.ts";
 import type { DocumentText, ProjectDocument, RevisionWithContent, RunView } from "../shared/contracts/project.ts";

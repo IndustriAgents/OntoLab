@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { startApp, driveRun, type TestApp, type Client } from "./helpers.ts";
 import type { ProjectDocument, DocumentText, RunView, RevisionWithContent } from "../shared/contracts/project.ts";
 import type { RunResearch, ChunkExperiment } from "../shared/contracts/research.ts";
-import { chunkText } from "../server/services/chunking.ts";
+import { chunkText } from "../server/modules/documents/chunking.ts";
 
 const TBOX = await readFile(new URL("../samples/mechatronic-tbox.ttl", import.meta.url), "utf8");
 const TEXT =

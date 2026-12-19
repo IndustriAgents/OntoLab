@@ -1,4 +1,4 @@
-import { isOntologyRevision } from "../src/lib/runNavigation";
+import { isOntologyRevision } from "../shared/domain/runNavigation";
 import { describe, expect, it } from "vitest";
 import { selectedOntology, switchOntologyHref } from "../src/lib/ontologySelection";
 import type { OntologyRevision } from "../shared/contracts/project";

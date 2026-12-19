@@ -6,7 +6,7 @@ import { useProject } from "../../app/project";
 import { corpusApi, corpusKeys } from "../../lib/corpusApi";
 import { PageHead, InlineError } from "../../components/ui/ui";
 import { IconGraph, IconOntology } from "../../components/icons";
-import { isOntologyRevision, runKindLabel, runWorkspaceHref } from "../../lib/runNavigation";
+import { isOntologyRevision, runKindLabel, runWorkspaceHref } from "../../../shared/domain/runNavigation";
 import OverviewPage from "../overview/OverviewPage";
 import "./workflows.css";
 

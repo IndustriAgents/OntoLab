@@ -3,7 +3,7 @@ import { startApp, driveRun, type TestApp, type Client } from "./helpers";
 import { createLocalStore } from "../server/store/local";
 import { startWorker, type WorkerHandle } from "../server/worker";
 import { silentLogger } from "../server/services/context";
-import * as induction from "../server/services/induction";
+import * as induction from "../server/modules/induction/induction";
 import type { Project, RunView, RevisionWithContent } from "../shared/contracts/project";
 let app: TestApp, client: Client, pid: string, doc: string, worker: WorkerHandle;
 beforeEach(async () => {

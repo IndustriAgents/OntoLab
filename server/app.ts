@@ -1,26 +1,26 @@
 import { registerModelEndpoints } from "./api/modelEndpoints.ts";
 import type { RouteCtx } from "./api/context.ts";
 export type { RouteCtx } from "./api/context.ts";
-import { extractRHF } from "./services/rhf.ts";
-import { registerServiceRoutes } from "./serviceRoutes.ts";
-import { extractAutoRE, extractionEngine, rejectArchivedExtraction } from "./services/autore.ts";
-import { createReviewedSample, reviewedSampleEnabled } from "./services/reviewedSample.ts";
-import { searchSavedEvidence, savedPassageContext } from "./services/sourceRetrieval.ts";
+import { extractRHF } from "./modules/extraction/rhf.ts";
+import { registerServiceRoutes } from "./api/serviceRoutes.ts";
+import { extractAutoRE, extractionEngine, rejectArchivedExtraction } from "./modules/extraction/autore.ts";
+import { createReviewedSample, reviewedSampleEnabled } from "./modules/projects/reviewedSample.ts";
+import { searchSavedEvidence, savedPassageContext } from "./modules/evidence/sourceRetrieval.ts";
 import { workspaceEvents, readState } from "./actions/state.ts";
 import { actionDefinitions, executeAction } from "./actions/index.ts";
 import { saveVersion } from "./actions/saveVersion.ts";
 import { agentChat } from "./actions/assistant.ts";
 import { registerConnectionRoutes } from "./connections/routes.ts";
 import { serveDocumentation } from "./documentation.ts";
-import { registerCorpusRoutes } from "./corpusRoutes.ts";
+import { registerCorpusRoutes } from "./modules/corpus/routes.ts";
 import {
   inspectEvidence,
   parseEvidenceRequest,
   savedEvidenceText,
   evidenceOriginal,
   evidenceStructure,
-} from "./services/evidenceInspector.ts";
-import { registerEvaluationRoutes } from "./evaluationRoutes.ts";
+} from "./modules/evidence/evidenceInspector.ts";
+import { registerEvaluationRoutes } from "./modules/evaluation/routes.ts";
 // The OntoLab HTTP application: static SPA, the legacy stateless LLM endpoints
 // (kept as authenticated compatibility wrappers) and the project API.
 //
@@ -37,9 +37,9 @@ import mammoth from "mammoth";
 import { listProviders, resolveModel, callProvider, ProviderError, TruncatedOutputError, type ChatMessage } from "./integrations/llm/index.ts";
 import { isLocalCliConnection } from "./cli/localAccess.ts";
 import { localCliEnabled } from "./cli/catalog.ts";
-import { extractABox, refineABox, editABox, generateTBox, suggestTBox, competencyQuestion, type CallContext } from "./extract.ts";
+import { extractABox, refineABox, editABox, generateTBox, suggestTBox, competencyQuestion, type CallContext } from "./modules/extraction/extract.ts";
 import { HttpError, json, send, readJsonBody, readRawBody, checkAuth, clientKey, rateLimit, withSlot, logCall } from "./http.ts";
-import { requireTBox, requireDocs, requireAbox, requireString, optionalString, optionalStringArray } from "./validation.ts";
+import { requireTBox, requireDocs, requireAbox, requireString, optionalString, optionalStringArray } from "./modules/extraction/validation.ts";
 import {
   BASE_PATH,
   MAX_FILE_BASE64,
@@ -58,24 +58,24 @@ import { Router, FileResponse, StatusResponse, StreamResponse, headerString } fr
 import { ConflictError, NotFoundError, type Store } from "./store/types.ts";
 import type { Authenticator } from "./auth.ts";
 import { consoleLogger, type Logger, type ServiceCtx } from "./services/context.ts";
-import * as projects from "./services/projects.ts";
-import * as documents from "./services/documents.ts";
-import * as research from "./services/research.ts";
-import * as revisions from "./services/revisions.ts";
-import * as alignmentRuns from "./services/alignmentRuns.ts";
-import * as runs from "./services/runs.ts";
-import * as validation from "./services/validation.ts";
-import * as assistant from "./services/assistant.ts";
+import * as projects from "./modules/projects/projects.ts";
+import * as documents from "./modules/documents/documents.ts";
+import * as research from "./modules/answers/research.ts";
+import * as revisions from "./modules/revisions/revisions.ts";
+import * as alignmentRuns from "./modules/alignment/alignmentRuns.ts";
+import * as runs from "./modules/runs/runs.ts";
+import * as validation from "./modules/ontology/validation.ts";
+import * as assistant from "./modules/answers/assistant.ts";
 import * as graphChat from "./services/graphChat.ts";
 import { graphdbConfigured, graphdbStatus } from "./graphchat/graphdb.ts";
-import * as archive from "./services/archive.ts";
-import * as requirements from "./services/requirements.ts";
-import * as semantic from "./services/semanticReview.ts";
-import { effectiveTier } from "./services/reasoner.ts";
-import * as templates from "./services/templates.ts";
-import * as review from "./services/review.ts";
-import { toTurtle } from "./services/rdfConvert.ts";
-import { availableSources } from "./services/grounding.ts";
+import * as archive from "./modules/archives/archive.ts";
+import * as requirements from "./modules/ontology/requirements.ts";
+import * as semantic from "./modules/review/semanticReview.ts";
+import { effectiveTier } from "./modules/ontology/reasoner.ts";
+import * as templates from "./modules/projects/templates.ts";
+import * as review from "./modules/review/review.ts";
+import { toTurtle } from "./modules/ontology/rdfConvert.ts";
+import { availableSources } from "./modules/extraction/grounding.ts";
 import type { AnswerRoute, ClientConfig, RunOptions } from "../shared/contracts/project.ts";
 import type { AlignmentReviewInput } from "../shared/contracts/alignment.ts";
 

@@ -1,4 +1,4 @@
-import { assessChanges, previewSplit, explicitTypeSupport } from "../../lib/knowledge/assessment";
+import { assessChanges, previewSplit, explicitTypeSupport } from "../../../shared/domain/knowledge/assessment";
 import { displayName } from "../../../shared/ontology/resolution";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
@@ -6,7 +6,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useProject } from "../../app/project";
 import { qk } from "../../lib/projectApi";
 import { corpusApi, corpusKeys } from "../../lib/corpusApi";
-import { corpusChanges, corpusFactKey } from "../../lib/corpusGraph";
+import { corpusChanges, corpusFactKey } from "../../../shared/domain/corpusGraph";
 import { listFacts, applyDecisions, type FactRow } from "../../../shared/ontology/factReview";
 import { localName } from "../../../shared/ontology/iri";
 import { validateABox } from "../../../shared/ontology/aboxValidator";

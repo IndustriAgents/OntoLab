@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, qk } from "../../lib/projectApi";
-import { CHUNK_METHODS, chunkMetrics, chunkSettingsKey } from "../../lib/research";
+import { CHUNK_METHODS, chunkMetrics, chunkSettingsKey } from "../../../shared/domain/research";
 import { chunkCoverage } from "../../../shared/domain/chunkCoverage";
 import type { DocumentChunk, ProjectDocument } from "../../../shared/contracts/project";
 import type { ChunkExperiment, ChunkMetrics, ChunkSettings } from "../../../shared/contracts/research";

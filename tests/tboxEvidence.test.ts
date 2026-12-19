@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import type { RunResearch } from "../shared/contracts/research";
 import type { JobCheckpoint, ResearchInputs, RevisionWithContent, RunView } from "../shared/contracts/project";
-import { buildTboxEvidence, passageStatus, questionMatches } from "../src/lib/tboxEvidence";
-import { groundTerms } from "../server/services/inductionAxioms.ts";
-import { topicChunkEvidence, readableChunkPreview } from "../src/lib/tboxEvidence";
+import { buildTboxEvidence, passageStatus, questionMatches } from "../shared/domain/tboxEvidence";
+import { groundTerms } from "../server/modules/induction/inductionAxioms.ts";
+import { topicChunkEvidence, readableChunkPreview } from "../shared/domain/tboxEvidence";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { TboxTopicExplorer } from "../src/features/research/TboxTopicExplorer";

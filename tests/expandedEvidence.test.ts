@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { hashEmbedder } from "../server/ml/embeddings.ts";
-import { expandQuestionEvidence, expandRecordEvidence } from "../server/services/expandedEvidence.ts";
-import { evidenceWindows, questionWindows } from "../server/services/evidenceWindows.ts";
+import { expandQuestionEvidence, expandRecordEvidence } from "../server/modules/evidence/expandedEvidence.ts";
+import { evidenceWindows, questionWindows } from "../server/modules/evidence/evidenceWindows.ts";
 import { recordWindowOptions, recordWindowVersion } from "../research/eval/archived/recordExtraction.ts";
 describe("expanded source coverage", () => {
   it("preserves the original source IDs and picks up inflected short keys near the end", () => {

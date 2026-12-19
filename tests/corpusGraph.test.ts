@@ -14,7 +14,7 @@ import {
   corpusChanges,
   corpusFactKey,
   decideCorpusReplacement,
-} from "../src/lib/corpusGraph";
+} from "../shared/domain/corpusGraph";
 import { mergeAboxes } from "../shared/ontology/aboxMerge";
 import { parseTBox } from "../shared/ontology/tboxParser";
 import type { ABoxResult } from "../shared/contracts/abox";

@@ -7,8 +7,8 @@ import {
   planReview,
   reviewPacket,
   verifiedCandidates,
-} from "../../server/services/relationCandidates.ts";
-import type { Link, GraphSource } from "../../server/services/linkedClaims.ts";
+} from "../../server/modules/extraction/relationCandidates.ts";
+import type { Link, GraphSource } from "../../server/modules/evidence/linkedClaims.ts";
 import { root, schema, frozen, holdout, recovery, docs, read, runPrompt, geographic } from "./relations-config.ts";
 export const sources: GraphSource[] = docs.map((d) => ({
   id: d.title,

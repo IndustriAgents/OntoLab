@@ -1,9 +1,9 @@
-import { sharedRelationCatalogue, compactRelationSchema } from "../server/services/compactRelationSchema.ts";
+import { sharedRelationCatalogue, compactRelationSchema } from "../server/modules/extraction/compactRelationSchema.ts";
 import { afterEach, expect, it, vi } from "vitest";
 import { scheduledDecision } from "../server/decisions/client.ts";
-import { documentContinuity, reconciliationNotes, endpointContext } from "../server/services/documentContinuity.ts";
-import { fuseTerms } from "../server/services/hybridRanking.ts";
-import { retrieveSchema } from "../server/services/schemaRetrieval.ts";
+import { documentContinuity, reconciliationNotes, endpointContext } from "../server/modules/documents/documentContinuity.ts";
+import { fuseTerms } from "../server/modules/retrieval/hybridRanking.ts";
+import { retrieveSchema } from "../server/modules/extraction/schemaRetrieval.ts";
 import { hashEmbedder } from "../server/ml/embeddings.ts";
 import { parseTBox } from "../shared/ontology/tboxParser.ts";
 afterEach(() => {

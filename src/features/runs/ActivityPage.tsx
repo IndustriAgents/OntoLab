@@ -6,7 +6,7 @@ import { api, qk } from "../../lib/projectApi";
 import { corpusApi, corpusKeys } from "../../lib/corpusApi";
 import { EmptyState, InlineError, LoadingState, PageHead, StatusBadge, fmtDate } from "../../components/ui/ui";
 import { RunStatusBadge } from "./RunStatusBadge";
-import { graphResultHref, runWorkspaceHref } from "../../lib/runNavigation";
+import { graphResultHref, runWorkspaceHref } from "../../../shared/domain/runNavigation";
 import { evaluationApi, evaluationKeys } from "../../lib/evaluationApi";
 
 export default function ActivityPage() {

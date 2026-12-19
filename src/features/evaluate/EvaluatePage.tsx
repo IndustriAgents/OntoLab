@@ -5,7 +5,7 @@ import { useProject } from "../../app/project";
 import { EmptyState, ErrorState, InlineError, LoadingState, PageHead, StatusBadge, fmtDate } from "../../components/ui/ui";
 import { api } from "../../lib/projectApi";
 import { evaluationApi, evaluationKeys } from "../../lib/evaluationApi";
-import { scoreEvaluation } from "../../lib/evaluation";
+import { scoreEvaluation } from "../../../shared/domain/evaluation";
 import { activeEvaluationStates, type Evaluation } from "../../../shared/contracts/evaluation";
 import { ComparisonSetup } from "./ComparisonSetup";
 import { CapturedAnswer } from "./AnswerEvidence";

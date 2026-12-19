@@ -1,7 +1,7 @@
 import { parseTBox } from "../../../shared/ontology/tboxParser";
 import { localName } from "../../../shared/ontology/iri";
 import type { OntoModule } from "../../../shared/contracts/validation";
-import { ALIGNMENT_MODULE } from "../../lib/alignment";
+import { ALIGNMENT_MODULE } from "../../../shared/domain/alignment";
 
 export interface AlignmentTerm {
   uri: string;

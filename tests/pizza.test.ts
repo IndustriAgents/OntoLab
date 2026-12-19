@@ -1,4 +1,4 @@
-import * as runs from "../server/services/runs";
+import * as runs from "../server/modules/runs/runs";
 import { startWorker } from "../server/worker";
 import { createLocalStore } from "../server/store/local";
 import { silentLogger } from "../server/services/context";

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { generateTopic, topicBatches, topicSourceBudget } from "../server/services/inductionCalls.ts";
-import { planSteps } from "../server/services/induction.ts";
+import { generateTopic, topicBatches, topicSourceBudget } from "../server/modules/induction/inductionCalls.ts";
+import { planSteps } from "../server/modules/induction/induction.ts";
 import { TruncatedOutputError } from "../server/integrations/llm/index.ts";
 import type { StructuredCall } from "../server/integrations/llm/structured.ts";
 import type { GenerationTokenBudget } from "../shared/contracts/research.ts";

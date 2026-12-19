@@ -1,7 +1,7 @@
 import { baselinePrompt } from "./relations-baseline.ts";
 import { existsSync, writeFileSync } from "node:fs";
-import { groundLinks, type Link, type LinkRules } from "../../server/services/linkedClaims.ts";
-import { supportedImplications, resolveReview } from "../../server/services/relationCandidates.ts";
+import { groundLinks, type Link, type LinkRules } from "../../server/modules/evidence/linkedClaims.ts";
+import { supportedImplications, resolveReview } from "../../server/modules/extraction/relationCandidates.ts";
 import { sources, generate, plans, overflow, request, packet, reviewMinimum } from "./relations-review.ts";
 import { model } from "./luna-trial-cli.ts";
 import { root, schema, frozen, holdout, recovery, docs, read, hash, geographic } from "./relations-config.ts";

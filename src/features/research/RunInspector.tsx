@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "../../lib/projectApi";
-import { STAGE_METHODS } from "../../lib/research";
+import { STAGE_METHODS } from "../../../shared/domain/research";
 import type { JobCheckpoint, RunStep } from "../../../shared/contracts/project";
 import type { RunResearch } from "../../../shared/contracts/research";
 import { ErrorState, LoadingState, StatusBadge, fmtDate } from "../../components/ui/ui";

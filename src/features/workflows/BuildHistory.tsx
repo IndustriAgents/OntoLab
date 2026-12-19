@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { api, qk } from "../../lib/projectApi";
 import type { RunView } from "../../../shared/contracts/project";
 import { Modal, LoadingState, InlineError, StatusBadge, fmtDate } from "../../components/ui/ui";
-import { buildTboxEvidence } from "../../lib/tboxEvidence";
+import { buildTboxEvidence } from "../../../shared/domain/tboxEvidence";
 
 const title = (run: RunView) => `${fmtDate(run.createdAt)} · ${run.id.slice(-6)}`;
 

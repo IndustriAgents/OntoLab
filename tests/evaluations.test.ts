@@ -7,7 +7,7 @@ import { startWorker } from "../server/worker.ts";
 import { silentLogger } from "../server/services/context.ts";
 import * as graphChat from "../server/services/graphChat.ts";
 import * as http from "../server/http.ts";
-import { scoreEvaluation } from "../src/lib/evaluation.ts";
+import { scoreEvaluation } from "../shared/domain/evaluation.ts";
 import type { Evaluation } from "../shared/contracts/evaluation.ts";
 import type { Project, RevisionWithContent } from "../shared/contracts/project.ts";
 

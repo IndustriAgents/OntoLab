@@ -13,7 +13,7 @@ import type { DocumentChunk } from "../../shared/contracts/project.ts";
 import type { ChatMessage, ProviderId } from "../integrations/llm/index.ts";
 import { MAX_TOOL_ROUNDS } from "../config.ts";
 import type { GraphBackend, LlmTool } from "./backend.ts";
-import { passageCitation } from "../services/sourceRetrieval.ts";
+import { passageCitation } from "../modules/evidence/sourceRetrieval.ts";
 import { buildEvidence } from "./evidence.ts";
 import { runLoop } from "./loop.ts";
 import { runSparql, sparqlResultForLlm, toDto, type RunRecord } from "./sparql.ts";

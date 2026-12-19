@@ -1,6 +1,6 @@
 import { hasCitation } from "../../shared/domain/answerCitations.ts";
 import type { AnswerPassage } from "../../shared/contracts/sourceEvidence.ts";
-import { savedSources, rankSaved, passageCitation } from "./sourceRetrieval.ts";
+import { savedSources, rankSaved, passageCitation } from "../modules/evidence/sourceRetrieval.ts";
 import { GRAPHDB_AUTH, GRAPHDB_URL } from "../config.ts";
 import { externalBackend } from "../connections/backend.ts";
 import { requireConnection } from "../connections/service.ts";
@@ -25,13 +25,13 @@ import { projectBackend, type GraphBackend } from "../graphchat/backend.ts";
 import { checkRepository, graphdbConfigured, publishTurtle } from "../graphchat/graphdb.ts";
 import { runTurn, type Passage } from "../graphchat/turn.ts";
 import { iso, newId, type ServiceCtx } from "./context.ts";
-import { requireProject } from "./projects.ts";
-import { currentRevision, requireRevision } from "./revisions.ts";
-import { planLookup, lookupAnswer } from "./queryPlanning.ts";
-import { graphAbox, reviewPolicyOf, tboxOf } from "./ontology.ts";
-import { chunkHeader, hybridPassages, loadConversation } from "./assistant.ts";
-import { embedderFor } from "./runs.ts";
-import { exportTurtle } from "./archive.ts";
+import { requireProject } from "../modules/projects/projects.ts";
+import { currentRevision, requireRevision } from "../modules/revisions/revisions.ts";
+import { planLookup, lookupAnswer } from "../modules/answers/queryPlanning.ts";
+import { graphAbox, reviewPolicyOf, tboxOf } from "../modules/ontology/ontology.ts";
+import { chunkHeader, hybridPassages, loadConversation } from "../modules/answers/assistant.ts";
+import { embedderFor } from "../modules/runs/runs.ts";
+import { exportTurtle } from "../modules/archives/archive.ts";
 
 /** Rows of each query kept with a stored answer (the full count is kept too). */
 const STORED_ROWS = 50;

@@ -1,6 +1,6 @@
 // Verify the pure per-module grouping + edit application of coverage suggestions
 // (no LLM). Run: npx tsx scripts/suggest-group-check.ts
-import { groupSuggestion } from "../server/extract.ts";
+import { groupSuggestion } from "../server/modules/extraction/extract.ts";
 import { parseTBox } from "../shared/ontology/tboxParser.ts";
 
 const BASE = "http://ex/plant#";

@@ -8,7 +8,7 @@ import {
   type EvidenceGraphNode,
   type EvidenceNodeKind,
 } from "../../lib/tboxEvidenceGraph";
-import { readableChunkPreview, type Citation, type TboxEvidence } from "../../lib/tboxEvidence";
+import { readableChunkPreview, type Citation, type TboxEvidence } from "../../../shared/domain/tboxEvidence";
 import { IconMinus, IconPlus } from "../../components/icons";
 import "./tbox-evidence-graph.css";
 

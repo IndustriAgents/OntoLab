@@ -1,7 +1,7 @@
 import { beforeEach, expect, it, vi } from "vitest";
 const { run, listDocuments, readSources } = vi.hoisted(() => ({ run: vi.fn(), listDocuments: vi.fn(), readSources: vi.fn() }));
 vi.mock("../server/graphchat/turn.ts", () => ({ runTurn: run }));
-vi.mock("../server/services/sourceRetrieval.ts", async (original) => ({ ...(await original<object>()), savedSources: readSources }));
+vi.mock("../server/modules/evidence/sourceRetrieval.ts", async (original) => ({ ...(await original<object>()), savedSources: readSources }));
 import { executeGraphAnswer } from "../server/services/graphChat.ts";
 import { silentLogger, type ServiceCtx } from "../server/services/context.ts";
 import type { GraphBackend } from "../server/graphchat/backend.ts";

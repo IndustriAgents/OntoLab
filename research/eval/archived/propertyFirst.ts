@@ -1,7 +1,7 @@
 import type { StructuredCall, Parsed } from "../../../server/integrations/llm/structured.ts";
 import type { TBoxModel } from "../../../shared/contracts/tbox.ts";
-import { describeTBox } from "../../../server/prompts.ts";
-import { sourceMention } from "../../../server/sourceRelations.ts";
+import { describeTBox } from "../../../server/modules/extraction/prompts.ts";
+import { sourceMention } from "../../../server/modules/extraction/sourceRelations.ts";
 
 export const PROPERTY_FIRST_VERSION = "property-first-v1";
 

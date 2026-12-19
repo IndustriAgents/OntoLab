@@ -18,7 +18,7 @@ import { reasonModules } from "../../shared/ontology/reasoner/index.ts";
 import { addTBoxAxioms, AxiomSet } from "../../shared/ontology/reasoner/axioms.ts";
 import { runRL } from "../../shared/ontology/reasoner/rl.ts";
 import { statusOf } from "../../shared/ontology/factReview.ts";
-import { sparqlIris } from "../../server/services/answerability.ts";
+import { sparqlIris } from "../../server/modules/answers/answerability.ts";
 import { alignIndividuals, FUZZY, matchNames, normValue, prf, termName, termSimilarity, type GoldAbox, type Prf } from "./metrics.ts";
 
 /* ───────────────────────── name mapping ───────────────────────── */

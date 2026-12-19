@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
-import { pdfSections } from "../server/services/parsing.ts";
-import { chunkText } from "../server/services/chunking.ts";
+import { pdfSections } from "../server/modules/documents/parsing.ts";
+import { chunkText } from "../server/modules/documents/chunking.ts";
 
 function fixture(firstLines: string[]) {
   const texts = [...firstLines, "Author", "email@example.org", "1 Introduction", ...Array(12).fill("Body text in the document.")];

@@ -2,8 +2,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { parseTBox } from "../shared/ontology/tboxParser.ts";
-import { assessChanges } from "../src/lib/knowledge/assessment.ts";
-import { planLookup } from "../server/services/queryPlanning.ts";
+import { assessChanges } from "../shared/domain/knowledge/assessment.ts";
+import { planLookup } from "../server/modules/answers/queryPlanning.ts";
 import type { ABoxResult } from "../shared/contracts/abox.ts";
 
 const tbox = parseTBox(readFileSync("tests/fixtures/pizza/published-subset.ttl", "utf8"));

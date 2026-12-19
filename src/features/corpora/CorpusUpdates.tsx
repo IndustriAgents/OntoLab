@@ -1,6 +1,6 @@
 import { IconArrowRight } from "../../components/icons";
 import { RunStatusBadge } from "../runs/RunStatusBadge";
-import { graphResultHref } from "../../lib/runNavigation";
+import { graphResultHref } from "../../../shared/domain/runNavigation";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -9,7 +9,7 @@ import { useAuth } from "../../app/auth";
 import { api, qk } from "../../lib/projectApi";
 import { corpusApi, type CorpusDetail } from "../../lib/corpusApi";
 import type { CorpusPlan, CorpusUpdateMode } from "../../../shared/contracts/corpus";
-import { corpusChanges } from "../../lib/corpusGraph";
+import { corpusChanges } from "../../../shared/domain/corpusGraph";
 import { InlineError, LoadingState, Modal, StatusBadge } from "../../components/ui/ui";
 import { RunInspector } from "../research/RunInspector";
 import { BudgetRecovery } from "../runs/BudgetRecovery";

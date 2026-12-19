@@ -1,4 +1,4 @@
-import { isOntologyRevision } from "../lib/runNavigation";
+import { isOntologyRevision } from "../../shared/domain/runNavigation";
 import { watchWorkspace } from "../lib/workspaceUpdates";
 // Project workspace state shared by every page of a project:
 //

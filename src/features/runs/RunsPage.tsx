@@ -26,7 +26,7 @@ import { runOutcome, outcomeCopy } from "../../lib/runOutcome";
 import { ApiError } from "../../lib/http";
 import { BudgetRecovery } from "./BudgetRecovery";
 import { RunStages } from "./RunStages";
-import { runKindLabel } from "../../lib/runNavigation";
+import { runKindLabel } from "../../../shared/domain/runNavigation";
 import "./runs.css";
 import { RunInspector } from "../research/RunInspector";
 

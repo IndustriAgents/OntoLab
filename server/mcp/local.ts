@@ -12,7 +12,7 @@ import type { ActionDefinition } from "../../shared/contracts/actions.ts";
 import { json, readJsonBody, HttpError } from "../http.ts";
 import { MAX_UPLOAD_BYTES } from "../config.ts";
 import { newId } from "../services/context.ts";
-import { requireProject } from "../services/projects.ts";
+import { requireProject } from "../modules/projects/projects.ts";
 
 interface Connection {
   id: string;

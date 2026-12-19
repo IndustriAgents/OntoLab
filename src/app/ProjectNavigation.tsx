@@ -5,7 +5,7 @@ import { activitySummary } from "../lib/projectObjects";
 import { useQuery, useQueries } from "@tanstack/react-query";
 import { api, qk } from "../lib/projectApi";
 import { corpusApi, corpusKeys } from "../lib/corpusApi";
-import { isOntologyRevision, runKindLabel, runWorkspaceHref } from "../lib/runNavigation";
+import { isOntologyRevision, runKindLabel, runWorkspaceHref } from "../../shared/domain/runNavigation";
 import { IconCheck, IconFile, IconChevronsUpDown, IconGraph, IconHome, IconOntology, IconPlay } from "../components/icons";
 import { InlineError, LoadingState, Modal } from "../components/ui/ui";
 import type { ProjectNavInfo } from "./AppShell";

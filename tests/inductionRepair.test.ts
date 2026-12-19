@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { Parser } from "n3";
-import { repairModule } from "../server/services/inductionRepair.ts";
-import { runStep } from "../server/services/induction.ts";
+import { repairModule } from "../server/modules/induction/inductionRepair.ts";
+import { runStep } from "../server/modules/induction/induction.ts";
 import { TruncatedOutputError } from "../server/integrations/llm/index.ts";
 import type { ServiceCtx } from "../server/services/context.ts";
 import type { ExtractionRun, JobCheckpoint, Project } from "../shared/contracts/project.ts";

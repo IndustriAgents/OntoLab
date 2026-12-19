@@ -1,7 +1,7 @@
 import type { ProjectDocument } from "../../shared/contracts/project";
 import type { ChunkExperiment, ChunkSettings } from "../../shared/contracts/research";
 import type { api } from "./projectApi";
-import { chunkSettingsKey } from "./research";
+import { chunkSettingsKey } from "../../shared/domain/research";
 
 export interface ChunkBatchItem {
   document: ProjectDocument;

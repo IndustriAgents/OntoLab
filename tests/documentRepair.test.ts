@@ -1,10 +1,10 @@
-import { withoutSources } from "../src/lib/corpusGraph.ts";
+import { withoutSources } from "../shared/domain/corpusGraph.ts";
 import { mergeAboxes } from "../shared/ontology/aboxMerge.ts";
 import { describe, it, expect } from "vitest";
-import { repairDocumentLinks } from "../server/services/documentRepair.ts";
+import { repairDocumentLinks } from "../server/modules/documents/documentRepair.ts";
 import { autoReview } from "../shared/ontology/factReview.ts";
 import { recordPlan, supportsDirectRecord } from "../research/eval/archived/recordExtraction.ts";
-import { evidenceWindows, questionWindows } from "../server/services/evidenceWindows.ts";
+import { evidenceWindows, questionWindows } from "../server/modules/evidence/evidenceWindows.ts";
 import type { ABoxResult } from "../shared/contracts/abox.ts";
 import type { TBoxModel } from "../shared/contracts/tbox.ts";
 const ns = "urn:test:",

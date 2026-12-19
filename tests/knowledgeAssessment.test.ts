@@ -1,13 +1,13 @@
-import { assessIdentityChanges } from "../src/lib/knowledge/changeSet";
+import { assessIdentityChanges } from "../shared/domain/knowledge/changeSet";
 import { reasonModules } from "../shared/ontology/reasoner";
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { parseTBox } from "../shared/ontology/tboxParser";
 import type { ABoxResult } from "../shared/contracts/abox";
-import { assessChanges, keepSeparate, previewSplit, replaySplits, explicitTypeSupport } from "../src/lib/knowledge/assessment";
-import { corpusUserEdit, corpusIdentityIndex, preserveCorpusDecisions, withoutSources } from "../src/lib/corpusGraph";
-import { findMergeCandidates } from "../server/services/resolution";
-import { planLookup } from "../server/services/queryPlanning";
+import { assessChanges, keepSeparate, previewSplit, replaySplits, explicitTypeSupport } from "../shared/domain/knowledge/assessment";
+import { corpusUserEdit, corpusIdentityIndex, preserveCorpusDecisions, withoutSources } from "../shared/domain/corpusGraph";
+import { findMergeCandidates } from "../server/modules/review/resolution";
+import { planLookup } from "../server/modules/answers/queryPlanning";
 
 const ttl = readFileSync(new URL("./fixtures/pizza/published-subset.ttl", import.meta.url), "utf8");
 const tbox = parseTBox(ttl);

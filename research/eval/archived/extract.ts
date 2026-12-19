@@ -1,7 +1,7 @@
 // Historical benchmark replay only. Never import from the application.
 import { planPropertyFacts } from "./propertyFirst.ts";
 import { recordPlan, supportsDirectRecord } from "./recordExtraction.ts";
-import { flagTypeMismatches } from "../../../server/services/indexedPassage.ts";
+import { flagTypeMismatches } from "../../../server/modules/retrieval/indexedPassage.ts";
 import {
   expandEndpoints,
   indexPassage,
@@ -9,7 +9,7 @@ import {
   prepareRows,
   missingEvents,
   needsValueReview,
-} from "../../../server/services/indexedPassage.ts";
+} from "../../../server/modules/retrieval/indexedPassage.ts";
 // A-Box extraction, interactive refinement, patch-based editing, T-Box
 // generation/suggestion and competency questions.
 //
@@ -30,7 +30,7 @@ import {
 import { auditSelected, groundClaims, reviewReasons } from "./claimEvidence.ts";
 import { compactOntology } from "../../../server/cli/extractionContext.ts";
 import { reviewRelationCoverage } from "./relationCoverage.ts";
-import { assembleSourceRelations } from "../../../server/sourceRelations.ts";
+import { assembleSourceRelations } from "../../../server/modules/extraction/sourceRelations.ts";
 import { foldProposedFacts } from "../../../server/proposedFacts.ts";
 import type { TBoxModel } from "../../../shared/contracts/tbox.ts";
 import type { ABoxResult, ExtractDoc } from "../../../shared/contracts/abox.ts";
@@ -38,18 +38,18 @@ import type { UnmatchedTerm } from "../../../shared/contracts/project.ts";
 import type { ProviderId } from "../../../server/integrations/llm/index.ts";
 import { localName } from "../../../shared/ontology/iri.ts";
 import { callStructured, type StructuredCall, type Usage } from "../../../server/integrations/llm/structured.ts";
-import { buildExtractSchema } from "../../../server/schemas.ts";
-import { systemPrompt, describeTBox, ABOX_LEAD } from "../../../server/prompts.ts";
-import { conformAbox } from "../../../server/validation.ts";
+import { buildExtractSchema } from "../../../server/modules/extraction/schemas.ts";
+import { systemPrompt, describeTBox, ABOX_LEAD } from "../../../server/modules/extraction/prompts.ts";
+import { conformAbox } from "../../../server/modules/extraction/validation.ts";
 import { HttpError } from "../../../server/http.ts";
 import { PROMPT_STYLE } from "../../../server/config.ts";
 import { repairSourceQuotes } from "./quoteRepair.ts";
 import { reviewExtractionAssertions } from "./assertionReview.ts";
-import { omitUnlocatedTitleDuplicates } from "../../../server/services/documentTitle.ts";
-import { correctRelationDirection } from "../../../server/services/relationDirection.ts";
-import { compactRelationSchema, sharedRelationCatalogue } from "../../../server/services/compactRelationSchema.ts";
+import { omitUnlocatedTitleDuplicates } from "../../../server/modules/documents/documentTitle.ts";
+import { correctRelationDirection } from "../../../server/modules/extraction/relationDirection.ts";
+import { compactRelationSchema, sharedRelationCatalogue } from "../../../server/modules/extraction/compactRelationSchema.ts";
 import { addBiographyDates } from "./biographyDates.ts";
-import { groundEntityNames } from "../../../server/services/sourceNames.ts";
+import { groundEntityNames } from "../../../server/modules/evidence/sourceNames.ts";
 
 const TOOL_NAME = "emit_abox";
 const TOOL_DESC = "Emit the extracted A-Box (and, in interactive mode, clarifying questions).";

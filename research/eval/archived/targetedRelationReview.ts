@@ -4,10 +4,10 @@ import type { TBoxModel } from "../../../shared/contracts/tbox.ts";
 import { satisfies } from "../../../shared/ontology/hierarchy.ts";
 import type { CallContext } from "./extract.ts";
 import type { Embedder } from "../../../server/ml/embeddings.ts";
-import { sourceMention } from "../../../server/sourceRelations.ts";
-import { pairPropertyRetrieval } from "../../../server/services/pairPropertyRetrieval.ts";
+import { sourceMention } from "../../../server/modules/extraction/sourceRelations.ts";
+import { pairPropertyRetrieval } from "../../../server/modules/extraction/pairPropertyRetrieval.ts";
 import { reviewRelationCoverage } from "./relationCoverage.ts";
-import { scoreTermsDetailed, subTBox } from "../../../server/services/schemaRetrieval.ts";
+import { scoreTermsDetailed, subTBox } from "../../../server/modules/extraction/schemaRetrieval.ts";
 
 /** Experimental single-document review of a completed graph. The original graph is kept for the paired comparison. */
 export async function targetedRelationReview(

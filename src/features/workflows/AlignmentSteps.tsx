@@ -19,7 +19,7 @@ import { MethodDetails } from "./MethodDetails";
 import { AlignmentReviewWorkspace } from "./AlignmentReviewWorkspace";
 import { AlignmentCoverage } from "./AlignmentCoverage";
 import { alignmentTerms } from "./alignmentTerms";
-import { alignmentSetup, comparisonIsCurrent, mappingIsCurrent, ALIGNMENT_MODULE } from "../../lib/alignment";
+import { alignmentSetup, comparisonIsCurrent, mappingIsCurrent, ALIGNMENT_MODULE } from "../../../shared/domain/alignment";
 import type { AlignmentSetup } from "../../../shared/contracts/alignment";
 import "./alignment.css";
 

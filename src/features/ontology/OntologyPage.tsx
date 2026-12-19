@@ -13,7 +13,7 @@ import { useModelChoice, selectProps } from "../../app/providers";
 import { api, qk } from "../../lib/projectApi";
 import type { OntoModule } from "../../../shared/contracts/validation";
 import type { OntologyRevision, RevisionContent, RevisionDiff } from "../../../shared/contracts/project";
-import { runWorkspaceHref, isOntologyRevision } from "../../lib/runNavigation";
+import { runWorkspaceHref, isOntologyRevision } from "../../../shared/domain/runNavigation";
 import { useTboxWorkspace, type TboxControl } from "../../hooks/useTboxWorkspace";
 import { ModularOntologyStep } from "../../components/generate/ModularOntologyStep";
 import { InducePanel } from "./InducePanel";

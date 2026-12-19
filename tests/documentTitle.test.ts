@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { preserveDocumentTitle, omitUnlocatedTitleDuplicates, omitSectionHeadingTitles } from "../server/services/documentTitle.ts";
+import { preserveDocumentTitle, omitUnlocatedTitleDuplicates, omitSectionHeadingTitles } from "../server/modules/documents/documentTitle.ts";
 import { parseTBox } from "../shared/ontology/tboxParser.ts";
 import type { ABoxResult } from "../shared/contracts/abox.ts";
 const tbox = parseTBox(

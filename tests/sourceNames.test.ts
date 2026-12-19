@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { groundEntityNames } from "../server/services/sourceNames.ts";
+import { groundEntityNames } from "../server/modules/evidence/sourceNames.ts";
 it("reduces unsupported full forms to source-present acronyms without changing identity or values", () => {
   const individual = {
     id: "eae",

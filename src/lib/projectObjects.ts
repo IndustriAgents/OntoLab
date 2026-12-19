@@ -1,5 +1,5 @@
 import type { ActivitySummary, ObjectPage, ObjectView, ProjectItem } from "../../shared/contracts/projectObjects";
-import { graphResultHref, graphReviewHref } from "./runNavigation";
+import { graphResultHref, graphReviewHref } from "../../shared/domain/runNavigation";
 import { request } from "./http";
 
 export function objectPage(pid: string, view: ObjectView, params = new URLSearchParams()) {

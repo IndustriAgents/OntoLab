@@ -1,5 +1,5 @@
 import { getEncoding } from "js-tiktoken";
-import { toStrictSchema } from "../../../server/schemas.ts";
+import { toStrictSchema } from "../../../server/modules/extraction/schemas.ts";
 import type { StructuredCall, Usage } from "../../../server/integrations/llm/structured.ts";
 
 let encoder: ReturnType<typeof getEncoding>;

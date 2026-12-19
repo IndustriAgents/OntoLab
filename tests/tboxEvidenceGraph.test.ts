@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildTboxEvidence } from "../src/lib/tboxEvidence";
+import { buildTboxEvidence } from "../shared/domain/tboxEvidence";
 import { buildEvidenceGraph, evidenceNodeId, layoutEvidenceGraph, traceEvidenceGraph } from "../src/lib/tboxEvidenceGraph";
 import type { RunResearch } from "../shared/contracts/research";
 import type { RevisionWithContent } from "../shared/contracts/project";

@@ -10,7 +10,7 @@ import { CorpusReview } from "../src/features/corpora/CorpusReview";
 import { CorpusHistory } from "../src/features/corpora/CorpusUpdates";
 import { corpusKeys, type CorpusDetail } from "../src/lib/corpusApi";
 import { qk } from "../src/lib/projectApi";
-import { corpusChanges, documentOrigins, withoutSources } from "../src/lib/corpusGraph";
+import { corpusChanges, documentOrigins, withoutSources } from "../shared/domain/corpusGraph";
 import { corpusPlanSummary } from "../src/lib/corpusWorkflow";
 import type { WorkingCopy } from "../src/app/project";
 import type { CorpusPlan } from "../shared/contracts/corpus";

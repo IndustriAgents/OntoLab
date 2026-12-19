@@ -9,7 +9,7 @@ import { createLocalStore } from "../server/store/local.ts";
 import { silentLogger } from "../server/services/context.ts";
 import type { AddressInfo } from "node:net";
 import { describe, expect, it } from "vitest";
-import { effectiveTier, reasonContent } from "../server/services/reasoner.ts";
+import { effectiveTier, reasonContent } from "../server/modules/ontology/reasoner.ts";
 import type { RevisionContent } from "../shared/contracts/project.ts";
 
 const TTL = `@prefix : <http://ex/r#> . @prefix owl: <http://www.w3.org/2002/07/owl#> . @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .

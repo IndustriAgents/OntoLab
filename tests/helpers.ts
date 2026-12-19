@@ -11,7 +11,7 @@ import { startDocumentWorker } from "../server/documentWorker.ts";
 import { createApp } from "../server/app.ts";
 import { createLocalStore } from "../server/store/local.ts";
 import { silentLogger } from "../server/services/context.ts";
-import { resetStepLimiter } from "../server/services/runs.ts";
+import { resetStepLimiter } from "../server/modules/runs/runs.ts";
 import type { Authenticator } from "../server/auth.ts";
 import type { ProjectDocument } from "../shared/contracts/project.ts";
 import type { Store } from "../server/store/types.ts";

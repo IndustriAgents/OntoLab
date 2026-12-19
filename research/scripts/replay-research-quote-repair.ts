@@ -6,7 +6,7 @@ import type { RevisionWithContent, DocumentText } from "../../shared/contracts/p
 config({ path: process.env.EVIDENCE_ENV_FILE || ".env", quiet: true });
 process.env.MOCK_LLM = "0";
 const { repairSourceQuotes } = await import("../eval/archived/quoteRepair.ts");
-const { resolveEvidence } = await import("../../server/services/evidence.ts");
+const { resolveEvidence } = await import("../../server/modules/evidence/evidence.ts");
 const { listFacts } = await import("../../shared/ontology/factReview.ts");
 const baseline = resolve("output/research-e2e-final");
 const out = resolve(process.env.EVIDENCE_OUTPUT || "output/research-e2e-identity-fixed");

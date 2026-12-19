@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { execFileSync } from "node:child_process";
 import { parseTBox } from "../../../shared/ontology/tboxParser.ts";
-import { extractABox } from "../../../server/extract.ts";
+import { extractABox } from "../../../server/modules/extraction/extract.ts";
 import { resolveModel } from "../../../server/integrations/llm/index.ts";
 import { callStructured, type Usage } from "../../../server/integrations/llm/structured.ts";
 import { prf } from "../metrics.ts";
