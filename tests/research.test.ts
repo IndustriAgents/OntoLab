@@ -4,7 +4,7 @@
 import { readFile } from "node:fs/promises";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { startApp, driveRun, type TestApp, type Client } from "./helpers.ts";
-import { validateOntology } from "../src/lib/ontology/validate.ts";
+import { validateOntology } from "../shared/ontology/validate.ts";
 
 const TBOX = await readFile(new URL("../samples/mechatronic-tbox.ttl", import.meta.url), "utf8");
 

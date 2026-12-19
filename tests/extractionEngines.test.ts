@@ -4,17 +4,17 @@ import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { driveRun, startApp } from "./helpers.ts";
-import { parseTBox } from "../src/lib/ontology/tboxParser.ts";
-import type { Project, RevisionWithContent, RunView } from "../src/types/project.ts";
-import type { CorpusPlan } from "../src/types/corpus.ts";
-import { autoREPlan, extractAutoRE, parseAutoREFact } from "../server/services/autore.ts";
+import { parseTBox } from "../shared/ontology/tboxParser.ts";
+import type { Project, RevisionWithContent, RunView } from "../shared/contracts/project.ts";
+import type { CorpusPlan } from "../shared/contracts/corpus.ts";
+import { autoREPlan, extractAutoRE, parseAutoREFact } from "../server/modules/extraction/autore.ts";
 import { createLocalStore } from "../server/store/local.ts";
 import * as tokenization from "../server/ml/tokenization.ts";
 import * as embeddings from "../server/ml/embeddings.ts";
 import * as nli from "../server/ml/nli.ts";
 import * as decisions from "../server/decisions/client.ts";
-import * as structured from "../server/structured.ts";
-import { extractABox } from "../server/extract.ts";
+import * as structured from "../server/integrations/llm/structured.ts";
+import { extractABox } from "../server/modules/extraction/extract.ts";
 
 const ttl = `
 @prefix : <http://example.org/#> .

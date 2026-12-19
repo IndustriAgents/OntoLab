@@ -1,8 +1,8 @@
 // For these fixtures each expected type occurs exactly once per file.
 // Do not use this matching rule on arbitrary graphs.
 
-import type { ABoxResult } from "../src/types/abox";
-import { localName } from "../src/lib/ontology/iri";
+import type { ABoxResult } from "../shared/contracts/abox";
+import { localName } from "../shared/ontology/iri";
 import { cases } from "./pizza-menus";
 type Node = { doc: string; id: string; type: string; label: string; quote: string };
 type Link = { doc: string; from: string; property: string; to: string; quote: string };

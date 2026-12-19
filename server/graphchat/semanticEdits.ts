@@ -1,7 +1,7 @@
-import { citedReferences } from "../../src/lib/answerCitations.ts";
-import { locateQuote } from "../../src/lib/sourceQuote.ts";
-import type { AnswerSemanticCheck, AnswerSemanticEdit, AgentUsage } from "../../src/types/graphChat.ts";
-import { callStructured, type StructuredCall } from "../structured.ts";
+import { citedReferences } from "../../shared/domain/answerCitations.ts";
+import { locateQuote } from "../../shared/domain/sourceQuote.ts";
+import type { AnswerSemanticCheck, AnswerSemanticEdit, AgentUsage } from "../../shared/contracts/graphChat.ts";
+import { callStructured, type StructuredCall } from "../integrations/llm/structured.ts";
 
 type RepairAttempt = NonNullable<AnswerSemanticCheck["repairAttempt"]>;
 type LocationError = RepairAttempt["errors"][number];

@@ -1,12 +1,12 @@
 import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import type { AlignmentMapping, RevisionWithContent } from "../../types/project";
-import type { AlignmentReviewInput } from "../../types/alignment";
+import type { AlignmentMapping, RevisionWithContent } from "../../../shared/contracts/project";
+import type { AlignmentReviewInput } from "../../../shared/contracts/alignment";
 import { useProject } from "../../app/project";
 import { api, qk } from "../../lib/projectApi";
-import { ALIGNMENT_RELATIONS, ALIGNMENT_STATUSES, comparisonIsCurrent, mappingIsCurrent, mappingStatement } from "../../lib/alignment";
-import { localName } from "../../lib/ontology/iri";
+import { ALIGNMENT_RELATIONS, ALIGNMENT_STATUSES, comparisonIsCurrent, mappingIsCurrent, mappingStatement } from "../../../shared/domain/alignment";
+import { localName } from "../../../shared/ontology/iri";
 import { InlineError, StatusBadge } from "../../components/ui/ui";
 import { JsonDetails } from "../research/ResearchResults";
 import { alignmentTerms, type AlignmentTerm } from "./alignmentTerms";

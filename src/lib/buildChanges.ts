@@ -1,6 +1,6 @@
-import type { OntologyRevision, Project, ProjectDocument, RunOptions } from "../types/project";
-import type { RunResearch } from "../types/research";
-import { chunkSettingsKey } from "./research";
+import type { OntologyRevision, Project, ProjectDocument, RunOptions } from "../../shared/contracts/project";
+import type { RunResearch } from "../../shared/contracts/research";
+import { chunkSettingsKey } from "../../shared/domain/research";
 type Source = Pick<ProjectDocument, "id" | "variantOf" | "preprocessing">;
 
 function stable(value: unknown): string {

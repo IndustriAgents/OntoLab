@@ -1,11 +1,11 @@
 import { expect, it, vi } from "vitest";
 import { hashEmbedder } from "../server/ml/embeddings.ts";
 import { targetedRelationReview } from "../research/eval/archived/targetedRelationReview.ts";
-import { parseTBox } from "../src/lib/ontology/tboxParser.ts";
-import type { ABoxResult } from "../src/types/abox.ts";
+import { parseTBox } from "../shared/ontology/tboxParser.ts";
+import type { ABoxResult } from "../shared/contracts/abox.ts";
 
 const model = vi.hoisted(() => vi.fn());
-vi.mock("../server/structured.ts", () => ({ callStructured: model }));
+vi.mock("../server/integrations/llm/structured.ts", () => ({ callStructured: model }));
 
 it("extends the frozen graph only with new, typed edges whose two mentions occur in the located quote", async () => {
   const schema = parseTBox(`@prefix :<https://ex.test/>. @prefix owl:<http://www.w3.org/2002/07/owl#>.

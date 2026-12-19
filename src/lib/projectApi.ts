@@ -27,11 +27,11 @@ import type {
   StorageUsage,
   StoredValidationReport,
   GraphDbSettings,
-} from "../types/project";
-import type { GraphDbStatus, GraphSource } from "../types/graphChat";
-import type { DraftCheck } from "./ontology/changeCheck";
-import type { AlignmentSetup, AlignmentReviewInput } from "../types/alignment";
-import type { EmbeddingProfile, ChunkExperiment, ChunkSettings, RunResearch } from "../types/research";
+} from "../../shared/contracts/project";
+import type { GraphDbStatus, GraphSource } from "../../shared/contracts/graphChat";
+import type { DraftCheck } from "../../shared/ontology/changeCheck";
+import type { AlignmentSetup, AlignmentReviewInput } from "../../shared/contracts/alignment";
+import type { EmbeddingProfile, ChunkExperiment, ChunkSettings, RunResearch } from "../../shared/contracts/research";
 import { request, download, rawRequest } from "./http";
 
 const p = (pid: string) => `api/projects/${encodeURIComponent(pid)}`;
@@ -104,7 +104,7 @@ export interface RunInput {
   options?: Partial<RunOptions>;
 }
 
-import type { AlignmentEstimate } from "../types/alignment";
+import type { AlignmentEstimate } from "../../shared/contracts/alignment";
 
 export const api = {
   config: () => request<ClientConfig>("GET", "api/config"),

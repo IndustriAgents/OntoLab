@@ -4,10 +4,10 @@
 import http from "node:http";
 import type { AddressInfo } from "node:net";
 import { describe, expect, it } from "vitest";
-import { parseTBox } from "../src/lib/ontology/tboxParser.ts";
+import { parseTBox } from "../shared/ontology/tboxParser.ts";
 import { agreement, alignIndividuals, answerCorrect, cqSimilarity, extractionMetrics, inductionMetrics, normValue, prf, resolutionMetrics, tokenJaccard, verifiedShare, type GoldAbox } from "../research/eval/metrics.ts";
-import { parseWithDocling } from "../server/services/parsing.ts";
-import type { ABoxResult } from "../src/types/abox.ts";
+import { parseWithDocling } from "../server/modules/documents/parsing.ts";
+import type { ABoxResult } from "../shared/contracts/abox.ts";
 
 const NS = "http://g/#";
 const TBOX = parseTBox(`

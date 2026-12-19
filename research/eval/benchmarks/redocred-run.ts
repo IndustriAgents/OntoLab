@@ -6,12 +6,12 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, readdir, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { assembleSourceRelations } from "../../../server/sourceRelations.ts";
+import { assembleSourceRelations } from "../../../server/modules/extraction/sourceRelations.ts";
 import { addBiographyDates } from "../archived/biographyDates.ts";
 import { extractABox } from "../archived/extract.ts";
 import { getEmbedder } from "../../../server/ml/embeddings.ts";
-import { retrieveSchema, subTBox } from "../../../server/services/schemaRetrieval.ts";
-import type { TBoxModel } from "../../../src/types/tbox.ts";
+import { retrieveSchema, subTBox } from "../../../server/modules/extraction/schemaRetrieval.ts";
+import type { TBoxModel } from "../../../shared/contracts/tbox.ts";
 
 const { values } = parseArgs({
   options: {

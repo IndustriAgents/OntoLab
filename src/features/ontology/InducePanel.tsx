@@ -19,7 +19,7 @@ import { IconPlay } from "../../components/icons";
 import { RunStatusBadge } from "../runs/RunStatusBadge";
 import { ExperimentOptions } from "../research/ExperimentOptions";
 import "../workflows/builds.css";
-import type { ProjectDocument, RunOptions, RunView } from "../../types/project";
+import type { ProjectDocument, RunOptions, RunView } from "../../../shared/contracts/project";
 
 export function EstimateLine({ estimate, loading }: { estimate: RunEstimate | undefined; loading: boolean }) {
   if (loading) return <span className="muted">Estimating…</span>;

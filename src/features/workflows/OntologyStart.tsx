@@ -4,7 +4,7 @@ import { useSearchParams } from "react-router";
 import { useProject } from "../../app/project";
 import { api, qk } from "../../lib/projectApi";
 import { uid } from "../../lib/format";
-import { parseTBox } from "../../lib/ontology/tboxParser";
+import { parseTBox } from "../../../shared/ontology/tboxParser";
 import { Dropzone } from "../../components/Dropzone";
 import { InlineError, LoadingState } from "../../components/ui/ui";
 import { IconArrowRight, IconFile, IconFolder, IconUpload } from "../../components/icons";

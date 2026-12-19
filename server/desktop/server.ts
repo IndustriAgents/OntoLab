@@ -14,7 +14,7 @@ import { startDocumentWorker } from "../documentWorker.ts";
 import { startWorker } from "../worker.ts";
 import { consoleLogger } from "../services/context.ts";
 import { json } from "../http.ts";
-import { openModelEndpoints } from "../customProviders.ts";
+import { openModelEndpoints } from "../integrations/llm/customProviders.ts";
 
 export const DESKTOP_CONTENT_SECURITY_POLICY = [
   "default-src 'self'",

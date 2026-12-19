@@ -1,6 +1,6 @@
 import { useState } from "react";
-import type { AlignmentRecord } from "../../types/transparency";
-import { localName } from "../../lib/ontology/iri";
+import type { AlignmentRecord } from "../../../shared/contracts/transparency";
+import { localName } from "../../../shared/ontology/iri";
 import { StatusBadge } from "../../components/ui/ui";
 
 const LABELS = {

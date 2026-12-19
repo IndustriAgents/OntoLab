@@ -2,7 +2,7 @@
 // lease expiry is testable) and a structured logger that never sees content.
 
 import { randomUUID } from "node:crypto";
-import type { User } from "../../src/types/project.ts";
+import type { User } from "../../shared/contracts/project.ts";
 import type { UserStore } from "../store/types.ts";
 
 export interface LogFields {

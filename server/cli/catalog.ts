@@ -3,7 +3,7 @@ import { homedir } from "node:os";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { delimiter, isAbsolute, join } from "node:path";
-import type { ProviderInfo } from "../providers.ts";
+import type { ProviderInfo } from "../integrations/llm/index.ts";
 import { HttpError } from "../http.ts";
 import { cliEnvironment } from "./process.ts";
 

@@ -2,7 +2,7 @@ import { cases } from "./pizza-menus";
 // Explicit, quota-consuming comparison. No user workspace or live project writes.
 import { readFileSync } from "node:fs";
 import { direct as callLuna, model } from "../research/scripts/luna-trial-cli.ts";
-import { parseTBox } from "../src/lib/ontology/tboxParser.ts";
+import { parseTBox } from "../shared/ontology/tboxParser.ts";
 process.env.MOCK_LLM = "0";
 const turtle = readFileSync("tests/fixtures/pizza/published-subset.ttl", "utf8");
 const tbox = parseTBox(turtle);
@@ -32,7 +32,7 @@ for (const method of ["ontolab", "single", "closed", "adaptive"].filter(
   (m) => mode === m || mode === "all" || (mode === "benchmark" && m === "adaptive"),
 )) {
   const { extractABox } = await import("../research/eval/archived/extract.ts");
-  const { documentPair } = await import("../server/services/documentPair.ts");
+  const { documentPair } = await import("../server/modules/documents/documentPair.ts");
   const { cliUsage } = await import("../server/cli/invoke.ts");
   let calls: unknown[] = [];
   const recordCall = (event: unknown) => {

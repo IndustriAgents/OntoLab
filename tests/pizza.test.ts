@@ -1,4 +1,4 @@
-import * as runs from "../server/services/runs";
+import * as runs from "../server/modules/runs/runs";
 import { startWorker } from "../server/worker";
 import { createLocalStore } from "../server/store/local";
 import { silentLogger } from "../server/services/context";
@@ -6,9 +6,9 @@ import { updateOutcome } from "../src/lib/corpusApi";
 import { fixture, seedPizza } from "./pizzaFixture";
 import { expect, it, vi } from "vitest";
 import { driveRun, startApp } from "./helpers";
-import type { RevisionWithContent, RunView } from "../src/types/project";
-import type { CorpusPlan } from "../src/types/corpus";
-import { listFacts } from "../src/lib/ontology/factReview";
+import type { RevisionWithContent, RunView } from "../shared/contracts/project";
+import type { CorpusPlan } from "../shared/contracts/corpus";
+import { listFacts } from "../shared/ontology/factReview";
 
 it("keeps the Pizza project result and managed draft separately addressable", async () => {
   const app = await startApp();

@@ -1,9 +1,9 @@
-import { resolveEvidence } from "../server/services/evidence";
-import { resumeExtraction } from "../server/services/extractionRetry";
-import type { StructuredCall } from "../server/structured";
+import { resolveEvidence } from "../server/modules/evidence/evidence";
+import { resumeExtraction } from "../server/modules/extraction/extractionRetry";
+import type { StructuredCall } from "../server/integrations/llm/structured";
 import { expect, it, vi } from "vitest";
-import { extractionCacheKey, isTransient } from "../server/services/runs";
-import { ProviderError } from "../server/providerErrors";
+import { extractionCacheKey, isTransient } from "../server/modules/runs/runs";
+import { ProviderError } from "../server/integrations/llm/errors";
 
 it("honors explicit transport retry policies even for quota and malformed output", () => {
   for (const status of [429, 502, 503, 504]) expect(isTransient(new ProviderError("stop", status, false))).toBe(false);

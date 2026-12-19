@@ -14,10 +14,10 @@ import {
   codexContextLimit,
   cliModels,
 } from "../server/cli/catalog.ts";
-import { callStructured } from "../server/structured.ts";
-import { callProvider, resolveModel } from "../server/providers.ts";
+import { callStructured } from "../server/integrations/llm/structured.ts";
+import { callProvider, resolveModel } from "../server/integrations/llm/index.ts";
 import { withGenerationBudget } from "../server/ml/generationBudget.ts";
-import { priceOf } from "../server/services/pricing.ts";
+import { priceOf } from "../server/modules/runs/pricing.ts";
 import { runLoop } from "../server/graphchat/loop.ts";
 import { prepareAgy } from "../server/cli/agy.ts";
 import * as agy from "../server/cli/agy.ts";

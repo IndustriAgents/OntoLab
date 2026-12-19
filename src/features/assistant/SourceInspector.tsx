@@ -1,9 +1,9 @@
-import { hasCitation } from "../../lib/answerCitations";
+import { hasCitation } from "../../../shared/domain/answerCitations";
 import { useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { request } from "../../lib/http";
-import type { DocumentText } from "../../types/project";
-import type { AnswerPassage, EvidenceSearchResult } from "../../types/sourceEvidence";
+import type { DocumentText } from "../../../shared/contracts/project";
+import type { AnswerPassage, EvidenceSearchResult } from "../../../shared/contracts/sourceEvidence";
 import { InlineError, LoadingState } from "../../components/ui/ui";
 import { DocumentViewer } from "../documents/DocumentViewer";
 import type { Turn } from "./graphChat";

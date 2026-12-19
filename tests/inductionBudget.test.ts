@@ -1,14 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { generateTopic, topicBatches, topicSourceBudget } from "../server/services/inductionCalls.ts";
-import { planSteps } from "../server/services/induction.ts";
-import { TruncatedOutputError } from "../server/providers.ts";
-import type { StructuredCall } from "../server/structured.ts";
-import type { GenerationTokenBudget } from "../src/types/research.ts";
-import type { DocumentChunk } from "../src/types/project.ts";
+import { generateTopic, topicBatches, topicSourceBudget } from "../server/modules/induction/inductionCalls.ts";
+import { planSteps } from "../server/modules/induction/induction.ts";
+import { TruncatedOutputError } from "../server/integrations/llm/index.ts";
+import type { StructuredCall } from "../server/integrations/llm/structured.ts";
+import type { GenerationTokenBudget } from "../shared/contracts/research.ts";
+import type { DocumentChunk } from "../shared/contracts/project.ts";
 import type { ServiceCtx } from "../server/services/context.ts";
 
 const structured = vi.hoisted(() => vi.fn());
-vi.mock("../server/structured.ts", () => ({ callStructured: structured }));
+vi.mock("../server/integrations/llm/structured.ts", () => ({ callStructured: structured }));
 const budget: GenerationTokenBudget = {
   provider: "gemini",
   model: "gemini-3.8-flash",

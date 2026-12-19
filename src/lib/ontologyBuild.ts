@@ -1,4 +1,4 @@
-import type { OntologyRevision, RunView } from "../types/project";
+import type { OntologyRevision, RunView } from "../../shared/contracts/project";
 
 /** Follow a draft's ancestry to recover the build whose inputs and settings it continues. */
 export function findOntologyBuild(

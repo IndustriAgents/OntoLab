@@ -97,7 +97,7 @@ review decisions.
   persistent retry records, external work packages, and shared version saving.
 - `server/mcp/`: desktop grants, discovery, stdio transport and profile ownership.
 - `src/features/agent/`: contextual panel, result cards and connection setup.
-- `server/services/` and existing workers: domain behavior and pipeline execution.
+- `server/modules/` and existing workers: domain behavior and pipeline execution.
 
 The local and Postgres adapters support atomic revision preconditions. Local MCP runs in the desktop app.
 

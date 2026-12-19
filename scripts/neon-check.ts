@@ -5,8 +5,8 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { Pool } from "pg";
 import { postgresConnectionString } from "../server/store/connection.ts";
-import type { ActionResult } from "../src/types/actions.ts";
-import type { Project, ProjectDocument, RunView, RevisionWithContent, OntologyRevision } from "../src/types/project.ts";
+import type { ActionResult } from "../shared/contracts/actions.ts";
+import type { Project, ProjectDocument, RunView, RevisionWithContent, OntologyRevision } from "../shared/contracts/project.ts";
 
 if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is missing. Run neon deploy first.");
 console.info(

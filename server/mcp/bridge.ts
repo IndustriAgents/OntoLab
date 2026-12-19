@@ -5,7 +5,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { ListToolsRequestSchema, CallToolRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 import { readFile, realpath, open } from "node:fs/promises";
 import { isAbsolute, relative, sep, basename } from "node:path";
-import type { ActionDefinition } from "../../src/types/actions.ts";
+import type { ActionDefinition } from "../../shared/contracts/actions.ts";
 
 export async function startBridge(connectionFile: string) {
   if (!isAbsolute(connectionFile)) throw new Error("--connection must be an absolute credential-file path.");

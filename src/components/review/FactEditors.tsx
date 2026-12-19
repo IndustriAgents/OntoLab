@@ -4,11 +4,11 @@
 // already asserted outside that stays visible and is labelled, never hidden.
 
 import { memo, useEffect, useMemo, useRef, useState } from "react";
-import { localName, COMMON_DATATYPES, normalizeDatatype } from "../../lib/ontology/iri";
-import { applicableProps, defaultDatatype, inputKindFor, missingSlots, rangeTargets, type MissingSlot } from "../../lib/ontology/schemaGuide";
-import { satisfies } from "../../lib/ontology/hierarchy";
-import type { ABoxDataProp, ABoxIndividual, ABoxObjectProp, ABoxResult } from "../../types/abox";
-import type { TBoxModel, TBoxProperty } from "../../types/tbox";
+import { localName, COMMON_DATATYPES, normalizeDatatype } from "../../../shared/ontology/iri";
+import { applicableProps, defaultDatatype, inputKindFor, missingSlots, rangeTargets, type MissingSlot } from "../../../shared/ontology/schemaGuide";
+import { satisfies } from "../../../shared/ontology/hierarchy";
+import type { ABoxDataProp, ABoxIndividual, ABoxObjectProp, ABoxResult } from "../../../shared/contracts/abox";
+import type { TBoxModel, TBoxProperty } from "../../../shared/contracts/tbox";
 
 /**
  * Text input that keeps its own draft while focused and commits on blur/Enter.

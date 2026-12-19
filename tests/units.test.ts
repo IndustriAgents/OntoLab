@@ -2,14 +2,14 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { chunkText } from "../server/services/chunking.ts";
-import { locateQuote, resolveEvidence, legacyEvidence } from "../server/services/evidence.ts";
-import { assertReadOnlyQuery } from "../server/services/sparqlGuard.ts";
-import { parseDocument } from "../server/services/parsing.ts";
+import { chunkText } from "../server/modules/documents/chunking.ts";
+import { locateQuote, resolveEvidence, legacyEvidence } from "../server/modules/evidence/evidence.ts";
+import { assertReadOnlyQuery } from "../server/modules/answers/sparqlGuard.ts";
+import { parseDocument } from "../server/modules/documents/parsing.ts";
 import { createLocalStore } from "../server/store/local.ts";
 import { scoreChunks } from "../server/store/search.ts";
-import { mergeAboxes, findPossibleDuplicates, diffContents } from "../src/lib/ontology/aboxMerge.ts";
-import type { DocumentChunk, ExtractionRun, Project } from "../src/types/project.ts";
+import { mergeAboxes, findPossibleDuplicates, diffContents } from "../shared/ontology/aboxMerge.ts";
+import type { DocumentChunk, ExtractionRun, Project } from "../shared/contracts/project.ts";
 
 /** A minimal, valid two-page PDF with one line of text per page. */
 function makePdf(pages: string[]): Buffer {

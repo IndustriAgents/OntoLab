@@ -4,9 +4,9 @@
 // Case A: a conforming A-Box, including a subclass instance, must yield 0 issues
 //         (exercises the rdfs:subClassOf ancestor-materialization path).
 // Case B: a wrong object-range + a wrong datatype must yield exactly 2 issues.
-import { validateShacl } from "../src/lib/ontology/shaclValidator.ts";
-import type { TBoxModel } from "../src/types/tbox.ts";
-import type { ABoxResult } from "../src/types/abox.ts";
+import { validateShacl } from "../shared/ontology/shaclValidator.ts";
+import type { TBoxModel } from "../shared/contracts/tbox.ts";
+import type { ABoxResult } from "../shared/contracts/abox.ts";
 
 const C = "http://ex/onto#";
 const XSD = "http://www.w3.org/2001/XMLSchema#";

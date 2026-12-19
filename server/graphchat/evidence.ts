@@ -1,7 +1,7 @@
 // Evidence graph for a graph-chat answer (ported from kg_chatbot).
 
 import SparqlJs from "sparqljs";
-import type { Binding, EvidenceGraph, GEdge, GNode, Term } from "../../src/types/graphChat.ts";
+import type { Binding, EvidenceGraph, GEdge, GNode, Term } from "../../shared/contracts/graphChat.ts";
 import type { GraphBackend } from "./backend.ts";
 import { localName, PrefixMap, termKey } from "./rdf.ts";
 import { runSparql, type RunRecord } from "./sparql.ts";

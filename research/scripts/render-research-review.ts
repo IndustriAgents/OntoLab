@@ -1,7 +1,7 @@
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import { resolve, join } from "node:path";
-import type { ConversationMessage, Conversation, RunView, DocumentText } from "../../src/types/project.ts";
-import type { FactRow } from "../../src/lib/ontology/factReview.ts";
+import type { ConversationMessage, Conversation, RunView, DocumentText } from "../../shared/contracts/project.ts";
+import type { FactRow } from "../../shared/ontology/factReview.ts";
 const out = resolve(process.env.EVIDENCE_OUTPUT || "output/research-e2e");
 const availableFiles = new Set(await readdir(out));
 const read = async <T>(name: string) => JSON.parse(await readFile(join(out, name), "utf8")) as T;

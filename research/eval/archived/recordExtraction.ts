@@ -1,9 +1,9 @@
-import { expandRecordEvidence } from "../../../server/services/expandedEvidence.ts";
-import { evidenceWindows } from "../../../server/services/evidenceWindows.ts";
-import { localName as iriName, XSD } from "../../../src/lib/ontology/iri.ts";
-import type { TBoxModel } from "../../../src/types/tbox.ts";
-import { sourceMention } from "../../../server/sourceRelations.ts";
-import { expandEndpoints } from "../../../server/services/indexedPassage.ts";
+import { expandRecordEvidence } from "../../../server/modules/evidence/expandedEvidence.ts";
+import { evidenceWindows } from "../../../server/modules/evidence/evidenceWindows.ts";
+import { localName as iriName, XSD } from "../../../shared/ontology/iri.ts";
+import type { TBoxModel } from "../../../shared/contracts/tbox.ts";
+import { sourceMention } from "../../../server/modules/extraction/sourceRelations.ts";
+import { expandEndpoints } from "../../../server/modules/retrieval/indexedPassage.ts";
 
 type Row = Record<string, unknown>;
 type Document = { name: string; text: string };

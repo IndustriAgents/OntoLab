@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, qk } from "../../lib/projectApi";
-import type { ProjectDocument } from "../../types/project";
-import type { ChunkSettings } from "../../types/research";
+import type { ProjectDocument } from "../../../shared/contracts/project";
+import type { ChunkSettings } from "../../../shared/contracts/research";
 import type { GenerationModelChoice } from "../../lib/buildPreparation";
-import { chunkSettingsKey } from "../../lib/research";
+import { chunkSettingsKey } from "../../../shared/domain/research";
 import { groupSourceDocuments, sourceDocumentName } from "../../lib/documentSources";
 import { hasMatchingChunks, previewChunkBatch, saveChunkBatch, validChunkSettings, type ChunkBatchItem } from "../../lib/chunkBatch";
 import { ErrorState, InlineError, LoadingState, StatusBadge } from "../../components/ui/ui";

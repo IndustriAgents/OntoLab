@@ -1,7 +1,7 @@
 import Ajv from "ajv";
 import { callCli } from "../cli/invoke.ts";
 import type { CliProviderId } from "../cli/catalog.ts";
-import { ProviderError } from "../providerErrors.ts";
+import { ProviderError } from "../integrations/llm/errors.ts";
 import type { LoopArgs, LoopResult } from "./loop.ts";
 
 /** A structured action bridge. Only OntoLab executes project-scoped tools. */

@@ -5,7 +5,7 @@ import { InlineError, LoadingState, StatusBadge } from "../../components/ui/ui";
 import { evaluationApi } from "../../lib/evaluationApi";
 import { DocumentViewer } from "../documents/DocumentViewer";
 import { Markdown } from "../assistant/Markdown";
-import type { Evaluation, EvaluationCapture, EvaluationJudgment } from "../../types/evaluation";
+import type { Evaluation, EvaluationCapture, EvaluationJudgment } from "../../../shared/contracts/evaluation";
 import { cost, gradeLabel, label } from "./evaluationUi";
 
 export function AnswerContent({ pid, item, capture }: { pid: string; item: Evaluation; capture: EvaluationCapture }) {

@@ -1,9 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { parseTBox } from "../src/lib/ontology/tboxParser.ts";
+import { parseTBox } from "../shared/ontology/tboxParser.ts";
 
 const calls: unknown[] = [];
 let answers: unknown[] = [];
-vi.mock("../server/structured.ts", () => ({
+vi.mock("../server/integrations/llm/structured.ts", () => ({
   callStructured: vi.fn(async (req: unknown) => {
     calls.push(req);
     return { data: answers.shift() ?? { relations: [], individuals: [] }, usage: { input_tokens: 10, output_tokens: 5 } };

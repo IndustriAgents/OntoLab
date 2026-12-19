@@ -10,7 +10,7 @@ import { createApp } from "../server/app.ts";
 import { createLocalStore } from "../server/store/local.ts";
 import { startDocumentWorker } from "../server/documentWorker.ts";
 import { silentLogger } from "../server/services/context.ts";
-import { stopSparqlPool } from "../server/services/sparqlPool.ts";
+import { stopSparqlPool } from "../server/modules/answers/sparqlPool.ts";
 import { seedEvidenceCorpus } from "../tests/sourceEvidenceFixture.ts";
 import type { Client } from "../tests/helpers.ts";
 

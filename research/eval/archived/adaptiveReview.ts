@@ -1,7 +1,7 @@
-import type { TBoxModel } from "../../../src/types/tbox.ts";
-import type { ABoxResult } from "../../../src/types/abox.ts";
-import { localName } from "../../../src/lib/ontology/iri.ts";
-import { locateQuoteDetailed } from "../../../src/lib/sourceQuote.ts";
+import type { TBoxModel } from "../../../shared/contracts/tbox.ts";
+import type { ABoxResult } from "../../../shared/contracts/abox.ts";
+import { localName } from "../../../shared/ontology/iri.ts";
+import { locateQuoteDetailed } from "../../../shared/domain/sourceQuote.ts";
 
 export function boundedSchema(t: TBoxModel) {
   return (

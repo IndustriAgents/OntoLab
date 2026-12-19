@@ -5,10 +5,10 @@ import { useLocation, useSearchParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { api, qk } from "../../lib/projectApi";
 import { evidenceApi } from "../../lib/evidenceApi";
-import { applyDecisions, listFacts } from "../../lib/ontology/factReview";
+import { applyDecisions, listFacts } from "../../../shared/ontology/factReview";
 import type { WorkingCopy } from "../../app/project";
-import type { EvidenceRef, FactReview } from "../../types/abox";
-import type { EvidenceTab, EvidenceTarget } from "../../types/evidence";
+import type { EvidenceRef, FactReview } from "../../../shared/contracts/abox";
+import type { EvidenceTab, EvidenceTarget } from "../../../shared/contracts/evidence";
 import { EvidenceInspector } from "./EvidenceInspector";
 import "./evidence.css";
 

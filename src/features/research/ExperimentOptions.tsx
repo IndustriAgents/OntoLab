@@ -1,4 +1,4 @@
-import type { RunOptions } from "../../types/project";
+import type { RunOptions } from "../../../shared/contracts/project";
 import "./experiment-options.css";
 
 export function ExperimentOptions({

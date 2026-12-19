@@ -4,32 +4,32 @@
 // retrieval, the SPARQL worker, grounding and RDF conversion.
 
 import { afterAll, describe, expect, it } from "vitest";
-import type { ABoxResult } from "../src/types/abox.ts";
-import { parseTBox } from "../src/lib/ontology/tboxParser.ts";
-import { scanPitfalls, pitfallCounts, repairInstruction } from "../src/lib/ontology/pitfalls.ts";
-import { applyMerge, applyMergeDecisions, classesCompatible, nameSimilarity, normalizeEntityName } from "../src/lib/ontology/resolution.ts";
-import { serializeABox } from "../src/lib/ontology/aboxSerializer.ts";
-import { parseABoxTurtle } from "../src/lib/ontology/aboxFromTurtle.ts";
-import { htmlToBlocks, markdownStructure, serializeBlocks } from "../server/services/structuredText.ts";
-import { chunkText, sectionPathAt } from "../server/services/chunking.ts";
-import { describeTBoxCode } from "../server/prompts.ts";
-import { retrieveSchema, subTBox } from "../server/services/schemaRetrieval.ts";
+import type { ABoxResult } from "../shared/contracts/abox.ts";
+import { parseTBox } from "../shared/ontology/tboxParser.ts";
+import { scanPitfalls, pitfallCounts, repairInstruction } from "../shared/ontology/pitfalls.ts";
+import { applyMerge, applyMergeDecisions, classesCompatible, nameSimilarity, normalizeEntityName } from "../shared/ontology/resolution.ts";
+import { serializeABox } from "../shared/ontology/aboxSerializer.ts";
+import { parseABoxTurtle } from "../shared/ontology/aboxFromTurtle.ts";
+import { htmlToBlocks, markdownStructure, serializeBlocks } from "../server/modules/documents/structuredText.ts";
+import { chunkText, sectionPathAt } from "../server/modules/documents/chunking.ts";
+import { describeTBoxCode } from "../server/modules/extraction/prompts.ts";
+import { retrieveSchema, subTBox } from "../server/modules/extraction/schemaRetrieval.ts";
 import { hashEmbedder, hashEmbed, cosine } from "../server/ml/embeddings.ts";
 import { lexicalEntailment, lexicalScorer } from "../server/ml/nli.ts";
-import { findMergeCandidates } from "../server/services/resolution.ts";
-import { verifyAbox, verbaliseData } from "../server/services/verification.ts";
-import { detectRenames, migrateAbox } from "../server/services/migration.ts";
-import { groupProposals, proposalsToContent } from "../server/services/proposals.ts";
-import { costUsd, priceOf } from "../server/services/pricing.ts";
-import { personalizedPageRank, routeQuestion, rrf, text2sparql } from "../server/services/assistant.ts";
-import { querySparql, stopSparqlPool } from "../server/services/sparqlPool.ts";
-import { lookup, sourceForClass } from "../server/services/grounding.ts";
-import { toTurtle, detectRdfFormat } from "../server/services/rdfConvert.ts";
-import { withVersions } from "../server/services/revisions.ts";
-import { readProposedTerms } from "../server/extract.ts";
-import { conformAbox } from "../server/validation.ts";
-import { clusterChunks } from "../server/services/induction.ts";
-import type { DocumentChunk, OntologyRevision } from "../src/types/project.ts";
+import { findMergeCandidates } from "../server/modules/review/resolution.ts";
+import { verifyAbox, verbaliseData } from "../server/modules/review/verification.ts";
+import { detectRenames, migrateAbox } from "../server/modules/archives/migration.ts";
+import { groupProposals, proposalsToContent } from "../server/modules/review/proposals.ts";
+import { costUsd, priceOf } from "../server/modules/runs/pricing.ts";
+import { personalizedPageRank, routeQuestion, rrf, text2sparql } from "../server/modules/answers/assistant.ts";
+import { querySparql, stopSparqlPool } from "../server/modules/answers/sparqlPool.ts";
+import { lookup, sourceForClass } from "../server/modules/extraction/grounding.ts";
+import { toTurtle, detectRdfFormat } from "../server/modules/ontology/rdfConvert.ts";
+import { withVersions } from "../server/modules/revisions/revisions.ts";
+import { readProposedTerms } from "../server/modules/extraction/extract.ts";
+import { conformAbox } from "../server/modules/extraction/validation.ts";
+import { clusterChunks } from "../server/modules/induction/induction.ts";
+import type { DocumentChunk, OntologyRevision } from "../shared/contracts/project.ts";
 
 afterAll(async () => stopSparqlPool());
 

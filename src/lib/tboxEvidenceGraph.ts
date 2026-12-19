@@ -1,4 +1,4 @@
-import { evidenceFiles, type Citation, type EvidenceTerm, type TboxEvidence } from "./tboxEvidence";
+import { evidenceFiles, type Citation, type EvidenceTerm, type TboxEvidence } from "../../shared/domain/tboxEvidence";
 
 export type EvidenceNodeKind = "topic" | "chunk" | "passage" | "class" | "property";
 export type EvidenceEdgeKind = "member" | "generated" | "input" | "located" | "cited";

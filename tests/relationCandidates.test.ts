@@ -9,7 +9,7 @@ import {
   planReview,
   planRelationReview,
   verifiedCandidates,
-} from "../server/services/relationCandidates.ts";
+} from "../server/modules/extraction/relationCandidates.ts";
 const source = {
   id: "Pizza",
   sentences: ["Roma has cheese", "Also tomato"],

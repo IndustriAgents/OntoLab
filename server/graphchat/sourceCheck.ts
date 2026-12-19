@@ -1,6 +1,6 @@
-import { citedReferences } from "../../src/lib/answerCitations.ts";
-import type { AnswerSourceCheck, AnswerSourceIssue, AgentUsage } from "../../src/types/graphChat.ts";
-import { callStructured, type StructuredCall } from "../structured.ts";
+import { citedReferences } from "../../shared/domain/answerCitations.ts";
+import type { AnswerSourceCheck, AnswerSourceIssue, AgentUsage } from "../../shared/contracts/graphChat.ts";
+import { callStructured, type StructuredCall } from "../integrations/llm/structured.ts";
 import { overstatedTestingCoverage } from "./testingCoverage.ts";
 
 const words = (text: string) => text.toLowerCase().replace(/\s+/g, " ").trim();

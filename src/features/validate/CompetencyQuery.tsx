@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useProject } from "../../app/project";
 import { useModelChoice, selectProps } from "../../app/providers";
 import { api, qk, type CqAnswer } from "../../lib/projectApi";
-import type { CqResult } from "../../types/project";
+import type { CqResult } from "../../../shared/contracts/project";
 import { ProviderModelSelect } from "../../components/common/ProviderModelSelect";
 import { InlineError } from "../../components/ui/ui";
 function ResultTable({ r }: { r: Pick<CqResult, "columns" | "rows" | "truncated" | "error"> }) {

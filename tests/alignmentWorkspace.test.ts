@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { Parser } from "n3";
 import { startApp, type TestApp, type Client } from "./helpers";
-import type { OntologyRevision, RevisionWithContent } from "../src/types/project";
-import type { AlignmentReviewInput, AlignmentSetup } from "../src/types/alignment";
+import type { OntologyRevision, RevisionWithContent } from "../shared/contracts/project";
+import type { AlignmentReviewInput, AlignmentSetup } from "../shared/contracts/alignment";
 
 const ontology = (namespace: string) => `@prefix : <${namespace}> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .

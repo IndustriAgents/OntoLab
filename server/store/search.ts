@@ -2,7 +2,7 @@
 // full-text search instead). BM25 over the project's chunks — small, dependency
 // free and good enough for a few thousand chunks.
 
-import type { DocumentChunk } from "../../src/types/project.ts";
+import type { DocumentChunk } from "../../shared/contracts/project.ts";
 import type { ChunkHit } from "./types.ts";
 
 const STOP = new Set(

@@ -8,7 +8,7 @@ import { api, qk } from "../../lib/projectApi";
 import { InlineError } from "../../components/ui/ui";
 import { RunStatusBadge } from "../runs/RunStatusBadge";
 import { revisionLabel } from "../revisions/RevisionBar";
-import type { RunView } from "../../types/project";
+import type { RunView } from "../../../shared/contracts/project";
 
 export function AlignmentRunPanel({ onReview }: { onReview: (revisionId: string) => Promise<void> }) {
   const { pid, selectedId, revisions, driver, working } = useProject();

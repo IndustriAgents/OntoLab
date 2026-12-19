@@ -18,7 +18,7 @@ import "dotenv/config";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { tmpdir } from "node:os";
-import type { RunOptions } from "../../src/types/project.ts";
+import type { RunOptions } from "../../shared/contracts/project.ts";
 
 const ALL_STAGES = ["cq", "induction", "extraction", "evidence", "assistant", "extension", "alignment"];
 const DEFAULT_STAGES = ["cq", "induction", "extraction", "evidence", "assistant"];

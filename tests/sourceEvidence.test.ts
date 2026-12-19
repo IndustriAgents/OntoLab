@@ -4,11 +4,11 @@ import { afterAll, beforeAll, expect, it } from "vitest";
 import { startApp, type TestApp } from "./helpers.ts";
 import { seedEvidenceCorpus } from "./sourceEvidenceFixture.ts";
 import { createLocalStore } from "../server/store/local.ts";
-import type { ChatEvent } from "../src/types/graphChat.ts";
-import type { EvidenceSearchResult } from "../src/types/sourceEvidence.ts";
-import type { Conversation, DocumentText } from "../src/types/project.ts";
-import type { EvidenceInspection } from "../src/types/evidence.ts";
-import type { ResearchInputs } from "../src/types/research.ts";
+import type { ChatEvent } from "../shared/contracts/graphChat.ts";
+import type { EvidenceSearchResult } from "../shared/contracts/sourceEvidence.ts";
+import type { Conversation, DocumentText } from "../shared/contracts/project.ts";
+import type { EvidenceInspection } from "../shared/contracts/evidence.ts";
+import type { ResearchInputs } from "../shared/contracts/research.ts";
 
 let app: TestApp;
 beforeAll(async () => {

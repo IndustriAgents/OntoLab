@@ -1,5 +1,5 @@
-import type { TBoxModel } from "../types/tbox";
-import type { ABoxResult, ExtractDoc, ClarifyQuestion, Clarification } from "../types/abox";
+import type { TBoxModel } from "../../shared/contracts/tbox";
+import type { ABoxResult, ExtractDoc, ClarifyQuestion, Clarification } from "../../shared/contracts/abox";
 
 import { rawRequest, ApiError, CancelledError, NetworkError } from "./http";
 

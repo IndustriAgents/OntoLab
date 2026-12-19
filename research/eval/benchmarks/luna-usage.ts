@@ -1,6 +1,6 @@
 import { getEncoding } from "js-tiktoken";
-import { toStrictSchema } from "../../../server/schemas.ts";
-import type { StructuredCall, Usage } from "../../../server/structured.ts";
+import { toStrictSchema } from "../../../server/modules/extraction/schemas.ts";
+import type { StructuredCall, Usage } from "../../../server/integrations/llm/structured.ts";
 
 let encoder: ReturnType<typeof getEncoding>;
 const count = (text: string) => (encoder ??= getEncoding("o200k_base")).encode(text, [], []).length;

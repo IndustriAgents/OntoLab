@@ -1,9 +1,9 @@
 import { it, expect, afterAll } from "vitest";
-import { parseTBox } from "../src/lib/ontology/tboxParser";
-import type { RevisionWithContent } from "../src/types/project";
+import { parseTBox } from "../shared/ontology/tboxParser";
+import type { RevisionWithContent } from "../shared/contracts/project";
 import { projectBackend } from "../server/graphchat/backend";
-import { stopSparqlPool } from "../server/services/sparqlPool";
-import { planLookup, lookupAnswer } from "../server/services/queryPlanning";
+import { stopSparqlPool } from "../server/modules/answers/sparqlPool";
+import { planLookup, lookupAnswer } from "../server/modules/answers/queryPlanning";
 afterAll(stopSparqlPool);
 
 it("executes two-hop, count and reverse lookups with only the supporting passages", async () => {

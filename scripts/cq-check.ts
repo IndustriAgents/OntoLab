@@ -2,9 +2,9 @@
 // + A-Box to Turtle, load into Oxigraph, run a SPARQL query using a subclass
 // property path, and assert the expected rows.
 // Run: npx tsx scripts/cq-check.ts
-import { serializeABox } from "../src/lib/ontology/aboxSerializer.ts";
-import type { TBoxModel } from "../src/types/tbox.ts";
-import type { ABoxResult } from "../src/types/abox.ts";
+import { serializeABox } from "../shared/ontology/aboxSerializer.ts";
+import type { TBoxModel } from "../shared/contracts/tbox.ts";
+import type { ABoxResult } from "../shared/contracts/abox.ts";
 
 const C = "http://ex/onto#";
 const RDFS_SUBCLASS = "http://www.w3.org/2000/01/rdf-schema#subClassOf";

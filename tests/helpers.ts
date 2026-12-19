@@ -11,9 +11,9 @@ import { startDocumentWorker } from "../server/documentWorker.ts";
 import { createApp } from "../server/app.ts";
 import { createLocalStore } from "../server/store/local.ts";
 import { silentLogger } from "../server/services/context.ts";
-import { resetStepLimiter } from "../server/services/runs.ts";
+import { resetStepLimiter } from "../server/modules/runs/runs.ts";
 import type { Authenticator } from "../server/auth.ts";
-import type { ProjectDocument } from "../src/types/project.ts";
+import type { ProjectDocument } from "../shared/contracts/project.ts";
 import type { Store } from "../server/store/types.ts";
 
 export interface TestApp {
@@ -80,6 +80,13 @@ export async function startApp(opts: { store?: Store; distDir?: string; basePath
           const original = body.document as ProjectDocument;
           const list = await this.json<{ documents: ProjectDocument[] }>("GET", path);
           let doc = list.body.documents.find((d) => d.id === original.id)!;
+          // Concurrent uploads can share a tick whose queue snapshot predates this upload.
+          for (let attempt = 0; doc.parseState === "pending" && documentWorker && attempt < 8; attempt++) {
+            await documentWorker.tick();
+            const refreshed = await this.json<{ documents: ProjectDocument[] }>("GET", path);
+            doc = refreshed.body.documents.find((item) => item.id === original.id)!;
+          }
+          if (doc.parseState === "pending") throw new Error("Document remained pending after processing: " + original.id);
           if (doc.parseState === "parsed" && doc.charCount && !doc.chunkCount) {
             const settings = { method: "paragraph", maxChars: 12000, overlap: 0.12 };
             const preview = await this.json<{ textHash: string }>("POST", `${path}/${doc.id}/chunk-preview`, settings);

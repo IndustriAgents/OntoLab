@@ -3,9 +3,9 @@ import { createPostgresStore } from "../server/store/postgres.ts";
 import { gunzipSync } from "node:zlib";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { startApp, driveRun, type TestApp, type Client } from "./helpers.ts";
-import type { Project, ProjectDocument, RevisionWithContent, RunView } from "../src/types/project.ts";
-import type { CorpusPlan } from "../src/types/corpus.ts";
-import { listFacts } from "../src/lib/ontology/factReview.ts";
+import type { Project, ProjectDocument, RevisionWithContent, RunView } from "../shared/contracts/project.ts";
+import type { CorpusPlan } from "../shared/contracts/corpus.ts";
+import { listFacts } from "../shared/ontology/factReview.ts";
 const ttl =
   "@prefix ex:<http://example.org/#>. @prefix owl:<http://www.w3.org/2002/07/owl#>. @prefix rdfs:<http://www.w3.org/2000/01/rdf-schema#>. ex:Pump a owl:Class. ex:Sensor a owl:Class. ex:Valve a owl:Class. ex:connects a owl:ObjectProperty; rdfs:domain ex:Pump; rdfs:range ex:Sensor.";
 const pgStore = process.env.CORPUS_TEST_DATABASE_URL ? createPostgresStore(process.env.CORPUS_TEST_DATABASE_URL) : undefined;

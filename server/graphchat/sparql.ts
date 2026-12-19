@@ -2,7 +2,7 @@
 // (ported from kg_chatbot). Updates are refused: the assistant is read-only.
 
 import SparqlJs from "sparqljs";
-import type { Binding, QueryKind, SparqlRun } from "../../src/types/graphChat.ts";
+import type { Binding, QueryKind, SparqlRun } from "../../shared/contracts/graphChat.ts";
 import type { GraphBackend } from "./backend.ts";
 import { termText, type Triple } from "./rdf.ts";
 

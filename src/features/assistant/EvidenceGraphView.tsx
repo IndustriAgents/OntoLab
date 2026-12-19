@@ -5,7 +5,7 @@
 // pill fades everything that query did not produce.
 
 import { useMemo, useState } from "react";
-import type { EvidenceGraph } from "../../types/graphChat";
+import type { EvidenceGraph } from "../../../shared/contracts/graphChat";
 import { ForceGraph, type GraphEdge, type GraphNode } from "../explore/ForceGraph";
 import { workbenchResourceUrl } from "./graphChat";
 

@@ -1,9 +1,9 @@
 import { it, expect, vi } from "vitest";
-import * as generation from "../server/structured";
+import * as generation from "../server/integrations/llm/structured";
 import { driveRun, startApp } from "./helpers";
-import { listFacts } from "../src/lib/ontology/factReview";
-import type { CorpusPlan } from "../src/types/corpus";
-import type { Project, RevisionWithContent, RunView } from "../src/types/project";
+import { listFacts } from "../shared/ontology/factReview";
+import type { CorpusPlan } from "../shared/contracts/corpus";
+import type { Project, RevisionWithContent, RunView } from "../shared/contracts/project";
 
 const endpoint = "/api/projects/sample/reviewed";
 type Sample = { project: Project; graphId: string; revisionId: string; draftId: string };

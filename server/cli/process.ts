@@ -1,6 +1,6 @@
 import { spawn } from "node:child_process";
 import { delimiter, isAbsolute } from "node:path";
-import { ProviderError } from "../providerErrors.ts";
+import { ProviderError } from "../integrations/llm/errors.ts";
 
 const active = new Set<number>();
 function signalGroup(pid: number, signal: NodeJS.Signals) {

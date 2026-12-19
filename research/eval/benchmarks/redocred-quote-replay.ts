@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { repairSourceQuotes } from "../archived/quoteRepair.ts";
-import type { ABoxResult } from "../../../src/types/abox.ts";
+import type { ABoxResult } from "../../../shared/contracts/abox.ts";
 
 const archive = "research/benchmarks/releases/luna-token-audit/outputs.json.gz";
 const rows: Record<

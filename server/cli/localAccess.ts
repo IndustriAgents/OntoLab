@@ -1,4 +1,4 @@
-import { isLocalHostname } from "../../src/lib/providerGroups.ts";
+import { isLocalHostname } from "../../shared/domain/providerGroups.ts";
 
 /** Check the actual peer and Host header; forwarded headers do not make a hosted page local. */
 export function isLocalCliConnection(host: string | undefined, remoteAddress: string | undefined): boolean {

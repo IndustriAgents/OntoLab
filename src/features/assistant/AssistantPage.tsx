@@ -1,5 +1,5 @@
-import { hasCitation } from "../../lib/answerCitations";
-import type { AnswerPassage } from "../../types/sourceEvidence";
+import { hasCitation } from "../../../shared/domain/answerCitations";
+import type { AnswerPassage } from "../../../shared/contracts/sourceEvidence";
 // Assistant with two explicit modes:
 //   Ask              — graph chat (from kg_chatbot): the assistant answers by
 //                      running SPARQL on the project graph (or the GraphDB
@@ -18,8 +18,8 @@ import { useAuth } from "../../app/auth";
 import { useTheme } from "../../app/theme";
 import { useModelChoice, selectProps } from "../../app/providers";
 import { api, qk } from "../../lib/projectApi";
-import type { AssistantMode, Citation, Conversation, ConversationMessage } from "../../types/project";
-import type { GraphSource } from "../../types/graphChat";
+import type { AssistantMode, Citation, Conversation, ConversationMessage } from "../../../shared/contracts/project";
+import type { GraphSource } from "../../../shared/contracts/graphChat";
 import { ProviderModelSelect } from "../../components/common/ProviderModelSelect";
 import { ConfirmButton, EmptyState, InlineError, StatusBadge, fmtDate } from "../../components/ui/ui";
 import { IconArrowRight, IconPlus, IconTrash } from "../../components/icons";

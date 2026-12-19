@@ -13,9 +13,9 @@
 
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { parseTBox } from "../../src/lib/ontology/tboxParser.ts";
-import { toTurtle } from "../../server/services/rdfConvert.ts";
-import { alignOntologies, coherentSubset, mappingTurtle, type AlignOptions } from "../../server/services/alignment.ts";
+import { parseTBox } from "../../shared/ontology/tboxParser.ts";
+import { toTurtle } from "../../server/modules/ontology/rdfConvert.ts";
+import { alignOntologies, coherentSubset, mappingTurtle, type AlignOptions } from "../../server/modules/alignment/alignment.ts";
 import { alignmentMetrics, coherence, type ReferenceCell } from "./research.ts";
 
 const ALIGN = "http://knowledgeweb.semanticweb.org/heterogeneity/alignment#";

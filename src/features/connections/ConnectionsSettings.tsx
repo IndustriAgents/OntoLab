@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { connectionKey, connectionsApi, endpointExamples, providerNames } from "../../lib/connectionsApi";
-import type { ConnectionAuth, GraphConnection, GraphProvider } from "../../types/connections";
+import type { ConnectionAuth, GraphConnection, GraphProvider } from "../../../shared/contracts/connections";
 import { InlineError, LoadingState, Modal, StatusBadge } from "../../components/ui/ui";
 import "./connections.css";
 

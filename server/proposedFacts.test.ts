@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { existingPropertyFor, foldProposedFacts } from "./proposedFacts.ts";
-import { conformAbox } from "./validation.ts";
-import { parseTBox } from "../src/lib/ontology/tboxParser.ts";
+import { conformAbox } from "./modules/extraction/validation.ts";
+import { parseTBox } from "../shared/ontology/tboxParser.ts";
 
 const NS = "http://ex/music#";
 const tbox = parseTBox(`

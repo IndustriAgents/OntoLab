@@ -10,7 +10,7 @@ import WorkflowHome from "../src/features/workflows/WorkflowHome";
 import WorkflowPage from "../src/features/workflows/WorkflowPage";
 import { RunInspector } from "../src/features/research/RunInspector";
 import { DocumentSources, SavedChunkConfigurations } from "../src/features/workflows/DocumentSteps";
-import type { OntologyRevision, ProjectDocument, RevisionWithContent } from "../src/types/project";
+import type { OntologyRevision, ProjectDocument, RevisionWithContent } from "../shared/contracts/project";
 
 const projectSelection = vi.hoisted(() => ({ id: null as string | null, revisions: [] as OntologyRevision[] }));
 vi.mock("../src/app/project", () => ({

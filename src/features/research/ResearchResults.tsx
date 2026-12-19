@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { ABoxResult } from "../../types/abox";
+import type { ABoxResult } from "../../../shared/contracts/abox";
 import { useEvidenceViewer } from "../evidence/useEvidence";
 
 export function saveJson(value: unknown, name: string) {

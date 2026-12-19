@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { useProject } from "../../app/project";
-import type { ABoxIndividual, ABoxResult, EvidenceRef, FactReview, ValidationIssue } from "../../types/abox";
-import type { TBoxModel } from "../../types/tbox";
-import { localName } from "../../lib/ontology/iri";
-import { factKey } from "../../lib/ontology/factReview";
+import type { ABoxIndividual, ABoxResult, EvidenceRef, FactReview, ValidationIssue } from "../../../shared/contracts/abox";
+import type { TBoxModel } from "../../../shared/contracts/tbox";
+import { localName } from "../../../shared/ontology/iri";
+import { factKey } from "../../../shared/ontology/factReview";
 import { legacyList } from "./evidenceUtil";
 import { EvidenceItem } from "../documents/DocumentViewer";
 import { StatusBadge, fmtDate } from "../../components/ui/ui";

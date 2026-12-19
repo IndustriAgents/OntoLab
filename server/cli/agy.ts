@@ -3,7 +3,7 @@ import { mkdir, realpath, symlink, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
-import { ProviderError } from "../providerErrors.ts";
+import { ProviderError } from "../integrations/llm/errors.ts";
 import { AGY_SUPPORTED_VERSIONS, agyVersionSupported } from "./catalog.ts";
 
 const exec = promisify(execFile);

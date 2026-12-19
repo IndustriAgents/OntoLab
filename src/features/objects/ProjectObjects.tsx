@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { useAuth } from "../../app/auth";
 import { ReuseDocument } from "./ReuseDocument";
-import type { SourceItem } from "../../types/projectObjects";
+import type { SourceItem } from "../../../shared/contracts/projectObjects";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router";
 import { useProject } from "../../app/project";
 import { PageHead, InlineError, LoadingState, fmtDate, StatusBadge } from "../../components/ui/ui";
 import { objectActions, objectPage } from "../../lib/projectObjects";
-import type { ObjectView, ProjectItem } from "../../types/projectObjects";
+import type { ObjectView, ProjectItem } from "../../../shared/contracts/projectObjects";
 import "./objects.css";
 
 function ObjectRow({ item, reuse }: { item: ProjectItem; reuse?: (item: SourceItem) => void }) {

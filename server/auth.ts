@@ -1,6 +1,6 @@
 // Local workspace identity and the request identity interface used by the API.
 import type http from "node:http";
-import type { User } from "../src/types/project.ts";
+import type { User } from "../shared/contracts/project.ts";
 
 export interface AuthResult {
   user: User;

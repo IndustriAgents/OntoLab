@@ -1,8 +1,8 @@
 // Fixture-specific assertions plus stored-answer revalidation with the current guard.
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve, join } from "node:path";
-import type { ConversationMessage, Conversation } from "../../src/types/project.ts";
-import type { ChatEvent } from "../../src/types/graphChat.ts";
+import type { ConversationMessage, Conversation } from "../../shared/contracts/project.ts";
+import type { ChatEvent } from "../../shared/contracts/graphChat.ts";
 import { answerSourceIssues } from "../../server/graphchat/sourceCheck.ts";
 const out = resolve(process.env.EVIDENCE_OUTPUT || "output/research-e2e-answer-grounding");
 const answers = JSON.parse(await readFile(join(out, "answers.json"), "utf8")) as {

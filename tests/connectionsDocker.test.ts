@@ -1,9 +1,9 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { seedGraphFixtures, fixtureConnections } from "../scripts/graph-connection-fixtures.ts";
 import { startApp, type TestApp } from "./helpers.ts";
-import type { GraphConnection, GraphPublication } from "../src/types/connections.ts";
-import type { Project, Conversation } from "../src/types/project.ts";
-import type { ChatEvent } from "../src/types/graphChat.ts";
+import type { GraphConnection, GraphPublication } from "../shared/contracts/connections.ts";
+import type { Project, Conversation } from "../shared/contracts/project.ts";
+import type { ChatEvent } from "../shared/contracts/graphChat.ts";
 import type { ExternalResult } from "../src/lib/connectionsApi.ts";
 
 describe.skipIf(!process.env.TEST_GRAPH_DBS)("real Docker graph databases", () => {

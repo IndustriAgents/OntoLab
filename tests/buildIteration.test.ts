@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { startApp, driveRun, type Client, type TestApp } from "./helpers.ts";
-import type { Project, ProjectDocument, RevisionWithContent, RunView } from "../src/types/project.ts";
-import type { RunResearch } from "../src/types/research.ts";
-import * as induction from "../server/services/induction.ts";
+import type { Project, ProjectDocument, RevisionWithContent, RunView } from "../shared/contracts/project.ts";
+import type { RunResearch } from "../shared/contracts/research.ts";
+import * as induction from "../server/modules/induction/induction.ts";
 import { ontologyBuildParams } from "../src/lib/ontologyBuild.ts";
 
 let app: TestApp;

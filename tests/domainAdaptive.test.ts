@@ -1,15 +1,15 @@
-import type { ABoxResult } from "../src/types/abox";
+import type { ABoxResult } from "../shared/contracts/abox";
 import { reconcileCandidates } from "../research/eval/archived/adaptiveReview";
 import { it, expect, vi } from "vitest";
 import { readFileSync } from "node:fs";
-import { parseTBox } from "../src/lib/ontology/tboxParser";
-import { compactRelationSchema } from "../server/services/compactRelationSchema";
-import { evidenceContext } from "../src/lib/evidenceContext";
+import { parseTBox } from "../shared/ontology/tboxParser";
+import { compactRelationSchema } from "../server/modules/extraction/compactRelationSchema";
+import { evidenceContext } from "../shared/domain/evidenceContext";
 import { existingPropertyFor } from "../server/proposedFacts";
-import { resumeExtraction } from "../server/services/extractionRetry";
-import { ProviderError } from "../server/providerErrors";
+import { resumeExtraction } from "../server/modules/extraction/extractionRetry";
+import { ProviderError } from "../server/integrations/llm/errors";
 import { relationRisks, literalRisk } from "../research/eval/archived/adaptiveReview";
-import type { StructuredCall } from "../server/structured";
+import type { StructuredCall } from "../server/integrations/llm/structured";
 
 const load = (name: string) => readFileSync("tests/fixtures/domains/" + name, "utf8");
 it.each([

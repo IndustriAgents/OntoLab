@@ -5,7 +5,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useProject } from "../../app/project";
 import { useAuth } from "../../app/auth";
 import { api, qk } from "../../lib/projectApi";
-import type { EmbeddingsChoice, NliChoice, ProjectSettings } from "../../types/project";
+import type { EmbeddingsChoice, NliChoice, ProjectSettings } from "../../../shared/contracts/project";
 import { InlineError } from "../../components/ui/ui";
 import "./projectSettings.css";
 

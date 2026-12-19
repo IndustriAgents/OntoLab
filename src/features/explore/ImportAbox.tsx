@@ -5,13 +5,13 @@
 
 import { useRef, useState } from "react";
 import { api } from "../../lib/projectApi";
-import { parseABoxTurtle } from "../../lib/ontology/aboxFromTurtle";
-import { mergeAboxes } from "../../lib/ontology/aboxMerge";
-import { localName } from "../../lib/ontology/iri";
+import { parseABoxTurtle } from "../../../shared/ontology/aboxFromTurtle";
+import { mergeAboxes } from "../../../shared/ontology/aboxMerge";
+import { localName } from "../../../shared/ontology/iri";
 import { Modal, StatusBadge } from "../../components/ui/ui";
 import { IconUpload } from "../../components/icons";
-import type { ABoxResult } from "../../types/abox";
-import type { TBoxModel } from "../../types/tbox";
+import type { ABoxResult } from "../../../shared/contracts/abox";
+import type { TBoxModel } from "../../../shared/contracts/tbox";
 
 const ACCEPT = ".ttl,.n3,.nt,.nq,.trig,.rdf,.owl,.xml,.jsonld,.json";
 const TURTLE_RE = /\.(ttl|n3|nt)$/i;

@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import cytoscape, { type Core, type ElementDefinition } from "cytoscape";
 import fcose from "cytoscape-fcose";
 import dagre from "cytoscape-dagre";
-import type { GraphModel } from "../../lib/graph";
+import type { GraphModel } from "../../../shared/domain/graph";
 import type { Visuals } from "../../lib/colorize";
 import { buildStylesheet, LAYOUTS, LARGE_GRAPH, type EdgeLabelMode } from "../../lib/cytoStyle";
 

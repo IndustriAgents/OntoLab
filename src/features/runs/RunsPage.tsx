@@ -15,7 +15,7 @@ import { useProject } from "../../app/project";
 import { useModelChoice, selectProps } from "../../app/providers";
 import { api, qk } from "../../lib/projectApi";
 import { useAuth } from "../../app/auth";
-import type { ImpactReport, RunMode, RunOptions, RunView, TermProposal } from "../../types/project";
+import type { ImpactReport, RunMode, RunOptions, RunView, TermProposal } from "../../../shared/contracts/project";
 import { EstimateLine } from "../ontology/InducePanel";
 import { ProviderModelSelect } from "../../components/common/ProviderModelSelect";
 import { EmptyState, ErrorState, InlineError, LoadingState, PageHead, StatusBadge, fmtDate } from "../../components/ui/ui";
@@ -26,7 +26,7 @@ import { runOutcome, outcomeCopy } from "../../lib/runOutcome";
 import { ApiError } from "../../lib/http";
 import { BudgetRecovery } from "./BudgetRecovery";
 import { RunStages } from "./RunStages";
-import { runKindLabel } from "../../lib/runNavigation";
+import { runKindLabel } from "../../../shared/domain/runNavigation";
 import "./runs.css";
 import { RunInspector } from "../research/RunInspector";
 

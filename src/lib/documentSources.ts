@@ -1,5 +1,5 @@
-import type { ProjectDocument } from "../types/project";
-import { CHUNK_METHODS } from "./research";
+import type { ProjectDocument } from "../../shared/contracts/project";
+import { CHUNK_METHODS } from "../../shared/domain/research";
 import type { api } from "./projectApi";
 
 type SourceRecord = Pick<ProjectDocument, "id" | "name" | "variantOf">;

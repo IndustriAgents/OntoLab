@@ -7,8 +7,8 @@
 import { randomUUID } from "node:crypto";
 import type { Store, WorkerAccess } from "./store/types.ts";
 import type { Logger, ServiceCtx } from "./services/context.ts";
-import { advanceRun } from "./services/runs.ts";
-import { advanceEvaluation } from "./services/evaluations.ts";
+import { advanceRun } from "./modules/runs/runs.ts";
+import { advanceEvaluation } from "./modules/evaluation/evaluations.ts";
 import { MAX_ACTIVE_STEPS, WORKER_INTERVAL_MS } from "./config.ts";
 
 export interface WorkerHandle {

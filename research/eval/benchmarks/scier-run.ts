@@ -7,15 +7,15 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { parseArgs } from "node:util";
 import { ctxFor, drive } from "../harness.ts";
-import * as documents from "../../../server/services/documents.ts";
-import * as projects from "../../../server/services/projects.ts";
-import * as revisions from "../../../server/services/revisions.ts";
-import * as runs from "../../../server/services/runs.ts";
-import { stopSparqlPool } from "../../../server/services/sparqlPool.ts";
-import { resolveModel } from "../../../server/providers.ts";
-import { callStructured } from "../../../server/structured.ts";
-import { parseTBox } from "../../../src/lib/ontology/tboxParser.ts";
-import type { ABoxResult } from "../../../src/types/abox.ts";
+import * as documents from "../../../server/modules/documents/documents.ts";
+import * as projects from "../../../server/modules/projects/projects.ts";
+import * as revisions from "../../../server/modules/revisions/revisions.ts";
+import * as runs from "../../../server/modules/runs/runs.ts";
+import { stopSparqlPool } from "../../../server/modules/answers/sparqlPool.ts";
+import { resolveModel } from "../../../server/integrations/llm/index.ts";
+import { callStructured } from "../../../server/integrations/llm/structured.ts";
+import { parseTBox } from "../../../shared/ontology/tboxParser.ts";
+import type { ABoxResult } from "../../../shared/contracts/abox.ts";
 
 const { values } = parseArgs({
   options: {

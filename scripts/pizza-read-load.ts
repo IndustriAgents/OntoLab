@@ -5,7 +5,7 @@ process.env.REVIEWED_SAMPLE = "1";
 process.env.MOCK_LLM = "0";
 process.env.STORE_MODE = "local";
 const { startApp } = await import("../tests/helpers.ts");
-const { stopSparqlPool } = await import("../server/services/sparqlPool.ts");
+const { stopSparqlPool } = await import("../server/modules/answers/sparqlPool.ts");
 const app = await startApp();
 try {
   const client = app.as("reader");

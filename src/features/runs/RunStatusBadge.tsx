@@ -1,4 +1,4 @@
-import type { RunStatus } from "../../types/project";
+import type { RunStatus } from "../../../shared/contracts/project";
 import { StatusBadge, type Tone } from "../../components/ui/ui";
 
 const LABEL: Record<RunStatus, [string, Tone]> = {

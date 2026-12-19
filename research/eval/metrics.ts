@@ -13,10 +13,10 @@
 //   requirements — similarity of generated to approved competency questions
 //   assistant   — answer accuracy by question type
 
-import type { ABoxIndividual, ABoxResult } from "../../src/types/abox.ts";
-import type { TBoxModel } from "../../src/types/tbox.ts";
-import { localName } from "../../src/lib/ontology/iri.ts";
-import { nameSimilarity, normalizeEntityName } from "../../src/lib/ontology/resolution.ts";
+import type { ABoxIndividual, ABoxResult } from "../../shared/contracts/abox.ts";
+import type { TBoxModel } from "../../shared/contracts/tbox.ts";
+import { localName } from "../../shared/ontology/iri.ts";
+import { nameSimilarity, normalizeEntityName } from "../../shared/ontology/resolution.ts";
 
 /* ───────────────────────── gold shapes ───────────────────────── */
 

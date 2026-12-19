@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { startApp, type TestApp, type Client } from "./helpers.ts";
-import type { Project, OntologyRevision, RevisionWithContent } from "../src/types/project.ts";
+import type { Project, OntologyRevision, RevisionWithContent } from "../shared/contracts/project.ts";
 import { WORKFLOWS, workflowSteps, workflowStep } from "../src/features/workflows/model.ts";
 
 let app: TestApp;

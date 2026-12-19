@@ -10,9 +10,9 @@ import { createApp } from "../server/app.ts";
 import { createLocalStore } from "../server/store/local.ts";
 import { startDocumentWorker } from "../server/documentWorker.ts";
 import { silentLogger } from "../server/services/context.ts";
-import { stopSparqlPool } from "../server/services/sparqlPool.ts";
-import type { ChatEvent } from "../src/types/graphChat.ts";
-import type { Project, ProjectDocument, RevisionWithContent, Conversation } from "../src/types/project.ts";
+import { stopSparqlPool } from "../server/modules/answers/sparqlPool.ts";
+import type { ChatEvent } from "../shared/contracts/graphChat.ts";
+import type { Project, ProjectDocument, RevisionWithContent, Conversation } from "../shared/contracts/project.ts";
 
 if (!process.argv.includes("--live")) throw new Error("Pass --live to use your Codex CLI login and account quota.");
 const root = await mkdtemp(join(tmpdir(), "ontolab-codex-graph-"));

@@ -4,14 +4,14 @@
 // says so; "Merge" moves every claim, its evidence and the incoming links to the
 // kept individual, and Undo takes it back.
 
-import { assessChanges } from "../../lib/knowledge/assessment";
-import type { TBoxModel } from "../../types/tbox";
+import { assessChanges } from "../../../shared/domain/knowledge/assessment";
+import type { TBoxModel } from "../../../shared/contracts/tbox";
 import { useMemo, useState } from "react";
-import type { ABoxResult } from "../../types/abox";
-import type { MergeCandidate, RevisionContent } from "../../types/project";
-import { assessIdentityChanges } from "../../lib/knowledge/changeSet";
-import { displayName } from "../../lib/ontology/resolution";
-import { localName } from "../../lib/ontology/iri";
+import type { ABoxResult } from "../../../shared/contracts/abox";
+import type { MergeCandidate, RevisionContent } from "../../../shared/contracts/project";
+import { assessIdentityChanges } from "../../../shared/domain/knowledge/changeSet";
+import { displayName } from "../../../shared/ontology/resolution";
+import { localName } from "../../../shared/ontology/iri";
 import { StatusBadge } from "../../components/ui/ui";
 
 const METHOD: Record<MergeCandidate["method"], string> = {

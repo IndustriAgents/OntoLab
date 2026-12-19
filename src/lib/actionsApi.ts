@@ -1,4 +1,4 @@
-import type { ActionResult } from "../types/actions";
+import type { ActionResult } from "../../shared/contracts/actions";
 import { request } from "./http";
 export const actionRequestId = () => crypto.randomUUID().replaceAll("-", "");
 export const runAction = (name: string, input: Record<string, unknown>, signal?: AbortSignal) =>

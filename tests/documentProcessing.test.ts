@@ -3,7 +3,7 @@ import { startApp, type TestApp, type Client } from "./helpers.ts";
 import { createLocalStore } from "../server/store/local.ts";
 import { startDocumentWorker } from "../server/documentWorker.ts";
 import { silentLogger } from "../server/services/context.ts";
-import type { DocumentText, ProjectDocument } from "../src/types/project.ts";
+import type { DocumentText, ProjectDocument } from "../shared/contracts/project.ts";
 
 let app: TestApp;
 let c: Client;

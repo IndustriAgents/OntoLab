@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { useProject } from "../../app/project";
-import { projectRequirements, requirementsHistory } from "../../lib/requirementsVersions";
+import { projectRequirements, requirementsHistory } from "../../../shared/domain/requirementsVersions";
 
 export function RequirementsSummary() {
   const { pid, project } = useProject();

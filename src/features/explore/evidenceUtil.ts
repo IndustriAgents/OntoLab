@@ -1,4 +1,4 @@
-import type { ABoxIndividual, EvidenceRef } from "../../types/abox";
+import type { ABoxIndividual, EvidenceRef } from "../../../shared/contracts/abox";
 
 /** Structured evidence, or legacy free-text evidence without a location. */
 export function legacyList(ind: ABoxIndividual): EvidenceRef[] {

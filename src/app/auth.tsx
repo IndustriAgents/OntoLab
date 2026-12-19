@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import type { ClientConfig } from "../types/project";
+import type { ClientConfig } from "../../shared/contracts/project";
 import { api } from "../lib/projectApi";
 
 interface WorkspaceState {

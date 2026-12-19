@@ -1,10 +1,10 @@
 import { createHash } from "node:crypto";
-import type { ABoxResult } from "../../../src/types/abox.ts";
-import type { TBoxModel } from "../../../src/types/tbox.ts";
-import { localName } from "../../../src/lib/ontology/iri.ts";
-import { typeClosure } from "../../../src/lib/ontology/hierarchy.ts";
-import { sourceMention } from "../../../server/sourceRelations.ts";
-import { locateQuoteDetailed } from "../../../src/lib/sourceQuote.ts";
+import type { ABoxResult } from "../../../shared/contracts/abox.ts";
+import type { TBoxModel } from "../../../shared/contracts/tbox.ts";
+import { localName } from "../../../shared/ontology/iri.ts";
+import { typeClosure } from "../../../shared/ontology/hierarchy.ts";
+import { sourceMention } from "../../../server/modules/extraction/sourceRelations.ts";
+import { locateQuoteDetailed } from "../../../shared/domain/sourceQuote.ts";
 
 const normalize = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
 const sentences = (text: string) =>

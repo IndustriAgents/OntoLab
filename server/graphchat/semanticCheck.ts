@@ -1,7 +1,7 @@
 import { answerSourceIssues } from "./sourceCheck.ts";
 import { resolveSemanticEdits } from "./semanticEdits.ts";
-import type { AnswerSemanticCheck, AnswerSemanticEdit, AgentUsage } from "../../src/types/graphChat.ts";
-import { callStructured, type StructuredCall } from "../structured.ts";
+import type { AnswerSemanticCheck, AnswerSemanticEdit, AgentUsage } from "../../shared/contracts/graphChat.ts";
+import { callStructured, type StructuredCall } from "../integrations/llm/structured.ts";
 
 /** Bounded model review of support, separate from human acceptance. Only exact,
  * non-overlapping draft edits with located evidence are applied; the existing

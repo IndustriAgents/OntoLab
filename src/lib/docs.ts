@@ -5,7 +5,7 @@
 // pdf.js is imported dynamically: it and its worker are ~1.4 MB, and most
 // sessions never open a PDF at all.
 
-import type { ExtractDoc } from "../types/abox";
+import type { ExtractDoc } from "../../shared/contracts/abox";
 import { parseDoc } from "./api";
 import { uid } from "./format";
 

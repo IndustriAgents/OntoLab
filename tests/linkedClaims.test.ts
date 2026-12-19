@@ -1,5 +1,5 @@
 import { it, expect } from "vitest";
-import { groundLinks, reconcileGraph, refreshGraph, type GraphSource, type Link } from "../server/services/linkedClaims.ts";
+import { groundLinks, reconcileGraph, refreshGraph, type GraphSource, type Link } from "../server/modules/evidence/linkedClaims.ts";
 const rules = {
   properties: ["part", "contains", "born"],
   inverse: { part: "contains", contains: "part" },
@@ -38,7 +38,7 @@ it("withdraws obsolete sources, reuses unchanged documents, and preserves compet
   await expect(refreshGraph(third, identified, "v2", async () => [])).rejects.toThrow("Incomplete");
 });
 it("invalidates cached links on a model change and rejects invalid identities", async () => {
-  const { updateLinkedClaims } = await import("../server/services/linkedClaims.ts");
+  const { updateLinkedClaims } = await import("../server/modules/evidence/linkedClaims.ts");
   const schema = {
     baseIri: "urn:test:",
     prefixes: {},

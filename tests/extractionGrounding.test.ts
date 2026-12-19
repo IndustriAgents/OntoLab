@@ -1,9 +1,9 @@
 import { beforeEach, expect, it, vi } from "vitest";
 const { call } = vi.hoisted(() => ({ call: vi.fn() }));
-vi.mock("../server/structured.ts", () => ({ callStructured: call }));
+vi.mock("../server/integrations/llm/structured.ts", () => ({ callStructured: call }));
 import { extractABox } from "../research/eval/archived/extract.ts";
-import { parseTBox } from "../src/lib/ontology/tboxParser.ts";
-import { resolveEvidence } from "../server/services/evidence.ts";
+import { parseTBox } from "../shared/ontology/tboxParser.ts";
+import { resolveEvidence } from "../server/modules/evidence/evidence.ts";
 const tbox = parseTBox(
   "@prefix :<urn:test:>. @prefix owl:<http://www.w3.org/2002/07/owl#>. :Tool a owl:Class. :version a owl:DatatypeProperty.",
 );
@@ -126,7 +126,7 @@ it("locates a later-page quote in a multi-page chunk with UTF-16 offsets", () =>
 });
 
 it("matches PDF-wrapped identifiers and dates without changing digits or inline hyphens", async () => {
-  const { locateQuote } = await import("../src/lib/sourceQuote.ts");
+  const { locateQuote } = await import("../shared/domain/sourceQuote.ts");
   const text = "For DateAnd-\nTimeOfDayDataType, the date is LD#2177-11-\n30. Real-time control.";
   const hit = locateQuote("For DateAndTimeOfDayDataType, the date is LD#2177-11-30.", text);
   expect(hit).toEqual({ start: 0, end: text.indexOf(" Real-time") });
@@ -136,7 +136,7 @@ it("matches PDF-wrapped identifiers and dates without changing digits or inline 
 });
 
 it("does not mark a partial quote located when an elided segment was invented", async () => {
-  const { locateQuote } = await import("../src/lib/sourceQuote.ts");
+  const { locateQuote } = await import("../shared/domain/sourceQuote.ts");
   const text = "The test used room temperature and the method needs evaluation.";
   expect(locateQuote("The test used room temperature … showed a 99% improvement", text)).toBeNull();
   expect(locateQuote("The test used room temperature … invented middle … method needs evaluation", text)).toBeNull();
@@ -194,7 +194,7 @@ it.each([
 });
 
 it("retains each list member's source mentions when merging into canonical entities", async () => {
-  const { mergeAboxes } = await import("../src/lib/ontology/aboxMerge.ts");
+  const { mergeAboxes } = await import("../shared/ontology/aboxMerge.ts");
   const schema = parseTBox("@prefix :<urn:test:>. @prefix owl:<http://www.w3.org/2002/07/owl#>. :Tool a owl:Class. :Task a owl:Class. :supports a owl:ObjectProperty.");
   const quote = "Ada and Bo support QA.";
   const prior = { individuals: [{ id: "qa", label: "Quality assurance", classUri: "urn:test:Task" }] };
@@ -219,7 +219,7 @@ it("retains each list member's source mentions when merging into canonical entit
 });
 
 it("retains two differently worded mentions that share one canonical edge and quotation", async () => {
-  const { mergeEvidence } = await import("../src/lib/ontology/aboxMerge.ts");
+  const { mergeEvidence } = await import("../shared/ontology/aboxMerge.ts");
   const source = { status: "verified" as const, documentId: "paper", chunkId: "c1", start: 5, end: 48, quote: "LP (linear programming) supports scheduling." };
   const full = { ...source, mentions: { subject: "linear programming", object: "scheduling" } };
   const alias = { ...source, mentions: { subject: "LP", object: "scheduling" } };
@@ -227,7 +227,7 @@ it("retains two differently worded mentions that share one canonical edge and qu
 });
 
 it("grounds tokenized punctuation and a unique title expansion without changing source text", async () => {
-  const { assembleSourceRelations } = await import("../server/sourceRelations.ts");
+  const { assembleSourceRelations } = await import("../server/modules/extraction/sourceRelations.ts");
   const schema = parseTBox("@prefix :<urn:test:>. @prefix owl:<http://www.w3.org/2002/07/owl#>. :Entity a owl:Class. :p a owl:ObjectProperty.");
   const quote = "Clara Marie Bell was born on May 1 , 1980.";
   const row = { subject: "Clara M. Bell", subjectId: "bell", subjectType: "urn:test:Entity", propUri: "urn:test:p",

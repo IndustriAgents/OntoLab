@@ -1,5 +1,5 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import type { GenerationTokenBudget } from "../../src/types/research.ts";
+import type { GenerationTokenBudget } from "../../shared/contracts/research.ts";
 import { HttpError } from "../http.ts";
 import { generationCounter } from "./tokenization.ts";
 import { codexContextLimit, isCliProvider } from "../cli/catalog.ts";

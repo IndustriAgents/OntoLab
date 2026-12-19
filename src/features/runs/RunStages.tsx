@@ -1,4 +1,4 @@
-import type { RunStepKind, RunView } from "../../types/project";
+import type { RunStepKind, RunView } from "../../../shared/contracts/project";
 import { IconCheck } from "../../components/icons";
 
 const LABELS: Record<RunStepKind, string> = {

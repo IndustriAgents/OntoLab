@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { request } from "../../lib/http";
 import { ErrorState, InlineError, LoadingState } from "../../components/ui/ui";
-import type { Project } from "../../types/project";
+import type { Project } from "../../../shared/contracts/project";
 import "./agent.css";
 interface Connection {
   id: string;

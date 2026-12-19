@@ -9,7 +9,7 @@ import {
   type Citation,
   type EvidenceQuestion,
   type EvidenceTerm,
-} from "../../lib/tboxEvidence";
+} from "../../../shared/domain/tboxEvidence";
 import { ErrorState, InlineError, LoadingState, Modal, StatusBadge, fmtDate } from "../../components/ui/ui";
 import { useEvidenceViewer } from "../evidence/useEvidence";
 import { RunInspector } from "./RunInspector";

@@ -11,7 +11,7 @@
 
 import { tokenSpans } from "./tokenSplitting.ts";
 import { embeddingCounter, embeddingProfile, embeddingProfiles } from "./tokenization.ts";
-import type { EmbeddingProfile } from "../../src/types/research.ts";
+import type { EmbeddingProfile } from "../../shared/contracts/research.ts";
 import { createHash } from "node:crypto";
 import {
   EMBEDDINGS_BACKEND,
@@ -22,7 +22,7 @@ import {
   MODEL_CACHE_DIR,
   type EmbeddingsBackend,
 } from "../config.ts";
-import { postJson } from "../providers.ts";
+import { postJson } from "../integrations/llm/index.ts";
 import { tokenize } from "../store/search.ts";
 
 export interface Embedder {

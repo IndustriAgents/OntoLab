@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { startApp, driveRun, type Client, type TestApp } from "./helpers.ts";
-import type { ChunkSettings, ChunkExperiment, TokenChunkSettings, RunResearch } from "../src/types/research.ts";
-import type { ProjectDocument, RunView, DocumentText } from "../src/types/project.ts";
-import { chunkSettingsKey } from "../src/lib/research.ts";
-import { chunkEmbeddingText } from "../server/services/vectorIndex.ts";
-import * as tokenChunking from "../server/services/tokenChunking.ts";
+import type { ChunkSettings, ChunkExperiment, TokenChunkSettings, RunResearch } from "../shared/contracts/research.ts";
+import type { ProjectDocument, RunView, DocumentText } from "../shared/contracts/project.ts";
+import { chunkSettingsKey } from "../shared/domain/research.ts";
+import { chunkEmbeddingText } from "../server/modules/retrieval/vectorIndex.ts";
+import * as tokenChunking from "../server/modules/documents/tokenChunking.ts";
 let app: TestApp;
 let c: Client;
 let pid: string;

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { driveRun, type TestApp } from "./helpers.ts";
-import type { Project, ProjectDocument, RevisionWithContent, RunView } from "../src/types/project";
+import type { Project, ProjectDocument, RevisionWithContent, RunView } from "../shared/contracts/project";
 export const fixture = (file: string) => readFileSync(new URL("./fixtures/pizza/" + file, import.meta.url), "utf8");
 export async function seedPizza(app: TestApp, { menus = true, owner = "alice" }: { menus?: boolean; owner?: string } = {}) {
   const c = app.as(owner),

@@ -1,12 +1,12 @@
 import { beforeEach, expect, it, vi } from "vitest";
 const { run, listDocuments, readSources } = vi.hoisted(() => ({ run: vi.fn(), listDocuments: vi.fn(), readSources: vi.fn() }));
 vi.mock("../server/graphchat/turn.ts", () => ({ runTurn: run }));
-vi.mock("../server/services/sourceRetrieval.ts", async (original) => ({ ...(await original<object>()), savedSources: readSources }));
+vi.mock("../server/modules/evidence/sourceRetrieval.ts", async (original) => ({ ...(await original<object>()), savedSources: readSources }));
 import { executeGraphAnswer } from "../server/services/graphChat.ts";
 import { silentLogger, type ServiceCtx } from "../server/services/context.ts";
 import type { GraphBackend } from "../server/graphchat/backend.ts";
-import type { Project, RevisionWithContent } from "../src/types/project.ts";
-import type { ChatEvent } from "../src/types/graphChat.ts";
+import type { Project, RevisionWithContent } from "../shared/contracts/project.ts";
+import type { ChatEvent } from "../shared/contracts/graphChat.ts";
 
 const ctx = {
   store: { documents: { list: listDocuments } },

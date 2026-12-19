@@ -1,9 +1,9 @@
 // Verify the manual-edit round-trip: ABox -> Turtle -> parseABoxTurtle -> ABox.
 // Run: npx tsx scripts/edit-check.ts
-import { serializeABox } from "../src/lib/ontology/aboxSerializer.ts";
-import { parseABoxTurtle } from "../src/lib/ontology/aboxFromTurtle.ts";
-import type { TBoxModel } from "../src/types/tbox.ts";
-import type { ABoxResult } from "../src/types/abox.ts";
+import { serializeABox } from "../shared/ontology/aboxSerializer.ts";
+import { parseABoxTurtle } from "../shared/ontology/aboxFromTurtle.ts";
+import type { TBoxModel } from "../shared/contracts/tbox.ts";
+import type { ABoxResult } from "../shared/contracts/abox.ts";
 
 const C = "http://ex/onto#";
 const XSD = "http://www.w3.org/2001/XMLSchema#";

@@ -1,19 +1,19 @@
 import { checkAnswerSources } from "./sourceCheck.ts";
 import { checkAnswerSemantics } from "./semanticCheck.ts";
-import type { AnswerSourceCheck, AnswerSemanticCheck } from "../../src/types/graphChat.ts";
-import { citedReferences } from "../../src/lib/answerCitations.ts";
+import type { AnswerSourceCheck, AnswerSemanticCheck } from "../../shared/contracts/graphChat.ts";
+import { citedReferences } from "../../shared/domain/answerCitations.ts";
 // One graph-chat turn: the model answers by calling tools (SPARQL on the
 // chosen graph, document-passage search, and the backend's lookups); every
 // query is streamed to the UI and kept, and an evidence graph is built from
 // the queries the answer cites. Ported from kg_chatbot's agent/turn.ts and
 // agent/tools.ts.
 
-import type { AgentUsage, ChatEvent, EvidenceGraph, SparqlRun, ToolCall, TraceItem } from "../../src/types/graphChat.ts";
-import type { DocumentChunk } from "../../src/types/project.ts";
-import type { ChatMessage, ProviderId } from "../providers.ts";
+import type { AgentUsage, ChatEvent, EvidenceGraph, SparqlRun, ToolCall, TraceItem } from "../../shared/contracts/graphChat.ts";
+import type { DocumentChunk } from "../../shared/contracts/project.ts";
+import type { ChatMessage, ProviderId } from "../integrations/llm/index.ts";
 import { MAX_TOOL_ROUNDS } from "../config.ts";
 import type { GraphBackend, LlmTool } from "./backend.ts";
-import { passageCitation } from "../services/sourceRetrieval.ts";
+import { passageCitation } from "../modules/evidence/sourceRetrieval.ts";
 import { buildEvidence } from "./evidence.ts";
 import { runLoop } from "./loop.ts";
 import { runSparql, sparqlResultForLlm, toDto, type RunRecord } from "./sparql.ts";

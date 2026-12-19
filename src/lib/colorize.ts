@@ -1,4 +1,4 @@
-import type { GraphModel } from "./graph";
+import type { GraphModel } from "../../shared/domain/graph";
 
 export const MONO = "__mono__";
 export const DEGREE = "__degree__";

@@ -3,10 +3,10 @@ import assert from "node:assert/strict";
 import { mkdir, writeFile, rm } from "node:fs/promises";
 import { resolve } from "node:path";
 import { chromium, type Locator } from "playwright";
-import type { EvidenceRef } from "../src/types/abox.ts";
-import type { Conversation, DocumentText, Project, ProjectDocument, RevisionWithContent, RunView } from "../src/types/project.ts";
-import type { CorpusPlan } from "../src/types/corpus.ts";
-import { listFacts } from "../src/lib/ontology/factReview.ts";
+import type { EvidenceRef } from "../shared/contracts/abox.ts";
+import type { Conversation, DocumentText, Project, ProjectDocument, RevisionWithContent, RunView } from "../shared/contracts/project.ts";
+import type { CorpusPlan } from "../shared/contracts/corpus.ts";
+import { listFacts } from "../shared/ontology/factReview.ts";
 
 process.env.MOCK_LLM = "1";
 process.env.EMBEDDINGS_BACKEND = "hash";

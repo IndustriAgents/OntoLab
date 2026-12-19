@@ -1,16 +1,16 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { Parser } from "n3";
-import { repairModule } from "../server/services/inductionRepair.ts";
-import { runStep } from "../server/services/induction.ts";
-import { TruncatedOutputError } from "../server/providers.ts";
+import { repairModule } from "../server/modules/induction/inductionRepair.ts";
+import { runStep } from "../server/modules/induction/induction.ts";
+import { TruncatedOutputError } from "../server/integrations/llm/index.ts";
 import type { ServiceCtx } from "../server/services/context.ts";
-import type { ExtractionRun, JobCheckpoint, Project } from "../src/types/project.ts";
+import type { ExtractionRun, JobCheckpoint, Project } from "../shared/contracts/project.ts";
 import { HttpError } from "../server/http.ts";
 import { checkGenerationRequest, withGenerationBudget } from "../server/ml/generationBudget.ts";
-import type { StructuredCall } from "../server/structured.ts";
+import type { StructuredCall } from "../server/integrations/llm/structured.ts";
 
 const structured = vi.hoisted(() => vi.fn());
-vi.mock("../server/structured.ts", () => ({ callStructured: structured }));
+vi.mock("../server/integrations/llm/structured.ts", () => ({ callStructured: structured }));
 const usage = { input_tokens: 100, output_tokens: 20 };
 const call = { provider: "mock" as const, model: "mock-1" };
 beforeEach(() => {

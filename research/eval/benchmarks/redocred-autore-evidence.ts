@@ -4,11 +4,11 @@ import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
 import { FACT_ACCEPT_THRESHOLD, MODEL_CACHE_DIR, NLI_LOCAL_MODEL, nliReviewThreshold } from "../../../server/config.ts";
 import { repairSourceQuotes } from "../archived/quoteRepair.ts";
-import { resolveEvidence } from "../../../server/services/evidence.ts";
-import { contextAround, verifyAbox } from "../../../server/services/verification.ts";
+import { resolveEvidence } from "../../../server/modules/evidence/evidence.ts";
+import { contextAround, verifyAbox } from "../../../server/modules/review/verification.ts";
 import { localScorer, premiseWindows } from "../../../server/ml/nli.ts";
-import type { ABoxResult } from "../../../src/types/abox.ts";
-import type { TBoxModel } from "../../../src/types/tbox.ts";
+import type { ABoxResult } from "../../../shared/contracts/abox.ts";
+import type { TBoxModel } from "../../../shared/contracts/tbox.ts";
 import { usageTrace } from "./luna-usage.ts";
 
 type Triple = [string, string, string];

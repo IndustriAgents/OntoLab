@@ -23,9 +23,9 @@ import type {
   TableSpan,
   StoredValidationReport,
   User,
-} from "../../src/types/project.ts";
+} from "../../shared/contracts/project.ts";
 import type { ConnectionRepo } from "../connections/types.ts";
-import type { Evaluation, EvaluationSummary } from "../../src/types/evaluation.ts";
+import type { Evaluation, EvaluationSummary } from "../../shared/contracts/evaluation.ts";
 
 export interface EvaluationRepo {
   list(projectId: string): Promise<EvaluationSummary[]>;

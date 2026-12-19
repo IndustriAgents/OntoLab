@@ -1,16 +1,16 @@
 /** Bounded external authoring, with server-owned evidence and review metadata. */
-import type { ABoxResult, EvidenceRef, ABoxIndividual, FactReview } from "../../src/types/abox.ts";
-import type { DocumentChunk, RevisionContent } from "../../src/types/project.ts";
-import type { CorpusPlan } from "../../src/types/corpus.ts";
+import type { ABoxResult, EvidenceRef, ABoxIndividual, FactReview } from "../../shared/contracts/abox.ts";
+import type { DocumentChunk, RevisionContent } from "../../shared/contracts/project.ts";
+import type { CorpusPlan } from "../../shared/contracts/corpus.ts";
 import type { ServiceCtx } from "../services/context.ts";
 import { iso } from "../services/context.ts";
-import { requireCorpus, planUpdate } from "../services/corpora.ts";
-import { requireRevision, createRevision } from "../services/revisions.ts";
-import { locateQuote } from "../services/evidence.ts";
-import { tboxOf } from "../services/ontology.ts";
-import { validateABox } from "../../src/lib/ontology/aboxValidator.ts";
-import { mergeAboxes } from "../../src/lib/ontology/aboxMerge.ts";
-import { withoutSources, preserveCorpusDecisions, respectCorpusEdits } from "../../src/lib/corpusGraph.ts";
+import { requireCorpus, planUpdate } from "../modules/corpus/corpora.ts";
+import { requireRevision, createRevision } from "../modules/revisions/revisions.ts";
+import { locateQuote } from "../modules/evidence/evidence.ts";
+import { tboxOf } from "../modules/ontology/ontology.ts";
+import { validateABox } from "../../shared/ontology/aboxValidator.ts";
+import { mergeAboxes } from "../../shared/ontology/aboxMerge.ts";
+import { withoutSources, preserveCorpusDecisions, respectCorpusEdits } from "../../shared/domain/corpusGraph.ts";
 import { HttpError } from "../http.ts";
 import { digest, readState, writeState, stale } from "./state.ts";
 

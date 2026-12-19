@@ -6,7 +6,7 @@ import { ProviderModelSelect } from "../../components/common/ProviderModelSelect
 import { InlineError } from "../../components/ui/ui";
 import { evaluationApi, evaluationKeys } from "../../lib/evaluationApi";
 import type { ProviderId } from "../../lib/api";
-import type { Evaluation, EvaluationQuestion, EvaluationSetup } from "../../types/evaluation";
+import type { Evaluation, EvaluationQuestion, EvaluationSetup } from "../../../shared/contracts/evaluation";
 import { questionRow } from "./evaluationUi";
 
 export function ComparisonSetup({

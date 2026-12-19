@@ -11,14 +11,14 @@
 //   alignment    — precision/recall against a reference alignment (OAEI format)
 //   extension    — recovery of held-out terms, duplicates, unintended entailments
 
-import type { ABoxResult, FactReview } from "../../src/types/abox.ts";
-import type { TBoxModel } from "../../src/types/tbox.ts";
-import { localName } from "../../src/lib/ontology/iri.ts";
-import { reasonModules } from "../../src/lib/ontology/reasoner/index.ts";
-import { addTBoxAxioms, AxiomSet } from "../../src/lib/ontology/reasoner/axioms.ts";
-import { runRL } from "../../src/lib/ontology/reasoner/rl.ts";
-import { statusOf } from "../../src/lib/ontology/factReview.ts";
-import { sparqlIris } from "../../server/services/answerability.ts";
+import type { ABoxResult, FactReview } from "../../shared/contracts/abox.ts";
+import type { TBoxModel } from "../../shared/contracts/tbox.ts";
+import { localName } from "../../shared/ontology/iri.ts";
+import { reasonModules } from "../../shared/ontology/reasoner/index.ts";
+import { addTBoxAxioms, AxiomSet } from "../../shared/ontology/reasoner/axioms.ts";
+import { runRL } from "../../shared/ontology/reasoner/rl.ts";
+import { statusOf } from "../../shared/ontology/factReview.ts";
+import { sparqlIris } from "../../server/modules/answers/answerability.ts";
 import { alignIndividuals, FUZZY, matchNames, normValue, prf, termName, termSimilarity, type GoldAbox, type Prf } from "./metrics.ts";
 
 /* ───────────────────────── name mapping ───────────────────────── */

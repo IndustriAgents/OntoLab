@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { extractABox } from "../research/eval/archived/extract.ts";
-import { parseTBox } from "../src/lib/ontology/tboxParser.ts";
-import type { StructuredCall } from "../server/structured.ts";
+import { parseTBox } from "../shared/ontology/tboxParser.ts";
+import type { StructuredCall } from "../server/integrations/llm/structured.ts";
 
 const tbox = parseTBox(`@prefix :<https://plant.example/#>.
 @prefix owl:<http://www.w3.org/2002/07/owl#>.

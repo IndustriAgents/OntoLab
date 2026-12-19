@@ -1,17 +1,17 @@
-import type { GraphReadContext } from "../../src/types/connections.ts";
+import type { GraphReadContext } from "../../shared/contracts/connections.ts";
 // Where graph chat's queries run. Two backends answer the same calls:
 //   project — the revision's own graph (T-Box + A-Box) in the in-process
 //             SPARQL worker; nothing to install;
 //   graphdb — a GraphDB repository through GraphDB's MCP server (graphdb.ts).
 
-import type { GraphSource, QueryKind } from "../../src/types/graphChat.ts";
-import type { RevisionWithContent } from "../../src/types/project.ts";
-import type { TBoxModel } from "../../src/types/tbox.ts";
-import { serializeABox } from "../../src/lib/ontology/aboxSerializer.ts";
-import type { ReviewPolicy } from "../../src/lib/ontology/factReview.ts";
-import { graphAbox, graphKey } from "../services/ontology.ts";
-import { mergedGraphTurtle } from "../extract.ts";
-import { querySparqlTyped } from "../services/sparqlPool.ts";
+import type { GraphSource, QueryKind } from "../../shared/contracts/graphChat.ts";
+import type { RevisionWithContent } from "../../shared/contracts/project.ts";
+import type { TBoxModel } from "../../shared/contracts/tbox.ts";
+import { serializeABox } from "../../shared/ontology/aboxSerializer.ts";
+import type { ReviewPolicy } from "../../shared/ontology/factReview.ts";
+import { graphAbox, graphKey } from "../modules/ontology/ontology.ts";
+import { mergedGraphTurtle } from "../modules/extraction/extract.ts";
+import { querySparqlTyped } from "../modules/answers/sparqlPool.ts";
 import { COMMON_PREFIXES, localName, PrefixMap, type Binding, type Triple } from "./rdf.ts";
 
 export type QueryOutcome = { ok: true; vars: string[]; rows: Binding[]; total: number; triples?: Triple[] } | { ok: false; error: string };

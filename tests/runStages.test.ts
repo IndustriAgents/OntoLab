@@ -2,7 +2,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { RunStages } from "../src/features/runs/RunStages";
-import type { RunView } from "../src/types/project";
+import type { RunView } from "../shared/contracts/project";
 const steps = [
   { key: "terms:1", kind: "terms", label: "First topic" },
   { key: "terms:2", kind: "terms", label: "Second topic" },

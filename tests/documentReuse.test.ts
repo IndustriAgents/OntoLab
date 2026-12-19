@@ -3,9 +3,9 @@ import { startApp } from "./helpers";
 import { seedPizza } from "./pizzaFixture";
 import { createLocalStore } from "../server/store/local";
 import { silentLogger } from "../server/services/context";
-import { reuseDocument } from "../server/services/documentReuse";
+import { reuseDocument } from "../server/modules/documents/documentReuse";
 import { MAX_UPLOAD_BYTES } from "../server/config";
-import type { ProjectDocument, Project } from "../src/types/project";
+import type { ProjectDocument, Project } from "../shared/contracts/project";
 import type { CorpusUpload } from "../src/lib/corpusApi";
 
 it("reuses exact Pizza bytes only from the authorized parent and never moves a previous head", async () => {

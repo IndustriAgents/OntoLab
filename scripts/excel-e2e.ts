@@ -4,7 +4,7 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { chromium } from "playwright";
 import { utils, write } from "xlsx";
-import type { DocumentText, ProjectDocument } from "../src/types/project.ts";
+import type { DocumentText, ProjectDocument } from "../shared/contracts/project.ts";
 
 process.env.MOCK_LLM = "1";
 process.env.PARSER_URL = "";

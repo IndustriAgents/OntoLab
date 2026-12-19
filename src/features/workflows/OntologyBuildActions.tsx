@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useProject } from "../../app/project";
 import { api, qk } from "../../lib/projectApi";
 import { findOntologyBuild, ontologyBuildParams } from "../../lib/ontologyBuild";
-import type { OntologyRevision } from "../../types/project";
+import type { OntologyRevision } from "../../../shared/contracts/project";
 import { InlineError, LoadingState } from "../../components/ui/ui";
 
 export function OntologyBuildActions({

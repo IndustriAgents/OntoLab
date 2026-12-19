@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { startApp, type Client, type TestApp } from "./helpers.ts";
-import type { Project } from "../src/types/project.ts";
+import type { Project } from "../shared/contracts/project.ts";
 
 let app: TestApp;
 let alice: Client;

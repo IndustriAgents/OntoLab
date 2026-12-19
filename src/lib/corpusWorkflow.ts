@@ -1,4 +1,4 @@
-import type { CorpusPlan } from "../types/corpus";
+import type { CorpusPlan } from "../../shared/contracts/corpus";
 
 /** Describe the work the actual plan will perform, including explicit reprocessing. */
 export function corpusPlanSummary(plan: CorpusPlan): string {

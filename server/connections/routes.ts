@@ -1,5 +1,5 @@
 import type { Router } from "../router.ts";
-import type { RouteCtx } from "../app.ts";
+import type { RouteCtx } from "../api/context.ts";
 import {
   connectionDto,
   saveConnection,

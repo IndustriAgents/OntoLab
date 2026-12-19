@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { callStructured } from "../server/structured.ts";
+import { callStructured } from "../server/integrations/llm/structured.ts";
 import { withGenerationBudget } from "../server/ml/generationBudget.ts";
 import { defaultGenerationBudget } from "../server/ml/tokenization.ts";
-import { defaultOutputTokens, geminiThinkingConfig } from "../src/lib/generationLimits.ts";
+import { defaultOutputTokens, geminiThinkingConfig } from "../shared/domain/generationLimits.ts";
 
 const call = {
   provider: "gemini" as const,

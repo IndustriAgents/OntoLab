@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { api, qk } from "../../lib/projectApi";
-import type { ProjectDocument } from "../../types/project";
+import type { ProjectDocument } from "../../../shared/contracts/project";
 import { errorMessage, StatusBadge } from "../../components/ui/ui";
 
 export const processingPoll = (q: { state: { data?: ProjectDocument[] } }) =>

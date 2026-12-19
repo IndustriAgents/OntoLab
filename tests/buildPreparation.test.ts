@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { startApp, type Client, type TestApp } from "./helpers.ts";
-import type { ProjectDocument, RunView } from "../src/types/project.ts";
-import type { ChunkExperiment, ChunkSettings } from "../src/types/research.ts";
+import type { ProjectDocument, RunView } from "../shared/contracts/project.ts";
+import type { ChunkExperiment, ChunkSettings } from "../shared/contracts/research.ts";
 import { documentsNeedingModel, prepareChunksForModel, savedGenerationModel } from "../src/lib/buildPreparation.ts";
 
 let app: TestApp;

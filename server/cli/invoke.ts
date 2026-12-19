@@ -7,14 +7,14 @@ import { join } from "node:path";
 import { promisify } from "node:util";
 import Ajv from "ajv";
 import { HttpError } from "../http.ts";
-import { ProviderError, TruncatedOutputError } from "../providerErrors.ts";
+import { ProviderError, TruncatedOutputError } from "../integrations/llm/errors.ts";
 import { executionSettings, cliConcurrency, onExecutionSettingsChange } from "../executionSettings.ts";
 import { checkGenerationRequest } from "../ml/generationBudget.ts";
-import { toStrictSchema, type JsonSchema } from "../schemas.ts";
+import { toStrictSchema, type JsonSchema } from "../modules/extraction/schemas.ts";
 import { cliBinary, cliModels, CLI_DEFINITIONS, localCliEnabled, validateCliReasoning, type CliProviderId } from "./catalog.ts";
 import { cliEnvironment, runCliProcess } from "./process.ts";
 import { prepareAgy } from "./agy.ts";
-import type { Parsed, Usage } from "../structured.ts";
+import type { Parsed, Usage } from "../integrations/llm/structured.ts";
 
 const exec = promisify(execFile);
 let occupied = 0;

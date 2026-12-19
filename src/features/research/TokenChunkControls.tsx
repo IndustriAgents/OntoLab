@@ -2,10 +2,10 @@ import { useEffect, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useModelChoice } from "../../app/providers";
 import { api } from "../../lib/projectApi";
-import type { ChunkSettings, GenerationTokenBudget } from "../../types/research";
+import type { ChunkSettings, GenerationTokenBudget } from "../../../shared/contracts/research";
 import { ProviderModelSelect } from "../../components/common/ProviderModelSelect";
 import { InlineError } from "../../components/ui/ui";
-import { DEFAULT_CONTEXT_TOKENS, defaultGenerationBudget as defaults } from "../../lib/generationLimits";
+import { DEFAULT_CONTEXT_TOKENS, defaultGenerationBudget as defaults } from "../../../shared/domain/generationLimits";
 import type { GenerationModelChoice } from "../../lib/buildPreparation";
 
 export function TokenChunkControls({

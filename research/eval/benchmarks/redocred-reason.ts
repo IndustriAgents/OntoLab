@@ -1,8 +1,8 @@
 // Read text-surface predictions only. Reference clusters and labels stay in the scorer.
 import { readFileSync } from "node:fs";
-import { parseTBox } from "../../../src/lib/ontology/tboxParser.ts";
-import { AxiomSet, addTBoxAxioms } from "../../../src/lib/ontology/reasoner/axioms.ts";
-import { reasonRL } from "../../../src/lib/ontology/reasoner/rl.ts";
+import { parseTBox } from "../../../shared/ontology/tboxParser.ts";
+import { AxiomSet, addTBoxAxioms } from "../../../shared/ontology/reasoner/axioms.ts";
+import { reasonRL } from "../../../shared/ontology/reasoner/rl.ts";
 
 const prefix = "http://www.wikidata.org/prop/direct/";
 const rules = parseTBox(readFileSync("research/benchmarks/tracks/knowledge-graph-extraction/re-docred/family-rules.ttl", "utf8"), undefined, {

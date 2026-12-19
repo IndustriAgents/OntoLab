@@ -1,10 +1,10 @@
 // Synthetic in-memory benchmark. No generation, network or user data.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { parseTBox } from "../src/lib/ontology/tboxParser.ts";
-import { assessChanges } from "../src/lib/knowledge/assessment.ts";
-import { planLookup } from "../server/services/queryPlanning.ts";
-import type { ABoxResult } from "../src/types/abox.ts";
+import { parseTBox } from "../shared/ontology/tboxParser.ts";
+import { assessChanges } from "../shared/domain/knowledge/assessment.ts";
+import { planLookup } from "../server/modules/answers/queryPlanning.ts";
+import type { ABoxResult } from "../shared/contracts/abox.ts";
 
 const tbox = parseTBox(readFileSync("tests/fixtures/pizza/published-subset.ttl", "utf8"));
 const ns = "http://www.co-ode.org/ontologies/pizza/pizza.owl#";

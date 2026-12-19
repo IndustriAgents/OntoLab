@@ -1,4 +1,4 @@
-import { isOntologyRevision } from "../lib/runNavigation";
+import { isOntologyRevision } from "../../shared/domain/runNavigation";
 import { watchWorkspace } from "../lib/workspaceUpdates";
 // Project workspace state shared by every page of a project:
 //
@@ -14,13 +14,13 @@ import { watchWorkspace } from "../lib/workspaceUpdates";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocation, useSearchParams } from "react-router";
-import type { ABoxResult } from "../types/abox";
-import type { TBoxModel } from "../types/tbox";
-import type { OntoModule } from "../types/validation";
-import type { OntologyRevision, Project, RevisionContent, RevisionWithContent, RunView } from "../types/project";
+import type { ABoxResult } from "../../shared/contracts/abox";
+import type { TBoxModel } from "../../shared/contracts/tbox";
+import type { OntoModule } from "../../shared/contracts/validation";
+import type { OntologyRevision, Project, RevisionContent, RevisionWithContent, RunView } from "../../shared/contracts/project";
 import { api, qk } from "../lib/projectApi";
 import { ApiError, NetworkError } from "../lib/http";
-import { parseTBox, mergeTBox } from "../lib/ontology/tboxParser";
+import { parseTBox, mergeTBox } from "../../shared/ontology/tboxParser";
 import { rememberedOntology, rememberOntology, selectedOntology } from "../lib/ontologySelection";
 import { useUndoable } from "../hooks/useUndoable";
 

@@ -6,7 +6,7 @@ import { corpusApi, corpusKeys } from "../../lib/corpusApi";
 import { EmptyState, InlineError, LoadingState, PageHead } from "../../components/ui/ui";
 import { IconFile, IconGraph, IconOntology } from "../../components/icons";
 import { RunStatusBadge } from "../runs/RunStatusBadge";
-import { runWorkspaceHref } from "../../lib/runNavigation";
+import { runWorkspaceHref } from "../../../shared/domain/runNavigation";
 
 export function OntologyUsage({ revisionId }: { revisionId?: string }) {
   const { pid } = useProject();

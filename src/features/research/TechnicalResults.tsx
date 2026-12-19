@@ -1,4 +1,4 @@
-import type { TechnicalResult } from "../../types/research";
+import type { TechnicalResult } from "../../../shared/contracts/research";
 import { JsonDetails, ResultTable, saveJson } from "./ResearchResults";
 
 function shown(value: unknown): unknown {

@@ -1,11 +1,11 @@
 import { beforeEach, expect, it, vi } from "vitest";
 const { structured, loop } = vi.hoisted(() => ({ structured: vi.fn(), loop: vi.fn() }));
-vi.mock("../server/structured.ts", () => ({ callStructured: structured }));
+vi.mock("../server/integrations/llm/structured.ts", () => ({ callStructured: structured }));
 vi.mock("../server/graphchat/loop.ts", () => ({ runLoop: loop }));
 import { answerSourceIssues, checkAnswerSources, temporalFormulas } from "../server/graphchat/sourceCheck.ts";
 import { runTurn } from "../server/graphchat/turn.ts";
 import type { GraphBackend } from "../server/graphchat/backend.ts";
-import type { ChatEvent } from "../src/types/graphChat.ts";
+import type { ChatEvent } from "../shared/contracts/graphChat.ts";
 const sources = new Map([
   ["C1", "The reachability graph generated using PIPE tool takes Petri net as input. A Finite State Machine(FSM) is transformed."],
   ["C2", "The specification G ! ( controller.HOME = TRUE & controller.END = TRUE ) is true."],

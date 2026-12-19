@@ -1,10 +1,10 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve, join } from "node:path";
 import { createHash } from "node:crypto";
-import { locateQuote } from "../../src/lib/sourceQuote.ts";
-import type { FactRow } from "../../src/lib/ontology/factReview.ts";
-import type { ABoxResult } from "../../src/types/abox.ts";
-import type { DocumentText } from "../../src/types/project.ts";
+import { locateQuote } from "../../shared/domain/sourceQuote.ts";
+import type { FactRow } from "../../shared/ontology/factReview.ts";
+import type { ABoxResult } from "../../shared/contracts/abox.ts";
+import type { DocumentText } from "../../shared/contracts/project.ts";
 const out = resolve(process.env.EVIDENCE_OUTPUT || "output/research-e2e-title-repair");
 const read = async <T>(p: string) => JSON.parse(await readFile(join(out, p), "utf8")) as T;
 const state = await read<{ documents: { id: string; name: string; sha256: string }[] }>("state.json");

@@ -1,7 +1,7 @@
 // Automatic document processing is independent of the optional extraction worker.
 import { randomUUID } from "node:crypto";
 import type { Store } from "./store/types.ts";
-import { processDocument } from "./services/documents.ts";
+import { processDocument } from "./modules/documents/documents.ts";
 import type { Logger, ServiceCtx } from "./services/context.ts";
 
 export function startDocumentWorker(store: Store, log: Logger, opts: { autoStart?: boolean; intervalMs?: number; now?: () => Date } = {}) {

@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { corpusApi, corpusKeys } from "../../lib/corpusApi";
 import { qk } from "../../lib/projectApi";
-import type { SourceItem } from "../../types/projectObjects";
+import type { SourceItem } from "../../../shared/contracts/projectObjects";
 import { Modal, InlineError, LoadingState } from "../../components/ui/ui";
 
 export function ReuseDocument({ source, destination, close }: { source: SourceItem; destination: string | null; close: () => void }) {

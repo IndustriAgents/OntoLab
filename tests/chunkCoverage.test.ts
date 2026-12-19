@@ -1,9 +1,9 @@
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { chunkCoverage } from "../src/lib/chunkCoverage";
+import { chunkCoverage } from "../shared/domain/chunkCoverage";
 import { ChunkBrowser } from "../src/features/research/ChunkLab";
-import type { DocumentChunk } from "../src/types/project";
+import type { DocumentChunk } from "../shared/contracts/project";
 
 const chunk = (start: number, end: number, ordinal = 0): DocumentChunk => ({
   id: `c${ordinal}`,

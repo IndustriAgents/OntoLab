@@ -3,7 +3,7 @@ import { Parser } from "n3";
 import SHACLValidator from "rdf-validate-shacl";
 import ds from "@rdfjs/dataset";
 import { startApp, type TestApp, type Client } from "./helpers.ts";
-import type { OntologyRevision, RevisionWithContent, StoredValidationReport } from "../src/types/project.ts";
+import type { OntologyRevision, RevisionWithContent, StoredValidationReport } from "../shared/contracts/project.ts";
 
 const standard = (ns: string) => `@prefix : <${ns}> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .

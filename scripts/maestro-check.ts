@@ -2,8 +2,8 @@
 // Run: MAESTRO_ONTOLOGIES=/path/to/ontologies npx tsx scripts/maestro-check.ts
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { parseTBox, mergeTBox } from "../src/lib/ontology/tboxParser.ts";
-import type { TBoxModel } from "../src/types/tbox.ts";
+import { parseTBox, mergeTBox } from "../shared/ontology/tboxParser.ts";
+import type { TBoxModel } from "../shared/contracts/tbox.ts";
 
 // Point this at any directory tree of .ttl/.owl/.rdf modules. The old hard-coded
 // developer path made this script unrunnable for anyone else.

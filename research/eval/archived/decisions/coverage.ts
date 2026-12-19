@@ -1,10 +1,10 @@
-import type { ABoxIndividual, ABoxResult } from "../../../../src/types/abox.ts";
-import type { DecisionRunConfig } from "../../../../src/types/decision.ts";
-import type { DocumentChunk } from "../../../../src/types/project.ts";
-import type { TBoxModel, TBoxProperty } from "../../../../src/types/tbox.ts";
-import { satisfies } from "../../../../src/lib/ontology/hierarchy.ts";
-import { localName, XSD } from "../../../../src/lib/ontology/iri.ts";
-import { effectiveDomain, effectiveRange } from "../../../../src/lib/ontology/schemaGuide.ts";
+import type { ABoxIndividual, ABoxResult } from "../../../../shared/contracts/abox.ts";
+import type { DecisionRunConfig } from "../../../../shared/contracts/decision.ts";
+import type { DocumentChunk } from "../../../../shared/contracts/project.ts";
+import type { TBoxModel, TBoxProperty } from "../../../../shared/contracts/tbox.ts";
+import { satisfies } from "../../../../shared/ontology/hierarchy.ts";
+import { localName, XSD } from "../../../../shared/ontology/iri.ts";
+import { effectiveDomain, effectiveRange } from "../../../../shared/ontology/schemaGuide.ts";
 import { executionSettings } from "../../../../server/executionSettings.ts";
 import { decideInBatches, type Question } from "../../../../server/decisions/client.ts";
 import type { DecisionFallbackScope } from "./fallback.ts";

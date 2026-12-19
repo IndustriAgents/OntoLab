@@ -1,6 +1,6 @@
 import SparqlJs from "sparqljs";
-import type { Binding, Term } from "../../src/types/graphChat.ts";
-import type { GraphBinding, GraphReadContext, ConnectionAuth } from "../../src/types/connections.ts";
+import type { Binding, Term } from "../../shared/contracts/graphChat.ts";
+import type { GraphBinding, GraphReadContext, ConnectionAuth } from "../../shared/contracts/connections.ts";
 import type { QueryOutcome } from "../graphchat/backend.ts";
 import { HttpError } from "../http.ts";
 import { remoteRequest } from "./http.ts";

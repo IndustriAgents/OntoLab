@@ -1,8 +1,8 @@
 import type { ServiceCtx } from "../services/context.ts";
-import { requireProject } from "../services/projects.ts";
-import { requireRevision, commitRevision } from "../services/revisions.ts";
-import { factQueue } from "../services/review.ts";
-import { assertCommittable, validateRevision } from "../services/validation.ts";
+import { requireProject } from "../modules/projects/projects.ts";
+import { requireRevision, commitRevision } from "../modules/revisions/revisions.ts";
+import { factQueue } from "../modules/review/review.ts";
+import { assertCommittable, validateRevision } from "../modules/ontology/validation.ts";
 import { HttpError } from "../http.ts";
 
 /** All user entry points apply the same review and validation gate. */

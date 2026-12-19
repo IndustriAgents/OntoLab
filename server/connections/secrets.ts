@@ -4,7 +4,7 @@ import { join, resolve } from "node:path";
 import { DATA_DIR } from "../config.ts";
 import { localConnectionInstall } from "./policy.ts";
 import { HttpError } from "../http.ts";
-import type { ConnectionAuth } from "../../src/types/connections.ts";
+import type { ConnectionAuth } from "../../shared/contracts/connections.ts";
 
 async function key(): Promise<Buffer> {
   const configured = process.env.GRAPH_CONNECTIONS_KEY;

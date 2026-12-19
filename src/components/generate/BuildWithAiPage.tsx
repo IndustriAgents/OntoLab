@@ -9,7 +9,7 @@ import { ProviderModelSelect } from "../common/ProviderModelSelect";
 import { fmtSize } from "../../lib/format";
 import type { DocEntry } from "../../lib/docs";
 import type { ProviderId, ProviderInfo } from "../../lib/api";
-import type { TBoxModel } from "../../types/tbox";
+import type { TBoxModel } from "../../../shared/contracts/tbox";
 
 export interface StandardsOnto {
   id: string;

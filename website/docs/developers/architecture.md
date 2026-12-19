@@ -39,7 +39,7 @@ See [deployment](./deployment.md) and [contributing](./contributing.md) for oper
 
 ## Graph extraction and independent services
 
-For existing ontologies the supported engine values are `direct` (default) and `autore`. Set `engine` on graph creation or in `PUT /api/projects/:pid/corpus/settings`. A one-time override must match on the plan and update requests. Project runs take `options.engine` and the stateless `POST /api/extract` takes `engine`. See [engine setup](../guides/extract-abox.md#choose-an-extraction-engine).
+For existing ontologies the supported engine values are `direct` (default), `rhf` (Three-step LLM) and `autore`. Set `engine` on graph creation or in `PUT /api/projects/:pid/corpus/settings`. A one-time override must match on the plan and update requests. Project runs take `options.engine` and the stateless `POST /api/extract` takes `engine`. See [engine setup](../guides/extract-abox.md#choose-an-extraction-engine).
 
 Use the following authenticated POST routes independently of any project. They return results directly and never write graph facts or run checkpoints.
 
@@ -50,3 +50,11 @@ Use the following authenticated POST routes independently of any project. They r
 | `/api/services/lexical` | `{"premise":"The valve is open.","hypothesis":"Valve open"}` | Lexical coverage score from 0 to 1 |
 
 Decision and embedding calls require a local connection. Configure the decision client with `DECISION_BASE_URL`, `DECISION_MODEL` and optionally `DECISION_API_KEY`. The embedding service uses `EMBEDDINGS_BACKEND`. Lexical scoring runs without a model. A score measures text overlap and cannot establish factual accuracy.
+
+## Where to make changes
+
+- Keep browser components and HTTP clients under `src/`. Put cross-runtime records in `shared/contracts/`, pure calculations in `shared/domain/` and ontology algorithms in `shared/ontology/`.
+- Add application behavior to its feature in `server/modules/`. Feature routes take a typed context from `server/api/context.ts`. Register them in order in `server/app.ts`. Review the route snapshot whenever the API changes.
+- For an LLM provider, update the catalog, chat and structured operations under `server/integrations/llm/`. Check tool support separately in `server/graphchat/`. Changes to graph execution can invalidate saved evaluation fingerprints.
+- Keep standalone services in `server/api/serviceRoutes.ts` with the appropriate access checks. Decision scheduling remains in `server/decisions/`. Local models and tokenization live in `server/ml/`.
+- Keep user-bound persistence in `server/store/`. The shared service context and fingerprinted graph answer function remain under `server/services/`.

@@ -1,4 +1,4 @@
-import type { OntologyRevision } from "../types/project";
+import type { OntologyRevision } from "../../shared/contracts/project";
 
 export const ontologySelectionKey = (pid: string) => `ontolab-selected-ontology:${pid}`;
 export function rememberedOntology(pid: string): string | null {
