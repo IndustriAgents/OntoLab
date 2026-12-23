@@ -1,0 +1,12 @@
+# Historical synthetic clinical entity keys and Pizza tokenizer identifiers only.
+4dbb2105310439d560f4ae405839021c4373f7e1:samples/pizza-v1.json.gz:generic-api-key:1
+768cd9972dc6fdb14268a3d6cf5de38bf0560e34:samples/pizza-v1.json.gz:generic-api-key:1
+f3efdaf0341963bc8770830504df0f1ea4fd085e:eval/gold/clinical/abox.gold.json:generic-api-key:100
+f3efdaf0341963bc8770830504df0f1ea4fd085e:eval/gold/clinical/abox.gold.json:generic-api-key:115
+f3efdaf0341963bc8770830504df0f1ea4fd085e:eval/gold/clinical/abox.gold.json:generic-api-key:121
+f3efdaf0341963bc8770830504df0f1ea4fd085e:eval/gold/clinical/abox.gold.json:generic-api-key:125
+f3efdaf0341963bc8770830504df0f1ea4fd085e:eval/gold/clinical/abox.gold.json:generic-api-key:130
+f3efdaf0341963bc8770830504df0f1ea4fd085e:eval/gold/clinical/abox.gold.json:generic-api-key:58
+f3efdaf0341963bc8770830504df0f1ea4fd085e:eval/gold/clinical/abox.gold.json:generic-api-key:60
+f3efdaf0341963bc8770830504df0f1ea4fd085e:eval/gold/clinical/abox.gold.json:generic-api-key:64
+f3efdaf0341963bc8770830504df0f1ea4fd085e:eval/gold/clinical/abox.gold.json:generic-api-key:88
