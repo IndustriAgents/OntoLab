@@ -23,6 +23,10 @@ export default defineConfig(({ command, mode }) => {
     server: {
       host: "127.0.0.1",
       port: 5173,
+      // Preserve Vite's default exclusions and block local evaluation artifacts through either alias.
+      fs: {
+        deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/**", "**/eval/results/**", "**/OntoLab-Data/local/**"],
+      },
       proxy: {
         // The local server validates the original browser Host and Origin.
         "/api": { target: `http://127.0.0.1:${apiPort}`, changeOrigin: false },
