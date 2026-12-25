@@ -42,6 +42,7 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write \"**/*.{ts,tsx,css,json,md}\"",
     "check": "npm run typecheck && npm run lint && npm run test",
+    "companion": "tsx scripts/companion.ts",
     "eval": "tsx research/eval/run.ts",
     "db:migrate": "tsx scripts/db-migrate.ts",
     "test:neon": "tsx scripts/neon-check.ts",
