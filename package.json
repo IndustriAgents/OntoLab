@@ -122,31 +122,31 @@
   },
   "overrides": {
     "cross-spawn@7": "7.1.2",
-    "tar@7": "8.1.7",
+    "tar@7": "8.2.3",
     "@electron/asar": {
-      "glob@7": "file:../../../vendor/ontolab-glob-compat-1.0.0.tgz"
+      "glob@7": "file:../../../vendor/ontolab-glob-compat-1.0.1.tgz"
     },
     "rimraf@2": {
-      "glob@7": "file:../../vendor/ontolab-glob-compat-1.0.0.tgz"
+      "glob@7": "file:../../vendor/ontolab-glob-compat-1.0.1.tgz"
     },
     "@electron/universal": {
-      "minimatch@>=7.0.0 <11.0.1": "11.0.12"
+      "minimatch@>=7.0.0 <11.0.1": "11.0.31"
     },
     "app-builder-lib": {
       "semver": "7.8.6",
-      "minimatch@>=7.0.0 <11.0.1": "11.0.12"
+      "minimatch@>=7.0.0 <11.0.1": "11.0.31"
     },
     "@typescript-eslint/typescript-estree": {
-      "minimatch@>=7.0.0 <11.0.1": "11.0.12"
+      "minimatch@>=7.0.0 <11.0.1": "11.0.31"
     },
     "eslint-plugin-jsx-a11y": {
       "eslint": "$eslint"
     },
     "eslint": {
-      "minimatch@>=7.0.0 <11.0.1": "11.0.12"
+      "minimatch@>=7.0.0 <11.0.1": "11.0.31"
     },
     "@eslint/config-array": {
-      "minimatch@>=7.0.0 <11.0.1": "11.0.12"
+      "minimatch@>=7.0.0 <11.0.1": "11.0.31"
     },
     "plist": "5.0.1",
     "hono": "4.13.26"
