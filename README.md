@@ -64,6 +64,17 @@ OntoLab is the application for building ontologies, reviewing facts and explorin
 
 The AI demos use bundled examples and write local files. They do not run inside OntoLab or update your projects.
 
+### Preview a companion example offline
+
+After npm setup, run either command from OntoLab with a trusted checkout. Each works with just the named companion.
+
+```sh
+npm run --silent companion -- data ../OntoLab-Data
+npm run --silent companion -- ai ../OntoLab-AI
+```
+
+The command reads the motor ontology and question bank v1 examples, checks the supplied schemas, property domains and ranges, and verifies the quoted text. It prints a validated ABoxResult JSON draft with candidate individuals and relationships. Quote matching does not establish truth. This preview uses the supplied answer and leaves projects untouched. The example data is by IndustriAgents under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 ## Quick start
 
 Install **Node.js 22.22 or newer** and choose a model provider. If you already use **Codex CLI** or **Claude Code**, install and sign in through the official CLI on the same machine and account where you’ll run OntoLab. [Local CLI setup](website/docs/developers/cli-providers.md)
