@@ -1,10 +1,10 @@
 {
   "name": "@ontolab/glob-compat",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "main": "index.cjs",
   "files": ["index.cjs"],
   "dependencies": {
-    "glob-modern": "npm:glob@15.0.3"
+    "glob-modern": "npm:glob@15.0.20"
   }
 }
